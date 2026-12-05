@@ -83,7 +83,8 @@ The older v3 review fixes below preceded its adoption. V4 never changes v3's fro
 | `armlink5-inline-branchnop-v15` | selectable historical implementation/draft; **never adopted** | narrowed direct-original-object U1, intentionally unavailable through aggregate builder dispatch |
 | `armlink5-inline-branchnop-v16` | selectable historical implementation/draft; **never adopted**, review FAIL | direct-unit U1 staging; missing foreign same-signature COMDAT closure and positive full receipt scope |
 | `armlink5-inline-branchnop-v17` | selectable historical implementation/draft; **never adopted**, review FAIL | global copy vetoes/full receipt scope; empty declarations disappear and early historical receipts are rejected |
-| `armlink5-inline-branchnop-v18` | implementation PASS; v1.20 exact-text proposal, **not adopted** | complete raw group/ownership census, own-original witness and per-unit composition proofs, modern positive full receipts and era-scoped historical verification |
+| `armlink5-inline-branchnop-v18` | frozen opt-in, adopted gates v1.20; implementation PASS | complete raw group/ownership census, own-original witness and per-unit composition proofs, modern positive full receipts and era-scoped historical verification |
+| `armlink5-inline-branchnop-v19` | opt-in, gates v1.21 (pending independent review) | v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols defined in non-allocated members of matching `GRP_COMDAT` groups (same `(group_signature, section_name, sh_type, sh_flags)`, e.g. ARMCC 4.1 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` inside COMDAT group `__ARM_common_memcpy4_5`); allocated relocations targeting such symbols refuse |
 
 ## Function-entry alias identity (v6 only)
 

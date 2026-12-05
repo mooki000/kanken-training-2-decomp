@@ -745,6 +745,7 @@ class ObjectFile:
             self.group_copies: list[tuple[str, int, bool, tuple[int, ...]]] = []
             self.group_declarations: list[GroupDeclaration] = []
             self.group_declaration_issues: list[str] = []
+            self.nonallocated_comdat_members: dict[int | str, tuple[str, str, str, int]] = {}
             self.input_group_count = sum(s["sh_type"] == "SHT_GROUP" for s in elf.iter_sections())
             for i, s in enumerate(elf.iter_sections()):
                 if s["sh_flags"] & SH_FLAGS.SHF_ALLOC:
@@ -857,12 +858,21 @@ class ObjectFile:
                             for member in words[1:]:
                                 if member in allocated:
                                     allocated[member].comdat = signature
+                        if flags == 1 and not issues and declared:
+                            for member in members:
+                                if member not in allocated and 0 < member < elf.num_sections():
+                                    target = elf.get_section(member)
+                                    self.nonallocated_comdat_members[member] = (
+                                        declared, target.name, str(target["sh_type"]), int(target["sh_flags"]),
+                                    )
             for index, section in enumerate(elf.iter_sections()):
                 owners = memberships.get(index, [])
                 if (section["sh_flags"] & SH_FLAGS.SHF_GROUP and len(owners) != 1
                         or len(owners) > 1):
                     self.group_declaration_issues.append(
                         f"section {index} has missing or multiple SHT_GROUP owners")
+            if self.group_declaration_issues:
+                self.nonallocated_comdat_members.clear()
             for s in elf.iter_sections():
                 if not isinstance(s, RelocationSection):
                     continue
@@ -917,6 +927,7 @@ class ObjectFile:
                        ("group_declarations", "group_declaration_issues", "input_group_count")) for obj in objects):
             merged.group_declaration_issues.append("original SHT_GROUP declaration census is unavailable")
         merged.section_groups = []
+        merged.nonallocated_comdat_members = {}
         merged.origin = None
         merged.combination_depth = 1 + max((getattr(obj, "combination_depth", 0) for obj in objects), default=0)
         merged.input_origins = tuple(dict.fromkeys(origin for obj in objects
@@ -955,6 +966,11 @@ class ObjectFile:
             for flags, signature, members in getattr(obj, "section_groups", ()):
                 merged.section_groups.append((
                     flags, signature, {indices.get(index, f"UNALLOCATED_{owner}_{index}") for index in members}))
+            if not merged.group_declaration_issues:
+                for shndx, sig in getattr(obj, "nonallocated_comdat_members", {}).items():
+                    mapped = indices.get(shndx, f"UNALLOCATED_{owner}_{shndx}") if isinstance(shndx, int) else shndx
+                    if mapped not in merged.sections and mapped not in merged.dependency_sections:
+                        merged.nonallocated_comdat_members[mapped] = sig
             for index, section in (obj.sections | getattr(obj, "dependency_sections", {})).items():
                 new_index = indices[index]
                 linked = (indices.get(section.linked_section, f"UNALLOCATED_{owner}_{section.linked_section}")
@@ -1015,7 +1031,7 @@ class ObjectFile:
         """Namespace view, not a placement filter: includes every binding, type and storage class."""
         return [symbol for symbol in self.symbols if symbol.shndx != "SHN_UNDEF"]
 
-    def resolve_definitions(self) -> ObjectFile:
+    def resolve_definitions(self, *, nonallocated_comdat_signatures: bool = False) -> ObjectFile:
         """V14's non-mutating, complete namespace cutover, also for a single supplied object."""
         issues = getattr(self, "symbol_table_issues", ())
         if issues:
@@ -1023,6 +1039,7 @@ class ObjectFile:
         definitions = {}
         globals_by_name = {}
         allocated = self.sections | getattr(self, "dependency_sections", {})
+        nonalloc_comdat = getattr(self, "nonallocated_comdat_members", {})
         for symbol in self.defined_symbols():
             definitions.setdefault(symbol.name, []).append(symbol)
             if symbol.shndx == "SHN_COMMON":
@@ -1042,7 +1059,16 @@ class ObjectFile:
             first, second = self.sections.get(prior.shndx), self.sections.get(symbol.shndx)
             same_comdat = (first is not None and second is not None and first.comdat
                            and comdat_key(first) == comdat_key(second) and metadata(prior) == metadata(symbol))
-            if not same_absolute and not same_comdat:
+            same_nonallocated_comdat = (
+                nonallocated_comdat_signatures
+                and not getattr(self, "group_declaration_issues", ())
+                and prior.shndx not in allocated and symbol.shndx not in allocated
+                and prior.shndx in nonalloc_comdat and symbol.shndx in nonalloc_comdat
+                and nonalloc_comdat[prior.shndx] == nonalloc_comdat[symbol.shndx]
+                and symbol.value == 0 and symbol.size == 0 and symbol.kind == "STT_OBJECT"
+                and metadata(prior) == metadata(symbol)
+            )
+            if not same_absolute and not same_comdat and not same_nonallocated_comdat:
                 raise LinkError(f"global {symbol.name!r} has ambiguous supplied definitions")
         resolved = self.__class__.__new__(self.__class__)
         resolved.__dict__ = self.__dict__.copy()
@@ -1066,6 +1092,8 @@ class ObjectFile:
                         if (reference.kind != "STT_NOTYPE" and symbol.kind != "STT_NOTYPE"
                                 and reference.kind != symbol.kind):
                             raise LinkError(f"{section.name}: supplied symbol kind disagrees with its reference")
+                if nonallocated_comdat_signatures and symbol.shndx in nonalloc_comdat:
+                    raise LinkError(f"{section.name}: allocated relocation cannot bind to nonallocated COMDAT signature {symbol.name!r}")
                 if symbol.kind not in ("STT_NOTYPE", "STT_FUNC", "STT_OBJECT", "STT_SECTION"):
                     raise LinkError(f"{section.name}: unsupported supplied symbol kind {symbol.kind}")
                 relocations.append(replace(relocation, symbol=symbol, reference=reference))
@@ -2495,7 +2523,7 @@ class InPlaceLinker:
         self.rewrites, self.removed_callees, self.removed_special_members = [], [], []
         self._removed_sections, self._removed_unwind, self._unreferenced_sections = {}, {}, {}
         self._check_u1_input_scope(obj, {})
-        resolved = obj.resolve_definitions()
+        resolved = obj.resolve_definitions(nonallocated_comdat_signatures=self.model.nonallocated_comdat_signatures)
         self._retained_sections = self._retention_sections(resolved)
         self._unreferenced_sections = self._unreferenced_destructors(resolved, {})
         self._removed_unwind = self._removed_unwind_sections(resolved, {}, self._unreferenced_sections)
@@ -2531,7 +2559,7 @@ class InPlaceLinker:
         self._unreferenced_sections, self.removed_special_members = {}, []
         self._check_u1_input_scope(obj, names_to_address or {})
         if self.model.complete_symbol_resolution:
-            obj = obj.resolve_definitions()
+            obj = obj.resolve_definitions(nonallocated_comdat_signatures=self.model.nonallocated_comdat_signatures)
         self._retained_sections = self._retention_sections(obj) if self.model.removed_inline else {}
         self._unreferenced_sections = self._unreferenced_destructors(obj, names_to_address or {})
         self._removed_sections = self._candidate_only_callees(obj, names_to_address or {})

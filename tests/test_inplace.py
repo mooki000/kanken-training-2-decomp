@@ -2362,7 +2362,7 @@ class UnreferencedDestructorModelTest(unittest.TestCase):
                          "armlink5-inline-branchnop-v12", "armlink5-inline-branchnop-v13",
                          "armlink5-inline-branchnop-v14", "armlink5-inline-branchnop-v15",
                          "armlink5-inline-branchnop-v16", "armlink5-inline-branchnop-v17",
-                         "armlink5-inline-branchnop-v18"):
+                         "armlink5-inline-branchnop-v18", "armlink5-inline-branchnop-v19"):
                 continue
             self.assertFalse(inplace.linker_model(model).unreferenced_destructors)
             obj, mem, catalogue, names = self.fixture()

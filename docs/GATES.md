@@ -1,6 +1,18 @@
-# Gate design — frozen v1.20 (2026-10-23)
+# Gate design — frozen v1.21 (2026-12-05)
 
 Revisions:
+- **v1.21** (2026-12-05): adds the explicitly selected immutable model
+  `armlink5-inline-branchnop-v19`, identical to `armlink5-inline-branchnop-v18` except that
+  `ObjectFile.resolve_definitions()` admits duplicate `STB_GLOBAL`/`STB_WEAK` `STT_OBJECT`
+  symbols (`st_value == 0`, `st_size == 0`, identical binding/visibility) when every occurrence
+  is defined in a non-allocated member section of a valid, issue-free `GRP_COMDAT` (`flags == 1`)
+  `SHT_GROUP` with matching `(group_signature, section_name, sh_type, sh_flags)` (such as ARMCC
+  4.1's DWARF `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` symbols defined in non-allocated
+  `.debug_frame` members of the `__ARM_common_memcpy4_5` COMDAT group across multiple
+  `sdk`/`middleware` units), and zero `group_declaration_issues` exist across the combined build.
+  Allocated relocations targeting any non-allocated COMDAT member symbol fail closed (`LinkError`),
+  and all occurrences remain in `definition_namespace` so personality `R_ARM_NONE` exclusions
+  remain unchanged. Frozen `v18` and all earlier models (`strict-v1`..`v18`) are unmodified.
 - **v1.20** (2026-10-23): only the new, explicitly selected immutable model
   `armlink5-inline-branchnop-v18` permits U1 removal of an original-unbound, unrooted
   deleting-destructor D0 section witnessed by the same direct original object's retained
