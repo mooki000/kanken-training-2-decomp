@@ -40,6 +40,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
@@ -86,6 +87,17 @@ def origin_path(name: str, root: Path) -> Path:
     return (root / name).resolve()
 
 
+_C_PARSER: c_parser.CParser | None = None
+
+
+def get_c_parser() -> c_parser.CParser:
+    """Return a per-process reusable pycparser CParser instance."""
+    global _C_PARSER
+    if _C_PARSER is None:
+        _C_PARSER = c_parser.CParser()
+    return _C_PARSER
+
+
 def preprocess(unit: Unit, root: Path = ROOT) -> str:
     """Use armcc -E, never a host preprocessor or a hand-written macro expander."""
     exe = toolchain.armcc_exe(unit.profile.compiler)
@@ -107,6 +119,9 @@ def preprocess(unit: Unit, root: Path = ROOT) -> str:
     if proc.returncode:
         raise InterfaceError(f"ARMCC -E exited {proc.returncode}: {proc.stdout}{proc.stderr}")
     return proc.stdout
+
+
+_ORIGINAL_PREPROCESS = preprocess
 
 
 # Token positions associate ABI annotations with the owning declaration. Expansion
@@ -1057,14 +1072,59 @@ def included_headers(text: str, headers: dict[str, str]) -> set[str]:
     return seen
 
 
-def audit(units: list[Unit], root: Path = ROOT, names: set[str] | None = None) -> dict:
+def _audit_c_unit(unit: Unit, root: Path, names: set[str]) -> dict:
+    """Preprocess, parse, and analyze one C unit into plain picklable summaries."""
+    source = display_path(unit.source, root)
+    result: dict[str, Any] = {
+        "source": source, "sha256": None, "checked": False, "error": None,
+        "declarations": [], "records": [], "writes": [],
+    }
+    try:
+        result["sha256"] = hashlib.sha256(unit.source.read_bytes()).hexdigest()
+        text = unit.source.read_text(encoding="utf-8")
+        for token in TOKEN.finditer(text):
+            if token[0].startswith(("/*", "//")) and re.search(r"\bINTEGRATOR:", token[0]):
+                line = text.count("\n", 0, token.start()) + 1
+                raise InterfaceError(f"leftover INTEGRATOR: marker comment at line {line}")
+        prepared = prepare(normalize_va_args(preprocess(unit, root)), unit.source)
+        tree = get_c_parser().parse(prepared.text, filename=source)
+        analyzer = Analyzer(prepared, unit.source, root, names)
+        analyzer.bind_annotations(tree)
+        analyzer.visit(tree)
+        decls = []
+        recs = []
+        for decl in analyzer.declarations:
+            decls.append((decl.name, type_key(decl.type), describe(decl.type), decl.site, decl.unit, decl.definition))
+            for record in reachable_records(decl.type):
+                if record.name and record.members is not None:
+                    site = analyzer.prepared.site(record.node, root)
+                    members = "; ".join(
+                        f"{describe(t)} {member or '<anonymous>'}" + (f" : {bits}" if bits is not None else "")
+                        for member, t, bits in record.members or []
+                    )
+                    site["type"] = f"{' '.join(record.attrs)} {record.kind} {record.name} {{ {members} }}".strip()
+                    recs.append((record.kind, record.name, layout_key(record), site))
+        result["declarations"] = decls
+        result["records"] = recs
+        result["writes"] = analyzer.writes
+        result["checked"] = True
+    except (InterfaceError, toolchain.ToolchainError, plyparser.ParseError, OSError, ValueError, ZeroDivisionError) as exc:
+        result["error"] = str(exc)
+    return result
+
+
+def _audit_c_unit_worker(args: tuple[Unit, Path, set[str]]) -> dict:
+    return _audit_c_unit(*args)
+
+
+def audit(units: list[Unit], root: Path = ROOT, names: set[str] | None = None, jobs: int | None = None) -> dict:
     root = root.resolve()
     if names is None:
         overlay = root / "config/names.json"
         names = set(json.loads(overlay.read_text(encoding="utf-8"))["symbols"]) if overlay.is_file() else set()
     report = {"schema_version": 1, "units": [], "disagreements": [], "policy": [], "unchecked": [], "coverage": COVERAGE}
-    declarations: dict[str, list[Declaration]] = {}
-    records: dict[tuple[str, str], list[tuple[Record, Analyzer]]] = {}
+    declarations: dict[str, list[tuple[tuple, str, dict, str, bool]]] = {}
+    records: dict[tuple[str, str], list[tuple[tuple, dict]]] = {}
     cpp_classes: dict[tuple[str, str | None], list[tuple[str, dict]]] = {}
     cpp_externs: dict[str, list[dict]] = {}
     # Named class identities include namespaces, enclosing classes and specialization
@@ -1084,10 +1144,33 @@ def audit(units: list[Unit], root: Path = ROOT, names: set[str] | None = None) -
             else:
                 header_defined.setdefault(decl.name, []).append((header, site))
                 cpp_classes.setdefault((decl.name, None), []).append((decl.body, site))
-    for unit in units:  # Intentionally sequential: armcc runs on a shared laptop.
+
+    c_indices = [idx for idx, u in enumerate(units) if u.source.suffix.lower() == ".c"]
+    worker_count = jobs if jobs is not None else min(os.cpu_count() or 1, 16)
+    c_results: dict[int, dict] = {}
+    if len(c_indices) >= 8 and worker_count > 1 and preprocess is _ORIGINAL_PREPROCESS:
+        tasks = [(units[idx], root, names) for idx in c_indices]
+        with ProcessPoolExecutor(max_workers=worker_count) as pool:
+            for idx, res in zip(c_indices, pool.map(_audit_c_unit_worker, tasks, chunksize=4)):
+                c_results[idx] = res
+
+    for idx, unit in enumerate(units):
         source = display_path(unit.source, root)
         entry = {"source": source, "sha256": None, "checked": False}
         report["units"].append(entry)
+        if unit.source.suffix.lower() == ".c":
+            res = c_results.get(idx) if idx in c_results else _audit_c_unit(unit, root, names)
+            entry["sha256"] = res["sha256"]
+            if res["checked"]:
+                for decl_name, tkey, tdesc, site, decl_unit, is_def in res["declarations"]:
+                    declarations.setdefault(decl_name, []).append((tkey, tdesc, site, decl_unit, is_def))
+                for rkind, rname, lkey, rsite in res["records"]:
+                    records.setdefault((rkind, rname), []).append((lkey, rsite))
+                report["disagreements"].extend(res["writes"])
+                entry["checked"] = True
+            else:
+                report["unchecked"].append({"source": source, "kind": "c", "reason": res["error"]})
+            continue
         try:
             entry["sha256"] = hashlib.sha256(unit.source.read_bytes()).hexdigest()
             text = unit.source.read_text(encoding="utf-8")
@@ -1114,41 +1197,23 @@ def audit(units: list[Unit], root: Path = ROOT, names: set[str] | None = None) -
                     cpp_externs.setdefault(name, []).append({"source": source, "line": line, "type": 'local extern "C" declaration'})
                 report["unchecked"].append({"source": source, "kind": "cpp", "reason": "C++ parser unavailable; only class-definition (ODR) agreement checked"})
                 continue
-            if unit.source.suffix.lower() != ".c":
-                raise InterfaceError("expected a .c or .cpp translation unit")
-            prepared = prepare(normalize_va_args(preprocess(unit, root)), unit.source)
-            tree = c_parser.CParser().parse(prepared.text, filename=source)
-            analyzer = Analyzer(prepared, unit.source, root, names)
-            analyzer.bind_annotations(tree)
-            analyzer.visit(tree)
-            for decl in analyzer.declarations:
-                declarations.setdefault(decl.name, []).append(decl)
-                for record in reachable_records(decl.type):
-                    if record.name and record.members is not None:
-                        records.setdefault((record.kind, record.name), []).append((record, analyzer))
-            report["disagreements"].extend(analyzer.writes)
-            entry["checked"] = True
+            raise InterfaceError("expected a .c or .cpp translation unit")
         except (InterfaceError, toolchain.ToolchainError, plyparser.ParseError, OSError, ValueError, ZeroDivisionError) as exc:
             report["unchecked"].append({"source": source, "kind": "c", "reason": str(exc)})
     for name, decls in sorted(declarations.items()):
-        if len({type_key(d.type) for d in decls}) > 1:
-            report["disagreements"].append({"name": name, "kind": "declaration", "sites": unique_sites([dict(d.site, type=describe(d.type)) for d in decls])})
-        definitions = {d.unit for d in decls if d.definition}
+        if len({tkey for tkey, _, _, _, _ in decls}) > 1:
+            report["disagreements"].append({"name": name, "kind": "declaration", "sites": unique_sites([dict(site, type=tdesc) for _, tdesc, site, _, _ in decls])})
+        definitions = {decl_unit for _, _, _, decl_unit, is_def in decls if is_def}
         bad_sites = []
-        for decl in decls:
-            origin = origin_path(decl.site["source"], root)
-            if not decl.definition and definitions - {decl.unit} and not origin.is_relative_to(root / "include"):
-                bad_sites.append(dict(decl.site, type=describe(decl.type)))
+        for _, tdesc, site, decl_unit, is_def in decls:
+            origin = origin_path(site["source"], root)
+            if not is_def and definitions - {decl_unit} and not origin.is_relative_to(root / "include"):
+                bad_sites.append(dict(site, type=tdesc))
         if bad_sites:
             report["policy"].append({"name": name, "kind": "inline-declaration", "level": "policy", "sites": unique_sites(bad_sites)})
     for (kind, name), entries in sorted(records.items()):
-        if len({layout_key(record) for record, _ in entries}) > 1:
-            sites = []
-            for record, analyzer in entries:
-                site = analyzer.prepared.site(record.node, root)
-                members = "; ".join(f"{describe(t)} {member or '<anonymous>'}" + (f" : {bits}" if bits is not None else "") for member, t, bits in record.members or [])
-                site["type"] = f"{' '.join(record.attrs)} {kind} {name} {{ {members} }}".strip()
-                sites.append(site)
+        if len({lkey for lkey, _ in entries}) > 1:
+            sites = [rsite for _, rsite in entries]
             report["disagreements"].append({"name": f"{kind} {name}", "kind": "layout", "sites": unique_sites(sites)})
     for (name, _), definitions in sorted(cpp_classes.items(), key=lambda item: (item[0][0], item[0][1] or "")):
         if len({body for body, _ in definitions}) > 1:
@@ -1156,7 +1221,7 @@ def audit(units: list[Unit], root: Path = ROOT, names: set[str] | None = None) -
     # C++ declarations are not type-checked, so a symbol shared with any other unit must come from
     # a header in include/ (the same text C units are checked against), never a local redeclaration.
     for name, sites in sorted(cpp_externs.items()):
-        shared_with_c = [dict(d.site, type=describe(d.type)) for d in declarations.get(name, [])]
+        shared_with_c = [dict(site, type=tdesc) for _, tdesc, site, _, _ in declarations.get(name, [])]
         if shared_with_c or len({site["source"] for site in sites}) > 1:
             report["disagreements"].append({"name": name, "kind": "cpp-redeclaration", "sites": unique_sites(sites + shared_with_c)})
     report["disagreements"].sort(key=lambda item: (item["name"], item["kind"]))

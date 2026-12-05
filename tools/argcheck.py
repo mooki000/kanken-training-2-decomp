@@ -13,8 +13,10 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict, deque
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 import json
+import os
 from pathlib import Path
 import re
 import struct
@@ -461,11 +463,87 @@ def resolve(name: str, names: dict[str, dict]) -> int:
 
 def parse_declarations(text: str, source: Path, root: Path, names: set[str]) -> list[interfaces.Declaration]:
     prepared = interfaces.prepare(text, source)
-    tree = c_parser.CParser().parse(prepared.text, filename=interfaces.display_path(source, root))
+    tree = interfaces.get_c_parser().parse(prepared.text, filename=interfaces.display_path(source, root))
     analyzer = interfaces.Analyzer(prepared, source, root, names)
     analyzer.bind_annotations(tree)
     analyzer.visit(tree)
     return [d for d in analyzer.declarations if d.type.kind == "function"]
+
+
+@dataclass
+class _ParsedDeclSummary:
+    target: int
+    unit: str
+    site: dict
+    type_desc: str
+    type_key: tuple
+    definition: bool
+    layout: dict | None
+    layout_error: str | None
+
+
+def _parse_argcheck_unit(args: tuple[Path, interfaces.Unit, Path, dict[str, dict], set[str], set[int], dict[int, Path]]) -> tuple[str, list[_ParsedDeclSummary], str | None]:
+    path, unit, root, names, selected_names, selected_targets, override_addresses = args
+    source = interfaces.display_path(path, root)
+    try:
+        parsed = parse_declarations(interfaces.preprocess(unit, root), path, root, selected_names)
+        found: list[_ParsedDeclSummary] = []
+        for declaration in parsed:
+            try:
+                target = resolve(declaration.name, names)
+            except ArgcheckError:
+                continue
+            if target in selected_targets and (target not in override_addresses or path == override_addresses[target]):
+                layout, err = None, None
+                try:
+                    layout = prototype_layout(declaration.type)
+                except ArgcheckError as exc:
+                    err = str(exc)
+                found.append(_ParsedDeclSummary(
+                    target=target, unit=declaration.unit, site=declaration.site,
+                    type_desc=interfaces.describe(declaration.type),
+                    type_key=interfaces.type_key(declaration.type),
+                    definition=declaration.definition, layout=layout, layout_error=err,
+                ))
+        return source, found, None
+    except (interfaces.InterfaceError, toolchain.ToolchainError, plyparser.ParseError, OSError, ValueError, ZeroDivisionError) as exc:
+        return source, [], f"preprocessing/parsing failed ({type(exc).__name__})"
+
+
+def _compare_summaries(declarations: list[_ParsedDeclSummary], sites: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
+    issues, notes, prototypes = [], [], []
+    for declaration in declarations:
+        prototype = {"source": declaration.unit, "site": declaration.site,
+                     "type": declaration.type_desc, "definition": declaration.definition}
+        if declaration.layout_error is not None or declaration.layout is None:
+            prototype["unchecked"] = declaration.layout_error or "prototype ABI unavailable"
+            prototypes.append(prototype)
+            continue
+        layout = declaration.layout
+        prototype.update(layout)
+        prototypes.append(prototype)
+        expected = set(layout["registers"])
+        evidenced = {arg["register"] for site in sites for arg in site["arguments"]}
+        for kind, registers in (("missing_core_parameters", (evidenced - expected) & CORE),
+                                ("missing_float_parameters", (evidenced - expected) & VFP)):
+            if not registers or layout["variadic"]:
+                continue
+            relevant = [site["site"] for site in sites if registers & {a["register"] for a in site["arguments"]}]
+            issues.append({"kind": kind, "registers": sorted(registers, key=reg_order),
+                           "declaration": declaration.site, "sites": sorted(set(relevant)),
+                           "qualification": "[INFERENCE] caller preparation is evidence, not proof of parameter count/type"})
+        consumed = {r["register"] for site in sites for r in site["results"]}
+        if layout["return_void"] and consumed:
+            issues.append({"kind": "void_result_consumed", "registers": sorted(consumed, key=reg_order),
+                           "declaration": declaration.site,
+                           "sites": sorted({site["site"] for site in sites if site["results"]}),
+                           "qualification": "[INFERENCE] a preserved input or temporary can resemble a result"})
+        absent = expected - evidenced
+        if sites and absent:
+            notes.append({"kind": "declared_inputs_not_observed", "registers": sorted(absent, key=reg_order),
+                          "declaration": declaration.site,
+                          "qualification": "[INFERENCE] no caller explicitly supplies these in the local unconsumed-write window; forwarding and earlier/consumed setup are not excluded"})
+    return issues, notes, prototypes
 
 
 def size_align(t: interfaces.CType) -> tuple[int, int]:
@@ -647,23 +725,31 @@ def audit(root: Path, ledgers: list[Path], explicit: list[str], overrides: dict[
     report: dict[str, Any] = {"schema_version": 1, "coverage": COVERAGE, "functions": [], "unchecked": [], "summary": {}}
     declarations = defaultdict(list)
     override_addresses = {resolve(name, names): path.resolve() for name, path in overrides.items()}
-    for path, unit in sorted(units.items()):
+    sorted_units = sorted(units.items())
+    selected_names = set(selected.values())
+    selected_targets = set(selected)
+    c_items = [(path, unit) for path, unit in sorted_units if path.suffix.lower() == ".c"]
+    worker_count = min(os.cpu_count() or 1, 16)
+    c_parsed: dict[Path, tuple[str, list[_ParsedDeclSummary], str | None]] = {}
+    if len(c_items) >= 8 and worker_count > 1 and interfaces.preprocess is interfaces._ORIGINAL_PREPROCESS:
+        tasks = [(path, unit, root, names, selected_names, selected_targets, override_addresses) for path, unit in c_items]
+        with ProcessPoolExecutor(max_workers=worker_count) as pool:
+            for (path, _), res in zip(c_items, pool.map(_parse_argcheck_unit, tasks, chunksize=4)):
+                c_parsed[path] = res
+    for path, unit in sorted_units:
         source = interfaces.display_path(path, root)
         if path.suffix.lower() != ".c":
             report["unchecked"].append({"source": source, "reason": "C++ not supported by interfaces.py/pycparser"})
             continue
-        try:
-            parsed = parse_declarations(interfaces.preprocess(unit, root), path, root, set(selected.values()))
-            for declaration in parsed:
-                try:
-                    target = resolve(declaration.name, names)
-                except ArgcheckError:
-                    continue
-                if target in selected and (target not in override_addresses or path == override_addresses[target]):
-                    declarations[target].append(declaration)
-        except (interfaces.InterfaceError, toolchain.ToolchainError, plyparser.ParseError, OSError, ValueError, ZeroDivisionError) as exc:
-            # Parser/compiler diagnostics can quote source text; do not echo them.
-            report["unchecked"].append({"source": source, "reason": f"preprocessing/parsing failed ({type(exc).__name__})"})
+        if path in c_parsed:
+            _, found, err = c_parsed[path]
+        else:
+            _, found, err = _parse_argcheck_unit((path, unit, root, names, selected_names, selected_targets, override_addresses))
+        if err is not None:
+            report["unchecked"].append({"source": source, "reason": err})
+        else:
+            for item in found:
+                declarations[item.target].append(item)
     decoders = {"arm": capstone.Cs(capstone.CS_ARCH_ARM, capstone.CS_MODE_ARM),
                 "thumb": capstone.Cs(capstone.CS_ARCH_ARM, capstone.CS_MODE_THUMB)}
     for decoder in decoders.values():
@@ -692,8 +778,8 @@ def audit(root: Path, ledgers: list[Path], explicit: list[str], overrides: dict[
         call_evidence = sorted(grouped[target], key=lambda s: (s["site"], s["kind"]))
         decls = declarations[target]
         # Repeated shared declarations add no evidence; preserve distinct source sites.
-        unique = {(d.site["source"], d.site["line"], interfaces.type_key(d.type), d.definition): d for d in decls}
-        issues, notes, prototypes = compare(list(unique.values()), call_evidence)
+        unique = {(d.site["source"], d.site["line"], d.type_key, d.definition): d for d in decls}
+        issues, notes, prototypes = _compare_summaries(list(unique.values()), call_evidence)
         entry = {"name": name, "address": address(target), "prototypes": prototypes,
                  "sites": call_evidence, "address_references": [address(a) for a in references.get(target, [])],
                  "issues": issues, "notes": notes}
