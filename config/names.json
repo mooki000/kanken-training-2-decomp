@@ -14,11 +14,6 @@
       "address": 1101360,
       "evidence": "[INFERENCE] Native C++ name; Own emitted definition is rederived at its bound catalogue identity for c009. ARMCC base-object constructor alias for the same 0x64-byte initializer."
     },
-    "_ZN2nw3lyt16GraphicsResource11FinishSetupEv": {
-      "address": 1105288,
-      "kind": "function",
-      "evidence": "nw::lyt::GraphicsResource::FinishSetup() resolving all 79 UNIFORM_* names at data_00242e48 (include/nw/lyt/lyt_GraphicsResource.h)."
-    },
     "_ZN17LayoutDrawStorageC1Ev": {
       "address": 1106300,
       "evidence": "scratch/integrator/c008/match-pre-merge/func_0010e17c/func_0010e17c.result.json: native definition MATCH at the bound address; class name [INFERENCE]. C1/C2 aliases denote the compiler-emitted complete/base definition at this same entry."
@@ -26,16 +21,6 @@
     "_ZN17LayoutDrawStorageC2Ev": {
       "address": 1106300,
       "evidence": "scratch/integrator/c008/match-pre-merge/func_0010e17c/func_0010e17c.result.json: native definition MATCH at the bound address; class name [INFERENCE]. C1/C2 aliases denote the compiler-emitted complete/base definition at this same entry."
-    },
-    "_ZN2nw3lyt6Drawer10InitializeERNS0_16GraphicsResourceEPv": {
-      "address": 1106480,
-      "kind": "function",
-      "evidence": "nw::lyt::Drawer::Initialize(GraphicsResource&, void*) initializing all 6 Drawer fields (include/nw/lyt/lyt_Drawer.h)."
-    },
-    "_ZN2nw3lyt6DrawerC1Ev": {
-      "address": 1106632,
-      "kind": "function",
-      "evidence": "nw::lyt::Drawer::Drawer() installing vtable 0x2241f8 after RectDrawer::RectDrawer (include/nw/lyt/lyt_Drawer.h)."
     },
     "_ZN13ExtendedStateC1Ev": {
       "address": 1116216,
@@ -64,21 +49,6 @@
     "_ZN2nw3gfx13ShaderProgramC2EPNS_2os10IAllocatorE": {
       "address": 1140596,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/gfx/gfx_ShaderProgram.json; complete CLI confirmation is adjacent."
-    },
-    "_ZN2nw3lyt6Layout12SetAllocatorEPNS_2os10IAllocatorE": {
-      "address": 1141924,
-      "kind": "function",
-      "evidence": "nw::lyt::Layout::SetAllocator writing data_00242f84 (nw::lyt::Layout::s_pAllocator)."
-    },
-    "_ZN2nw3lyt6Layout17AllocDeviceMemoryEjh": {
-      "address": 1141940,
-      "kind": "function",
-      "evidence": "nw::lyt::Layout::AllocDeviceMemory(u32, u8) using s_pDeviceMemoryAllocator (include/nw/lyt/lyt_Layout.h)."
-    },
-    "_ZN2nw3lyt6Layout24SetDeviceMemoryAllocatorEPNS_2os10IAllocatorE": {
-      "address": 1141976,
-      "kind": "function",
-      "evidence": "nw::lyt::Layout::SetDeviceMemoryAllocator writing data_00242f88 (include/nw/lyt/lyt_Layout.h)."
     },
     "_ZN2nw4font10RectDrawer10InitializeEPvPKvj": {
       "address": 1142040,
@@ -119,11 +89,6 @@
     "_ZN2nw3gfx14GraphicsDevice25InvalidateAllLookupTablesEv": {
       "address": 1197288,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/gfx/gfx_GraphicsDevice.json; complete CLI confirmation is adjacent."
-    },
-    "_ZN2nw3snd11SoundSystem8FinalizeEv": {
-      "address": 1198624,
-      "kind": "function",
-      "evidence": "nw::snd::SoundSystem::Finalize() tearing down TaskThread, SoundThread, ChannelManager, VoiceManager, data_00242fb8."
     },
     "_ZN2nw3snd8internal18SoundArchiveLoader17LoadSequenceSoundEjPNS0_22SoundMemoryAllocatableEjj": {
       "address": 1201248,
@@ -297,11 +262,6 @@
       "address": 1311120,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/gfx/res/gfx_ResMesh.json; complete CLI confirmation is adjacent."
     },
-    "nw_lyt_ArcResourceLink_Set": {
-      "address": 1311888,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C nw::lyt ArcResourceLink archive-handle + root-name initializer (calls nw::lyt::ARCInitHandle and copies narrow name to wchar_t[64]; distinct from ArcResourceAccessor::Attach at 0x1404f4)."
-    },
     "_ZN2nw3lyt19ArcResourceAccessor6AttachEPvPKc": {
       "address": 1311988,
       "evidence": "Unique high-confidence relocation-masked fingerprint of sources/libraries/lyt/lyt_ArcResourceAccessor.cpp at pinned NintendoWare4Ctr 15ddb5632db5a6f0d2f46e3827fc78df468684bd; complete confirmation, or the remaining mismatch, is in RESULT.json."
@@ -322,11 +282,6 @@
       "address": 1318104,
       "evidence": "[INFERENCE] Staged boot initializer called from AppMainUpdate state 100; loads common archive 1 (arcAppCmnDat.bin) fonts/layouts, binds HomeNixSign / HomeNixSign_InOut (0x1457a8/0x1457b4), and sets up screen fade curtains (REA Ghidra 12.2)."
     },
-    "_ZN2nw3gfx14GraphicsDevice29ActivateFragmentLightPositionEiRKNS_4math4VEC4E": {
-      "address": 1323096,
-      "kind": "function",
-      "evidence": "nw::gfx::GraphicsDevice::ActivateFragmentLightPosition(s32, const VEC4&) out-of-line emission called by FragmentLight::Activate (include/nw/gfx/gfx_GraphicsDevice.h:314)."
-    },
     "_ZN2nw3gfx3res16ResTextureMapper7CleanupEv": {
       "address": 1323408,
       "evidence": "c009-r4: native ResTextureMapper::Cleanup definition and both original data_002437e0 providers share ResTextureMapper-by-value slots; bounded match evidence in scratch/integrator/c009-r4/resource-native-r1. The original tag and +8 serialized texture offset agree with the pinned NW4C resource API."
@@ -346,11 +301,6 @@
     "_ZN2nw3lyt16ResourceAccessorC2Ev": {
       "address": 1323800,
       "evidence": "Original relocation destination at 0x00140560 in relocation-masked located _ZN2nw3lyt19ArcResourceAccessorC1Ev; complete source confirmation is recorded in match/lyt_ArcResourceAccessor/lyt_ArcResourceAccessor.result.json."
-    },
-    "_ZN2nw3snd15RomSoundArchiveC1Ev": {
-      "address": 1324788,
-      "kind": "function",
-      "evidence": "nw::snd::RomSoundArchive constructor installing vtable 0x2244d4."
     },
     "_ZN2nw3snd16SoundDataManagerC1Ev": {
       "address": 1325084,
@@ -384,19 +334,9 @@
       "address": 1337380,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/gfx/res/gfx_ResFragmentShader.json; complete CLI confirmation is adjacent."
     },
-    "_ZN2nw3snd11SoundSystem13IsInitializedEv": {
-      "address": 1337752,
-      "kind": "function",
-      "evidence": "nw::snd::SoundSystem::IsInitialized() reading data_00242fb8.initialized."
-    },
     "_ZN2nw3snd8internal18SoundArchiveLoaderC2Ev": {
       "address": 1339348,
       "evidence": "Original relocation destination at 0x001d4528 from located public snd_PlayerHeapDataManager__PlayerHeapDataManager_PlayerHeapDataManager section; full source confirmation is in the adjacent receipt."
-    },
-    "nw_snd_InitLfoWaveTable": {
-      "address": 1340536,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C nw::snd LFO waveform callback table initializer for bss_004b8440 (called solely by nw::snd::SoundSystem::Initialize 0x143430)."
     },
     "_ZN11HeapStorage10initializeEPvj": {
       "address": 1340880,
@@ -422,31 +362,6 @@
       "address": 1348348,
       "evidence": "scratch/integrator/c008/match-pre-merge/func_001492fc/func_001492fc.result.json: native definition MATCH at the bound address; class name [INFERENCE]. C1/C2 aliases denote the compiler-emitted complete/base definition at this same entry."
     },
-    "nw_snd_LfoWave_Noise": {
-      "address": 1348488,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C nw::snd LFO noise waveform callback installed by 0x147478 (calls Util::CalcRandom 0x180418)."
-    },
-    "nw_snd_LfoWave_Square": {
-      "address": 1348520,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C nw::snd LFO square waveform callback installed by 0x147478."
-    },
-    "nw_snd_LfoWave_Triangle": {
-      "address": 1348548,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C nw::snd LFO triangle waveform callback installed by 0x147478."
-    },
-    "nw_snd_LfoWave_Sawtooth": {
-      "address": 1348644,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C nw::snd LFO sawtooth/identity waveform callback installed by 0x147478."
-    },
-    "nw_snd_LfoWave_Sine": {
-      "address": 1348648,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C nw::snd LFO sine waveform callback installed by 0x147478."
-    },
     "_ZNK2nw3snd8internal16SoundArchiveFile10FileHeader18GetFileBlockOffsetEv": {
       "address": 1352476,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_SoundArchiveFile.json; full-unit match receipt is beside this overlay."
@@ -458,11 +373,6 @@
     "_ZN2nw2ut8HeapBase10InitializeEjPvS2_t": {
       "address": 1356868,
       "evidence": "Unique relocation-masked fingerprint under the frozen middleware profile of sources/libraries/ut/ut_HeapBase.cpp at NintendoWare4Ctr 15ddb5632db5a6f0d2f46e3827fc78df468684bd; source confirmation in RESULT.json. Font filter targets additionally agree with the constructor's original vtable slots."
-    },
-    "_ZN2nw3snd8internal10PlayerHeapC1Ev": {
-      "address": 1357508,
-      "kind": "function",
-      "evidence": "nw::snd::internal::PlayerHeap constructor installing vtable 0x2245d8."
     },
     "_ZN20SoundAuxiliaryPlayerC1Ev": {
       "address": 1359012,
@@ -496,11 +406,6 @@
       "address": 1364708,
       "evidence": "ARMCC complete/base aliases emitted by the same c009 native owner-constructor definition."
     },
-    "_ZN2nw3snd8internal6driver14ChannelManager16UpdateAllChannelEv": {
-      "address": 1364744,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::ChannelManager::UpdateAllChannel() (include/nw/snd/snd_ChannelManager.h)."
-    },
     "Hwr_InitCandidateWorkspace": {
       "address": 1366808,
       "evidence": "[INFERENCE] Publishes and initializes the 32x16 PUX HWR candidate storage workspace rooted at bss_004de5cc (src/wave10/func_0014db18.c, include/game/hwr_runtime.h; called from 0x14c360)."
@@ -513,39 +418,9 @@
       "address": 1367692,
       "evidence": "[INFERENCE] Native member identity; complete/base constructor aliases emitted by the same c009-r3 source definition at src/wave2/func_0014de8c.cpp."
     },
-    "_ZN2nw3snd8internal6driver5Voice6UpdateEv": {
-      "address": 1372436,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::Voice::Update() (include/nw/snd/snd_Voice.h)."
-    },
     "_ZN2nw3snd8internal10CurveAdshr6UpdateEi": {
       "address": 1375492,
       "evidence": "Unique relocation-masked fingerprint under the frozen middleware profile of sources/libraries/snd/snd_CurveAdshr.cpp at NintendoWare4Ctr 15ddb5632db5a6f0d2f46e3827fc78df468684bd; source confirmation in RESULT.json. Font filter targets additionally agree with the constructor's original vtable slots."
-    },
-    "_ZN2nw3snd8internal4Util11CalcLpfFreqEf": {
-      "address": 1375764,
-      "kind": "function",
-      "evidence": "nw::snd::internal::Util::CalcLpfFreq(f32) (include/nw/snd/snd_Util.h:81; src/checkpoint11/sound_scale_lookup-r3.cpp)."
-    },
-    "_ZN2nw3snd8internal4Util14CalcPitchRatioEi": {
-      "address": 1375916,
-      "kind": "function",
-      "evidence": "nw::snd::internal::Util::CalcPitchRatio(int) (include/nw/snd/snd_Util.h:79; src/checkpoint11/sound_scale_lookup-r3.cpp)."
-    },
-    "_ZN2nw3snd8internal4Util15CalcVolumeRatioEf": {
-      "address": 1376216,
-      "kind": "function",
-      "evidence": "nw::snd::internal::Util::CalcVolumeRatio(f32) clamping [-90.4, 6.0] dB (include/nw/snd/snd_Util.h:80; src/checkpoint11/sound_scale_lookup-r3.cpp)."
-    },
-    "_ZN2nw3snd8internal6driver5Voice15SetBiquadFilterEif": {
-      "address": 1376444,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::Voice::SetBiquadFilter(int, float) (include/nw/snd/snd_Voice.h:116)."
-    },
-    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer17SetGlobalVariableEis": {
-      "address": 1381288,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::SequenceSoundPlayer::SetGlobalVariable(int, s16) writing bss_004b8984 (include/nw/snd/snd_SequenceSoundPlayer.h:139)."
     },
     "_ZNK2nw3snd8internal10CurveAdshr8GetValueEv": {
       "address": 1382884,
@@ -558,11 +433,6 @@
     "_ZNK2nw3snd8internal17SequenceSoundFile10FileHeader13GetLabelBlockEv": {
       "address": 1392212,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_SequenceSoundFile.json; full-unit match receipt is beside this overlay."
-    },
-    "nw_snd_PrefetchFile_GetPrefetchDataBlock": {
-      "address": 1392424,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C nw::snd::internal PrefetchFile lookup of PFD block 0x4004."
     },
     "Display_SetLinkActive": {
       "address": 1435976,
@@ -640,16 +510,6 @@
       "address": 1461964,
       "evidence": "scratch/authors/w10i/match/func_00164ecc/final/func_00164ecc.result.json: native base-constructor alias MATCH"
     },
-    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer14GetVariablePtrEi": {
-      "address": 1462348,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::SequenceSoundPlayer::GetVariablePtr(int) indexing bss_004b8984 (include/nw/snd/snd_SequenceSoundPlayer.h:141)."
-    },
-    "_ZNK2nw3snd8internal15StreamSoundFile10FileHeader14GetReferenceByEt": {
-      "address": 1462520,
-      "kind": "function",
-      "evidence": "nw::snd::internal::StreamSoundFile::FileHeader::GetReferenceBy(u16) const searching block table 0x4000..0x4003 (include/nw/snd/snd_StreamSoundFile.h:51)."
-    },
     "_ZNK2nw3lyt4Pane9GetVtxPosEv": {
       "address": 1467260,
       "evidence": "Original relocation destination at 0x001f14a4 from located public lyt_TextBox section; full source confirmation is in the adjacent receipt."
@@ -657,11 +517,6 @@
     "_ZN14ControlTriplet5clearEv": {
       "address": 1470632,
       "evidence": "[INFERENCE] Native C++ name; Own emitted definition is rederived at its bound catalogue identity for c009. Callers 0x001e8b10/0x001e9ea4 reset the same 0x24-byte member constructed by 0x00170388; [INFERENCE] descriptive class/method names."
-    },
-    "_ZN2nw3snd8internal6driver16BasicSoundPlayer10InitializeEv": {
-      "address": 1482856,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::BasicSoundPlayer::Initialize() at vtable 0x224940 slot 2."
     },
     "_ZN2nw3snd8internal10CurveAdshr7SetHoldEi": {
       "address": 1483096,
@@ -679,33 +534,13 @@
       "address": 1483268,
       "evidence": "Unique relocation-masked fingerprint under the frozen middleware profile of sources/libraries/snd/snd_CurveAdshr.cpp at NintendoWare4Ctr 15ddb5632db5a6f0d2f46e3827fc78df468684bd; source confirmation in RESULT.json. Font filter targets additionally agree with the constructor's original vtable slots."
     },
-    "_ZN2nw3lyt8BoundingD1Ev": {
-      "address": 1485204,
-      "kind": "function",
-      "evidence": "nw::lyt::Bounding complete destructor at vtable 0x2243f8 slot 0."
-    },
     "_ZN2nw3lyt8internal11TexCoordAry4FreeEv": {
       "address": 1485428,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Common.json; full-unit match receipt is beside this overlay."
     },
-    "_ZN2nw3lyt6Drawer8FinalizeEv": {
-      "address": 1487432,
-      "kind": "function",
-      "evidence": "nw::lyt::Drawer::Finalize() at vtable 0x2241f8 slot 2 (include/nw/lyt/lyt_Drawer.h)."
-    },
-    "_ZN2nw3lyt6Layout16FreeDeviceMemoryEPv": {
-      "address": 1487456,
-      "kind": "function",
-      "evidence": "nw::lyt::Layout::FreeDeviceMemory(void*) using s_pDeviceMemoryAllocator (include/nw/lyt/lyt_Layout.h)."
-    },
     "_ZN2nw3lyt8internal18EqualsMaterialNameEPKcS3_": {
       "address": 1488476,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Common.json; full-unit match receipt is beside this overlay."
-    },
-    "nw_lyt_GetHermiteCurveValue": {
-      "address": 1489048,
-      "kind": "function",
-      "evidence": "[INFERENCE] Internal static Hermite curve evaluator in upstream lyt_Animation.cpp."
     },
     "_ZN9NameTableC1Ev": {
       "address": 1499244,
@@ -775,16 +610,6 @@
       "address": 1564636,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_InstancePool.json; full-unit match receipt is beside this overlay."
     },
-    "_ZN2nw3snd8internal6driver15WaveSoundPlayer4StopEv": {
-      "address": 1565528,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::WaveSoundPlayer::Stop() at vtable 0x224a00 slot 5."
-    },
-    "_ZN2nw3snd8internal6driver22DisposeCallbackManager11GetInstanceEv": {
-      "address": 1566660,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::DisposeCallbackManager::GetInstance() singleton at bss_004b9810 / data_00243800 (include/nw/snd/snd_DisposeCallbackManager.h)."
-    },
     "_ZN14SoundVoiceBaseC1Ev": {
       "address": 1569880,
       "evidence": "c008: src/retries/func_0014bd20.cpp whole-function MATCH emits an external _ZN14SoundVoiceBaseC1Ev reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
@@ -821,19 +646,9 @@
       "address": 1572356,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r4072/match/func_0017fe04/03-callback-middleware/func_0017fe04_external_color_callback.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
     },
-    "_ZN2nw3snd8internal4Util10CalcRandomEv": {
-      "address": 1573912,
-      "kind": "function",
-      "evidence": "nw::snd::internal::Util::CalcRandom() LCG on data_00243748."
-    },
     "_ZN18SoundPlaybackStateC1Ev": {
       "address": 1573956,
       "evidence": "c008: src/retries/func_001492fc.cpp whole-function MATCH emits an external _ZN18SoundPlaybackStateC1Ev reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
-    },
-    "_ZN2nw3snd8internal4TaskC1Ev": {
-      "address": 1574160,
-      "kind": "function",
-      "evidence": "nw::snd::internal::Task constructor installing vtable 0x224890."
     },
     "_ZN2nw2ut8HeapBase15FindContainHeapEPNS0_8LinkListIS1_Ll4EEEPKv": {
       "address": 1575412,
@@ -939,24 +754,9 @@
       "address": 1596228,
       "evidence": "Original relocation destination at 0x001254e8 from located public snd_SoundArchiveLoader__2d4f33d2d29a section; adjacent match.py receipt confirms the full unit."
     },
-    "_ZN2nw3snd8internal4TaskD1Ev": {
-      "address": 1596320,
-      "kind": "function",
-      "evidence": "nw::snd::internal::Task complete destructor at vtable 0x224890 slot 0."
-    },
     "_ZN2nw2ut8internal12LinkListImpl5eraseENS2_8iteratorES3_": {
       "address": 1596336,
       "evidence": "Unique relocation-masked fingerprint under the frozen middleware profile of sources/libraries/ut/ut_LinkList.cpp at NintendoWare4Ctr 15ddb5632db5a6f0d2f46e3827fc78df468684bd; source confirmation in RESULT.json. Font filter targets additionally agree with the constructor's original vtable slots."
-    },
-    "_ZN2nw3snd8internal6driver14ChannelManager11GetInstanceEv": {
-      "address": 1596608,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::ChannelManager::GetInstance() singleton at bss_004b8420 / data_00243718 (include/nw/snd/snd_ChannelManager.h)."
-    },
-    "_ZN2nw3snd8internal6driver11SoundThread11GetInstanceEv": {
-      "address": 1596700,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::SoundThread::GetInstance() singleton at bss_004b8fa8 / data_00243738 (include/nw/snd/snd_SoundThread.h)."
     },
     "__aeabi_uidivmod": {
       "address": 1598548,
@@ -1046,11 +846,6 @@
       "address": 1645696,
       "evidence": "scratch/authors/w8c/match/func_00180234/final-2/func_00180234.result.json: guarded Matrix34 identity singleton MATCH; guard acquire observes and sets the guard word"
     },
-    "_ZN2nw3gfx13RenderContext12MaterialHash17ResetMaterialHashEi": {
-      "address": 1645716,
-      "kind": "function",
-      "evidence": "nw::gfx::RenderContext::MaterialHash::ResetMaterialHash(s32) out-of-line emission called by RenderContext::ActivateContext (include/nw/gfx/gfx_RenderContext.h:119,359)."
-    },
     "strlen": {
       "address": 1649528,
       "evidence": "scratch/integrator/runtime-helpers/REPORT.md: func_00142684 natural strlen MATCH; unresolved without binding"
@@ -1070,11 +865,6 @@
     "strcmp": {
       "address": 1661924,
       "evidence": "Original relocation destination at 0x001cc0fc from located public lyt_FontContainer section; full source confirmation is in the adjacent receipt."
-    },
-    "_ZN2nw3lyt6Drawer4DrawEPKNS0_6LayoutERNS0_8DrawInfoE": {
-      "address": 1666052,
-      "kind": "function",
-      "evidence": "nw::lyt::Drawer::Draw(const Layout*, DrawInfo&) (include/nw/lyt/lyt_Drawer.h)."
     },
     "_ZN2nw4font10RectDrawer11SetParallaxEfff": {
       "address": 1666212,
@@ -1103,11 +893,6 @@
     "_ZN14ResourceResultC2Ev": {
       "address": 1697124,
       "evidence": "scratch/authors/w9c/match/func_0019e564/final/func_0019e564.result.json: MATCH proves ARMCC base-constructor alias at the same entry"
-    },
-    "_ZN2nw3snd8internal6driver16BasicSoundPlayer8FinalizeEv": {
-      "address": 1698404,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::BasicSoundPlayer::Finalize() at vtable 0x224940 slot 3."
     },
     "__aeabi_idivmod": {
       "address": 1701592,
@@ -1209,16 +994,6 @@
       "address": 1858964,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r4000/match/func_001c5d94/final-middleware/func_001c5d94.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
     },
-    "_ZN2nw3gfx13FragmentLight15UpdateDirectionEv": {
-      "address": 1859232,
-      "kind": "function",
-      "evidence": "nw::gfx::FragmentLight::UpdateDirection() at vtable 0x223e3c slot 10 (include/nw/gfx/gfx_FragmentLight.h:88)."
-    },
-    "_ZN2nw3gfx13ShaderProgramD1Ev": {
-      "address": 1861032,
-      "kind": "function",
-      "evidence": "nw::gfx::ShaderProgram complete destructor at vtable 0x223e88 slot 0 (ctor at 0x116774)."
-    },
     "_ZN2nw3gfx13TransformNode10InitializeEPNS_2os10IAllocatorE": {
       "address": 1861036,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/gfx/gfx_TransformNode.json; complete CLI confirmation is adjacent."
@@ -1226,11 +1001,6 @@
     "_ZN2nw3gfx13TransformNode15CreateCallbacksEPNS_2os10IAllocatorE": {
       "address": 1861092,
       "evidence": "Original relocation destination at 0x001c65d8 from located public gfx_TransformNode section; adjacent match.py receipt confirms the full unit."
-    },
-    "nw_gfx_res_CleanupImageLookupTable": {
-      "address": 1862196,
-      "kind": "function",
-      "evidence": "[INFERENCE] Internal nw::gfx::res cleanup callback at data_002434e4[0] invalidating ResImageLookupTable (takes ResLookupTable by value; src/checkpoint10/func_0013888c.cpp)."
     },
     "_ZN2nw3gfx14GraphicsDevice21InvalidateLookupTableENS0_3res19ResImageLookupTableE": {
       "address": 1862200,
@@ -1244,91 +1014,21 @@
       "address": 1862248,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r41267/match/func_001c6a68/final-game/func_001c6a68.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
     },
-    "nw_gfx_res_ReferResTexture": {
-      "address": 1865768,
-      "kind": "function",
-      "evidence": "[INFERENCE] Internal nw::gfx::res helper allocating ResReferenceTextureData pointing to source ResTexture (upstream gfx_ResTextureMapper.cpp)."
-    },
-    "_ZN2nw3gfx3res15ResPrimitiveSet7CleanupEv": {
-      "address": 1865976,
-      "kind": "function",
-      "evidence": "nw::gfx::res::ResPrimitiveSet::Cleanup() (include/nw/gfx/res/gfx_ResShape.h:248)."
-    },
-    "_ZN2nw3gfx3res18ResVertexAttribute5SetupEv": {
-      "address": 1866276,
-      "kind": "function",
-      "evidence": "nw::gfx::res::ResVertexAttribute::Setup() (include/nw/gfx/res/gfx_ResVertex.h:90)."
-    },
     "_ZN2nw3gfx3res18ResVertexAttribute7CleanupEv": {
       "address": 1866420,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r41268/match/func_001c7ab4/final-selected-game/func_001c7ab4.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
-    },
-    "nw_gfx_res_SetupImageTexture": {
-      "address": 1867008,
-      "kind": "function",
-      "evidence": "[INFERENCE] Internal nw::gfx::res dispatch callback setting up ResImageTexture (takes ResTexture by value; upstream gfx_ResTexture.cpp)."
-    },
-    "nw_gfx_res_SetupShadowTexture": {
-      "address": 1867292,
-      "kind": "function",
-      "evidence": "[INFERENCE] Internal nw::gfx::res dispatch callback setting up ResShadowTexture (takes ResTexture by value; upstream gfx_ResTexture.cpp)."
-    },
-    "nw_gfx_res_CleanupImageTexture": {
-      "address": 1867408,
-      "kind": "function",
-      "evidence": "[INFERENCE] Internal nw::gfx::res dispatch callback cleaning up ResImageTexture (takes ResTexture by value; upstream gfx_ResTexture.cpp)."
-    },
-    "nw_gfx_res_CleanupReferenceLookupTable": {
-      "address": 1867536,
-      "kind": "function",
-      "evidence": "[INFERENCE] Internal nw::gfx::res cleanup callback at data_002434e4[1] clearing ResReferenceLookupTable::toTargetLut (takes ResLookupTable by value; src/checkpoint10/func_0013888c.cpp)."
-    },
-    "nw_gfx_res_CleanupShadowTexture": {
-      "address": 1867552,
-      "kind": "function",
-      "evidence": "[INFERENCE] Internal nw::gfx::res dispatch callback cleaning up ResShadowTexture (takes ResTexture by value; upstream gfx_ResTexture.cpp)."
     },
     "_ZN2nw3gfx3res25GetReferenceTextureTargetENS1_19ResReferenceTextureENS1_15ResGraphicsFileE": {
       "address": 1867680,
       "evidence": "c011: hash-bound whole-function MATCH self-definition using the canonical ResReferenceTexture, ResGraphicsFile and native pair result; scratch/integrator/c011/NAMES-PROVENANCE-r1.json. [INFERENCE] Historical method spelling."
     },
-    "nw_gfx_res_SetupReferenceTexture": {
-      "address": 1867980,
-      "kind": "function",
-      "evidence": "[INFERENCE] Internal nw::gfx::res dispatch callback recursively setting up ResReferenceTexture (takes ResTexture by value; upstream gfx_ResTexture.cpp)."
-    },
     "_ZN2nw3gfx3res25SetupTextureMapperCommandENS1_26ResPixelBasedTextureMapperENS1_14ResCubeTextureE": {
       "address": 1868356,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r41268/match/func_001c8244/final-selected-game/func_001c8244.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
     },
-    "nw_gfx_res_SetupTextureMapperCommand_Image": {
-      "address": 1868836,
-      "kind": "function",
-      "evidence": "[INFERENCE] Internal nw::gfx::res helper configuring PICA texture mapper command cache for ResImageTexture (sibling of Cube overload at 0x1c8244; upstream gfx_ResTextureMapper.cpp)."
-    },
-    "nw_gfx_res_SetupSeparateDataShape": {
-      "address": 1869972,
-      "kind": "function",
-      "evidence": "[INFERENCE] Internal nw::gfx::res dispatch callback setting up ResSeparateDataShape primitives and vertex attributes (takes (IAllocator*, ResShape); upstream gfx_ResShape.cpp)."
-    },
-    "nw_gfx_res_CleanupReferenceTexture": {
-      "address": 1870212,
-      "kind": "function",
-      "evidence": "[INFERENCE] Internal nw::gfx::res dispatch callback clearing ResReferenceTexture::toTargetTexture (takes ResTexture by value)."
-    },
-    "nw_gfx_res_CleanupSeparateDataShape": {
-      "address": 1870228,
-      "kind": "function",
-      "evidence": "[INFERENCE] Internal nw::gfx::res dispatch callback cleaning up ResSeparateDataShape vertex attributes and primitive sets (takes ResShape by value; upstream gfx_ResShape.cpp)."
-    },
     "_ZN2nw3gfx5Light20DestroyOriginalValueEv": {
       "address": 1871956,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/gfx/gfx_Light.json; complete CLI confirmation is adjacent."
-    },
-    "_ZN2nw3gfx6Camera16DestroyResCameraEPNS_2os10IAllocatorENS0_3res9ResCameraE": {
-      "address": 1874244,
-      "kind": "function",
-      "evidence": "nw::gfx::Camera::DestroyResCamera(IAllocator*, ResCamera) freeing projection/view updaters and resource (include/nw/gfx/gfx_Camera.h:269)."
     },
     "_ZN22R41270AnimGroupStorageD1Ev": {
       "address": 1880332,
@@ -1382,16 +1082,6 @@
       "address": 1885472,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Animation.json; full-unit match receipt is beside this overlay."
     },
-    "_ZN2nw3lyt18AnimTransformBasicC1Ev": {
-      "address": 1887820,
-      "kind": "function",
-      "evidence": "nw::lyt::AnimTransformBasic constructor installing vtable 0x224100."
-    },
-    "_ZN2nw3lyt18AnimTransformBasicD1Ev": {
-      "address": 1887876,
-      "kind": "function",
-      "evidence": "nw::lyt::AnimTransformBasic complete destructor at vtable 0x224100 slot 0."
-    },
     "_ZN2nw3lyt19ArcResourceAccessor11GetResourceEjPKcPj": {
       "address": 1888032,
       "evidence": "c010-r6 F04: actual native provider emitted by archive_access.cpp (native-arc-r1/command.json); installed ArcResourceAccessor slot at data_00224128+8 and native LoadFont/GetFont receiver chain independently witnessed in scratch/prereview/c010-r5/NATIVE-VTABLE-CONTRACTS.json. No explicit-this free-function alias or parallel accessor owner."
@@ -1399,26 +1089,6 @@
     "_ZN2nw3lyt19ArcResourceAccessor7GetFontEPKc": {
       "address": 1888120,
       "evidence": "Unique high-confidence relocation-masked fingerprint of sources/libraries/lyt/lyt_ArcResourceAccessor.cpp at pinned NintendoWare4Ctr 15ddb5632db5a6f0d2f46e3827fc78df468684bd; complete confirmation, or the remaining mismatch, is in RESULT.json."
-    },
-    "_ZN2nw3lyt19ArcResourceAccessorD0Ev": {
-      "address": 1888204,
-      "kind": "function",
-      "evidence": "nw::lyt::ArcResourceAccessor deleting destructor at vtable 0x224128 slot 1."
-    },
-    "_ZN2nw3lyt20ARCGetStartAddrInMemEPNS0_11ARCFileInfoE": {
-      "address": 1888248,
-      "kind": "function",
-      "evidence": "nw::lyt::ARCGetStartAddrInMem(ARCFileInfo*) (include/nw/lyt/lyt_Arc.h:74)."
-    },
-    "_ZN2nw3lyt24MultiArcResourceAccessor7GetFontEPKc": {
-      "address": 1889008,
-      "kind": "function",
-      "evidence": "[INFERENCE] nw::lyt::MultiArcResourceAccessor::GetFont(const char*) at vtable 0x22414c slot 3 (MultiArcResourceAccessor header not in curated include/nw/lyt/ subset)."
-    },
-    "_ZN2nw3lyt4Pane11SetVtxColorEjNS_2ut6Color8E": {
-      "address": 1889340,
-      "kind": "function",
-      "evidence": "nw::lyt::Pane::SetVtxColor(u32, Color8) at vtable 0x224170 slot 4 (include/nw/lyt/lyt_Pane.h)."
     },
     "_ZN2nw3lyt4Pane13BindAnimationEPNS0_13AnimTransformEbb": {
       "address": 1890284,
@@ -1440,11 +1110,6 @@
       "address": 1890580,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-game/sources/libraries/lyt/lyt_Pane.json; full-unit match receipt is beside this overlay."
     },
-    "_ZN2nw3lyt4Pane18SetVtxColorElementEjh": {
-      "address": 1890976,
-      "kind": "function",
-      "evidence": "nw::lyt::Pane::SetVtxColorElement(u32, u8) at vtable 0x224170 slot 8 (include/nw/lyt/lyt_Pane.h)."
-    },
     "_ZN2nw3lyt4Pane7AnimateEj": {
       "address": 1890980,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Pane.json; full-unit match receipt is beside this overlay."
@@ -1456,11 +1121,6 @@
     "_ZN2nw3lyt5GroupC2EPKNS0_3res5GroupEPNS0_4PaneE": {
       "address": 1891580,
       "evidence": "Compiler-generated complete/base constructor aliases of the same c015 native Group self-definition, admitted only under the selected v6 alias proof."
-    },
-    "_ZN2nw3lyt6DrawerD0Ev": {
-      "address": 1893996,
-      "kind": "function",
-      "evidence": "nw::lyt::Drawer deleting destructor at vtable 0x2241f8 slot 1."
     },
     "_ZN2nw3lyt6Layout12CalculateMtxERKNS0_8DrawInfoE": {
       "address": 1894440,
@@ -1494,43 +1154,13 @@
       "address": 1896084,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Window.json; full-unit match receipt is beside this overlay."
     },
-    "_ZN2nw3lyt7Picture11SetVtxColorEjNS_2ut6Color8E": {
-      "address": 1896908,
-      "kind": "function",
-      "evidence": "nw::lyt::Picture::SetVtxColor(u32, Color8) at vtable 0x2242f0 slot 4 (include/nw/lyt/lyt_Picture.h)."
-    },
-    "_ZN2nw3lyt7Picture18SetVtxColorElementEjh": {
-      "address": 1896924,
-      "kind": "function",
-      "evidence": "nw::lyt::Picture::SetVtxColorElement(u32, u8) at vtable 0x2242f0 slot 8 (include/nw/lyt/lyt_Picture.h)."
-    },
     "_ZN2nw3lyt7TextBox11SetVtxColorEjNS_2ut6Color8E": {
       "address": 1897476,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-game/sources/libraries/lyt/lyt_TextBox.json; full-unit match receipt is beside this overlay."
     },
-    "_ZN2nw3lyt7TextBox9SetStringEPKwt": {
-      "address": 1897496,
-      "kind": "function",
-      "evidence": "nw::lyt::TextBox::SetString(const wchar_t*, u16) at vtable 0x224370 slot 30 (include/nw/lyt/lyt_TextBox.h)."
-    },
-    "_ZN2nw3lyt7TextBox16FreeStringBufferEv": {
-      "address": 1898108,
-      "kind": "function",
-      "evidence": "nw::lyt::TextBox::FreeStringBuffer() at vtable 0x224370 slot 29 (include/nw/lyt/lyt_TextBox.h)."
-    },
     "_ZN2nw3lyt7TextBox18SetVtxColorElementEjh": {
       "address": 1898392,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-game/sources/libraries/lyt/lyt_TextBox.json; full-unit match receipt is beside this overlay."
-    },
-    "nw_lyt_TextBox_Init": {
-      "address": 1898416,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 3.7.5 nw::lyt::TextBox::Init taking (u16 length, u32 format) and calling AllocStringBuffer vtable slot +0x70 (2-arg NW4C 3.7.5 variant vs 1-arg lyt_TextBox.h:158)."
-    },
-    "_ZN2nw3lyt7TextBoxD0Ev": {
-      "address": 1899468,
-      "kind": "function",
-      "evidence": "nw::lyt::TextBox deleting destructor at vtable 0x224370 slot 1."
     },
     "_ZN14W17TexturePane7destroyEv": {
       "address": 1899644,
@@ -1540,63 +1170,13 @@
       "address": 1899860,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-middleware/sources/libraries/lyt/lyt_Material.json; complete CLI confirmation is adjacent."
     },
-    "_ZN2nw3lyt8Material15UnbindAnimationEPNS0_13AnimTransformE": {
-      "address": 1899924,
-      "kind": "function",
-      "evidence": "nw::lyt::Material::UnbindAnimation(AnimTransform*) at vtable 0x224480 slot 3 (include/nw/lyt/lyt_Material.h)."
-    },
-    "_ZN2nw3lyt8Material17FindAnimationLinkEPNS0_13AnimTransformE": {
-      "address": 1899948,
-      "kind": "function",
-      "evidence": "nw::lyt::Material::FindAnimationLink(AnimTransform*) at vtable 0x224480 slot 6 (include/nw/lyt/lyt_Material.h)."
-    },
     "_ZN2nw3lyt8internal13EqualsResNameEPKcS3_": {
       "address": 1900340,
       "evidence": "Original relocation destination at 0x001cd824 from located public lyt_Pane__FindPaneByName section; full source confirmation is in the adjacent receipt."
     },
-    "_ZN2nw3lyt4Pane21FindAnimationLinkSelfEPNS0_13AnimTransformE": {
-      "address": 1900368,
-      "kind": "function",
-      "evidence": "nw::lyt::Pane::FindAnimationLinkSelf(AnimTransform*) at vtable 0x224170 slot 19 (include/nw/lyt/lyt_Pane.h)."
-    },
     "_ZN2nw3lyt8internal17FindAnimationLinkEPNS_2ut8LinkListINS0_13AnimationLinkELl0EEEPNS0_13AnimTransformE": {
       "address": 1900376,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r4024/match/func_001cff58/recovery-final/game/func_001cff58.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
-    },
-    "_ZN2nw3snd12SoundArchiveD1Ev": {
-      "address": 1900924,
-      "kind": "function",
-      "evidence": "nw::snd::SoundArchive complete destructor at vtable 0x2244b4 slot 0."
-    },
-    "_ZN2nw3snd15RomSoundArchiveD0Ev": {
-      "address": 1901004,
-      "kind": "function",
-      "evidence": "nw::snd::RomSoundArchive deleting destructor at vtable 0x2244d4 slot 1."
-    },
-    "_ZN2nw3snd16SoundDataManagerD0Ev": {
-      "address": 1901348,
-      "kind": "function",
-      "evidence": "nw::snd::SoundDataManager deleting destructor at vtable 0x2244f4 slot 1."
-    },
-    "_ZN2nw3snd8internal13SequenceSound23DetachTempSpecialHandleEv": {
-      "address": 1901372,
-      "kind": "function",
-      "evidence": "nw::snd::internal::SequenceSound::DetachTempSpecialHandle() at vtable 0x2245ec slot 7."
-    },
-    "_ZN2nw3snd18SoundArchivePlayer22SequenceNoteOnCallback6NoteOnEPNS0_8internal6driver19SequenceSoundPlayerEhRKNS4_10NoteOnInfoE": {
-      "address": 1907728,
-      "kind": "function",
-      "evidence": "nw::snd::SoundArchivePlayer::SequenceNoteOnCallback::NoteOn at vtable 0x224530 slot 2 (include/nw/snd/snd_SoundArchivePlayer.h:52)."
-    },
-    "_ZN2nw3snd18SoundArchivePlayerD0Ev": {
-      "address": 1909252,
-      "kind": "function",
-      "evidence": "nw::snd::SoundArchivePlayer deleting destructor at vtable 0x224544 slot 1."
-    },
-    "_ZN2nw3snd8internal11StreamSound23DetachTempSpecialHandleEv": {
-      "address": 1909292,
-      "kind": "function",
-      "evidence": "nw::snd::internal::StreamSound::DetachTempSpecialHandle() at vtable 0x2246b8 slot 7."
     },
     "_ZN2nw3snd7FxDelay12UpdateBufferEiPN2nn3snd3CTR10AuxBusDataEiNS0_12SampleFormatEfNS0_10OutputModeE": {
       "address": 1909352,
@@ -1618,21 +1198,6 @@
       "address": 1910588,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r41272/match/func_001d273c/final/game/func_001d273c.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
     },
-    "_ZN2nw3snd8internal10BasicSound22OnUpdatePlayerPriorityEv": {
-      "address": 1911676,
-      "kind": "function",
-      "evidence": "nw::snd::internal::BasicSound::OnUpdatePlayerPriority() at vtable 0x22459c slot 11."
-    },
-    "_ZN2nw3snd8internal10BasicSound11UpdateParamEv": {
-      "address": 1911784,
-      "kind": "function",
-      "evidence": "nw::snd::internal::BasicSound::UpdateParam() at vtable 0x22459c slot 10."
-    },
-    "_ZN2nw3snd8internal10BasicSound15UpdateMoveValueEv": {
-      "address": 1912028,
-      "kind": "function",
-      "evidence": "nw::snd::internal::BasicSound::UpdateMoveValue() at vtable 0x22459c slot 9."
-    },
     "_ZN2nw3snd8internal10CurveAdshr10InitializeEf": {
       "address": 1912096,
       "evidence": "Unique relocation-masked fingerprint under the frozen middleware profile of sources/libraries/snd/snd_CurveAdshr.cpp at NintendoWare4Ctr 15ddb5632db5a6f0d2f46e3827fc78df468684bd; source confirmation in RESULT.json. Font filter targets additionally agree with the constructor's original vtable slots."
@@ -1649,26 +1214,6 @@
       "address": 1912196,
       "evidence": "Unique relocation-masked fingerprint under the frozen middleware profile of sources/libraries/snd/snd_CurveAdshr.cpp at NintendoWare4Ctr 15ddb5632db5a6f0d2f46e3827fc78df468684bd; source confirmation in RESULT.json. Font filter targets additionally agree with the constructor's original vtable slots."
     },
-    "_ZN2nw3snd8internal10PlayerHeap5AllocEj": {
-      "address": 1912280,
-      "kind": "function",
-      "evidence": "nw::snd::internal::PlayerHeap::Alloc(size_t) at vtable 0x2245d8 slot 2."
-    },
-    "_ZN2nw3snd8internal13SequenceSound11UpdateParamEv": {
-      "address": 1912808,
-      "kind": "function",
-      "evidence": "nw::snd::internal::SequenceSound::UpdateParam() at vtable 0x2245ec slot 10."
-    },
-    "_ZN2nw3snd8internal13SequenceSound25GetBasicSoundPlayerHandleEv": {
-      "address": 1913160,
-      "kind": "function",
-      "evidence": "nw::snd::internal::SequenceSound::GetBasicSoundPlayerHandle() at vtable 0x2245ec slot 8."
-    },
-    "_ZN2nw3snd8internal13SequenceSound27IsAttachedTempSpecialHandleEv": {
-      "address": 1913168,
-      "kind": "function",
-      "evidence": "nw::snd::internal::SequenceSound::IsAttachedTempSpecialHandle() at vtable 0x2245ec slot 6."
-    },
     "_ZN14SceneAggregateD1Ev": {
       "address": 1913504,
       "evidence": "scratch/integrator/c008/match-pre-merge/func_001d32a0/func_001d32a0.result.json: native definition MATCH at the bound address; class name [INFERENCE]. C1/C2 aliases denote the compiler-emitted complete/base definition at this same entry."
@@ -1676,36 +1221,6 @@
     "_ZN14SceneAggregateD2Ev": {
       "address": 1913504,
       "evidence": "scratch/integrator/c008/match-pre-merge/func_001d32a0/func_001d32a0.result.json: native definition MATCH at the bound address; class name [INFERENCE]. C1/C2 aliases denote the compiler-emitted complete/base definition at this same entry."
-    },
-    "_ZN2nw3snd8internal11StreamSound22OnUpdatePlayerPriorityEv": {
-      "address": 1915088,
-      "kind": "function",
-      "evidence": "nw::snd::internal::StreamSound::OnUpdatePlayerPriority() at vtable 0x2246b8 slot 11."
-    },
-    "_ZN2nw3snd8internal11StreamSound25GetBasicSoundPlayerHandleEv": {
-      "address": 1915400,
-      "kind": "function",
-      "evidence": "nw::snd::internal::StreamSound::GetBasicSoundPlayerHandle() at vtable 0x2246b8 slot 8."
-    },
-    "_ZN2nw3snd8internal11StreamSound27IsAttachedTempSpecialHandleEv": {
-      "address": 1915408,
-      "kind": "function",
-      "evidence": "nw::snd::internal::StreamSound::IsAttachedTempSpecialHandle() at vtable 0x2246b8 slot 6."
-    },
-    "_ZN2nw3snd8internal15BiquadFilterHpfD1Ev": {
-      "address": 1916200,
-      "kind": "function",
-      "evidence": "nw::snd::internal::BiquadFilterHpf complete destructor at vtable 0x2246f4 slot 0."
-    },
-    "_ZN2nw3snd8internal15BiquadFilterLpfD1Ev": {
-      "address": 1916204,
-      "kind": "function",
-      "evidence": "nw::snd::internal::BiquadFilterLpf complete destructor at vtable 0x224708 slot 0."
-    },
-    "_ZN2nw3snd8internal18BufferedFileStream5CloseEv": {
-      "address": 1916680,
-      "kind": "function",
-      "evidence": "nw::snd::internal::BufferedFileStream::Close() at vtable 0x22471c slot 14."
     },
     "_ZN2nw3snd8internal18BufferedFileStreamC2EPNS_2io10FileStreamE": {
       "address": 1916696,
@@ -1727,16 +1242,6 @@
       "address": 1916900,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_MemorySoundArchive.json; full-unit match receipt is beside this overlay."
     },
-    "_ZN2nw3snd8internal18BiquadFilterBpf512D1Ev": {
-      "address": 1916940,
-      "kind": "function",
-      "evidence": "nw::snd::internal::BiquadFilterBpf512 complete destructor at vtable 0x2247dc slot 0."
-    },
-    "_ZN2nw3snd18MemorySoundArchiveD1Ev": {
-      "address": 1917096,
-      "kind": "function",
-      "evidence": "nw::snd::MemorySoundArchive complete destructor at vtable 0x2247f0 slot 0."
-    },
     "_ZN2nw3snd8internal18SoundArchiveLoader15SetSoundArchiveEPKNS0_12SoundArchiveE": {
       "address": 1917300,
       "evidence": "Original relocation destination at 0x001d4508 from located public snd_PlayerHeapDataManager__PlayerHeapDataManager_Finalize section; full source confirmation is in the adjacent receipt."
@@ -1744,21 +1249,6 @@
     "_ZN2nw3snd8internal18SoundArchiveLoader37detail_LoadWaveArchiveByWaveSoundFileEPKviPNS0_22SoundMemoryAllocatableE": {
       "address": 1917596,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-middleware/sources/libraries/snd/snd_SoundArchiveLoader.json; complete CLI confirmation is adjacent."
-    },
-    "_ZN2nw3snd8internal18SoundArchiveLoaderD1Ev": {
-      "address": 1917732,
-      "kind": "function",
-      "evidence": "nw::snd::internal::SoundArchiveLoader complete destructor at vtable 0x224810 slot 0."
-    },
-    "_ZN2nw3snd8internal19BiquadFilterBpf1024D1Ev": {
-      "address": 1917752,
-      "kind": "function",
-      "evidence": "nw::snd::internal::BiquadFilterBpf1024 complete destructor at vtable 0x22482c slot 0."
-    },
-    "_ZN2nw3snd8internal19BiquadFilterBpf2048D1Ev": {
-      "address": 1917756,
-      "kind": "function",
-      "evidence": "nw::snd::internal::BiquadFilterBpf2048 complete destructor at vtable 0x224840 slot 0."
     },
     "_ZN2nw3snd8internal21PlayerHeapDataManager14InvalidateDataEPKvS4_": {
       "address": 1918128,
@@ -1776,41 +1266,6 @@
       "address": 1918224,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_PlayerHeapDataManager.json; full-unit match receipt is beside this overlay."
     },
-    "_ZN2nw3snd8internal6driver16MmlSequenceTrackD1Ev": {
-      "address": 1922220,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::MmlSequenceTrack complete destructor at vtable 0x224964 slot 0."
-    },
-    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer4StopEv": {
-      "address": 1924112,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::SequenceSoundPlayer::Stop() at vtable 0x2248e0 slot 5."
-    },
-    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer5PauseEb": {
-      "address": 1924176,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::SequenceSoundPlayer::Pause(bool) at vtable 0x2248e0 slot 6."
-    },
-    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer5StartEv": {
-      "address": 1924236,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::SequenceSoundPlayer::Start() at vtable 0x2248e0 slot 4."
-    },
-    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer8FinalizeEv": {
-      "address": 1924892,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::SequenceSoundPlayer::Finalize() at vtable 0x2248e0 slot 3."
-    },
-    "_ZN2nw3snd8internal6driver19SequenceSoundPlayerD1Ev": {
-      "address": 1925180,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::SequenceSoundPlayer complete destructor at vtable 0x2248e0 slot 0."
-    },
-    "_ZN2nw3snd8internal6driver16MmlSequenceTrackC1Ev": {
-      "address": 1925244,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::MmlSequenceTrack constructor installing vtable 0x224964 (include/nw/snd/snd_MmlSequenceTrack.h)."
-    },
     "_ZN11SceneEngineD1Ev": {
       "address": 1931068,
       "evidence": "c008: src/retries/func_001d32a0.cpp whole-function MATCH emits an external _ZN11SceneEngineD1Ev reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
@@ -1827,59 +1282,9 @@
       "address": 1934860,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r301/match/func_001d860c/final-middleware/func_001d860c.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
     },
-    "_ZN2nw3snd8internal6driver15WaveSoundPlayer14InvalidateDataEPKvS5_": {
-      "address": 1935596,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::WaveSoundPlayer::InvalidateData(const void*, const void*) at vtable 0x224a00 slot 8 (include/nw/snd/snd_WaveSoundPlayer.h:72)."
-    },
-    "_ZN2nw3snd8internal6driver15WaveSoundPlayer5PauseEb": {
-      "address": 1935712,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::WaveSoundPlayer::Pause(bool) at vtable 0x224a00 slot 6."
-    },
-    "_ZN2nw3snd8internal6driver15WaveSoundPlayer5StartEv": {
-      "address": 1935776,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::WaveSoundPlayer::Start() at vtable 0x224a00 slot 4."
-    },
-    "_ZN2nw3snd8internal9WaveSound22OnUpdatePlayerPriorityEv": {
-      "address": 1940016,
-      "kind": "function",
-      "evidence": "nw::snd::internal::WaveSound::OnUpdatePlayerPriority() at vtable 0x224aac slot 11."
-    },
-    "_ZN2nw3snd8internal9WaveSound23DetachTempSpecialHandleEv": {
-      "address": 1940368,
-      "kind": "function",
-      "evidence": "nw::snd::internal::WaveSound::DetachTempSpecialHandle() at vtable 0x224aac slot 7."
-    },
-    "_ZN2nw3snd8internal9WaveSound25GetBasicSoundPlayerHandleEv": {
-      "address": 1940372,
-      "kind": "function",
-      "evidence": "nw::snd::internal::WaveSound::GetBasicSoundPlayerHandle() at vtable 0x224aac slot 8."
-    },
-    "_ZN2nw3snd8internal9WaveSound27IsAttachedTempSpecialHandleEv": {
-      "address": 1940380,
-      "kind": "function",
-      "evidence": "nw::snd::internal::WaveSound::IsAttachedTempSpecialHandle() at vtable 0x224aac slot 6."
-    },
-    "_ZN2nw3snd8internal9WaveSoundD1Ev": {
-      "address": 1940596,
-      "kind": "function",
-      "evidence": "nw::snd::internal::WaveSound complete destructor at vtable 0x224aac slot 1 (slot 0 is GetRuntimeTypeInfo; no operator delete)."
-    },
-    "_ZN2nw3snd9SoundHeap5AllocEj": {
-      "address": 1940708,
-      "kind": "function",
-      "evidence": "nw::snd::SoundHeap::Alloc(size_t) virtual override at vtable 0x224ae8 slot 2 (include/nw/snd/snd_SoundHeap.h:29)."
-    },
     "_ZN2nw4font10RectDrawer8FinalizeEv": {
       "address": 1944808,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/font/font_RectDrawer.json; complete CLI confirmation is adjacent."
-    },
-    "_ZN2nw4font10RectDrawerD1Ev": {
-      "address": 1945068,
-      "kind": "function",
-      "evidence": "nw::font::RectDrawer complete destructor at vtable 0x224bf8 slot 0 (called by lyt::Drawer::~Drawer 0x1ce66c)."
     },
     "_ZN2nw4font11ResFontBase15GenTextureNamesEv": {
       "address": 1945096,
@@ -1916,16 +1321,6 @@
     "_ZN15TextDecoderBaseC2Ev": {
       "address": 1945860,
       "evidence": "C2 is emitted by the same ordinary storage constructor definition as C1 at func_001db104; c009-r4 retains only its own constructor entry identity, not a native vtable/destructor identity."
-    },
-    "_ZN2nw4font11ResFontBaseD1Ev": {
-      "address": 1945904,
-      "kind": "function",
-      "evidence": "nw::font::ResFontBase complete destructor at vtable 0x224c1c slot 0."
-    },
-    "_ZN2nw4font4FontD1Ev": {
-      "address": 1945908,
-      "kind": "function",
-      "evidence": "nw::font::Font complete destructor at vtable 0x224cc0 slot 0."
     },
     "_ZN2nw4font7ResFont11SetResourceEPv": {
       "address": 1945924,
@@ -2159,69 +1554,9 @@
       "address": 2031780,
       "evidence": "c011: retained direct call relocation in natural GetReferenceTextureTarget MATCH to the canonical dictionary/name/length method; scratch/integrator/c011/NAMES-PROVENANCE-r1.json. [INFERENCE] Historical method identity."
     },
-    "_ZNK2nw3gfx13FragmentLight18GetRuntimeTypeInfoEv": {
-      "address": 2031948,
-      "kind": "function",
-      "evidence": "nw::gfx::FragmentLight vtable 0x223e3c slot 2 returning &data_00242da8 (FragmentLight::s_TypeInfo)."
-    },
-    "_ZNK2nw3gfx13TransformNode18GetRuntimeTypeInfoEv": {
-      "address": 2031960,
-      "kind": "function",
-      "evidence": "nw::gfx::TransformNode vtable 0x223e98 slot 2 returning &data_00242e2c (TransformNode::s_TypeInfo)."
-    },
-    "_ZNK2nw3gfx13TransformNode20TrackbackWorldMatrixEv": {
-      "address": 2031972,
-      "kind": "function",
-      "evidence": "nw::gfx::TransformNode::TrackbackWorldMatrix() const at vtable 0x223e98 / Light 0x22402c / FragmentLight 0x223e3c / Camera 0x224068 slot 5 (include/nw/gfx/gfx_TransformNode.h:124)."
-    },
-    "_ZNK2nw3gfx5Light18GetRuntimeTypeInfoEv": {
-      "address": 2031996,
-      "kind": "function",
-      "evidence": "nw::gfx::Light vtable 0x22402c slot 2 returning &data_00243494 (Light::s_TypeInfo)."
-    },
-    "_ZNK2nw3gfx6Camera18GetRuntimeTypeInfoEv": {
-      "address": 2032008,
-      "kind": "function",
-      "evidence": "nw::gfx::Camera vtable 0x224068 slot 2 returning &data_00242da4 (Camera::s_TypeInfo)."
-    },
-    "_ZNK2nw3gfx9SceneNode18GetRuntimeTypeInfoEv": {
-      "address": 2032020,
-      "kind": "function",
-      "evidence": "nw::gfx::SceneNode vtable 0x2240ac slot 2 returning &data_00242e24 (SceneNode::s_TypeInfo)."
-    },
-    "_ZNK2nw3lyt4Pane11GetMaterialEj": {
-      "address": 2032032,
-      "kind": "function",
-      "evidence": "nw::lyt::Pane::GetMaterial(u32) const at vtable 0x224170 slot 10 (include/nw/lyt/lyt_Pane.h)."
-    },
-    "_ZNK2nw3lyt4Pane14GetMaterialNumEv": {
-      "address": 2032040,
-      "kind": "function",
-      "evidence": "nw::lyt::Pane::GetMaterialNum() const at vtable 0x224170 slot 9 (include/nw/lyt/lyt_Pane.h)."
-    },
     "_ZNK2nw3lyt4Pane19MakeUniformDataSelfEPhP14LayoutDrawInfoP19LayoutRenderContext": {
       "address": 2032048,
       "evidence": "c010 native reentry: exact emitted const native Pane self-definition MATCH at 0x001f01b0; original native Pane-family vtables at 0x00224170/0x002243f8 place this cursor-result endpoint at +0x68, anchored by six accepted native Pane members. Source/object hashes and witnesses: scratch/integrator/c010/DEFERRAL-REENTRY-native-r1.json. The accepted identity stays at src/wave8/func_001f01b0.cpp."
-    },
-    "_ZNK2nw3lyt6Window11GetMaterialEj": {
-      "address": 2032056,
-      "kind": "function",
-      "evidence": "nw::lyt::Window::GetMaterial(u32) const at vtable 0x224268 slot 10 (include/nw/lyt/lyt_Window.h)."
-    },
-    "_ZNK2nw3lyt6Window14GetMaterialNumEv": {
-      "address": 2032416,
-      "kind": "function",
-      "evidence": "nw::lyt::Window::GetMaterialNum() const at vtable 0x224268 slot 9 (include/nw/lyt/lyt_Window.h)."
-    },
-    "_ZNK2nw3lyt7Picture11GetMaterialEj": {
-      "address": 2036084,
-      "kind": "function",
-      "evidence": "nw::lyt::Picture::GetMaterial(u32) const at vtable 0x2242f0 slot 10 (include/nw/lyt/lyt_Picture.h)."
-    },
-    "_ZNK2nw3lyt7Picture14GetMaterialNumEv": {
-      "address": 2036100,
-      "kind": "function",
-      "evidence": "nw::lyt::Picture::GetMaterialNum() const at vtable 0x2242f0 slot 9 (include/nw/lyt/lyt_Picture.h)."
     },
     "_ZNK2nw3lyt7TextBox11GetMaterialEj": {
       "address": 2036652,
@@ -2243,29 +1578,9 @@
       "address": 2037340,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r4065/match/func_001f165c/a01_middleware/func_001f165c_native_offset_chain.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
     },
-    "_ZNK2nw3lyt8Material17GetTexCoordGenAryEv": {
-      "address": 2037404,
-      "kind": "function",
-      "evidence": "nw::lyt::Material::GetTexCoordGenAry() const (offset past TexMap + TexSRT arrays)."
-    },
     "_ZN15EventDispatcher8dispatchEP11RoutedEvent": {
       "address": 2037760,
       "evidence": "scratch/integrator/c008/match-pre-merge/func_001f1800/func_001f1800.result.json: native definition MATCH at the bound address; class name [INFERENCE]."
-    },
-    "_ZNK2nw3snd16SoundDataManager23GetFileAddressFromTableEj": {
-      "address": 2037860,
-      "kind": "function",
-      "evidence": "nw::snd::SoundDataManager::GetFileAddressFromTable(FileId) const at vtable 0x2244f4 slot 4."
-    },
-    "_ZNK2nw3snd8internal13SequenceSound10IsPreparedEv": {
-      "address": 2037904,
-      "kind": "function",
-      "evidence": "nw::snd::internal::SequenceSound::IsPrepared() const at vtable 0x2245ec slot 5."
-    },
-    "_ZNK2nw3snd8internal11StreamSound10IsPreparedEv": {
-      "address": 2037968,
-      "kind": "function",
-      "evidence": "nw::snd::internal::StreamSound::IsPrepared() const at vtable 0x2246b8 slot 5."
     },
     "_ZNK2nw3snd8internal15BiquadFilterHpf15GetCoefficientsEifPN2nn3snd3CTR24BiquadFilterCoefficientsE": {
       "address": 2039316,
@@ -2274,81 +1589,6 @@
     "_ZNK2nw3snd8internal15BiquadFilterLpf15GetCoefficientsEifPN2nn3snd3CTR24BiquadFilterCoefficientsE": {
       "address": 2039400,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_BiquadFilterPresets.json; full-unit match receipt is beside this overlay."
-    },
-    "nw_snd_StreamSoundFile_HasSeekBlock": {
-      "address": 2039484,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 3.7.5 StreamSoundFile::FileHeader check for SEEK block 0x4001 (method absent from earlier curated snd_StreamSoundFile.h)."
-    },
-    "nw_snd_StreamSoundFile_HasRegionBlock": {
-      "address": 2039512,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 3.7.5 StreamSoundFile::FileHeader check for REGN block 0x4003 (method absent from earlier curated snd_StreamSoundFile.h)."
-    },
-    "_ZNK2nw3snd8internal15StreamSoundFile10FileHeader16GetInfoBlockSizeEv": {
-      "address": 2039540,
-      "kind": "function",
-      "evidence": "nw::snd::internal::StreamSoundFile::FileHeader::GetInfoBlockSize() const (0x4000; include/nw/snd/snd_StreamSoundFile.h:36)."
-    },
-    "_ZNK2nw3snd8internal15StreamSoundFile10FileHeader18GetDataBlockOffsetEv": {
-      "address": 2039560,
-      "kind": "function",
-      "evidence": "nw::snd::internal::StreamSoundFile::FileHeader::GetDataBlockOffset() const (0x4002; include/nw/snd/snd_StreamSoundFile.h:42)."
-    },
-    "_ZNK2nw3snd8internal15StreamSoundFile10FileHeader18GetInfoBlockOffsetEv": {
-      "address": 2039584,
-      "kind": "function",
-      "evidence": "nw::snd::internal::StreamSoundFile::FileHeader::GetInfoBlockOffset() const (0x4000; include/nw/snd/snd_StreamSoundFile.h:40)."
-    },
-    "_ZNK2nw3snd8internal15StreamSoundFile10FileHeader18GetSeekBlockOffsetEv": {
-      "address": 2039604,
-      "kind": "function",
-      "evidence": "nw::snd::internal::StreamSoundFile::FileHeader::GetSeekBlockOffset() const (0x4001; include/nw/snd/snd_StreamSoundFile.h:41)."
-    },
-    "nw_snd_StreamSoundFile_GetRegionBlockOffset": {
-      "address": 2039628,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 3.7.5 StreamSoundFile::FileHeader offset of REGN block 0x4003 (method absent from earlier curated snd_StreamSoundFile.h)."
-    },
-    "_ZNK2nw3snd8internal18BufferedFileStream4TellEv": {
-      "address": 2039732,
-      "kind": "function",
-      "evidence": "nw::snd::internal::BufferedFileStream::Tell() const at vtable 0x22471c slot 21."
-    },
-    "_ZNK2nw3snd8internal18BufferedFileStream7CanReadEv": {
-      "address": 2039776,
-      "kind": "function",
-      "evidence": "nw::snd::internal::BufferedFileStream::CanRead() const at vtable 0x22471c slot 3."
-    },
-    "_ZNK2nw3snd8internal18BufferedFileStream7CanSeekEv": {
-      "address": 2039792,
-      "kind": "function",
-      "evidence": "nw::snd::internal::BufferedFileStream::CanSeek() const at vtable 0x22471c slot 19."
-    },
-    "_ZNK2nw3snd8internal18BufferedFileStream7GetSizeEv": {
-      "address": 2039808,
-      "kind": "function",
-      "evidence": "nw::snd::internal::BufferedFileStream::GetSize() const at vtable 0x22471c slot 15."
-    },
-    "_ZNK2nw3snd18MemorySoundArchive16MemoryFileStream4TellEv": {
-      "address": 2039824,
-      "kind": "function",
-      "evidence": "nw::snd::MemorySoundArchive::MemoryFileStream::Tell() const at vtable 0x22477c slot 21."
-    },
-    "_ZNK2nw3snd18MemorySoundArchive16MemoryFileStream7CanReadEv": {
-      "address": 2039832,
-      "kind": "function",
-      "evidence": "nw::snd::MemorySoundArchive::MemoryFileStream::CanRead() const at vtable 0x22477c slot 3."
-    },
-    "_ZNK2nw3snd18MemorySoundArchive16MemoryFileStream7CanSeekEv": {
-      "address": 2039840,
-      "kind": "function",
-      "evidence": "nw::snd::MemorySoundArchive::MemoryFileStream::CanSeek() const at vtable 0x22477c slot 19."
-    },
-    "_ZNK2nw3snd18MemorySoundArchive16MemoryFileStream7GetSizeEv": {
-      "address": 2039848,
-      "kind": "function",
-      "evidence": "nw::snd::MemorySoundArchive::MemoryFileStream::GetSize() const at vtable 0x22477c slot 15."
     },
     "_ZNK2nw3snd8internal13WaveSoundFile13WaveSoundData25GetNoteInfoReferenceTableEv": {
       "address": 2040504,
@@ -2366,31 +1606,6 @@
       "address": 2041372,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-game/sources/libraries/snd/snd_SoundArchiveLoader.json; full-unit match receipt is beside this overlay."
     },
-    "_ZNK2nw3snd8internal19BiquadFilterBpf102415GetCoefficientsEifPN2nn3snd3CTR24BiquadFilterCoefficientsE": {
-      "address": 2041400,
-      "kind": "function",
-      "evidence": "nw::snd::internal::BiquadFilterBpf1024::GetCoefficients at vtable 0x22482c slot 2."
-    },
-    "_ZNK2nw3snd8internal19BiquadFilterBpf204815GetCoefficientsEifPN2nn3snd3CTR24BiquadFilterCoefficientsE": {
-      "address": 2041500,
-      "kind": "function",
-      "evidence": "nw::snd::internal::BiquadFilterBpf2048::GetCoefficients at vtable 0x224840 slot 2."
-    },
-    "_ZNK2nw3snd8internal21PlayerHeapDataManager18GetFileAddressImplEj": {
-      "address": 2041792,
-      "kind": "function",
-      "evidence": "nw::snd::internal::PlayerHeapDataManager::GetFileAddressImpl(FileId) const at vtable 0x224854 slot 4."
-    },
-    "_ZN2nw3snd8internal6driver16MmlSequenceTrack5ParseEb": {
-      "address": 2047608,
-      "kind": "function",
-      "evidence": "nw::snd::internal::driver::MmlSequenceTrack::Parse(bool) at vtable 0x224964 slot 2 (include/nw/snd/snd_MmlSequenceTrack.h:29)."
-    },
-    "_ZNK2nw3snd8internal8BankFile14VelocityRegion13GetAdshrCurveEv": {
-      "address": 2049336,
-      "kind": "function",
-      "evidence": "nw::snd::internal::BankFile::VelocityRegion::GetAdshrCurve() const returning optional AdshrCurve or default data_002437f8 (include/nw/snd/snd_BankFile.h:76)."
-    },
     "_ZNK2nw3snd8internal8WaveFile10FileHeader12GetDataBlockEv": {
       "address": 2049972,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_WaveFile.json; full-unit match receipt is beside this overlay."
@@ -2406,51 +1621,6 @@
     "_ZNK2nw3snd8internal8WaveFile13InfoBlockBody14GetChannelInfoEi": {
       "address": 2050208,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_WaveFile.json; full-unit match receipt is beside this overlay."
-    },
-    "_ZNK2nw3snd8internal9WaveSound10IsPreparedEv": {
-      "address": 2050240,
-      "kind": "function",
-      "evidence": "nw::snd::internal::WaveSound::IsPrepared() const at vtable 0x224aac slot 5."
-    },
-    "_ZNK2nw4font11ResFontBase11GetLineFeedEv": {
-      "address": 2050440,
-      "kind": "function",
-      "evidence": "nw::font::ResFontBase::GetLineFeed() const at vtable 0x224c1c / 0x224d30 slot 9 (include/nw/font/font_ResFontBase.h)."
-    },
-    "_ZNK2nw4font11ResFontBase14GetBaselinePosEv": {
-      "address": 2050860,
-      "kind": "function",
-      "evidence": "nw::font::ResFontBase::GetBaselinePos() const at vtable 0x224c1c / 0x224d30 slot 19 (include/nw/font/font_ResFontBase.h)."
-    },
-    "_ZNK2nw4font11ResFontBase16GetCharacterCodeEv": {
-      "address": 2050876,
-      "kind": "function",
-      "evidence": "nw::font::ResFontBase::GetCharacterCode() const at vtable 0x224c1c / 0x224d30 slot 18 (include/nw/font/font_ResFontBase.h)."
-    },
-    "_ZNK2nw4font11ResFontBase17GetActiveSheetNumEv": {
-      "address": 2050888,
-      "kind": "function",
-      "evidence": "nw::font::ResFontBase::GetActiveSheetNum() const at vtable 0x224c1c / 0x224d30 slot 26 (include/nw/font/font_ResFontBase.h)."
-    },
-    "_ZNK2nw4font11ResFontBase25GetTextureWrapFilterValueEv": {
-      "address": 2051244,
-      "kind": "function",
-      "evidence": "nw::font::ResFontBase::GetTextureWrapFilterValue() const at vtable 0x224c1c / 0x224d30 slot 25 (include/nw/font/font_ResFontBase.h)."
-    },
-    "_ZNK2nw4font11ResFontBase8GetWidthEv": {
-      "address": 2051284,
-      "kind": "function",
-      "evidence": "nw::font::ResFontBase::GetWidth() const at vtable 0x224c1c / 0x224d30 slot 2 (include/nw/font/font_ResFontBase.h)."
-    },
-    "_ZNK2nw4font11ResFontBase9GetAscentEv": {
-      "address": 2051296,
-      "kind": "function",
-      "evidence": "nw::font::ResFontBase::GetAscent() const at vtable 0x224c1c / 0x224d30 slot 4 (include/nw/font/font_ResFontBase.h)."
-    },
-    "_ZNK2nw4font11ResFontBase9GetHeightEv": {
-      "address": 2051308,
-      "kind": "function",
-      "evidence": "nw::font::ResFontBase::GetHeight() const at vtable 0x224c1c / 0x224d30 slot 3 (include/nw/font/font_ResFontBase.h)."
     },
     "_ZNK2nw4font4Font17GetCharStrmReaderEw": {
       "address": 2051320,
@@ -2471,7 +1641,7 @@
     "__sti___12_rtti_Fog_cpp_6120461c": {
       "address": 2054332,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_Fog.cpp (RTTI static initializer for nw::gfx::Fog (data_00243488, .init_array[108]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_001f58bc.cpp' to 'rtti_Fog.cpp' changes '__sti___17_func_001f58bc_cpp_6120461c' -> '__sti___12_rtti_Fog_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_001f58bc_cpp_6120461c').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_Fog.cpp at 0x001f58bc; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___17_func_001f5930_cpp_7027fc98": {
       "address": 2054448,
@@ -2480,7 +1650,7 @@
     "__sti___13_rtti_Pane_cpp_a16462d4": {
       "address": 2054508,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/lyt/rtti_Pane.cpp (RTTI static initializer for nw::lyt::Pane (data_00242f90, .init_array[78]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_001f596c.cpp' to 'rtti_Pane.cpp' changes '__sti___17_func_001f596c_cpp_a16462d4' -> '__sti___13_rtti_Pane_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_001f596c_cpp_a16462d4').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/lyt/rtti_Pane.cpp at 0x001f596c; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "SceneSingletons_StaticInit": {
       "address": 2111504,
@@ -2489,12 +1659,12 @@
     "__sti___14_rtti_Light_cpp_718d3b76": {
       "address": 2118384,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_Light.cpp (RTTI static initializer for nw::gfx::Light (data_00243494, .init_array[111]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_002052f0.cpp' to 'rtti_Light.cpp' changes '__sti___17_func_002052f0_cpp_718d3b76' -> '__sti___14_rtti_Light_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_002052f0_cpp_718d3b76').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_Light.cpp at 0x002052f0; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___14_rtti_Model_cpp_40d60546": {
       "address": 2118408,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_Model.cpp (RTTI static initializer for nw::gfx::Model (data_00242e20, .init_array[73]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00205308.cpp' to 'rtti_Model.cpp' changes '__sti___17_func_00205308_cpp_40d60546' -> '__sti___14_rtti_Model_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00205308_cpp_40d60546').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_Model.cpp at 0x00205308; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___17_func_00205320_cpp_bbfb87fb": {
       "address": 2118432,
@@ -2511,47 +1681,42 @@
     "__sti___15_rtti_Camera_cpp_d7efa5ff": {
       "address": 2124244,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_Camera.cpp (RTTI static initializer for nw::gfx::Camera (data_00242da4, .init_array[69]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_002069d4.cpp' to 'rtti_Camera.cpp' changes '__sti___17_func_002069d4_cpp_d7efa5ff' -> '__sti___15_rtti_Camera_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_002069d4_cpp_d7efa5ff').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_Camera.cpp at 0x002069d4; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___15_rtti_Window_cpp_74aa802a": {
       "address": 2124364,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/lyt/rtti_Window.cpp (RTTI static initializer for nw::lyt::Window (data_002436d8, .init_array[130]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00206a4c.cpp' to 'rtti_Window.cpp' changes '__sti___17_func_00206a4c_cpp_74aa802a' -> '__sti___15_rtti_Window_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00206a4c_cpp_74aa802a').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/lyt/rtti_Window.cpp at 0x00206a4c; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___17_rtti_IOStream_cpp_b04e481a": {
       "address": 2155332,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/io/rtti_IOStream.cpp (RTTI static initializer for nw::io::IOStream (data_00243814, .init_array[155]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_0020e344.cpp' to 'rtti_IOStream.cpp' changes '__sti___17_func_0020e344_cpp_b04e481a' -> '__sti___17_rtti_IOStream_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_0020e344_cpp_b04e481a').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/io/rtti_IOStream.cpp at 0x0020e344; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___16_rtti_Picture_cpp_a609a6cd": {
       "address": 2155352,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/lyt/rtti_Picture.cpp (RTTI static initializer for nw::lyt::Picture (data_00242f94, .init_array[79]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_0020e358.cpp' to 'rtti_Picture.cpp' changes '__sti___17_func_0020e358_cpp_a609a6cd' -> '__sti___16_rtti_Picture_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_0020e358_cpp_a609a6cd').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/lyt/rtti_Picture.cpp at 0x0020e358; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___16_rtti_TextBox_cpp_afbfeae6": {
       "address": 2155376,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/lyt/rtti_TextBox.cpp (RTTI static initializer for nw::lyt::TextBox (data_00242f98, .init_array[80]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_0020e370.cpp' to 'rtti_TextBox.cpp' changes '__sti___17_func_0020e370_cpp_afbfeae6' -> '__sti___16_rtti_TextBox_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_0020e370_cpp_afbfeae6').)"
-    },
-    "nw_ut_HeapBase_InitRootList": {
-      "address": 2155408,
-      "kind": "function",
-      "evidence": "[INFERENCE] Static initializer (.init_array[159]) placement-constructing nw::ut::internal::g_RootList at bss_004e31c0."
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/lyt/rtti_TextBox.cpp at 0x0020e370; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___31_rtti_GfxObjectRoot_002437cc_cpp_c690f4a6": {
       "address": 2164844,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_GfxObjectRoot_002437cc.cpp (RTTI static initializer for nw::gfx::GfxObject derived root [INFERENCE] (data_002437cc, .init_array[149]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_0021086c.cpp' to 'rtti_GfxObjectRoot_002437cc.cpp' changes '__sti___17_func_0021086c_cpp_c690f4a6' -> '__sti___31_rtti_GfxObjectRoot_002437cc_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_0021086c_cpp_c690f4a6').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_GfxObjectRoot_002437cc.cpp at 0x0021086c; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___17_rtti_Material_cpp_8482ff21": {
       "address": 2164864,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_Material.cpp (RTTI static initializer for nw::gfx::Material (data_0024349c, .init_array[113]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00210880.cpp' to 'rtti_Material.cpp' changes '__sti___17_func_00210880_cpp_8482ff21' -> '__sti___17_rtti_Material_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00210880_cpp_8482ff21').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_Material.cpp at 0x00210880; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___17_rtti_Skeleton_cpp_7cdea636": {
       "address": 2164888,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_Skeleton.cpp (RTTI static initializer for nw::gfx::Skeleton (data_002437d4, .init_array[151]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00210898.cpp' to 'rtti_Skeleton.cpp' changes '__sti___17_func_00210898_cpp_7cdea636' -> '__sti___17_rtti_Skeleton_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00210898_cpp_7cdea636').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_Skeleton.cpp at 0x00210898; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___17_func_002108b0_cpp_571f51b8": {
       "address": 2164912,
@@ -2560,7 +1725,7 @@
     "__sti___17_rtti_Bounding_cpp_93bb888a": {
       "address": 2164968,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/lyt/rtti_Bounding.cpp (RTTI static initializer for nw::lyt::Bounding (data_00243524, .init_array[129]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_002108e8.cpp' to 'rtti_Bounding.cpp' changes '__sti___17_func_002108e8_cpp_93bb888a' -> '__sti___17_rtti_Bounding_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_002108e8_cpp_93bb888a').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/lyt/rtti_Bounding.cpp at 0x002108e8; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___17_func_00210900_cpp_475e889f": {
       "address": 2164992,
@@ -2581,7 +1746,7 @@
     "__sti___18_rtti_SceneNode_cpp_47bbc15f": {
       "address": 2172160,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_SceneNode.cpp (RTTI static initializer for nw::gfx::SceneNode (data_00242e24, .init_array[75]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00212500.cpp' to 'rtti_SceneNode.cpp' changes '__sti___17_func_00212500_cpp_47bbc15f' -> '__sti___18_rtti_SceneNode_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00212500_cpp_47bbc15f').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_SceneNode.cpp at 0x00212500; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___17_func_00212518_cpp_4a90b7c2": {
       "address": 2172184,
@@ -2590,7 +1755,7 @@
     "__sti___19_rtti_FileStream_cpp_b7238c03": {
       "address": 2172204,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/io/rtti_FileStream.cpp (RTTI static initializer for nw::io::FileStream (data_00243810, .init_array[154]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_0021252c.cpp' to 'rtti_FileStream.cpp' changes '__sti___17_func_0021252c_cpp_b7238c03' -> '__sti___19_rtti_FileStream_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_0021252c_cpp_b7238c03').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/io/rtti_FileStream.cpp at 0x0021252c; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___17_func_00212544_cpp_74a64136": {
       "address": 2172228,
@@ -2615,7 +1780,7 @@
     "__sti___19_rtti_AnimObject_cpp_2de9c5a9": {
       "address": 2172616,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_AnimObject.cpp (RTTI static initializer for nw::gfx::AnimObject (data_002437b0, .init_array[144]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_002126c8.cpp' to 'rtti_AnimObject.cpp' changes '__sti___17_func_002126c8_cpp_2de9c5a9' -> '__sti___19_rtti_AnimObject_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_002126c8_cpp_2de9c5a9').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_AnimObject.cpp at 0x002126c8; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___17_func_002126dc_cpp_d306b588": {
       "address": 2172636,
@@ -2624,22 +1789,22 @@
     "__sti___20_rtti_AnimBlender_cpp_40572043": {
       "address": 2173580,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_AnimBlender.cpp (RTTI static initializer for nw::gfx::AnimBlender (data_002433f8, .init_array[106]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00212a8c.cpp' to 'rtti_AnimBlender.cpp' changes '__sti___17_func_00212a8c_cpp_40572043' -> '__sti___20_rtti_AnimBlender_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00212a8c_cpp_40572043').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_AnimBlender.cpp at 0x00212a8c; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___20_rtti_ParticleSet_cpp_7bb3622f": {
       "address": 2173604,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_ParticleSet.cpp (RTTI static initializer for nw::gfx::ParticleSet (data_002437d0, .init_array[150]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00212aa4.cpp' to 'rtti_ParticleSet.cpp' changes '__sti___17_func_00212aa4_cpp_7bb3622f' -> '__sti___20_rtti_ParticleSet_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00212aa4_cpp_7bb3622f').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_ParticleSet.cpp at 0x00212aa4; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___20_rtti_SceneObject_cpp_c4d64aff": {
       "address": 2173628,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_SceneObject.cpp (RTTI static initializer for nw::gfx::SceneObject (data_002434cc, .init_array[125]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00212abc.cpp' to 'rtti_SceneObject.cpp' changes '__sti___17_func_00212abc_cpp_c4d64aff' -> '__sti___20_rtti_SceneObject_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00212abc_cpp_c4d64aff').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_SceneObject.cpp at 0x00212abc; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___20_rtti_VertexLight_cpp_772e5444": {
       "address": 2173648,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_VertexLight.cpp (RTTI static initializer for nw::gfx::VertexLight (data_002434d8, .init_array[128]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00212ad0.cpp' to 'rtti_VertexLight.cpp' changes '__sti___17_func_00212ad0_cpp_772e5444' -> '__sti___20_rtti_VertexLight_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00212ad0_cpp_772e5444').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_VertexLight.cpp at 0x00212ad0; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___17_func_00212ae8_cpp_7c32027b": {
       "address": 2173672,
@@ -2656,47 +1821,47 @@
     "__sti___21_rtti_AmbientLight_cpp_49e16c68": {
       "address": 2176548,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_AmbientLight.cpp (RTTI static initializer for nw::gfx::AmbientLight (data_002433f4, .init_array[105]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00213624.cpp' to 'rtti_AmbientLight.cpp' changes '__sti___17_func_00213624_cpp_49e16c68' -> '__sti___21_rtti_AmbientLight_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00213624_cpp_49e16c68').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_AmbientLight.cpp at 0x00213624; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___22_rtti_AnimEvaluator_cpp_bceea83f": {
       "address": 2179868,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_AnimEvaluator.cpp (RTTI static initializer for nw::gfx::AnimEvaluator (data_002433fc, .init_array[107]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_0021431c.cpp' to 'rtti_AnimEvaluator.cpp' changes '__sti___17_func_0021431c_cpp_bceea83f' -> '__sti___22_rtti_AnimEvaluator_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_0021431c_cpp_bceea83f').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_AnimEvaluator.cpp at 0x0021431c; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___22_rtti_FragmentLight_cpp_de59e9d4": {
       "address": 2179892,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_FragmentLight.cpp (RTTI static initializer for nw::gfx::FragmentLight (data_00242da8, .init_array[70]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00214334.cpp' to 'rtti_FragmentLight.cpp' changes '__sti___17_func_00214334_cpp_de59e9d4' -> '__sti___22_rtti_FragmentLight_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00214334_cpp_de59e9d4').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_FragmentLight.cpp at 0x00214334; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___22_rtti_IRenderTarget_cpp_999956cb": {
       "address": 2179916,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_IRenderTarget.cpp (RTTI static initializer for nw::gfx::IRenderTarget (data_00242e1c, .init_array[72]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_0021434c.cpp' to 'rtti_IRenderTarget.cpp' changes '__sti___17_func_0021434c_cpp_999956cb' -> '__sti___22_rtti_IRenderTarget_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_0021434c_cpp_999956cb').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_IRenderTarget.cpp at 0x0021434c; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___22_rtti_ParticleModel_cpp_2174f3c2": {
       "address": 2179936,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_ParticleModel.cpp (RTTI static initializer for nw::gfx::ParticleModel (data_002434b8, .init_array[120]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00214360.cpp' to 'rtti_ParticleModel.cpp' changes '__sti___17_func_00214360_cpp_2174f3c2' -> '__sti___22_rtti_ParticleModel_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00214360_cpp_2174f3c2').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_ParticleModel.cpp at 0x00214360; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___22_rtti_ParticleShape_cpp_ddcd7bbe": {
       "address": 2179960,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_ParticleShape.cpp (RTTI static initializer for nw::gfx::ParticleShape (data_002434bc, .init_array[121]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00214378.cpp' to 'rtti_ParticleShape.cpp' changes '__sti___17_func_00214378_cpp_ddcd7bbe' -> '__sti___22_rtti_ParticleShape_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00214378_cpp_ddcd7bbe').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_ParticleShape.cpp at 0x00214378; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___23_init_GfxDefaultVec4_cpp_773b18e1": {
       "address": 2179984,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/init_GfxDefaultVec4.cpp (NW4C nw::gfx default VEC4(0,0,0,1) at bss_004b2aa4 (.init_array[74], between gfx_Model and gfx_SceneNode). ARMCC 5.04 __sti__ basename coupling: renaming to 'init_GfxDefaultVec4.cpp' changes '__sti___17_func_00214390_cpp_773b18e1' -> '__sti___23_init_GfxDefaultVec4_cpp_<hash>'; capture exact emitted symbol via tools/match.py and bind in config/names.json.)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/init_GfxDefaultVec4.cpp at 0x00214390; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___22_rtti_SkeletalModel_cpp_4e0d8d74": {
       "address": 2180028,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_SkeletalModel.cpp (RTTI static initializer for nw::gfx::SkeletalModel (data_00242e28, .init_array[76]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_002143bc.cpp' to 'rtti_SkeletalModel.cpp' changes '__sti___17_func_002143bc_cpp_4e0d8d74' -> '__sti___22_rtti_SkeletalModel_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_002143bc_cpp_4e0d8d74').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_SkeletalModel.cpp at 0x002143bc; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___22_rtti_TransformNode_cpp_b2b40508": {
       "address": 2180052,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_TransformNode.cpp (RTTI static initializer for nw::gfx::TransformNode (data_00242e2c, .init_array[77]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_002143d4.cpp' to 'rtti_TransformNode.cpp' changes '__sti___17_func_002143d4_cpp_b2b40508' -> '__sti___22_rtti_TransformNode_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_002143d4_cpp_b2b40508').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_TransformNode.cpp at 0x002143d4; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___17_func_00214424_cpp_653098b3": {
       "address": 2180132,
@@ -2709,121 +1874,111 @@
     "__sti___23_rtti_OnScreenBuffer_cpp_0a59a001": {
       "address": 2180572,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_OnScreenBuffer.cpp (RTTI static initializer for nw::gfx::OnScreenBuffer (data_002434a8, .init_array[116]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_002145dc.cpp' to 'rtti_OnScreenBuffer.cpp' changes '__sti___17_func_002145dc_cpp_0a59a001' -> '__sti___23_rtti_OnScreenBuffer_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_002145dc_cpp_0a59a001').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_OnScreenBuffer.cpp at 0x002145dc; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___42_init_GraphicsDevice_DefaultVtxAttrCmds_cpp_cb5ecbfb": {
       "address": 2182900,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/init_GraphicsDevice_DefaultVtxAttrCmds.cpp (NW4C nw::gfx::GraphicsDevice PICA vertex-attribute reset command table data_00243148 (.init_array[103]; uses nw::gfx::internal::MakeCommandHeader; copied by func_00130f04). ARMCC 5.04 __sti__ basename coupling: renaming to 'init_GraphicsDevice_DefaultVtxAttrCmds.cpp' changes '__sti___17_func_00214ef4_cpp_cb5ecbfb' -> '__sti___42_init_GraphicsDevice_DefaultVtxAttrCmds_cpp_<hash>'; capture exact emitted symbol via tools/match.py and bind in config/names.json.)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/init_GraphicsDevice_DefaultVtxAttrCmds.cpp at 0x00214ef4; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___24_rtti_HemiSphereLight_cpp_76e0ff6f": {
       "address": 2183072,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_HemiSphereLight.cpp (RTTI static initializer for nw::gfx::HemiSphereLight (data_00243490, .init_array[110]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00214fa0.cpp' to 'rtti_HemiSphereLight.cpp' changes '__sti___17_func_00214fa0_cpp_76e0ff6f' -> '__sti___24_rtti_HemiSphereLight_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00214fa0_cpp_76e0ff6f').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_HemiSphereLight.cpp at 0x00214fa0; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___24_rtti_OffScreenBuffer_cpp_03efec2a": {
       "address": 2183096,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_OffScreenBuffer.cpp (RTTI static initializer for nw::gfx::OffScreenBuffer (data_002434a4, .init_array[115]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00214fb8.cpp' to 'rtti_OffScreenBuffer.cpp' changes '__sti___17_func_00214fb8_cpp_03efec2a' -> '__sti___24_rtti_OffScreenBuffer_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00214fb8_cpp_03efec2a').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_OffScreenBuffer.cpp at 0x00214fb8; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___24_rtti_ParticleEmitter_cpp_2faf7bf0": {
       "address": 2183120,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_ParticleEmitter.cpp (RTTI static initializer for nw::gfx::ParticleEmitter (data_002434b0, .init_array[118]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00214fd0.cpp' to 'rtti_ParticleEmitter.cpp' changes '__sti___17_func_00214fd0_cpp_2faf7bf0' -> '__sti___24_rtti_ParticleEmitter_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00214fd0_cpp_2faf7bf0').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_ParticleEmitter.cpp at 0x00214fd0; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___25_rtti_StandardSkeleton_cpp_7e98186f": {
       "address": 2185408,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_StandardSkeleton.cpp (RTTI static initializer for nw::gfx::StandardSkeleton (data_002434d4, .init_array[127]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_002158c0.cpp' to 'rtti_StandardSkeleton.cpp' changes '__sti___17_func_002158c0_cpp_7e98186f' -> '__sti___25_rtti_StandardSkeleton_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_002158c0_cpp_7e98186f').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_StandardSkeleton.cpp at 0x002158c0; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___26_rtti_BaseAnimEvaluator_cpp_2a8401b0": {
       "address": 2185452,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_BaseAnimEvaluator.cpp (RTTI static initializer for nw::gfx::BaseAnimEvaluator (data_002437b4, .init_array[145]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_002158ec.cpp' to 'rtti_BaseAnimEvaluator.cpp' changes '__sti___17_func_002158ec_cpp_2a8401b0' -> '__sti___26_rtti_BaseAnimEvaluator_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_002158ec_cpp_2a8401b0').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_BaseAnimEvaluator.cpp at 0x002158ec; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___26_rtti_CameraViewUpdater_cpp": {
       "address": 2185476,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_CameraViewUpdater.cpp (RTTI static initializer for nw::gfx::CameraViewUpdater (data_002437c4, .init_array[147]). ARMCC 4.1 (middleware) emits deterministic symbol '__sti___26_rtti_CameraViewUpdater_cpp' (no hash suffix); rebind in config/names.json replacing '__sti___17_func_00215904_cpp'.)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_CameraViewUpdater.cpp at 0x00215904; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___26_rtti_MaterialActivator_cpp_04822833": {
       "address": 2185568,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_MaterialActivator.cpp (RTTI static initializer for nw::gfx::MaterialActivator (data_002434a0, .init_array[114]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00215960.cpp' to 'rtti_MaterialActivator.cpp' changes '__sti___17_func_00215960_cpp_04822833' -> '__sti___26_rtti_MaterialActivator_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00215960_cpp_04822833').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_MaterialActivator.cpp at 0x00215960; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___26_rtti_RotateViewUpdater_cpp_31d98ea8": {
       "address": 2185592,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_RotateViewUpdater.cpp (RTTI static initializer for nw::gfx::RotateViewUpdater (data_002434c4, .init_array[123]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00215978.cpp' to 'rtti_RotateViewUpdater.cpp' changes '__sti___17_func_00215978_cpp_31d98ea8' -> '__sti___26_rtti_RotateViewUpdater_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00215978_cpp_31d98ea8').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_RotateViewUpdater.cpp at 0x00215978; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___27_rtti_IMaterialActivator_cpp_3a297cda": {
       "address": 2185672,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_IMaterialActivator.cpp (RTTI static initializer for nw::gfx::IMaterialActivator (data_002437c8, .init_array[148]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_002159c8.cpp' to 'rtti_IMaterialActivator.cpp' changes '__sti___17_func_002159c8_cpp_3a297cda' -> '__sti___27_rtti_IMaterialActivator_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_002159c8_cpp_3a297cda').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_IMaterialActivator.cpp at 0x002159c8; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___34_rtti_SceneObjectChild_002438ac_cpp_fffad119": {
       "address": 2185692,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_SceneObjectChild_002438ac.cpp (RTTI static initializer for nw::gfx::SceneObject derived [INFERENCE] (data_002438ac, .init_array[158]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_002159dc.cpp' to 'rtti_SceneObjectChild_002438ac.cpp' changes '__sti___17_func_002159dc_cpp_fffad119' -> '__sti___34_rtti_SceneObjectChild_002438ac_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_002159dc_cpp_fffad119').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_SceneObjectChild_002438ac.cpp at 0x002159dc; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___29_rtti_AimTargetViewUpdater_cpp_4e8ca871": {
       "address": 2185716,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_AimTargetViewUpdater.cpp (RTTI static initializer for nw::gfx::AimTargetViewUpdater (data_002433f0, .init_array[104]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_002159f4.cpp' to 'rtti_AimTargetViewUpdater.cpp' changes '__sti___17_func_002159f4_cpp_4e8ca871' -> '__sti___29_rtti_AimTargetViewUpdater_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_002159f4_cpp_4e8ca871').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_AimTargetViewUpdater.cpp at 0x002159f4; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___31_rtti_OrthoProjectionUpdater_cpp_f6e0287d": {
       "address": 2185740,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_OrthoProjectionUpdater.cpp (RTTI static initializer for nw::gfx::OrthoProjectionUpdater (data_002434ac, .init_array[117]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00215a0c.cpp' to 'rtti_OrthoProjectionUpdater.cpp' changes '__sti___17_func_00215a0c_cpp_f6e0287d' -> '__sti___31_rtti_OrthoProjectionUpdater_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00215a0c_cpp_f6e0287d').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_OrthoProjectionUpdater.cpp at 0x00215a0c; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___32_rtti_CameraProjectionUpdater_cpp_23324d9b": {
       "address": 2185764,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_CameraProjectionUpdater.cpp (RTTI static initializer for nw::gfx::CameraProjectionUpdater (data_002437b8, .init_array[146]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00215a24.cpp' to 'rtti_CameraProjectionUpdater.cpp' changes '__sti___17_func_00215a24_cpp_23324d9b' -> '__sti___32_rtti_CameraProjectionUpdater_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00215a24_cpp_23324d9b').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_CameraProjectionUpdater.cpp at 0x00215a24; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___32_rtti_LookAtTargetViewUpdater_cpp_783b775d": {
       "address": 2185804,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_LookAtTargetViewUpdater.cpp (RTTI static initializer for nw::gfx::LookAtTargetViewUpdater (data_00243498, .init_array[112]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00215a4c.cpp' to 'rtti_LookAtTargetViewUpdater.cpp' changes '__sti___17_func_00215a4c_cpp_783b775d' -> '__sti___32_rtti_LookAtTargetViewUpdater_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00215a4c_cpp_783b775d').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_LookAtTargetViewUpdater.cpp at 0x00215a4c; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___32_rtti_SceneEnvironmentSetting_cpp_386fc283": {
       "address": 2185828,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_SceneEnvironmentSetting.cpp (RTTI static initializer for nw::gfx::SceneEnvironmentSetting (data_002434c8, .init_array[124]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00215a64.cpp' to 'rtti_SceneEnvironmentSetting.cpp' changes '__sti___17_func_00215a64_cpp_386fc283' -> '__sti___32_rtti_SceneEnvironmentSetting_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00215a64_cpp_386fc283').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_SceneEnvironmentSetting.cpp at 0x00215a64; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___32_rtti_SimpleMaterialActivator_cpp_79f5dc76": {
       "address": 2185852,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_SimpleMaterialActivator.cpp (RTTI static initializer for nw::gfx::SimpleMaterialActivator (data_002434d0, .init_array[126]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00215a7c.cpp' to 'rtti_SimpleMaterialActivator.cpp' changes '__sti___17_func_00215a7c_cpp_79f5dc76' -> '__sti___32_rtti_SimpleMaterialActivator_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00215a7c_cpp_79f5dc76').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_SimpleMaterialActivator.cpp at 0x00215a7c; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___33_rtti_FrustumProjectionUpdater_cpp_9d99ce60": {
       "address": 2185876,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_FrustumProjectionUpdater.cpp (RTTI static initializer for nw::gfx::FrustumProjectionUpdater (data_0024348c, .init_array[109]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00215a94.cpp' to 'rtti_FrustumProjectionUpdater.cpp' changes '__sti___17_func_00215a94_cpp_9d99ce60' -> '__sti___33_rtti_FrustumProjectionUpdater_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00215a94_cpp_9d99ce60').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_FrustumProjectionUpdater.cpp at 0x00215a94; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___34_rtti_ParticleMaterialActivator_cpp_28c2bfe9": {
       "address": 2185900,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_ParticleMaterialActivator.cpp (RTTI static initializer for nw::gfx::ParticleMaterialActivator (data_002434b4, .init_array[119]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00215aac.cpp' to 'rtti_ParticleMaterialActivator.cpp' changes '__sti___17_func_00215aac_cpp_28c2bfe9' -> '__sti___34_rtti_ParticleMaterialActivator_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00215aac_cpp_28c2bfe9').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_ParticleMaterialActivator.cpp at 0x00215aac; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__sti___37_rtti_PerspectiveProjectionUpdater_cpp_36b44ab1": {
       "address": 2185924,
       "kind": "function",
-      "evidence": "[INFERENCE] ARMCC static initializer for src/nw4c/gfx/rtti_PerspectiveProjectionUpdater.cpp (RTTI static initializer for nw::gfx::PerspectiveProjectionUpdater (data_002434c0, .init_array[122]). ARMCC 5.04 (game) embeds basename+hash in __sti__ symbol: renaming from 'func_00215ac4.cpp' to 'rtti_PerspectiveProjectionUpdater.cpp' changes '__sti___17_func_00215ac4_cpp_36b44ab1' -> '__sti___37_rtti_PerspectiveProjectionUpdater_cpp_<hash>'; capture exact emitted symbol via tools/match.py during staging and bind in config/names.json (removing placeholder '__sti___17_func_00215ac4_cpp_36b44ab1').)"
+      "evidence": "[INFERENCE] Observed ARMCC-emitted static initializer symbol for moved unit src/nw4c/gfx/rtti_PerspectiveProjectionUpdater.cpp at 0x00215ac4; specific RTTI/init class identity is inferred from parent-chain and archive-order hypotheses rather than proven from bytes alone."
     },
     "__cxa_guard_release": {
       "address": 2186948,
       "evidence": "[INFERENCE] scratch/authors/w8c/match/func_00180234/final-2/func_00180234.result.json: MATCH with armlink-inlined guard release; eligible return-only callee identity is unrecoverable"
-    },
-    "_ZN2nw4font16TagProcessorBaseIcED1Ev": {
-      "address": 2190244,
-      "kind": "function",
-      "evidence": "nw::font::TagProcessorBase<char>::~TagProcessorBase() at vtable 0x224c90 slot 0 (initialized by 0x214e40)."
-    },
-    "_ZN2nw4font16TagProcessorBaseIwED1Ev": {
-      "address": 2190924,
-      "kind": "function",
-      "evidence": "nw::font::TagProcessorBase<wchar_t>::~TagProcessorBase() at vtable 0x224ca8 slot 0 (initialized by 0x214e40)."
     },
     "_ZN2nw3snd8internal15BiquadFilterLpf18COEFFICIENTS_TABLEE": {
       "address": 2214624,
@@ -2941,260 +2096,45 @@
       "address": 2243792,
       "evidence": "Original relocation destination at 0x00113ea8 in relocation-masked located _ZN2nw4font11ResFontBaseC1Ev; complete source confirmation is recorded in match/font_ResFontBase_ctor/font_ResFontBase_ctor.result.json."
     },
-    "_ZTVN2nw3gfx13FragmentLightE": {
-      "address": 2244148,
-      "kind": "vtable",
-      "evidence": "nw::gfx::FragmentLight vtable (address point 0x223e3c; GetRuntimeTypeInfo -> 0x242da8)."
-    },
     "_ZTVN2nw3gfx13ShaderProgramE": {
       "address": 2244224,
       "evidence": "Original relocation destination at 0x001167e8 from located public gfx_ShaderProgram section; adjacent match.py receipt confirms the full unit."
-    },
-    "_ZTVN2nw3gfx13TransformNodeE": {
-      "address": 2244240,
-      "kind": "vtable",
-      "evidence": "nw::gfx::TransformNode vtable (address point 0x223e98; GetRuntimeTypeInfo -> 0x242e2c)."
-    },
-    "_ZTVN2nw3gfx5LightE": {
-      "address": 2244644,
-      "kind": "vtable",
-      "evidence": "nw::gfx::Light vtable (address point 0x22402c; GetRuntimeTypeInfo -> 0x243494)."
-    },
-    "_ZTVN2nw3gfx6CameraE": {
-      "address": 2244704,
-      "kind": "vtable",
-      "evidence": "nw::gfx::Camera vtable (address point 0x224068; GetRuntimeTypeInfo -> 0x242da4)."
-    },
-    "_ZTVN2nw3gfx9AnimGroupE": {
-      "address": 2244756,
-      "kind": "vtable",
-      "evidence": "nw::gfx::AnimGroup vtable (address point 0x22409c; dtor at 0x1cb10c)."
-    },
-    "_ZTVN2nw3gfx9SceneNodeE": {
-      "address": 2244772,
-      "kind": "vtable",
-      "evidence": "nw::gfx::SceneNode vtable (address point 0x2240ac; GetRuntimeTypeInfo -> 0x242e24)."
-    },
-    "_ZTVN2nw3lyt16ResourceAccessorE": {
-      "address": 2244820,
-      "kind": "vtable",
-      "evidence": "nw::lyt::ResourceAccessor vtable (address point 0x2240dc; installed by ResourceAccessor::ResourceAccessor 0x143318)."
-    },
-    "_ZTVN2nw3lyt18AnimTransformBasicE": {
-      "address": 2244856,
-      "kind": "vtable",
-      "evidence": "nw::lyt::AnimTransformBasic vtable (address point 0x224100; slot 4 = SetResource 0x1cc520)."
     },
     "_ZTVN2nw3lyt19ArcResourceAccessorE": {
       "address": 2244896,
       "evidence": "Original relocation destination at 0x001405a0 in relocation-masked located _ZN2nw3lyt19ArcResourceAccessorC1Ev; complete source confirmation is recorded in match/lyt_ArcResourceAccessor/lyt_ArcResourceAccessor.result.json."
     },
-    "_ZTVN2nw3lyt24MultiArcResourceAccessorE": {
-      "address": 2244932,
-      "kind": "vtable",
-      "evidence": "nw::lyt::MultiArcResourceAccessor vtable (address point 0x22414c; slot 3 = GetFont 0x1cd2f0)."
-    },
-    "_ZTVN2nw3lyt4PaneE": {
-      "address": 2244968,
-      "kind": "vtable",
-      "evidence": "nw::lyt::Pane vtable (address point 0x224170; verified by Pane::SetColorElement/FindPaneByName/Animate/BindAnimation)."
-    },
     "_ZTVN2nw3lyt5GroupE": {
       "address": 2245088,
       "evidence": "nm143 native Group constructor's bound vtable reference; ARM C++ ABI header precedes the installed data_002241e8 address point. No function alias."
-    },
-    "_ZTVN2nw3lyt6DrawerE": {
-      "address": 2245104,
-      "kind": "vtable",
-      "evidence": "nw::lyt::Drawer vtable (address point 0x2241f8; installed by Drawer::Drawer 0x10e2c8)."
     },
     "_ZTVN2nw3lyt6LayoutE": {
       "address": 2245140,
       "evidence": "Original relocation destination at 0x0018693c from located public lyt_Layout__Layout section; full source confirmation is in the adjacent receipt."
     },
-    "_ZTVN2nw3lyt6WindowE": {
-      "address": 2245216,
-      "kind": "vtable",
-      "evidence": "nw::lyt::Window vtable (address point 0x224268; verified by Window::SetVtxColor/SetVtxColorElement)."
-    },
-    "_ZTVN2nw3lyt7PictureE": {
-      "address": 2245352,
-      "kind": "vtable",
-      "evidence": "nw::lyt::Picture vtable (address point 0x2242f0; verified by Picture::SetVtxColor/GetMaterialNum)."
-    },
-    "_ZTVN2nw3lyt7TextBoxE": {
-      "address": 2245480,
-      "kind": "vtable",
-      "evidence": "nw::lyt::TextBox vtable (address point 0x224370; verified by TextBox::SetVtxColor/GetMaterialNum/FreeStringBuffer)."
-    },
-    "_ZTVN2nw3lyt8BoundingE": {
-      "address": 2245616,
-      "kind": "vtable",
-      "evidence": "nw::lyt::Bounding vtable (address point 0x2243f8; installed by Bounding::Bounding 0x1cfd24)."
-    },
-    "_ZTVN2nw3lyt8MaterialE": {
-      "address": 2245752,
-      "kind": "vtable",
-      "evidence": "nw::lyt::Material vtable (address point 0x224480; slot 3 = UnbindAnimation 0x1cfd94, slot 6 = FindAnimationLink 0x1cfdac)."
-    },
-    "_ZTVN2nw3snd12SoundArchiveE": {
-      "address": 2245804,
-      "kind": "vtable",
-      "evidence": "nw::snd::SoundArchive vtable (address point 0x2244b4; dtor 0x1d017c)."
-    },
-    "_ZTVN2nw3snd15RomSoundArchiveE": {
-      "address": 2245836,
-      "kind": "vtable",
-      "evidence": "nw::snd::RomSoundArchive vtable (address point 0x2244d4; ctor 0x1436f4)."
-    },
-    "_ZTVN2nw3snd16SoundDataManagerE": {
-      "address": 2245868,
-      "kind": "vtable",
-      "evidence": "nw::snd::SoundDataManager vtable (address point 0x2244f4; ctor 0x14381c)."
-    },
-    "_ZTVN2nw3snd18SoundArchivePlayer22SequenceNoteOnCallbackE": {
-      "address": 2245928,
-      "kind": "vtable",
-      "evidence": "nw::snd::SoundArchivePlayer::SequenceNoteOnCallback vtable (address point 0x224530; slot 2 = NoteOn 0x1d1c10)."
-    },
-    "_ZTVN2nw3snd18SoundArchivePlayerE": {
-      "address": 2245948,
-      "kind": "vtable",
-      "evidence": "nw::snd::SoundArchivePlayer vtable (address point 0x224544; slot 1 = deleting dtor 0x1d2204, slot 2 = detail_SetupSound 0x1d0380)."
-    },
     "_ZTVN2nw3snd7FxDelayE": {
       "address": 2245972,
       "evidence": "c011: retained canonical FxDelay constructor relocation reproduces the vptr address point0x22455c, eight bytes after this native symbol; scratch/integrator/c011/NAMES-PROVENANCE-r3.json. [INFERENCE] Historical class spelling."
-    },
-    "_ZTVN2nw3snd8FxReverbE": {
-      "address": 2246004,
-      "kind": "vtable",
-      "evidence": "nw::snd::FxReverb vtable (address point 0x22457c; Finalize 0x1d273c)."
-    },
-    "_ZTVN2nw3snd8internal10BasicSoundE": {
-      "address": 2246036,
-      "kind": "vtable",
-      "evidence": "nw::snd::internal::BasicSound vtable (address point 0x22459c; ctor 0x180444)."
-    },
-    "_ZTVN2nw3snd8internal10PlayerHeapE": {
-      "address": 2246096,
-      "kind": "vtable",
-      "evidence": "nw::snd::internal::PlayerHeap vtable (address point 0x2245d8; ctor 0x14b6c4, Alloc 0x1d2dd8)."
-    },
-    "_ZTVN2nw3snd8internal13SequenceSoundE": {
-      "address": 2246116,
-      "kind": "vtable",
-      "evidence": "nw::snd::internal::SequenceSound vtable (address point 0x2245ec; ctor 0x1492fc)."
-    },
-    "_ZTVN2nw3snd8internal11StreamSoundE": {
-      "address": 2246320,
-      "kind": "vtable",
-      "evidence": "nw::snd::internal::StreamSound vtable (address point 0x2246b8; ctor 0x14b824)."
-    },
-    "_ZTVN2nw3snd8internal15BiquadFilterHpfE": {
-      "address": 2246380,
-      "kind": "vtable",
-      "evidence": "nw::snd::internal::BiquadFilterHpf vtable (address point 0x2246f4; GetCoefficients 0x1f1e14)."
-    },
-    "_ZTVN2nw3snd8internal15BiquadFilterLpfE": {
-      "address": 2246400,
-      "kind": "vtable",
-      "evidence": "nw::snd::internal::BiquadFilterLpf vtable (address point 0x224708; GetCoefficients 0x1f1e68)."
-    },
-    "_ZTVN2nw3snd8internal18BufferedFileStreamE": {
-      "address": 2246420,
-      "kind": "vtable",
-      "evidence": "nw::snd::internal::BufferedFileStream vtable (address point 0x22471c; ctor 0x1d3f18)."
     },
     "_ZTVN2nw3snd18MemorySoundArchive16MemoryFileStreamE": {
       "address": 2246516,
       "evidence": "Original relocation destination at 0x001d4008 from located public snd_MemorySoundArchive section; full source confirmation is in the adjacent receipt."
     },
-    "_ZTVN2nw3snd8internal18BiquadFilterBpf512E": {
-      "address": 2246612,
-      "kind": "vtable",
-      "evidence": "nw::snd::internal::BiquadFilterBpf512 vtable (address point 0x2247dc; GetCoefficients 0x1f2494)."
-    },
-    "_ZTVN2nw3snd18MemorySoundArchiveE": {
-      "address": 2246632,
-      "kind": "vtable",
-      "evidence": "nw::snd::MemorySoundArchive vtable (address point 0x2247f0; dtor 0x1d40a8)."
-    },
     "_ZTVN2nw3snd8internal18SoundArchiveLoaderE": {
       "address": 2246664,
       "evidence": "Original relocation destination at 0x00146ff4 from located public snd_SoundArchiveLoader section; full source confirmation is in the adjacent receipt."
-    },
-    "_ZTVN2nw3snd8internal19BiquadFilterBpf1024E": {
-      "address": 2246692,
-      "kind": "vtable",
-      "evidence": "nw::snd::internal::BiquadFilterBpf1024 vtable (address point 0x22482c; GetCoefficients 0x1f2638)."
-    },
-    "_ZTVN2nw3snd8internal19BiquadFilterBpf2048E": {
-      "address": 2246712,
-      "kind": "vtable",
-      "evidence": "nw::snd::internal::BiquadFilterBpf2048 vtable (address point 0x224840; GetCoefficients 0x1f269c)."
     },
     "_ZTVN2nw3snd8internal21PlayerHeapDataManagerE": {
       "address": 2246732,
       "evidence": "Original relocation destination at 0x001d4550 from located public snd_PlayerHeapDataManager__PlayerHeapDataManager_PlayerHeapDataManager section; full source confirmation is in the adjacent receipt."
     },
-    "_ZTVN2nw3snd8internal4TaskE": {
-      "address": 2246792,
-      "kind": "vtable",
-      "evidence": "nw::snd::internal::Task vtable (address point 0x224890; ctor 0x180510)."
-    },
     "_ZTVN2nw3snd8internal6driver15DisposeCallbackE": {
       "address": 2246832,
       "evidence": "Original relocation destination at 0x001d454c from located public snd_PlayerHeapDataManager__PlayerHeapDataManager_PlayerHeapDataManager section; full source confirmation is in the adjacent receipt."
     },
-    "_ZTVN2nw3snd8internal6driver19SequenceSoundPlayerE": {
-      "address": 2246872,
-      "kind": "vtable",
-      "evidence": "nw::snd::internal::driver::SequenceSoundPlayer vtable (address point 0x2248e0; dtor 0x1d603c)."
-    },
-    "_ZTVN2nw3snd8internal6driver16BasicSoundPlayerE": {
-      "address": 2246968,
-      "kind": "vtable",
-      "evidence": "nw::snd::internal::driver::BasicSoundPlayer vtable (address point 0x224940; Initialize 0x16a068, Finalize 0x19ea64)."
-    },
-    "_ZTVN2nw3snd8internal6driver16MmlSequenceTrackE": {
-      "address": 2247004,
-      "kind": "vtable",
-      "evidence": "nw::snd::internal::driver::MmlSequenceTrack vtable (address point 0x224964; ctor 0x1d607c, Parse 0x1f3e78)."
-    },
     "_ZTV16SoundVoiceObject": {
       "address": 2247064,
       "evidence": "c008: src/retries/func_0014bd20.cpp whole-function MATCH emits an external _ZTV16SoundVoiceObject reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
-    },
-    "_ZTVN2nw3snd8internal6driver15WaveSoundPlayerE": {
-      "address": 2247160,
-      "kind": "vtable",
-      "evidence": "nw::snd::internal::driver::WaveSoundPlayer vtable (address point 0x224a00; Start 0x1d89a0, Stop 0x17e358, Pause 0x1d8960)."
-    },
-    "_ZTVN2nw3snd8internal9WaveSoundE": {
-      "address": 2247332,
-      "kind": "vtable",
-      "evidence": "nw::snd::internal::WaveSound vtable (address point 0x224aac; ctor 0x14bd78)."
-    },
-    "_ZTVN2nw3snd9SoundHeapE": {
-      "address": 2247392,
-      "kind": "vtable",
-      "evidence": "nw::snd::SoundHeap vtable (address point 0x224ae8; ctor 0x143db4, Alloc 0x1d9ce4)."
-    },
-    "_ZTVN2nw4font10RectDrawerE": {
-      "address": 2247664,
-      "kind": "vtable",
-      "evidence": "nw::font::RectDrawer vtable (address point 0x224bf8; dtor 0x1dadec, Finalize 0x1dace8)."
-    },
-    "_ZTVN2nw4font4FontE": {
-      "address": 2247864,
-      "kind": "vtable",
-      "evidence": "nw::font::Font abstract base vtable (address point 0x224cc0; ctor 0x1db104, dtor 0x1db134, 24x __cxa_pure_virtual)."
-    },
-    "_ZTVN2nw4font7ResFontE": {
-      "address": 2247976,
-      "kind": "vtable",
-      "evidence": "nw::font::ResFont vtable (address point 0x224d30; ctor 0x1db3ec)."
     },
     "startup_constructors_begin": {
       "address": 2318520,
@@ -3232,268 +2172,13 @@
       "address": 2358760,
       "evidence": "[INFERENCE] Resident 'darc'-magic archive embedded in .data, pointed to by g_embedded_darc_ptr (0x23fd80)."
     },
-    "_ZN2nw3gfx6Camera10s_TypeInfoE": {
-      "address": 2370980,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::Camera::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[69]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx13FragmentLight10s_TypeInfoE": {
-      "address": 2370984,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::FragmentLight::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[70]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx13IRenderTarget10s_TypeInfoE": {
-      "address": 2371100,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::IRenderTarget::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[72]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx5Model10s_TypeInfoE": {
-      "address": 2371104,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::Model::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[73]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx9SceneNode10s_TypeInfoE": {
-      "address": 2371108,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::SceneNode::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[75]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx13SkeletalModel10s_TypeInfoE": {
-      "address": 2371112,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::SkeletalModel::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[76]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx13TransformNode10s_TypeInfoE": {
-      "address": 2371116,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::TransformNode::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[77]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
     "_ZN2nw3lyt6Layout12s_pAllocatorE": {
       "address": 2371460,
       "evidence": "Consistent original relocation placement of public lyt_Layout__AllocMemory section; match.py verifies all referenced source data and function bytes."
     },
-    "_ZN2nw3lyt6Layout24s_pDeviceMemoryAllocatorE": {
-      "address": 2371464,
-      "kind": "data",
-      "evidence": "nw::lyt::Layout::s_pDeviceMemoryAllocator adjacent to s_pAllocator (0x242f84); written by SetDeviceMemoryAllocator (0x116cd8)."
-    },
-    "_ZN2nw3lyt4Pane10s_TypeInfoE": {
-      "address": 2371472,
-      "kind": "data",
-      "evidence": "NW4C nw::lyt::Pane::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[78]; parent chain and alphabetical archive ordering verified against include/nw/lyt/ headers."
-    },
-    "_ZN2nw3lyt7Picture10s_TypeInfoE": {
-      "address": 2371476,
-      "kind": "data",
-      "evidence": "NW4C nw::lyt::Picture::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[79]; parent chain and alphabetical archive ordering verified against include/nw/lyt/ headers."
-    },
-    "_ZN2nw3lyt7TextBox10s_TypeInfoE": {
-      "address": 2371480,
-      "kind": "data",
-      "evidence": "NW4C nw::lyt::TextBox::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[80]; parent chain and alphabetical archive ordering verified against include/nw/lyt/ headers."
-    },
-    "_ZN2nw3snd8internal10BasicSound10s_TypeInfoE": {
-      "address": 2371488,
-      "kind": "data",
-      "evidence": "NW4C nw::snd::internal::BasicSound::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[81]; parent chain and alphabetical archive ordering verified against include/nw/snd/ headers."
-    },
     "__cb_current_command_buffer": {
       "address": 2371528,
       "evidence": "Original relocation destination at 0x00182168 from located public gfx_GraphicsDevice section; adjacent match.py receipt confirms the full unit."
-    },
-    "_ZN2nw3gfx20AimTargetViewUpdater10s_TypeInfoE": {
-      "address": 2372592,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::AimTargetViewUpdater::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[104]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx12AmbientLight10s_TypeInfoE": {
-      "address": 2372596,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::AmbientLight::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[105]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx11AnimBlender10s_TypeInfoE": {
-      "address": 2372600,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::AnimBlender::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[106]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx13AnimEvaluator10s_TypeInfoE": {
-      "address": 2372604,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::AnimEvaluator::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[107]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx3Fog10s_TypeInfoE": {
-      "address": 2372744,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::Fog::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[108]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx24FrustumProjectionUpdater10s_TypeInfoE": {
-      "address": 2372748,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::FrustumProjectionUpdater::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[109]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx15HemiSphereLight10s_TypeInfoE": {
-      "address": 2372752,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::HemiSphereLight::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[110]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx5Light10s_TypeInfoE": {
-      "address": 2372756,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::Light::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[111]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx23LookAtTargetViewUpdater10s_TypeInfoE": {
-      "address": 2372760,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::LookAtTargetViewUpdater::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[112]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx8Material10s_TypeInfoE": {
-      "address": 2372764,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::Material::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[113]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx17MaterialActivator10s_TypeInfoE": {
-      "address": 2372768,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::MaterialActivator::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[114]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx15OffScreenBuffer10s_TypeInfoE": {
-      "address": 2372772,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::OffScreenBuffer::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[115]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx14OnScreenBuffer10s_TypeInfoE": {
-      "address": 2372776,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::OnScreenBuffer::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[116]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx22OrthoProjectionUpdater10s_TypeInfoE": {
-      "address": 2372780,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::OrthoProjectionUpdater::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[117]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx15ParticleEmitter10s_TypeInfoE": {
-      "address": 2372784,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::ParticleEmitter::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[118]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx25ParticleMaterialActivator10s_TypeInfoE": {
-      "address": 2372788,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::ParticleMaterialActivator::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[119]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx13ParticleModel10s_TypeInfoE": {
-      "address": 2372792,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::ParticleModel::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[120]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx13ParticleShape10s_TypeInfoE": {
-      "address": 2372796,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::ParticleShape::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[121]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx28PerspectiveProjectionUpdater10s_TypeInfoE": {
-      "address": 2372800,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::PerspectiveProjectionUpdater::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[122]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx17RotateViewUpdater10s_TypeInfoE": {
-      "address": 2372804,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::RotateViewUpdater::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[123]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx23SceneEnvironmentSetting10s_TypeInfoE": {
-      "address": 2372808,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::SceneEnvironmentSetting::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[124]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx11SceneObject10s_TypeInfoE": {
-      "address": 2372812,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::SceneObject::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[125]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx23SimpleMaterialActivator10s_TypeInfoE": {
-      "address": 2372816,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::SimpleMaterialActivator::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[126]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx16StandardSkeleton10s_TypeInfoE": {
-      "address": 2372820,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::StandardSkeleton::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[127]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx11VertexLight10s_TypeInfoE": {
-      "address": 2372824,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::VertexLight::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[128]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3lyt8Bounding10s_TypeInfoE": {
-      "address": 2372900,
-      "kind": "data",
-      "evidence": "NW4C nw::lyt::Bounding::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[129]; parent chain and alphabetical archive ordering verified against include/nw/lyt/ headers."
-    },
-    "_ZN2nw3lyt6Window10s_TypeInfoE": {
-      "address": 2373336,
-      "kind": "data",
-      "evidence": "NW4C nw::lyt::Window::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[130]; parent chain and alphabetical archive ordering verified against include/nw/lyt/ headers."
-    },
-    "_ZN2nw3snd8internal13SequenceSound10s_TypeInfoE": {
-      "address": 2373420,
-      "kind": "data",
-      "evidence": "NW4C nw::snd::internal::SequenceSound::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[131]; parent chain and alphabetical archive ordering verified against include/nw/snd/ headers."
-    },
-    "_ZN2nw3snd8internal11StreamSound10s_TypeInfoE": {
-      "address": 2373436,
-      "kind": "data",
-      "evidence": "NW4C nw::snd::internal::StreamSound::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[132]; parent chain and alphabetical archive ordering verified against include/nw/snd/ headers."
-    },
-    "_ZN2nw3snd8internal9WaveSound10s_TypeInfoE": {
-      "address": 2373476,
-      "kind": "data",
-      "evidence": "NW4C nw::snd::internal::WaveSound::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[134]; parent chain and alphabetical archive ordering verified against include/nw/snd/ headers."
-    },
-    "_ZN2nw3gfx10AnimObject10s_TypeInfoE": {
-      "address": 2373552,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::AnimObject::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[144]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx17BaseAnimEvaluator10s_TypeInfoE": {
-      "address": 2373556,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::BaseAnimEvaluator::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[145]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx23CameraProjectionUpdater10s_TypeInfoE": {
-      "address": 2373560,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::CameraProjectionUpdater::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[146]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx17CameraViewUpdater10s_TypeInfoE": {
-      "address": 2373572,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::CameraViewUpdater::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[147]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx18IMaterialActivator10s_TypeInfoE": {
-      "address": 2373576,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::IMaterialActivator::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[148]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx11ParticleSet10s_TypeInfoE": {
-      "address": 2373584,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::ParticleSet::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[150]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw3gfx8Skeleton10s_TypeInfoE": {
-      "address": 2373588,
-      "kind": "data",
-      "evidence": "NW4C nw::gfx::Skeleton::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[151]; parent chain and alphabetical archive ordering verified against include/nw/gfx/ headers."
-    },
-    "_ZN2nw2io10FileStream10s_TypeInfoE": {
-      "address": 2373648,
-      "kind": "data",
-      "evidence": "NW4C nw::io::FileStream::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[154]; parent chain and alphabetical archive ordering verified against include/nw/io/ headers."
-    },
-    "_ZN2nw2io8IOStream10s_TypeInfoE": {
-      "address": 2373652,
-      "kind": "data",
-      "evidence": "NW4C nw::io::IOStream::s_TypeInfo RuntimeTypeInfo node initialized by .init_array[155]; parent chain and alphabetical archive ordering verified against include/nw/io/ headers."
     },
     "_ZGVZ16matrix34IdentityvE14identity_value": {
       "address": 2373880,
