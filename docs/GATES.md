@@ -344,6 +344,31 @@ This text and its implementation review perform no adoption and grant no checkpo
 function, helper, metadata, data or denominator credit. Private MATCHes, bounded comparisons,
 focused tests and author audits cannot substitute for the recorded activation sequence.
 
+### V20 adoption sequencing
+
+Adopt v1.22 as a distinct recorded revision on top of frozen v1.20, preserving all earlier
+accepted provisions and historical selections/receipts. Activation requires the reviewed v20
+implementation, separate passing independent cross-family review of these exact committed gate
+texts, Main running the integrated full suite, and finalization and closure of every active
+checkpoint under its existing frozen evidence. Record the revision only **between**
+checkpoints and before the first new prepare selecting `armlink5-inline-branchnop-v20`. Do not
+change an in-flight checkpoint's gates/model or retroactively reinterpret any earlier selection.
+
+The inherited v4/v6/v8/v18 bounded-switch, function-entry-alias, independent-binding, R1,
+complete own-unwind, and witnessed U1 authorizations also apply under explicit v20 selection.
+Only the narrow fail-closed non-allocated COMDAT member signature deduplication rule in v1.22
+extends v18's duplicate-global check (admitting identical unreferenced zero-size `STT_OBJECT`
+symbols in matching non-allocated `GRP_COMDAT` members when zero `group_declaration_issues`
+exist; every allocated relocation targeting such a symbol refuses). Every model transition
+reopens all affected R1 callers, together with existing L1/U1 owner and helper/header
+dependencies. Frozen `strict-v1`..`v18` algorithms remain unchanged; selectable `v9`–`v17`
+retain their historical rules and are not adopted; `v19` remains retired and never adopted.
+Defaults remain `armlink5-inline-branchnop-v2` / literal `none`.
+
+This text and its implementation review perform no adoption and grant no checkpoint,
+function, helper, metadata, data or denominator credit. Private MATCHes, bounded comparisons,
+focused tests and author audits cannot substitute for the recorded activation sequence.
+
 ## Author loop (no gate, private)
 
 `tools/packet.py` → C/C++ → `tools/match.py --profile game` until `MATCH`. Per-function oracle:
@@ -450,6 +475,17 @@ Verbatim from `scratch/review/adopt-r1-l1-r2/REVIEW.md`, “Replace G4's table r
 ```markdown
 | G4 | Two fresh builds | `prepare` | either `tools/build.py` build (fresh: no object cache) fails, outputs differ, either independent model field (`linker_model`, `literal_model`) differs between the builds, or either differs from the frozen explicit selection. Each build: every credited function an ordinary catalogued function, exact size, equal to the original on its own before being written; every selected L1 pool satisfies L1 and is recorded; no overlapping sections across units; no duplicate global definitions; `code.bin` equal to the original; recompressed `.code` equal to the stored ExeFS `.code`. External data earns no additional credit. Selection and complete receipts remain bound through finalize/history verification |
 ```
+
+Under explicit `armlink5-inline-branchnop-v20` selection (after v1.22's adoption sequence above),
+the G4 "no duplicate global definitions" requirement retains every existing refusal for allocated,
+non-COMDAT, mismatched, or referenced globals, and permits **only** the narrow v1.22 exception:
+duplicate `STB_GLOBAL`/`STB_WEAK` `STT_OBJECT` symbols (`st_value == 0`, `st_size == 0`, identical
+binding and visibility) whose every occurrence is defined in a non-allocated member section of a
+valid, issue-free `GRP_COMDAT` (`flags == 1`) `SHT_GROUP` with identical `(group_signature,
+section_name, sh_type, sh_flags)` across a combined build with zero `group_declaration_issues`,
+and with no allocated relocation targeting the symbol (e.g. ARMCC 4.1/5.04 DWARF
+`__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` group-member symbols). All earlier models
+(`strict-v1`..`v18`) continue to refuse these duplicates unchanged.
 
 ### R1 — candidate-only inlined and removed callee
 
@@ -737,6 +773,14 @@ Records: `accept/<cp>/` (exclusive-create JSON; FAIL kept), `docs/progress-histo
   implementation and both committed gate-text hashes; close every active checkpoint,
   run Main's integrated full suite and record v1.20 on top of v1.19 before selecting v18.
   Never treat the v11–v17 drafts or the v16-era scratch draft as adopted text.
+- For v20, follow the V20 adoption sequencing above: require independent cross-family approval
+  of both the v20 implementation and these exact committed gate texts, run Main's integrated
+  full suite, close every active checkpoint under its frozen evidence, and record v1.22 on top
+  of frozen v1.20 between checkpoints before the first prepare selecting v20. Verify every
+  non-allocated COMDAT duplicate satisfies the exact v1.22 predicate (zero `group_declaration_issues`,
+  identical `(group_signature, section_name, sh_type, sh_flags)`, `STT_OBJECT`, zero value/size,
+  identical binding/visibility, no allocated relocation targeting it) and that retired `v19`
+  remains unselectable.
 - Inspect every original SHT_GROUP declaration and ownership witness, including empty,
   zero-sized and filtered/nonallocated cases. Establish each affected copy/member's own
   removal proof and complete metadata/target agreement; signatures, outer unit labels
@@ -1009,7 +1053,10 @@ D0, companion or other external data earns catalogue credit.
    marker; unnamed NONE markers retain their namespace exception. COMMON storage,
    invalid allocated-definition extents and incomplete table/index evidence refuse.
    Contradictory/unproved duplicate globals refuse; identical full ABS identities
-   and supported COMDATs retain their existing proof obligations.
+   and supported COMDATs retain their existing proof obligations (and under explicit
+   v20 selection after v1.22 adoption, identical unreferenced zero-size `STT_OBJECT`
+   symbols in matching non-allocated `GRP_COMDAT` members with zero
+   `group_declaration_issues` follow the narrow v1.22 rule above).
    D0 copies and every affected allocated group copy agree in complete bytes,
    mappings, defined-symbol/visibility metadata, unreduced section/group header
    semantics and actual relocation-target identity. Equal local spellings or bytes
@@ -1100,7 +1147,7 @@ D0, companion or other external data earns catalogue credit.
     image and BLZ hashes and positive credited/whole-image/BLZ equality checks.
     Coherent units, credited function counts, compiler/source/object/profile/flags,
     config/harness hashes and selected model evidence are present, not inferred
-    from absent fields. V18 additionally requires
+    from absent fields. V18 and V20 additionally require
     `u1_stage: per-unit-direct-before-aggregation`, an explicit per-unit authorization
     count and action/member/witness lists, including empty lists/count zero.
     Actions correspond exactly to members; each removed D0 has the full expected
@@ -1109,19 +1156,20 @@ D0, companion or other external data earns catalogue credit.
     covered-span evidence, bounded results and summaries cannot pass by omission
     or relabelling. Bounded mode emits only covered metadata, no hybrid image/BLZ
     output or recompression, and never authorizes a checkpoint.
-12. **Frozen selection, review and historical binding.** Freeze v18 and the
-    independent literal choice before either fresh build; both receipts agree
-    with that selection. Prepare binds the complete receipts/actions, selection,
-    source/header/config/ledger hashes and modern evidence version. Review,
-    finalize and history re-open the complete hash-bound receipts; summaries
-    cannot replace them. Expose every U1 owner through `model_uses`, including
-    zero-credit units. Model transitions reopen affected R1 callers, all current
-    L1 owner functions and credited U1-owner functions; helper/COMDAT/header
-    revisions retain existing dependency review. Historical records and selections
-    are never rewritten. Explicitly allowed historical schema-1 default-v2 receipts
-    predating producer `linker_model` reporting may omit rewrite dictionaries;
-    later historical and all modern receipts still require them. Historical full
-    image/BLZ evidence stays mandatory and this era rule never weakens new prepare.
+12. **Frozen selection, review and historical binding.** Freeze the selected U1 model
+    (`v18`, or `v20` after v1.22 adoption) and the independent literal choice before
+    either fresh build; both receipts agree with that selection. Prepare binds the
+    complete receipts/actions, selection, source/header/config/ledger hashes and modern
+    evidence version. Review, finalize and history re-open the complete hash-bound
+    receipts; summaries cannot replace them. Expose every U1 owner through
+    `model_uses`, including zero-credit units. Model transitions reopen affected R1
+    callers, all current L1 owner functions and credited U1-owner functions;
+    helper/COMDAT/header revisions retain existing dependency review. Historical records
+    and selections are never rewritten. Explicitly allowed historical schema-1
+    default-v2 receipts predating producer `linker_model` reporting may omit rewrite
+    dictionaries; later historical and all modern receipts still require them.
+    Historical full image/BLZ evidence stays mandatory and this era rule never weakens
+    new prepare.
 
 U1's null-D0/retained-D1 witness is consistent with virtual-function elimination followed
 by unused-section removal, not proof of original linker options, historical class spelling,
@@ -1131,7 +1179,7 @@ general dead-code/data elimination, source-policy waiver or invented original id
 is authorized. All inherited R1 typed-contract/CFG/ABI/QUALIFIED provenance requirements,
 L1 qualifications and G0–G8 ownership/extent/review obligations remain unchanged.
 
-#### G4/G6 reviewer additions (v18)
+#### G4/G6 reviewer additions (v18 and v20)
 
 G4 requires the direct-unit stage, original-input composition vetoes, every retained D1's
 full relocated comparison and the complete positive full-receipt identity above in both
@@ -1145,7 +1193,7 @@ the primary class/table binding against constructor-installed address points and
 virtual-call consumers, not mangling/null cells alone. Preserve every existing manual
 source/typed-contract/ABI obligation; affected R1 callers still require their precise
 visible [INFERENCE] notes and explicit QUALIFIED provenance rows. This text grants no
-credit and does not itself activate v18.
+credit and does not itself activate v18 or v20.
 
 ## Primary sources and review qualifications
 

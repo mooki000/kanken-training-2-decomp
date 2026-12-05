@@ -238,23 +238,59 @@ class NonallocatedComdatSignaturesV20Test(unittest.TestCase):
         with self.assertRaisesRegex(inplace.LinkError, "nonallocated COMDAT signature"):
             inplace.ObjectFile.combine([good, bad_ref]).resolve_definitions(nonallocated_comdat_signatures=True)
 
-        # Malformed group_declaration_issues fails closed
+        # Malformed group_declaration_issues fails closed on deduplication AND still vetoes allocated relocations (codex F05)
         good2 = inplace.ObjectFile(Path("b.o"), data=_make_nonalloc_comdat_elf(Path("b.o"), sig, group_sig=grp), input_kind="object")
         broken = copy.copy(good2)
         broken.group_declaration_issues = ["synthetic group issue"]
         with self.assertRaisesRegex(inplace.LinkError, "ambiguous supplied definitions"):
             inplace.ObjectFile.combine([good, broken]).resolve_definitions(nonallocated_comdat_signatures=True)
+        broken_ref = copy.copy(bad_ref)
+        broken_ref.group_declaration_issues = ["unrelated synthetic group issue"]
+        with self.assertRaisesRegex(inplace.LinkError, "nonallocated COMDAT signature"):
+            broken_ref.resolve_definitions(nonallocated_comdat_signatures=True)
 
     def test_v20_end_to_end_u1_build_and_accept_transition(self):
-        # Verify v20 passes the full per-unit U1 build fixture end-to-end without leaking cleanups
+        # Verify v20 passes the full per-unit U1 build.py fixture end-to-end on real serialized
+        # ELF objects carrying duplicate non-allocated COMDAT .debug_frame symbols across two
+        # ledger units, while v18 and v20-with-flag-forced-off both fail (closes claude N01 / codex F07).
+        from tests.elf_fixture import serialize_object
         f = fixture_module.PerUnitU1BuildTest()
         f.setUp()
         try:
-            with patch.object(fixture_module, "MODEL", MODEL):
-                receipt = f.run_build(name="v20-u1-e2e", bounded=False)
-                self.assertEqual(receipt["result"], "PASS")
-                self.assertEqual(receipt["inputs"]["linker_model"], MODEL)
-                self.assertTrue(accept.build_receipt_scope_valid(receipt, MODEL))
+            sig = "__ARM_grp_.debug_frame$__ARM_common_memcpy4_5"
+            grp = "__ARM_common_memcpy4_5"
+            for obj in (f.owner, f.empty):
+                obj.sections[99] = inplace.Section(99, ".debug_frame", b"\x00" * 8, 8, False, False, False, comdat=grp)
+                obj.symbols.append(inplace.Symbol(sig, 0, 0, "STT_OBJECT", "STB_GLOBAL", 99, "STV_HIDDEN"))
+                obj.section_groups = [*getattr(obj, "section_groups", ()), (1, grp, {99})]
+
+            original_compile = f.compile_source
+
+            def compile_with_nonalloc(profile, source, output, **kwargs):
+                original_compile(profile, source, output, **kwargs)
+                output.write_bytes(serialize_object(f.objects[source.stem], headers={99: {"flags": 0x200}}))
+                return False
+
+            with patch.object(build.toolchain, "compile_source", side_effect=compile_with_nonalloc):
+                # 1. Adopted v18 MUST refuse this build on the duplicate nonallocated COMDAT symbol
+                with patch.object(fixture_module, "MODEL", "armlink5-inline-branchnop-v18"):
+                    with self.assertRaisesRegex(inplace.LinkError, "ambiguous supplied definitions"):
+                        f.run_build(name="v18-refuses-nonalloc-dup", bounded=False)
+
+                # 2. Forcing v20's nonallocated_comdat_signatures flag off MUST also refuse
+                v20_disabled = inplace.LinkerModel(**{**vars(inplace.linker_model(MODEL)),
+                                                      "nonallocated_comdat_signatures": False})
+                with patch.object(fixture_module, "MODEL", MODEL), \
+                     patch.dict(inplace.LINKER_MODELS, {MODEL: v20_disabled}):
+                    with self.assertRaisesRegex(inplace.LinkError, "ambiguous supplied definitions"):
+                        f.run_build(name="v20-disabled-refuses", bounded=False)
+
+                # 3. Genuine v20 MUST pass full U1 build + accept receipt validation
+                with patch.object(fixture_module, "MODEL", MODEL):
+                    receipt = f.run_build(name="v20-u1-e2e", bounded=False)
+                    self.assertEqual(receipt["result"], "PASS")
+                    self.assertEqual(receipt["inputs"]["linker_model"], MODEL)
+                    self.assertTrue(accept.build_receipt_scope_valid(receipt, MODEL))
         finally:
             try:
                 f.tearDown()

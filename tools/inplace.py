@@ -871,8 +871,6 @@ class ObjectFile:
                         or len(owners) > 1):
                     self.group_declaration_issues.append(
                         f"section {index} has missing or multiple SHT_GROUP owners")
-            if self.group_declaration_issues:
-                self.nonallocated_comdat_members.clear()
             for s in elf.iter_sections():
                 if not isinstance(s, RelocationSection):
                     continue
@@ -968,11 +966,10 @@ class ObjectFile:
             for flags, signature, members in getattr(obj, "section_groups", ()):
                 merged.section_groups.append((
                     flags, signature, {indices.get(index, f"UNALLOCATED_{owner}_{index}") for index in members}))
-            if not merged.group_declaration_issues:
-                for shndx, sig in getattr(obj, "nonallocated_comdat_members", {}).items():
-                    mapped = indices.get(shndx, f"UNALLOCATED_{owner}_{shndx}")
-                    if mapped not in merged.sections and mapped not in merged.dependency_sections:
-                        merged.nonallocated_comdat_members[mapped] = sig
+            for shndx, sig in getattr(obj, "nonallocated_comdat_members", {}).items():
+                mapped = indices.get(shndx, f"UNALLOCATED_{owner}_{shndx}")
+                if mapped not in merged.sections and mapped not in merged.dependency_sections:
+                    merged.nonallocated_comdat_members[mapped] = sig
             for index, section in (obj.sections | getattr(obj, "dependency_sections", {})).items():
                 new_index = indices[index]
                 linked = (indices.get(section.linked_section, f"UNALLOCATED_{owner}_{section.linked_section}")

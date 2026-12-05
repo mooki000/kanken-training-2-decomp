@@ -941,7 +941,8 @@ blockers: empty affected `SHT_GROUP` declarations disappeared before the member 
 (**V17-F02**). V17's six empty-group acceptances and its historical failure remain
 immutable evidence, not corrected under that selector.
 
-Only **`armlink5-inline-branchnop-v18`** enables `complete_group_declarations`:
+**`armlink5-inline-branchnop-v18`** (and its opt-in successor **`armlink5-inline-branchnop-v20`**)
+enable `complete_group_declarations`:
 
 - The reader retains every original declaration's index, signature, optional flag word,
   complete raw member-index tuple, defining-object identity and unsupported-structure
@@ -998,10 +999,11 @@ first external-manifest bounded setup failure are retained in the evidence. That
 implementation/evidence phase amended neither GATES file and performed no production
 full build, full suite, adoption, main mutation or push.
 
-### V1.20 normative text and activation boundary
+### V1.20 normative text and activation boundary (historical record — adopted 2026-10-23)
 
-`docs/GATES.md` now contains the separately proposed exact v1.20 text: only explicit
-`armlink5-inline-branchnop-v18` may use its witnessed U1 rule after the adoption sequence.
+`docs/GATES.md` records the adopted v1.20 exact text (adopted 2026-10-23 in `docs/STATUS.md`),
+under which explicit `armlink5-inline-branchnop-v18` uses its witnessed U1 rule (and which
+proposed `armlink5-inline-branchnop-v20` inherits verbatim under the separate v1.22 proposal).
 Each positive proof uses one compile-attested direct non-nested original object, its own
 retained D1 and primary-table witness, complete raw SHT_GROUP/COMDAT/reference closure
 and only exclusive structurally valid own unwind. The builder cannot borrow an aggregate
@@ -1036,12 +1038,50 @@ fields. Transitions reopen affected R1 callers and the existing L1/U1 owner/depe
 closure. Earlier algorithms, defaults, records and source-policy qualifications stay
 unchanged; v11–v17 drafts are not relabelled into approval.
 
-Main must first close every active checkpoint under its existing gates/evidence, obtain
-separate independent approval of the committed exact texts, run the integrated full suite
-and record v1.20 on top of v1.19 between checkpoints. The implementation PASS, this text,
-private MATCHes and bounded builds grant no credit and perform no adoption. The immutable
-text hashes and claim-to-code/test map are in
+For v1.20 activation, Main closed active checkpoints under their existing gates/evidence,
+obtained separate independent approval of the committed exact texts, ran the integrated full
+suite, and recorded v1.20 on top of v1.19 between checkpoints (`docs/STATUS.md`). The immutable
+v1.20 text hashes and claim-to-code/test map remain in
 `scratch/integrator/linker-unref/GATES-v1.20-TEXT-r2.json`.
+
+## Non-allocated COMDAT member signature deduplication (v20; gates v1.22 proposal)
+
+When whole-repository `tools/build.py` combines accepted objects under `armlink5-inline-branchnop-v18`,
+`ObjectFile.resolve_definitions()` fails on identical non-allocated DWARF group-member symbols
+emitted by ARMCC 4.1 and ARMCC 5.04 (e.g. `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5`,
+`STB_GLOBAL STT_OBJECT STV_HIDDEN`, `st_value == 0`, `st_size == 0`, defined in non-allocated
+`.debug_frame` `sh_flags == SHF_GROUP` members of the `__ARM_common_memcpy4_5` `GRP_COMDAT`
+group across `src/checkpoint11/func_001c7fa0.cpp` [ARMCC 5.04 `game`],
+`src/nw4c/snd_WaveSoundFileReader.cpp` [ARMCC 4.1 `middleware`], and
+`src/retries/func_001f2700.c` [ARMCC 4.1 `sdk`]).
+
+Commit `1cecd2e13`'s `armlink5-inline-branchnop-v19` failed independent cross-family review
+(`scratch/review/linker-v19/{claude,codex}/SEAL.json`, **FAIL**) on nested
+`ObjectFile.combine()` `UNALLOCATED_` section-key collisions and label collision with the
+declined 2026-10-25 Thumb `v19` proposal. `armlink5-inline-branchnop-v19` is retired in
+`RETIRED_LINKER_MODELS` and never adopted.
+
+Only **`armlink5-inline-branchnop-v20`** enables `nonallocated_comdat_signatures` (inheriting
+every v18 R1, L1, and U1 rule verbatim):
+
+- `ObjectFile.__init__` records `(group_signature, section_name, sh_type, sh_flags)` in
+  `nonallocated_comdat_members` for every non-allocated member of a valid, issue-free
+  `GRP_COMDAT` (`flags == 1`) `SHT_GROUP`.
+- `ObjectFile.combine()` prefixes both integer and already-prefixed `"UNALLOCATED_..."` section
+  keys with `UNALLOCATED_<owner>_` so nested combinations remain globally injective (tested with
+  zero pass/fail or output-byte changes to frozen `strict-v1`..`v18`).
+- `ObjectFile.resolve_definitions(nonallocated_comdat_signatures=True)` admits duplicate
+  `STB_GLOBAL`/`STB_WEAK` `STT_OBJECT` symbols (`st_value == 0`, `st_size == 0`, equal binding
+  and visibility) only when zero `group_declaration_issues` exist across the combined build and
+  every occurrence belongs to `nonallocated_comdat_members` with identical
+  `(group_signature, section_name, sh_type, sh_flags)`.
+- Any allocated relocation targeting a symbol in `nonallocated_comdat_members` fails closed with
+  `LinkError` even if unrelated `group_declaration_issues` are present; all occurrences remain in
+  `definition_namespace` so personality `R_ARM_NONE` checks are unchanged.
+
+Activation of v1.22 follows `### V20 adoption sequencing` in `docs/GATES.md` (independent
+cross-family approval of implementation and exact gate text, Main's full suite, and recording
+between checkpoints). This proposal grants no credit and does not itself activate v20.
 
 ## Sources
 
