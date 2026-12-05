@@ -2,6 +2,25 @@
 
 Current entry on top.
 
+## 2026-12-05 14:08 — PAUSED (quota). All agents stopped; nothing in flight.
+
+**Pushed `main`:** seq 17 `r002-rehome-c-clean-r4` (`9db0a283f`). Accepted 2,832 / 4,545 fns, 310,736 / 1,120,082 B (27.74%); 63.00% of units in subsystem folders, 20.11% named.
+
+**Local, unpushed (do not push until finalized):** `525bd30db` stage, `6e56f1189` prepare, `7cc60ce3a` reviews of `r003-wave-a-and-r008` (Wave-A F02–F05 + r008 descriptors, +8 fns / +1,976 B). Reviews: `claude-r003` PASS_WITH_QUALIFICATIONS, `codex-r003` **FAIL**:
+- F01 two scene models (legacy `SceneObject`/`SceneDispatch` vs `CallbackTarget` scene classes) for the same vtables;
+- F02 Scene 16 receiver typed both `TrainingScreen*` and `L035DrawingScreen*`;
+- F03 `func_001b7dac` reads `data_0023efb4` aliasing `data_0023efb0.method` (fix or withdraw this new fn);
+- F04 `func_001e981c`/`func_001e9818` `void*` receiver → `W6ListController*` (typed form verified to match).
+
+**Next step:** finish `scratch/workers/r003-r2-integration/` (merge Wave-B unified scene hierarchy from `scratch/workers/wave-b-scenes/` + `scratch/workers/scenes-tier4/` onto current HEAD headers, fix F01–F04, full regression) → stage `r003-wave-a-and-r008-r2` → prepare (`--linker-model armlink5-inline-branchnop-v6 --literal-model anonymous-string-records-v1 --allow-unchecked-cpp`) → claude + codex reviews (tell codex not to run host gcc on ARMCC headers) → finalize → push.
+
+**Verified match stockpile in `scratch/workers/` (each dir has MANIFEST.json unless noted):**
+- Ready overlays: `wave-b-scenes` (+72 fns / 16,716 B), `scenes-tier4` (+22 / 12,796 B), `wave-gh-gpu-heap` (+26 / 4,832 B), `nw4c-cutover` (+17 held / 2,780 B), `wave-dei-held` (+27 / 3,408 B), `nm-nw4c-audio` (+12 near-miss / 2,032 B + Wave D/E screening), `hwr-cl08` (+12 / 5,256 B).
+- Partially done when paused (resume from dir; rules in `scratch/workers/WORKER_RULES.md`): `nm-sdk-sys`, `nm-engine-game`, `nm17-64-sweep` (9 matches re-verified), `nm65-256-sweep` (no manifest), `game-engine-med-nm`, `sdk-crt-engine-nm`, `nw4c-big-never-matched`, `nw4c-close-finisher`, `hwr-cl08-finisher`, `shader-startup`, `scenes-mega` (no manifest), `scenes-big4-finisher` (no manifest), `r003-r2-integration`.
+- `gles2-uniforms` / `gles2-state`: DMP `libnn_gx.a` (76 KB) decompiled to near-matching C but needs a pre-b713 ARMCC 4.1 build not installed — blocked on compiler.
+
+**Ops notes:** concurrency cap 12 agents, no nested sub-agents; workers write MANIFEST.json after every match. Codex review needs ~20–27 min; claude ~11 min.
+
 ## 2026-12-05 — Readability mega-rehome `r002-rehome-c-clean-r4` (seq 17) accepted; Phase 2 waves landing next
 
 **State:** `docs/STATUS.md` top entry. Accepted 2,832 functions / 310,736 B (seq 17, `r002-rehome-c-clean-r4`); denominator v16 (4,545 / 1,120,082 B); gates v1.20. **Concurrency cap: 12 subagents** (raised by user 2026-12-05).
