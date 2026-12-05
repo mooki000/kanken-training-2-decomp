@@ -1,0 +1,962 @@
+{
+  "schema_version": 1,
+  "note": "Readability round r002a-nw4c-core-lyt-gfx-r5 (remediation of codex-r002a-r4 F01-F05 by retaining only pure native nw:: C++ units and deferring C-facade and standalone-data RTTI units to the NW4C native-class cutover): rehome 75 pure native NW4C C++ units (84 functions) into src/nw4c/{ut,anim,font,lyt,gfx}/.",
+  "units": [
+    {
+      "source": "src/nw4c/anim/anim_ResAnim_Cleanup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00184148"
+      ]
+    },
+    {
+      "source": "src/nw4c/font/font_CharStrmReader_ReadNextCharCP1252.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db068"
+      ]
+    },
+    {
+      "source": "src/nw4c/font/font_CharStrmReader_ReadNextCharSJIS_UTF8.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001dafb0",
+        "func_001dafe8"
+      ]
+    },
+    {
+      "source": "src/nw4c/font/font_CharStrmReader_ReadNextCharSJIS_nn.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c5a9c"
+      ]
+    },
+    {
+      "source": "src/nw4c/font/font_CharStrmReader_ReadNextCharUTF16.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db054"
+      ]
+    },
+    {
+      "source": "src/nw4c/font/font_CharStrmReader_ReadNextCharUTF8_nn.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c5ad4"
+      ]
+    },
+    {
+      "source": "src/nw4c/font/font_ResFontBase_ctor.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_00113e78",
+        "func_001f0008",
+        "func_001f0018"
+      ]
+    },
+    {
+      "source": "src/nw4c/font/font_TextureObject_Set.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db5cc"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_Camera_DestroyResCamera.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c9944"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_FragmentLight.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001162fc"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_GetReferenceTextureTarget.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c7fa0"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_Light.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c9054"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ParticleShape.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00130530"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_RenderContext_ActivateContext.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001305c0"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_RenderContext_ResetMaterialHash.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00191c94"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResFog.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_0013891c"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResFragmentShader.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001431c4",
+        "func_00146824"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResGraphicsFile.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001309c8"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResImageTexture_Cleanup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c7e90"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResImageTexture_Setup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c7d00"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResLight.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00138948"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResLookupTableSet_Cleanup.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_0013888c",
+        "func_00182ae4",
+        "func_001c6a34",
+        "func_001c7f10"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResMesh.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00140190"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResPixelBasedTextureMapper_Cleanup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c8d14"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResPrimitiveSet_Cleanup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c78f8"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResProceduralTextureMapper_Cleanup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c8db0"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResReferenceTexture_Cleanup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c8984"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResReferenceTexture_Setup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c80cc"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResShadowTexture_Cleanup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c7f20"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResShadowTexture_Setup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c7e1c"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResShape_Cleanup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c8994"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResShape_Setup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c8894"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResTextureMapper_Cleanup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00143190"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResTextureMapper_CleanupTexture.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c8b1c"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResTextureMapper_CreateDynamic.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c8c3c"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResTextureMapper_ReferResTexture.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c7828"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResTexture_Cleanup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001840dc"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResTexture_NoopCleanup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c8990"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResVertexAttribute_Cleanup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c7ab4"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResVertexAttribute_Setup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c7a24"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_SceneNode.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001cb1f4"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_SetupTextureMapperCommand_Cube.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c8244"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_SetupTextureMapperCommand_Image.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c8424"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ShaderProgram.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00116774"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_TransformNode.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c65ac"
+      ]
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_TransformNode_CreateCallbacks.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c65e4"
+      ]
+    },
+    {
+      "source": "src/nw4c/io/io_FilePosition_Skip.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001c5d94"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Animation__SetResource.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001cc520"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Arc.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001432cc",
+        "func_001cbbc4"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_ArcResourceAccessor_GetResource.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ccf20"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_ArcResourceLink_Set.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00140490"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_DeleteTexture.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001cbfdc"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Drawer_DrawLayout.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00196c04"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_FindAnimationLink.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001cff58"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Layout__Animate.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001cec8c"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Layout__BindAnimation.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001ce844"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Layout__CalculateMtx.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001ce828"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Layout__Layout.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_00186908"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Layout__SetAnimationEnable.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001ce888"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Layout__UnbindAllAnimation.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001ce8a8"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Layout__UnbindAnimation.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001ce868"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Material_GetBlendModePtr.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001f165c"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Material_GetTexCoordGenAry.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001f169c"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Material__SetColorElement.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001cfd54"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Pane_DrawCommands.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00117ea8"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Pane_MakeUniformDataSelf.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001f01b0"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Pane__Animate.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001cdaa4"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Pane__BindAnimation.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001cd7ec"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Pane__GetVtxColor.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_00122670"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Pane__SetColorElement.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001cd884"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Pane__UnbindAnimation.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001cd8a0"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Window.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001ceda8",
+        "func_001cee94"
+      ]
+    },
+    {
+      "source": "src/nw4c/ut/ut_BinaryFileFormat.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_00146678"
+      ]
+    },
+    {
+      "source": "src/nw4c/ut/ut_HeapBase_FindContainHeap.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001809f4"
+      ]
+    },
+    {
+      "source": "src/nw4c/ut/ut_HeapBase_RootListInit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0020e390"
+      ]
+    }
+  ],
+  "moves": [
+    {
+      "function": "func_00184148",
+      "from": "src/checkpoint10/func_00184148.cpp",
+      "to": "src/nw4c/anim/anim_ResAnim_Cleanup.cpp"
+    },
+    {
+      "function": "func_001db068",
+      "from": "src/wave13/func_001db068.cpp",
+      "to": "src/nw4c/font/font_CharStrmReader_ReadNextCharCP1252.cpp"
+    },
+    {
+      "function": "func_001dafb0",
+      "from": "src/checkpoint10/copy-view.cpp",
+      "to": "src/nw4c/font/font_CharStrmReader_ReadNextCharSJIS_UTF8.cpp"
+    },
+    {
+      "function": "func_001dafe8",
+      "from": "src/checkpoint10/copy-view.cpp",
+      "to": "src/nw4c/font/font_CharStrmReader_ReadNextCharSJIS_UTF8.cpp"
+    },
+    {
+      "function": "func_001c5a9c",
+      "from": "src/checkpoint10/collect-r2/func_001c5a9c_native.cpp",
+      "to": "src/nw4c/font/font_CharStrmReader_ReadNextCharSJIS_nn.cpp"
+    },
+    {
+      "function": "func_001db054",
+      "from": "src/wave13/func_001db054.cpp",
+      "to": "src/nw4c/font/font_CharStrmReader_ReadNextCharUTF16.cpp"
+    },
+    {
+      "function": "func_001c5ad4",
+      "from": "src/checkpoint10/collect-r2/nw-reader.cpp",
+      "to": "src/nw4c/font/font_CharStrmReader_ReadNextCharUTF8_nn.cpp"
+    },
+    {
+      "function": "func_00113e78",
+      "from": "src/nw4c/font_ResFontBase_ctor.cpp",
+      "to": "src/nw4c/font/font_ResFontBase_ctor.cpp"
+    },
+    {
+      "function": "func_001f0008",
+      "from": "src/nw4c/font_ResFontBase_ctor.cpp",
+      "to": "src/nw4c/font/font_ResFontBase_ctor.cpp"
+    },
+    {
+      "function": "func_001f0018",
+      "from": "src/nw4c/font_ResFontBase_ctor.cpp",
+      "to": "src/nw4c/font/font_ResFontBase_ctor.cpp"
+    },
+    {
+      "function": "func_001db5cc",
+      "from": "src/checkpoint10/texture_canonical.cpp",
+      "to": "src/nw4c/font/font_TextureObject_Set.cpp"
+    },
+    {
+      "function": "func_001c9944",
+      "from": "src/checkpoint10/func_001c9944_resources.cpp",
+      "to": "src/nw4c/gfx/gfx_Camera_DestroyResCamera.cpp"
+    },
+    {
+      "function": "func_001162fc",
+      "from": "src/nw4c/gfx_FragmentLight.cpp",
+      "to": "src/nw4c/gfx/gfx_FragmentLight.cpp"
+    },
+    {
+      "function": "func_001c7fa0",
+      "from": "src/checkpoint11/func_001c7fa0.cpp",
+      "to": "src/nw4c/gfx/gfx_GetReferenceTextureTarget.cpp"
+    },
+    {
+      "function": "func_001c9054",
+      "from": "src/nw4c/gfx_Light.cpp",
+      "to": "src/nw4c/gfx/gfx_Light.cpp"
+    },
+    {
+      "function": "func_00130530",
+      "from": "src/nw4c/gfx_ParticleShape.cpp",
+      "to": "src/nw4c/gfx/gfx_ParticleShape.cpp"
+    },
+    {
+      "function": "func_001305c0",
+      "from": "src/checkpoint16/activate_context.cpp",
+      "to": "src/nw4c/gfx/gfx_RenderContext_ActivateContext.cpp"
+    },
+    {
+      "function": "func_00191c94",
+      "from": "src/checkpoint10/func_00191c94.cpp",
+      "to": "src/nw4c/gfx/gfx_RenderContext_ResetMaterialHash.cpp"
+    },
+    {
+      "function": "func_0013891c",
+      "from": "src/nw4c/gfx_ResFog.cpp",
+      "to": "src/nw4c/gfx/gfx_ResFog.cpp"
+    },
+    {
+      "function": "func_001431c4",
+      "from": "src/nw4c/gfx_ResFragmentShader.cpp",
+      "to": "src/nw4c/gfx/gfx_ResFragmentShader.cpp"
+    },
+    {
+      "function": "func_00146824",
+      "from": "src/nw4c/gfx_ResFragmentShader.cpp",
+      "to": "src/nw4c/gfx/gfx_ResFragmentShader.cpp"
+    },
+    {
+      "function": "func_001309c8",
+      "from": "src/nw4c/gfx_ResGraphicsFile.cpp",
+      "to": "src/nw4c/gfx/gfx_ResGraphicsFile.cpp"
+    },
+    {
+      "function": "func_001c7e90",
+      "from": "src/checkpoint10/func_001c7e90.cpp",
+      "to": "src/nw4c/gfx/gfx_ResImageTexture_Cleanup.cpp"
+    },
+    {
+      "function": "func_001c7d00",
+      "from": "src/checkpoint10/func_001c7d00.cpp",
+      "to": "src/nw4c/gfx/gfx_ResImageTexture_Setup.cpp"
+    },
+    {
+      "function": "func_00138948",
+      "from": "src/nw4c/gfx_ResLight.cpp",
+      "to": "src/nw4c/gfx/gfx_ResLight.cpp"
+    },
+    {
+      "function": "func_0013888c",
+      "from": "src/checkpoint10/func_0013888c.cpp",
+      "to": "src/nw4c/gfx/gfx_ResLookupTableSet_Cleanup.cpp"
+    },
+    {
+      "function": "func_00182ae4",
+      "from": "src/checkpoint10/func_0013888c.cpp",
+      "to": "src/nw4c/gfx/gfx_ResLookupTableSet_Cleanup.cpp"
+    },
+    {
+      "function": "func_001c6a34",
+      "from": "src/checkpoint10/func_0013888c.cpp",
+      "to": "src/nw4c/gfx/gfx_ResLookupTableSet_Cleanup.cpp"
+    },
+    {
+      "function": "func_001c7f10",
+      "from": "src/checkpoint10/func_0013888c.cpp",
+      "to": "src/nw4c/gfx/gfx_ResLookupTableSet_Cleanup.cpp"
+    },
+    {
+      "function": "func_00140190",
+      "from": "src/nw4c/gfx_ResMesh.cpp",
+      "to": "src/nw4c/gfx/gfx_ResMesh.cpp"
+    },
+    {
+      "function": "func_001c8d14",
+      "from": "src/checkpoint10/func_001c8d14.cpp",
+      "to": "src/nw4c/gfx/gfx_ResPixelBasedTextureMapper_Cleanup.cpp"
+    },
+    {
+      "function": "func_001c78f8",
+      "from": "src/checkpoint11/primitive_set_cleanup-r9.cpp",
+      "to": "src/nw4c/gfx/gfx_ResPrimitiveSet_Cleanup.cpp"
+    },
+    {
+      "function": "func_001c8db0",
+      "from": "src/checkpoint10/func_001c8db0.cpp",
+      "to": "src/nw4c/gfx/gfx_ResProceduralTextureMapper_Cleanup.cpp"
+    },
+    {
+      "function": "func_001c8984",
+      "from": "src/wave12/func_001c8984.cpp",
+      "to": "src/nw4c/gfx/gfx_ResReferenceTexture_Cleanup.cpp"
+    },
+    {
+      "function": "func_001c80cc",
+      "from": "src/checkpoint10/func_001c80cc.cpp",
+      "to": "src/nw4c/gfx/gfx_ResReferenceTexture_Setup.cpp"
+    },
+    {
+      "function": "func_001c7f20",
+      "from": "src/checkpoint10/func_001c7f20.cpp",
+      "to": "src/nw4c/gfx/gfx_ResShadowTexture_Cleanup.cpp"
+    },
+    {
+      "function": "func_001c7e1c",
+      "from": "src/checkpoint10/func_001c7e1c.cpp",
+      "to": "src/nw4c/gfx/gfx_ResShadowTexture_Setup.cpp"
+    },
+    {
+      "function": "func_001c8994",
+      "from": "src/checkpoint15/func_001c8994.cpp",
+      "to": "src/nw4c/gfx/gfx_ResShape_Cleanup.cpp"
+    },
+    {
+      "function": "func_001c8894",
+      "from": "src/checkpoint11/shape_setup-r6.cpp",
+      "to": "src/nw4c/gfx/gfx_ResShape_Setup.cpp"
+    },
+    {
+      "function": "func_00143190",
+      "from": "src/wave18/func_00143190.cpp",
+      "to": "src/nw4c/gfx/gfx_ResTextureMapper_Cleanup.cpp"
+    },
+    {
+      "function": "func_001c8b1c",
+      "from": "src/wave19/func_001c8b1c.cpp",
+      "to": "src/nw4c/gfx/gfx_ResTextureMapper_CleanupTexture.cpp"
+    },
+    {
+      "function": "func_001c8c3c",
+      "from": "src/checkpoint10/func_001c8c3c_helper.cpp",
+      "to": "src/nw4c/gfx/gfx_ResTextureMapper_CreateDynamic.cpp"
+    },
+    {
+      "function": "func_001c7828",
+      "from": "src/checkpoint10/func_001c7828.cpp",
+      "to": "src/nw4c/gfx/gfx_ResTextureMapper_ReferResTexture.cpp"
+    },
+    {
+      "function": "func_001840dc",
+      "from": "src/wave19/func_001840dc.cpp",
+      "to": "src/nw4c/gfx/gfx_ResTexture_Cleanup.cpp"
+    },
+    {
+      "function": "func_001c8990",
+      "from": "src/wave3/func_001c8990.cpp",
+      "to": "src/nw4c/gfx/gfx_ResTexture_NoopCleanup.cpp"
+    },
+    {
+      "function": "func_001c7ab4",
+      "from": "src/checkpoint10/collect-r2/func_001c7ab4.cpp",
+      "to": "src/nw4c/gfx/gfx_ResVertexAttribute_Cleanup.cpp"
+    },
+    {
+      "function": "func_001c7a24",
+      "from": "src/checkpoint10/func_001c7a24.cpp",
+      "to": "src/nw4c/gfx/gfx_ResVertexAttribute_Setup.cpp"
+    },
+    {
+      "function": "func_001cb1f4",
+      "from": "src/nw4c/gfx_SceneNode.cpp",
+      "to": "src/nw4c/gfx/gfx_SceneNode.cpp"
+    },
+    {
+      "function": "func_001c8244",
+      "from": "src/checkpoint10/collect-r2/func_001c8244.cpp",
+      "to": "src/nw4c/gfx/gfx_SetupTextureMapperCommand_Cube.cpp"
+    },
+    {
+      "function": "func_001c8424",
+      "from": "src/checkpoint11/texture_image_command-r9.cpp",
+      "to": "src/nw4c/gfx/gfx_SetupTextureMapperCommand_Image.cpp"
+    },
+    {
+      "function": "func_00116774",
+      "from": "src/nw4c/gfx_ShaderProgram.cpp",
+      "to": "src/nw4c/gfx/gfx_ShaderProgram.cpp"
+    },
+    {
+      "function": "func_001c65ac",
+      "from": "src/nw4c/gfx_TransformNode.cpp",
+      "to": "src/nw4c/gfx/gfx_TransformNode.cpp"
+    },
+    {
+      "function": "func_001c65e4",
+      "from": "src/checkpoint13/transform_callbacks.cpp",
+      "to": "src/nw4c/gfx/gfx_TransformNode_CreateCallbacks.cpp"
+    },
+    {
+      "function": "func_001c5d94",
+      "from": "src/checkpoint10/collect-r2/func_001c5d94.cpp",
+      "to": "src/nw4c/io/io_FilePosition_Skip.cpp"
+    },
+    {
+      "function": "func_001cc520",
+      "from": "src/nw4c/lyt_Animation__SetResource.cpp",
+      "to": "src/nw4c/lyt/lyt_Animation__SetResource.cpp"
+    },
+    {
+      "function": "func_001432cc",
+      "from": "src/nw4c/lyt_Arc.cpp",
+      "to": "src/nw4c/lyt/lyt_Arc.cpp"
+    },
+    {
+      "function": "func_001cbbc4",
+      "from": "src/nw4c/lyt_Arc.cpp",
+      "to": "src/nw4c/lyt/lyt_Arc.cpp"
+    },
+    {
+      "function": "func_001ccf20",
+      "from": "src/checkpoint10/archive_access.cpp",
+      "to": "src/nw4c/lyt/lyt_ArcResourceAccessor_GetResource.cpp"
+    },
+    {
+      "function": "func_00140490",
+      "from": "src/checkpoint10/func_00140490.cpp",
+      "to": "src/nw4c/lyt/lyt_ArcResourceLink_Set.cpp"
+    },
+    {
+      "function": "func_001cbfdc",
+      "from": "src/wave18/func_001cbfdc.cpp",
+      "to": "src/nw4c/lyt/lyt_DeleteTexture.cpp"
+    },
+    {
+      "function": "func_00196c04",
+      "from": "src/checkpoint10/native/layout_root_commands.cpp",
+      "to": "src/nw4c/lyt/lyt_Drawer_DrawLayout.cpp"
+    },
+    {
+      "function": "func_001cff58",
+      "from": "src/checkpoint10/collect-r2/func_001cff58.cpp",
+      "to": "src/nw4c/lyt/lyt_FindAnimationLink.cpp"
+    },
+    {
+      "function": "func_001cec8c",
+      "from": "src/nw4c/lyt_Layout__Animate.cpp",
+      "to": "src/nw4c/lyt/lyt_Layout__Animate.cpp"
+    },
+    {
+      "function": "func_001ce844",
+      "from": "src/nw4c/lyt_Layout__BindAnimation.cpp",
+      "to": "src/nw4c/lyt/lyt_Layout__BindAnimation.cpp"
+    },
+    {
+      "function": "func_001ce828",
+      "from": "src/nw4c/lyt_Layout__CalculateMtx.cpp",
+      "to": "src/nw4c/lyt/lyt_Layout__CalculateMtx.cpp"
+    },
+    {
+      "function": "func_00186908",
+      "from": "src/nw4c/lyt_Layout__Layout.cpp",
+      "to": "src/nw4c/lyt/lyt_Layout__Layout.cpp"
+    },
+    {
+      "function": "func_001ce888",
+      "from": "src/nw4c/lyt_Layout__SetAnimationEnable.cpp",
+      "to": "src/nw4c/lyt/lyt_Layout__SetAnimationEnable.cpp"
+    },
+    {
+      "function": "func_001ce8a8",
+      "from": "src/nw4c/lyt_Layout__UnbindAllAnimation.cpp",
+      "to": "src/nw4c/lyt/lyt_Layout__UnbindAllAnimation.cpp"
+    },
+    {
+      "function": "func_001ce868",
+      "from": "src/nw4c/lyt_Layout__UnbindAnimation.cpp",
+      "to": "src/nw4c/lyt/lyt_Layout__UnbindAnimation.cpp"
+    },
+    {
+      "function": "func_001f165c",
+      "from": "src/checkpoint10/collect-r2/func_001f165c_native_offset_chain.cpp",
+      "to": "src/nw4c/lyt/lyt_Material_GetBlendModePtr.cpp"
+    },
+    {
+      "function": "func_001f169c",
+      "from": "src/checkpoint11/intake-r7/np033/func_001f169c.cpp",
+      "to": "src/nw4c/lyt/lyt_Material_GetTexCoordGenAry.cpp"
+    },
+    {
+      "function": "func_001cfd54",
+      "from": "src/nw4c/lyt_Material__af8d58ddba39.cpp",
+      "to": "src/nw4c/lyt/lyt_Material__SetColorElement.cpp"
+    },
+    {
+      "function": "func_00117ea8",
+      "from": "src/checkpoint10/native/pane_uniform_commands.cpp",
+      "to": "src/nw4c/lyt/lyt_Pane_DrawCommands.cpp"
+    },
+    {
+      "function": "func_001f01b0",
+      "from": "src/wave8/func_001f01b0.cpp",
+      "to": "src/nw4c/lyt/lyt_Pane_MakeUniformDataSelf.cpp"
+    },
+    {
+      "function": "func_001cdaa4",
+      "from": "src/nw4c/lyt_Pane__Animate.cpp",
+      "to": "src/nw4c/lyt/lyt_Pane__Animate.cpp"
+    },
+    {
+      "function": "func_001cd7ec",
+      "from": "src/nw4c/lyt_Pane__BindAnimation.cpp",
+      "to": "src/nw4c/lyt/lyt_Pane__BindAnimation.cpp"
+    },
+    {
+      "function": "func_00122670",
+      "from": "src/nw4c/lyt_Pane__GetVtxColor.cpp",
+      "to": "src/nw4c/lyt/lyt_Pane__GetVtxColor.cpp"
+    },
+    {
+      "function": "func_001cd884",
+      "from": "src/nw4c/lyt_Pane__SetColorElement.cpp",
+      "to": "src/nw4c/lyt/lyt_Pane__SetColorElement.cpp"
+    },
+    {
+      "function": "func_001cd8a0",
+      "from": "src/nw4c/lyt_Pane__UnbindAnimation.cpp",
+      "to": "src/nw4c/lyt/lyt_Pane__UnbindAnimation.cpp"
+    },
+    {
+      "function": "func_001ceda8",
+      "from": "src/nw4c/lyt_Window.cpp",
+      "to": "src/nw4c/lyt/lyt_Window.cpp"
+    },
+    {
+      "function": "func_001cee94",
+      "from": "src/nw4c/lyt_Window.cpp",
+      "to": "src/nw4c/lyt/lyt_Window.cpp"
+    },
+    {
+      "function": "func_00146678",
+      "from": "src/nw4c/ut_BinaryFileFormat.cpp",
+      "to": "src/nw4c/ut/ut_BinaryFileFormat.cpp"
+    },
+    {
+      "function": "func_001809f4",
+      "from": "src/checkpoint11/func_001809f4.cpp",
+      "to": "src/nw4c/ut/ut_HeapBase_FindContainHeap.cpp"
+    },
+    {
+      "function": "func_0020e390",
+      "from": "src/checkpoint10/func_0020e390.cpp",
+      "to": "src/nw4c/ut/ut_HeapBase_RootListInit.cpp"
+    }
+  ]
+}
