@@ -17,15 +17,16 @@ sealed independent review are `scratch/review/exidx-v8/GATES-ACCEPTED.md` / `SEA
 (PASS_WITH_QUALIFICATIONS). The v1.19 revision precedes the code merge.
 The recorded experimental **v9–v17** implementations remain selectable and immutable;
 they and every **v11–v17 gate draft were never adopted**. Sealed FAILs remain under
-`scratch/review/`. V18 implementation source `4a071371` and evidence tip `fdc61f7e` received
-**PASS, no findings** in `scratch/review/linker-v18/codex/`; that seal explicitly does
-not approve exact gate text or adoption.
-This branch now proposes the exact **frozen v1.20** text in `docs/GATES.md`, including
-the normative **v18-only U1** section, adoption sequence and reviewer checklist. The
-v16-era `scratch/integrator/linker-unref/GATES-DRAFT.md` remains immutable historical
-evidence, never current v18 authority. V1.20 activates only between closed checkpoints,
-after separate exact-text approval and Main's integrated full suite; this author text
-does not adopt it. Defaults remain v2/none, and aggregation never authorizes U1.
+`scratch/review/`. V18 implementation source `4a071371` and evidence tip `fdc61f7e` received **PASS, no findings**
+in `scratch/review/linker-v18/codex/`, and **frozen v1.20** (admitting `armlink5-inline-branchnop-v18`)
+was adopted in `docs/STATUS.md` (2026-10-23). The `v19` label is retired and never adopted
+(covering both the declined 2026-10-25 Thumb weak-call proposal and commit `1cecd2e13`'s failed
+`armlink5-inline-branchnop-v19`, sealed FAIL in `scratch/review/linker-v19/{claude,codex}/SEAL.json`).
+This revision proposes **v1.22** in `docs/GATES.md` admitting **`armlink5-inline-branchnop-v20`**
+(v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols in
+non-allocated `GRP_COMDAT` member sections with injective nested-combination keys). V1.22 activates
+only after independent cross-family approval and Main's integrated full suite; defaults remain
+`v2`/`none`, and aggregation never authorizes U1.
 Original model: ArmlinkInline, 2026-10-16; removed-callee extension: LinkerRemovedCallee, 2026-10-17.
 
 The public toolchain has armcc but no armlink, so the original link step cannot be rerun. The
@@ -84,7 +85,8 @@ The older v3 review fixes below preceded its adoption. V4 never changes v3's fro
 | `armlink5-inline-branchnop-v16` | selectable historical implementation/draft; **never adopted**, review FAIL | direct-unit U1 staging; missing foreign same-signature COMDAT closure and positive full receipt scope |
 | `armlink5-inline-branchnop-v17` | selectable historical implementation/draft; **never adopted**, review FAIL | global copy vetoes/full receipt scope; empty declarations disappear and early historical receipts are rejected |
 | `armlink5-inline-branchnop-v18` | frozen opt-in, adopted gates v1.20; implementation PASS | complete raw group/ownership census, own-original witness and per-unit composition proofs, modern positive full receipts and era-scoped historical verification |
-| `armlink5-inline-branchnop-v19` | opt-in, gates v1.21 (pending independent review) | v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols defined in non-allocated members of matching `GRP_COMDAT` groups (same `(group_signature, section_name, sh_type, sh_flags)`, e.g. ARMCC 4.1 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` inside COMDAT group `__ARM_common_memcpy4_5`); allocated relocations targeting such symbols refuse |
+| `armlink5-inline-branchnop-v19` (`1cecd2e13`) | **retired**, never adopted | nested `ObjectFile.combine()` collided `UNALLOCATED_` keys and reused declined 2026-10-25 Thumb `v19` label; sealed FAIL in `scratch/review/linker-v19/{claude,codex}/SEAL.json` |
+| `armlink5-inline-branchnop-v20` | opt-in, gates v1.22 proposal (pending independent review) | v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols defined in non-allocated members of matching `GRP_COMDAT` groups (same `(group_signature, section_name, sh_type, sh_flags)`, e.g. ARMCC 4.1/5.04 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` inside COMDAT group `__ARM_common_memcpy4_5`), with injective nested-combine keys; allocated relocations targeting such symbols refuse |
 
 ## Function-entry alias identity (v6 only)
 

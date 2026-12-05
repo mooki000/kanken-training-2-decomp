@@ -954,6 +954,8 @@ class ObjectFile:
                 shndx = sym.shndx
                 if isinstance(shndx, int):
                     shndx = indices.get(shndx, f"UNALLOCATED_{owner}_{shndx}")
+                elif isinstance(shndx, str) and shndx.startswith("UNALLOCATED_"):
+                    shndx = f"UNALLOCATED_{owner}_{shndx}"
                 symbols[id(sym)] = replace(sym, shndx=shndx)
                 scope = getattr(obj, "symbol_owners", {}).get(id(sym), 0)
                 if scope not in scopes:
@@ -968,7 +970,7 @@ class ObjectFile:
                     flags, signature, {indices.get(index, f"UNALLOCATED_{owner}_{index}") for index in members}))
             if not merged.group_declaration_issues:
                 for shndx, sig in getattr(obj, "nonallocated_comdat_members", {}).items():
-                    mapped = indices.get(shndx, f"UNALLOCATED_{owner}_{shndx}") if isinstance(shndx, int) else shndx
+                    mapped = indices.get(shndx, f"UNALLOCATED_{owner}_{shndx}")
                     if mapped not in merged.sections and mapped not in merged.dependency_sections:
                         merged.nonallocated_comdat_members[mapped] = sig
             for index, section in (obj.sections | getattr(obj, "dependency_sections", {})).items():

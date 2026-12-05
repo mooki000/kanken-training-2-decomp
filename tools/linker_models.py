@@ -32,7 +32,7 @@ class LinkerModel:
     per_unit_u1: bool = False  # v16: direct-unit U1 preparation, never aggregate U1 authorization
     closed_u1_composition: bool = False  # v17: complete all-copy group closure and positive unit evidence
     complete_group_declarations: bool = False  # v18: census every raw group, even empty/orphaned declarations
-    nonallocated_comdat_signatures: bool = False  # v19: deduplicate identical unreferenced non-allocated COMDAT group signatures (e.g., .debug_frame)
+    nonallocated_comdat_signatures: bool = False  # v20: deduplicate identical unreferenced non-allocated COMDAT member symbols (e.g., .debug_frame)
 
 
 LINKER_MODELS = {m.name: m for m in (
@@ -93,7 +93,7 @@ LINKER_MODELS = {m.name: m for m in (
                 structural_companion_edges=True, complete_symbol_resolution=True,
                 single_object_u1=True, per_unit_u1=True, closed_u1_composition=True,
                 complete_group_declarations=True),
-    LinkerModel("armlink5-inline-branchnop-v19", inline=True, branchnop=True, removed_inline=True,
+    LinkerModel("armlink5-inline-branchnop-v20", inline=True, branchnop=True, removed_inline=True,
                 bounded_switches=True, function_entry_aliases=True, removed_unwind=True,
                 unreferenced_destructors=True, unreferenced_destructor_unwind=True,
                 checked_destructor_removal=True, complete_section_metadata=True,
@@ -110,6 +110,9 @@ RETIRED_LINKER_MODELS = {
     "(func_001c6a68, func_001ef89c); superseded by v6, never adopted",
     "armlink5-inline-branchnop-v7": "permits partial removal of live COMDAT groups and accepts compact extab "
     "entries without their descriptor-list terminator (exidx-v7 review F01/F02); superseded by v8, never adopted",
+    "armlink5-inline-branchnop-v19": "nested ObjectFile.combine() collided UNALLOCATED_ section keys and v19 "
+    "collided with the declined 2026-10-25 Thumb v19 label (scratch/review/linker-v19/{claude,codex}/SEAL.json, FAIL); "
+    "superseded by v20, never adopted",
 }
 
 LITERAL_MODELS = ("none", "anonymous-string-records-v1")

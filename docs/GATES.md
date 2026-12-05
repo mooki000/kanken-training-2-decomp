@@ -1,18 +1,26 @@
-# Gate design — frozen v1.21 (2026-12-05)
+# Gate design — v1.22 proposal (on top of frozen v1.20)
 
 Revisions:
-- **v1.21** (2026-12-05): adds the explicitly selected immutable model
-  `armlink5-inline-branchnop-v19`, identical to `armlink5-inline-branchnop-v18` except that
-  `ObjectFile.resolve_definitions()` admits duplicate `STB_GLOBAL`/`STB_WEAK` `STT_OBJECT`
-  symbols (`st_value == 0`, `st_size == 0`, identical binding/visibility) when every occurrence
-  is defined in a non-allocated member section of a valid, issue-free `GRP_COMDAT` (`flags == 1`)
-  `SHT_GROUP` with matching `(group_signature, section_name, sh_type, sh_flags)` (such as ARMCC
-  4.1's DWARF `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` symbols defined in non-allocated
+- **v1.22** (2026-12-05, proposed; pending independent cross-family approval and adoption):
+  adds the explicitly selected immutable model `armlink5-inline-branchnop-v20` (v19 / v1.21
+  were retired/declined: the 2026-10-25 Thumb weak-call proposal was declined and commit
+  `1cecd2e13`'s `v19` failed independent review on nested-combine key collisions in
+  `scratch/review/linker-v19/{claude,codex}/SEAL.json`). `armlink5-inline-branchnop-v20` is
+  identical to adopted `armlink5-inline-branchnop-v18` (inheriting all adopted R1 and U1 rules
+  and obligations verbatim) except that `ObjectFile.resolve_definitions()` admits duplicate
+  `STB_GLOBAL`/`STB_WEAK` `STT_OBJECT` symbols (`st_value == 0`, `st_size == 0`, identical
+  binding and visibility) when every occurrence is defined in a non-allocated member section of
+  a valid, issue-free `GRP_COMDAT` (`flags == 1`) `SHT_GROUP` with matching
+  `(group_signature, section_name, sh_type, sh_flags)` (such as ARMCC 4.1 and ARMCC 5.04 DWARF
+  `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` symbols defined in non-allocated
   `.debug_frame` members of the `__ARM_common_memcpy4_5` COMDAT group across multiple
-  `sdk`/`middleware` units), and zero `group_declaration_issues` exist across the combined build.
-  Allocated relocations targeting any non-allocated COMDAT member symbol fail closed (`LinkError`),
-  and all occurrences remain in `definition_namespace` so personality `R_ARM_NONE` exclusions
-  remain unchanged. Frozen `v18` and all earlier models (`strict-v1`..`v18`) are unmodified.
+  translation units, regardless of compiler profile), and zero `group_declaration_issues` exist
+  across the combined build. Nested `ObjectFile.combine()` preserves globally injective
+  `UNALLOCATED_<owner>_...` section keys so non-COMDAT or different-COMDAT nested inputs cannot
+  collide. Allocated relocations targeting any non-allocated COMDAT member symbol fail closed
+  (`LinkError`), and all occurrences remain in `definition_namespace` so personality
+  `R_ARM_NONE` exclusions remain unchanged. Frozen `v18` and all earlier models
+  (`strict-v1`..`v18`) are unmodified; defaults remain `v2`/`none`.
 - **v1.20** (2026-10-23): only the new, explicitly selected immutable model
   `armlink5-inline-branchnop-v18` permits U1 removal of an original-unbound, unrooted
   deleting-destructor D0 section witnessed by the same direct original object's retained
@@ -484,8 +492,13 @@ callers and helper-only ledger units. A private MATCH is neither adoption nor ac
 After v1.20's separate implementation/exact-text approval and adoption sequence, R1 also
 admits the distinct `armlink5-inline-branchnop-v18` identifier. It inherits all adopted
 corrected-v4/v6/v8 R1, alias, retention, comparison, own-unwind and review obligations.
-The v18-only U1 section below is a separate removal proof, not an R1 call-proof waiver,
+The U1 section below is a separate removal proof, not an R1 call-proof waiver,
 general dead-section collector or permission to select any never-adopted v9–v17 draft.
+
+After v1.22's separate independent cross-family approval and adoption sequence, R1 also admits
+the distinct `armlink5-inline-branchnop-v20` identifier, inheriting all adopted
+corrected-v4/v6/v8/v18 R1, alias, retention, comparison, own-unwind and review obligations
+without reinterpreting any earlier model or resurrecting retired `v19`.
 
 A credited caller may use R1 only when all the following conditions hold:
 
@@ -934,13 +947,16 @@ count and separate final zero descriptor terminator. Check all incoming referenc
 roots and original bindings. Establish that no kept function/group member or required original
 entry is erased. Preserve every inherited typed-contract/ABI/QUALIFIED provenance obligation.
 
-### Witnessed unreferenced deleting destructor and own-unwind closure (v18 only)
+### Witnessed unreferenced deleting destructor and own-unwind closure (v18 and v20)
 
 U1 is permitted only for a new checkpoint explicitly selecting
-`armlink5-inline-branchnop-v18` after the v1.20 adoption sequence. All conditions below
-are mandatory; unsupported, missing or contradictory evidence refuses. V18 includes
-the adopted corrected-v8 baseline, but no earlier model gains U1 authorization from
-this text. No removed D0, companion or other external data earns catalogue credit.
+`armlink5-inline-branchnop-v18` (after the v1.20 adoption sequence) or
+`armlink5-inline-branchnop-v20` (after v1.22's independent cross-family approval and adoption
+sequence). All conditions below are mandatory; unsupported, missing or contradictory evidence
+refuses. Both v18 and v20 include the adopted corrected-v8 baseline (and v20 adds only v1.22's
+fail-closed non-allocated COMDAT member signature deduplication rule above), and no earlier
+model or retired draft (`v9`–`v17`, `v19`) gains U1 authorization from this text. No removed
+D0, companion or other external data earns catalogue credit.
 
 1. **Direct original input.** Each positive U1 authorization consumes exactly one
    compile-attested direct, non-nested object. Preserve the actual reader origin of
