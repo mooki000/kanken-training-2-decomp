@@ -1,4 +1,3 @@
-#include "engine/scene.h"
 #include "game/functions.h"
 #include "game/screen.h"
 
@@ -15,7 +14,7 @@ static SceneCallback scene_entry_at(const SceneCallback *table, int index)
 void Scene_Select(int index)
 {
     /* ORIGINAL BUG: a negative index passes the upper-bound-only check. */
-    if (index < SCENE_COUNT)
+    if (index < 21)
         data_0023ee9c.callback = scene_entry_at(data_0023ee9c.callbacks, index);
     data_0023ee9c.index = index;
     data_0023ee9c.pending = 0;

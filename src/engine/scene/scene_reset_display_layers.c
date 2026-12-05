@@ -1,4 +1,3 @@
-#include "engine/scene.h"
 #include "game/scene_lifecycle.h"
 #include "game/screen.h"
 

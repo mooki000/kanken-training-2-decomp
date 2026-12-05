@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "note": "Readability round r001-scene-dispatch-r2 (remediation of r001-scene-dispatch F01-F05 by withdrawal of include/engine/scene.h and the 42 SceneObject manual-vtable wrappers pending SceneBase contract remediation): rehome 4 verified C scene-dispatch helpers into src/engine/scene/.",
+  "units": [
+    {
+      "source": "src/engine/scene/scene_select.c",
+      "profile": "game",
+      "functions": [
+        "func_00176dc8"
+      ],
+      "author": "c009-wave17"
+    },
+    {
+      "source": "src/engine/scene/scene_clear_display_layers.c",
+      "profile": "game",
+      "functions": [
+        "func_00177084"
+      ],
+      "author": "w11h"
+    },
+    {
+      "source": "src/engine/scene/scene_reset_display_layers.c",
+      "profile": "game",
+      "functions": [
+        "func_00176df4"
+      ],
+      "author": "w11h"
+    },
+    {
+      "source": "src/engine/scene/scene_set_screen_selection.c",
+      "profile": "game",
+      "functions": [
+        "func_00181b58"
+      ],
+      "author": "w12a"
+    }
+  ],
+  "moves": [
+    {
+      "function": "func_00176dc8",
+      "from": "src/wave17/func_00176dc8.c",
+      "to": "src/engine/scene/scene_select.c"
+    },
+    {
+      "function": "func_00177084",
+      "from": "src/wave11/func_00177084.c",
+      "to": "src/engine/scene/scene_clear_display_layers.c"
+    },
+    {
+      "function": "func_00176df4",
+      "from": "src/wave11/func_00176df4.c",
+      "to": "src/engine/scene/scene_reset_display_layers.c"
+    },
+    {
+      "function": "func_00181b58",
+      "from": "src/wave12/func_00181b58.c",
+      "to": "src/engine/scene/scene_set_screen_selection.c"
+    }
+  ]
+}
