@@ -2,6 +2,14 @@
 
 Current entry on top.
 
+## 2026-12-05 — Readability Phase 1 underway (`r001-scene-dispatch-r2` seq 16 accepted; Linux workstation)
+
+**State:** `docs/STATUS.md` top entry. Accepted 2,832 functions / 310,736 B (seq 16, `r001-scene-dispatch-r2`); denominator v16 (4,545 / 1,120,082 B); gates v1.20. **Concurrency cap: 8 subagents** (`docs/rulings/2026-10-26-readability-then-100-and-port-direction.md`).
+- Build chain re-established on Linux (`uv`, ARMCC 4.1 + 5.04 via `wibo`, `objdiff-cli`, Ghidra 12.1.4 + JDK 21 for `tools/decompile.py`, REA + Ghidra 12.2 + JDK 25 side-by-side).
+- `tools/interfaces.py` and `tools/argcheck.py` parallelized (68s / 72s full-ledger runs, byte-identical output).
+- Staging blueprints for `r002-nw4c` through `r011` ready in `scratch/r*-plan/blueprint.json`; `r012` triage and `F01`–`F05` contract remediation blueprints in progress.
+- **Next:** `r002-nw4c` → `r003-sdk` → `r004-hwr-and-archive` → `r005`–`r007` engine → `r008`–`r011` game → `r012` triage → `F01`–`F05` & semantic header unification → Phase 2 matching toward 100%.
+
 ## 2026-10-26 — final accounting complete (current)
 
 **State:** `docs/STATUS.md` top entry, "Final accounting". All 4,545 creditable functions (denominator v16) are accounted for:

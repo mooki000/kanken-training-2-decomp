@@ -2,6 +2,15 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-05 — Readability Phase 1 started; `r001-scene-dispatch-r2` accepted (seq 16)
+
+**Accepted:** 2,832 functions / 310,736 B (seq 16: `r001-scene-dispatch-r2`, pure readability round, byte-identical `code.bin` and ExeFS `.code`). Denominator **v16** (history v13): 4,545 creditable functions / 1,120,082 B (**27.74%**). Gates **v1.20**.
+
+- **Readability infrastructure:** added CI-safe `tools/readability_report.py` (`tests/test_readability.py`), `docs/SUBSYSTEMS.md`, `docs/SUBSYSTEM_CITATIONS.md`, and 8 subsystem pages in `docs/subsystems/`. Parallelized `tools/interfaces.py` and `tools/argcheck.py` C auditing (12–13x speedup, exact output parity verified).
+- **`r001-scene-dispatch` → `r001-scene-dispatch-r2`:** added 114 evidence-backed entries to `config/names.json` (total 557; 330/4,545 creditable functions semantically named, 7.26%) and rehomed the 4 core C scene-dispatch helpers (`Scene_Select`, `Scene_ClearDisplayLayers`, `Scene_ResetDisplayLayers`, `Scene_SetScreenSelection`) into `src/engine/scene/`.
+- The initial `r001-scene-dispatch` round received `PASS_WITH_QUALIFICATIONS` from `claude-r001` (`anthropic`) and `FAIL` from `codex-r001` (`openai`) citing `F01` (manual-vtable `SceneObject` signature mismatch on the 42 scene lifecycle wrappers) and `F02`–`F05` (pre-existing unchanged R1 callers reopened solely because `include/engine/scene.h` touched `revised_headers`). `r001-scene-dispatch-r2` remediated by withdrawing `include/engine/scene.h` and the 42 `SceneObject` wrappers pending dedicated `SceneBase` / R1 contract remediation; both cross-family reviews passed (`claude-r001-r2` `PASS`, `codex-r001-r2` `PASS_WITH_QUALIFICATIONS`, 0 blocking findings). Known issues: `docs/known-issues-r001.md`.
+- **Next:** execute pure file-rehoming readability rounds `r002-nw4c` through `r012` (`revised_headers == []`), then land the `F01`–`F05` / Phase 1 semantic header unification pass, followed by Phase 2 matching toward 100%.
+
 ## 2026-10-26 — Final accounting: every creditable function is accounted for
 
 **Denominator v16** (history v13): 4,545 creditable functions / 1,120,082 B. Gates **v1.20**.

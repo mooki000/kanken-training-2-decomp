@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "Accepted ledger as of checkpoint c016-r2.",
+ "note": "Accepted ledger as of checkpoint r001-scene-dispatch-r2.",
  "units": [
   {
    "source": "src/pilot/pilot_a.c",
@@ -8648,22 +8648,6 @@
    "author": "w11h"
   },
   {
-   "source": "src/wave11/func_00176df4.c",
-   "profile": "game",
-   "functions": [
-    "func_00176df4"
-   ],
-   "author": "w11h"
-  },
-  {
-   "source": "src/wave11/func_00177084.c",
-   "profile": "game",
-   "functions": [
-    "func_00177084"
-   ],
-   "author": "w11h"
-  },
-  {
    "source": "src/wave11/func_00181420.c",
    "profile": "game",
    "functions": [
@@ -8716,14 +8700,6 @@
    "profile": "game",
    "functions": [
     "func_0016e270"
-   ],
-   "author": "w12a"
-  },
-  {
-   "source": "src/wave12/func_00181b58.c",
-   "profile": "game",
-   "functions": [
-    "func_00181b58"
    ],
    "author": "w12a"
   },
@@ -14853,14 +14829,6 @@
    "profile": "game",
    "functions": [
     "func_00175a90"
-   ],
-   "author": "c009-wave17"
-  },
-  {
-   "source": "src/wave17/func_00176dc8.c",
-   "profile": "game",
-   "functions": [
-    "func_00176dc8"
    ],
    "author": "c009-wave17"
   },
@@ -22107,6 +22075,38 @@
    ],
    "author": "WaveW3Codex",
    "reason": "RQ-G01..03: full event result, genuine optional outputs and canonical aligned timeout."
+  },
+  {
+   "source": "src/engine/scene/scene_select.c",
+   "profile": "game",
+   "functions": [
+    "func_00176dc8"
+   ],
+   "author": "c009-wave17"
+  },
+  {
+   "source": "src/engine/scene/scene_clear_display_layers.c",
+   "profile": "game",
+   "functions": [
+    "func_00177084"
+   ],
+   "author": "w11h"
+  },
+  {
+   "source": "src/engine/scene/scene_reset_display_layers.c",
+   "profile": "game",
+   "functions": [
+    "func_00176df4"
+   ],
+   "author": "w11h"
+  },
+  {
+   "source": "src/engine/scene/scene_set_screen_selection.c",
+   "profile": "game",
+   "functions": [
+    "func_00181b58"
+   ],
+   "author": "w12a"
   }
  ]
 }
