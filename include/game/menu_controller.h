@@ -22,7 +22,7 @@ struct MenuControllerState {
     virtual void after_update();
     unsigned char reserved04_data[0x44];
     struct HorizontalLabelLayout *labels;
-    struct AnimationOwner *animations;
+    struct W6ListController *animations;
     unsigned char reserved50[0x3c];
     struct TransitionController *group;
     int depth;
@@ -39,9 +39,9 @@ signed char tu441_transition_active(const struct TransitionController *controlle
 int func_00171e30(void);
 void func_001c1080(void *object);
 void func_0016337c(struct MenuControllerState *state, int current);
-int func_00171d88(const struct AnimationOwner *owner, int index, int child_index);
-void func_00171d40(struct AnimationOwner *owner, int index, int child_index, int text);
-void func_00171db8(struct AnimationOwner *owner, int index, int child_index, float x, float y);
+int func_00171d88(const struct W6ListController *owner, int index, int child_index);
+void func_00171d40(struct W6ListController *owner, int index, int child_index, int text);
+void func_00171db8(struct W6ListController *owner, int index, int child_index, float x, float y);
 void func_001ea6d8(struct HorizontalLabelLayout *layout, int index, float x, float y);
 void func_001a2814(struct MenuControllerState *state);
 void func_001a3ee0(struct MenuControllerState *screen);

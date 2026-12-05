@@ -12,7 +12,7 @@ extern "C" void func_001e8934(struct W6ListController *controller, int index)
             continue;
         if (group->preserve_selected != 0 && choice->id == group->selected)
             continue;
-        choice->state = 0;
+        choice->countdown = 0;
         choice->flags &= ~6;
         int frame = choice->frame;
         choice->saved_frame = frame;

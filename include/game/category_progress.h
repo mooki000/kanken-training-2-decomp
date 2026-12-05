@@ -13,8 +13,13 @@ struct L044TrainingFrame {
 };
 struct L044StatisticsPanel;
 struct L044ProgressPanel;
+#ifdef __cplusplus
+struct CategoryScreen : CallbackTarget {
+#else
 struct CategoryScreen {
-    unsigned char reserved00[0x34];
+    const void *vtable;
+#endif
+    unsigned char reserved04[0x30];
     int transition_mode;
     unsigned char reserved38[8];
     struct RecordSet *records;

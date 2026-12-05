@@ -1,6 +1,6 @@
 #include "game/animation.h"
 
-static __forceinline void set_element_active(struct AnimationChild *element, int enabled)
+static __forceinline void set_element_active(struct W6ListItem *element, int enabled)
 {
     struct DisplayObject *object;
     if (element->flags & 8)
@@ -21,16 +21,16 @@ static __forceinline void set_element_active(struct AnimationChild *element, int
     }
 }
 
-void func_00179d48(struct AnimationOwner *owner, int panel_index, int element_index, int enabled)
+void func_00179d48(struct W6ListController *owner, int panel_index, int element_index, int enabled)
 {
-    struct Animation *panel = owner->animations[panel_index];
-    struct AnimationChild *element;
-    if (panel == 0 || panel->children == 0 || panel->children[element_index] == 0)
+    struct W6ListGroup *panel = owner->lists[panel_index];
+    struct W6ListItem *element;
+    if (panel == 0 || panel->items == 0 || panel->items[element_index] == 0)
         return;
-    element = panel->children[element_index];
+    element = panel->items[element_index];
     if (enabled)
         element->flags &= ~8u;
     else
         element->flags |= 8u;
-    set_element_active(panel->children[element_index], enabled);
+    set_element_active(panel->items[element_index], enabled);
 }

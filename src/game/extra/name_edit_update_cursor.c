@@ -34,7 +34,7 @@ static __forceinline void set_position(struct DisplayObject *object, float x, fl
 
 void func_001e403c(struct W8ScreenState *state)
 {
-    if (state->previous_phase == 1) {
+    if (state->previous_phases[0] == 1) {
         func_0017a9ac(state->buttons);
         func_00170e50(state->selector, 17);
         func_00170e50(state->selector, 10);
@@ -43,7 +43,7 @@ void func_001e403c(struct W8ScreenState *state)
         func_0017a0e0(state->display, 2, 0);
         set_active(state->cursor, 0);
     }
-    if (state->phase == 1) {
+    if (state->phases[0] == 1) {
         struct DisplayObject *cursor;
         int length;
         float x, y;

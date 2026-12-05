@@ -13,5 +13,5 @@ extern "C" void func_00166700(CategoryScreen *state, int mode)
     func_00181b68(7, 1, 1);
     if (state->mode != 1)
         func_00172d48(-1);
-    func_00177b10(reinterpret_cast<CallbackTarget *>(state), data_00218868);
+    func_00177b10(state, data_00218868);
 }

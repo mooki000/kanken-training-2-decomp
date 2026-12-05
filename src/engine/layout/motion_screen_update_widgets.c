@@ -5,12 +5,12 @@
 extern void func_0016e924(struct MotionState *state, float elapsed);
 extern float func_0016e874(const struct MotionState *state);
 
-void func_0017457c(struct MotionScreen *screen)
+void func_0017457c(struct W6ListController *screen)
 {
     int i;
     for (i = 0; i < 20; ++i) {
-        struct AnimatedWidget *widget = screen->widgets[i];
-        if (widget && widget->enabled > 0 && !func_0016ec14(&widget->motion.mode)) {
+        struct W6ListGroup *widget = screen->lists[i];
+        if (widget && widget->count > 0 && !func_0016ec14(&widget->motion.mode)) {
             func_0016e924(&widget->motion, -1.0f);
             if (widget->flags & 0x10)
                 widget->position[0] = func_0016e874(&widget->motion);

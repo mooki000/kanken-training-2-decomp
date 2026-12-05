@@ -92,6 +92,6 @@ void func_001ed874(struct CategoryScreen *screen)
         func_0017abf8(0, 0x1000002);
     /* [INFERENCE] The callback receiver is this state; its member identity is
      * retained by the original, typed member-function descriptor. */
-    func_00177b10(reinterpret_cast<CallbackTarget *>(screen), data_00218860);
+    func_00177b10(screen, data_00218860);
     func_00175848();
 }

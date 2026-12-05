@@ -1,7 +1,7 @@
 #ifndef GAME_CONTROLLER_H
 #define GAME_CONTROLLER_H
 
-struct MotionScreen;
+struct W6ListController;
 #ifdef __cplusplus
 class ScreenController;
 #endif
@@ -24,7 +24,7 @@ public:
     virtual void slot07();
     virtual void finish();
     unsigned char reserved04[0x48];
-    MotionScreen *motions;
+    W6ListController *motions;
     unsigned char reserved50[0x1c];
     AnimationState *animation;
     unsigned char reserved70[0x14];
@@ -35,7 +35,7 @@ public:
 
 extern "C" {
 
-void func_0017457c(MotionScreen *screen);
+void func_0017457c(W6ListController *screen);
 void func_0015fc3c(ScreenController *controller);
 int func_0017a210(const AnimationState *state);
 void func_0017a164(Screen *screen, int state);

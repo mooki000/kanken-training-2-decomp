@@ -29,8 +29,8 @@ static void set_item_value(struct W6ListItem *item, int value, bool enabled)
         break;
     }
     show_text(item, mode);
-    if (value == 1 && !enabled && item->active == 1)
-        item->state = 1;
+    if (value == 1 && !enabled && item->behavior == 1)
+        item->countdown = 1;
 }
 
 void func_001e981c(void *screen, int group_index, int index, int value)
@@ -49,4 +49,3 @@ void func_001e981c(void *screen, int group_index, int index, int value)
         return;
     set_item_value(item, value, group->preserve_selected != 0);
 }
-

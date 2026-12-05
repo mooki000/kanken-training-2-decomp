@@ -36,7 +36,7 @@ extern "C" void func_001bbdd4(TrainingScreen *screen)
         break;
     case 12:
     {
-        int value = func_00178f84(screen->controls.list, 4);
+        int value = func_00178f84(screen->controls, 4);
         if (value != -1) {
             apply_choice(value, func_0016fccc, 3);
             int selection = func_001758d4();
@@ -50,12 +50,12 @@ extern "C" void func_001bbdd4(TrainingScreen *screen)
                 }
             }
         } else {
-            value = func_00178f84(screen->controls.list, 5);
+            value = func_00178f84(screen->controls, 5);
             if (value != -1) {
                 apply_choice(value, func_0016fca0, 2);
             }
         }
-        if (func_0017710c(screen->controls.animation, 3) == 0) {
+        if (func_0017710c(screen->controls, 3) == 0) {
             screen->states[screen->layer] = 13;
             screen->initialized = 0;
         }

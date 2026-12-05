@@ -28,7 +28,7 @@ void func_0016d600(struct TrainingScreen *screen, int mode, int reset)
         func_0016dc50(screen->characters, screen->selected);
         func_00179ed4(screen->characters, 0);
     }
-    func_001780c4(screen->controls.list, 2, 0, 0);
-    func_001780c4(screen->controls.list, 2, 1, 0);
+    func_001780c4(screen->controls, 2, 0, 0);
+    func_001780c4(screen->controls, 2, 1, 0);
     func_0016dbc4(screen->drawing);
 }

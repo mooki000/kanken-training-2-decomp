@@ -18,7 +18,7 @@ extern "C" void func_00181100(BoundDisplayObject *object, int resource, int repl
     if (*slot) {
         (*slot)->vtable->destroy_delete(*slot);
         Material *material = static_cast<Material *>(
-            func_0019ffa4(sizeof(Material), data_002232d5));
+            ::operator new(sizeof(Material), data_002232d5));
         if (material)
             material = func_0017fe04(material);
         *slot = material;

@@ -1863,7 +1863,7 @@
   },
   "_ZN16LayoutDescriptorC1Eiiiiiiffffff": {
    "address": 1461012,
-   "evidence": "c008: src/solo/func_0020e460.cpp whole-function MATCH emits an external _ZN16LayoutDescriptorC1Eiiiiiiffffff reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
+   "evidence": "c008: src/game/common/descriptors_windows.cpp whole-function MATCH emits an external _ZN16LayoutDescriptorC1Eiiiiiiffffff reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
   },
   "_ZN13PaneIndexListC1Eiz": {
    "address": 1461044,
@@ -1883,11 +1883,11 @@
   },
   "_ZN18ResourceDescriptorC1Ev": {
    "address": 1461116,
-   "evidence": "c008: src/solo/func_0020e460.cpp whole-function MATCH emits an external _ZN18ResourceDescriptorC1Ev reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
+   "evidence": "c008: src/game/common/descriptors_windows.cpp whole-function MATCH emits an external _ZN18ResourceDescriptorC1Ev reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
   },
   "_ZN18ResourceDescriptorC1EiiPKc": {
    "address": 1461156,
-   "evidence": "c008: src/solo/func_0020e460.cpp whole-function MATCH emits an external _ZN18ResourceDescriptorC1EiiPKc reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
+   "evidence": "c008: src/game/common/descriptors_windows.cpp whole-function MATCH emits an external _ZN18ResourceDescriptorC1EiiPKc reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
   },
   "_ZN18ResourceDescriptorC2EiiPKc": {
    "address": 1461156,
@@ -1895,7 +1895,7 @@
   },
   "_ZN7S2073fc12WindowMotionC1Eififififif": {
    "address": 1461196,
-   "evidence": "c008: src/solo/func_002073fc.cpp whole-function MATCH emits an external _ZN7S2073fc12WindowMotionC1Eififififif reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
+   "evidence": "c008: src/game/common/descriptors_objects.cpp whole-function MATCH emits an external _ZN7S2073fc12WindowMotionC1Eififififif reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
   },
   "_ZN11TextChoicesC1Eiz": {
    "address": 1461224,
@@ -4277,7 +4277,7 @@
   },
   "_ZN18StartupItemPageSetC1Ev": {
    "address": 1995016,
-   "evidence": "c008: src/solo/func_00210964.cpp whole-function MATCH emits an external _ZN18StartupItemPageSetC1Ev reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
+   "evidence": "c008: src/game/question/descriptors_question_ui.cpp whole-function MATCH emits an external _ZN18StartupItemPageSetC1Ev reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
   },
   "DevStub18Scene_Exit": {
    "address": 1995060,
@@ -5594,6 +5594,46 @@
   "_ZZ16matrix34IdentityvE14identity_value": {
    "address": 5124644,
    "evidence": "scratch/authors/w8c/match/func_00180234/final-2/func_00180234.result.json: whole-function MATCH proves placement of the twelve-float identity static"
+  },
+  "_ZN18ResourceDescriptor12set_identityEiiPKc": {
+   "address": 1439140,
+   "evidence": "[INFERENCE] Shared virtual slot[2] of ROM vtables 0x002234f4, 0x00223664, and 0x00223678 at 0x0015f5a4 (src/wave10/func_0015f5a4.cpp)."
+  },
+  "_ZN18ResourceDescriptorC2Ev": {
+   "address": 1461116,
+   "evidence": "[INFERENCE] Base-object constructor alias emitted with _ZN18ResourceDescriptorC1Ev at 0x00164b7c (src/engine/layout/resource_descriptor_default_ctor.cpp)."
+  },
+  "_ZN18StartupItemPageSetC2Ev": {
+   "address": 1995016,
+   "evidence": "[INFERENCE] Base-object constructor alias emitted with _ZN18StartupItemPageSetC1Ev at 0x001e7108 (src/wave17/func_001e7108.cpp)."
+  },
+  "_ZN23FloatPropertyDescriptorC1EiiPKcfffiz": {
+   "address": 1461724,
+   "evidence": "[INFERENCE] Complete-object constructor of FloatPropertyDescriptor at 0x00164ddc (src/wave10/func_00164ddc.cpp)."
+  },
+  "_ZN23FloatPropertyDescriptorC2EiiPKcfffiz": {
+   "address": 1461724,
+   "evidence": "[INFERENCE] Base-object constructor alias emitted with _ZN23FloatPropertyDescriptorC1EiiPKcfffiz at 0x00164ddc (src/wave10/func_00164ddc.cpp)."
+  },
+  "_ZN7S2073fc12WindowMotionC2Eififififif": {
+   "address": 1461196,
+   "evidence": "[INFERENCE] Base-object constructor alias emitted with _ZN7S2073fc12WindowMotionC1Eififififif at 0x00164bcc (src/wave18/func_00164bcc.cpp, sdk profile)."
+  },
+  "_ZN9NameTableC2EiiPKciz": {
+   "address": 1461596,
+   "evidence": "[INFERENCE] Base-object constructor alias emitted with _ZN9NameTableC1EiiPKciz at 0x00164d5c (src/wave8/func_00164d5c.cpp)."
+  },
+  "_ZTV18ResourceDescriptor": {
+   "address": 2241772,
+   "evidence": "[INFERENCE] Vtable header 8 bytes before ROM address point 0x002234f4 (slots 0..1 VFE-null, slot 2 = 0x0015f5a4)."
+  },
+  "_ZTV23FloatPropertyDescriptor": {
+   "address": 2242160,
+   "evidence": "[INFERENCE] Vtable header 8 bytes before ROM address point 0x00223678 (slots 0..1 VFE-null, slot 2 = 0x0015f5a4)."
+  },
+  "_ZTV9NameTable": {
+   "address": 2242140,
+   "evidence": "[INFERENCE] Vtable header 8 bytes before ROM address point 0x00223664 (slots 0..1 VFE-null, slot 2 = 0x0015f5a4)."
   }
  }
 }

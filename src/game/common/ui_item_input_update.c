@@ -1,17 +1,18 @@
 #include "game/input.h"
+#include "game/list_controller.h"
 #include "game/screen.h"
 #include "game/playback_screen.h"
 
-int func_001e9af8(struct W22UiItem *item, const struct InputSnapshot *input)
+int func_001e9af8(struct W6ListItem *item, const struct PointerState *pointer)
 {
     int result = 0;
     if (!(item->flags & 0x19)) {
         if (item->flags & 4) {
             result = 2;
-            item->state = result;
+            item->value = result;
         } else if (item->flags & 2) {
             result = 1;
-            if (input->pointer.released) {
+            if (pointer->released) {
                 if (item->countdown > 0) {
                     int mode = 1;
                     --item->countdown;
@@ -23,32 +24,32 @@ int func_001e9af8(struct W22UiItem *item, const struct InputSnapshot *input)
                         mode = 0;
                         func_0015e31c(~0u, parameter);
                     }
-                    if (item->current < item->table->count - 1) {
-                        ++item->current;
-                        if (!item->table->names[item->current]) {
+                    if (item->saved_frame < item->table->count - 1) {
+                        ++item->saved_frame;
+                        if (!item->table->names[item->saved_frame]) {
                             do {
-                                ++item->current;
-                                if (item->current >= item->table->count) {
-                                    item->current = 0;
+                                ++item->saved_frame;
+                                if (item->saved_frame >= item->table->count) {
+                                    item->saved_frame = 0;
                                     break;
                                 }
-                            } while (!item->table->names[item->current]);
+                            } while (!item->table->names[item->saved_frame]);
                         }
-                        func_0017a968(item->object, item->table, item->current, mode);
+                        func_0017a968(item->object, item->table, item->saved_frame, mode);
                     }
-                    item->state = result;
+                    item->value = result;
                     item->flags &= ~2u;
                 }
-            } else if (!func_001703c4(item->hit_bounds, input->pointer.position.x, input->pointer.position.y)) {
+            } else if (!func_001703c4(item->hit_bounds, pointer->position.x, pointer->position.y)) {
                 item->countdown = 0;
                 item->flags &= ~6u;
-                item->current = item->initial;
+                item->saved_frame = item->frame;
                 result = -1;
-                func_0017a968(item->object, item->table, item->current, 1);
-                item->state = 0;
+                func_0017a968(item->object, item->table, item->saved_frame, 1);
+                item->value = 0;
             }
-        } else if (input->pointer.active == 1 && !input->pointer.previous_active) {
-            if (func_001703c4(item->hit_bounds, input->pointer.position.x, input->pointer.position.y)) {
+        } else if (pointer->active == 1 && !pointer->previous_active) {
+            if (func_001703c4(item->hit_bounds, pointer->position.x, pointer->position.y)) {
                 item->flags |= 2;
                 if (item->countdown <= 0) {
                     if (item->behavior == 0)

@@ -8,8 +8,7 @@
 #include "game/screen_operations.h"
 
 #ifdef __cplusplus
-struct L035DrawingScreen {
-    const void *vtable;
+struct L035DrawingScreen : CallbackTarget {
     unsigned char reserved04[0x10];
     W10DrawingInput *input;
     unsigned char reserved18[0x34];

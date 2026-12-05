@@ -12,7 +12,6 @@
 #include "game/screen_operations.h"
 #include "game/transition_controller.h"
 
-/* [INFERENCE] Separate receiver views, not a claim of common historical class identity. */
 struct ColorPanel;
 struct TextPanel;
 struct FooterPanel;
@@ -20,10 +19,6 @@ struct TransitionController;
 struct SelectionGrid {
     unsigned char reserved00[0x3c];
     int selected;
-};
-union TrainingControls {
-    struct AnimationOwner *animation;
-    struct W6ListController *list;
 };
 #ifdef __cplusplus
 struct TrainingScreen : CallbackTarget {
@@ -38,7 +33,7 @@ struct TrainingScreen {
     unsigned char reserved40[4];
     struct Screen *title;
     struct TextPanel *text;
-    union TrainingControls controls;
+    struct W6ListController *controls;
     struct ColorPanel *colors;
     struct Screen *menu;
     struct W6Selector *selector;
@@ -77,6 +72,7 @@ struct TrainingScreen {
 #ifdef __cplusplus
 extern "C" {
 #endif
+void func_001b8238(struct TrainingScreen *screen);
 void func_001b8908(struct TrainingScreen *screen);
 void func_001b9f18(struct TrainingScreen *screen);
 #ifdef __cplusplus
@@ -102,16 +98,18 @@ struct L041HandwritingPanel;
 struct L041PromptTable;
 struct L041Accessory;
 struct R41169OptionalPanel;
-union L041InitializeControls {
-    struct AnimationOwner *animation;
-    struct InputOwner *input;
-    struct W6ListController *list;
-};
+#ifdef __cplusplus
+struct L041InitializeScreen : CallbackTarget {
+#else
 struct L041InitializeScreen {
-    unsigned char reserved00[0x44];
+    const void *vtable;
+#endif
+    unsigned char reserved04[0x10];
+    struct W10DrawingInput *drawing;
+    unsigned char reserved18[0x2c];
     struct L041Accessory *accessory;
     struct W11jVisualOwner *clock;
-    union L041InitializeControls controls;
+    struct W6ListController *controls;
     struct W8DisplaySet *display;
     struct Screen *selection;
     unsigned char reserved58[8];
@@ -191,15 +189,26 @@ extern void func_0016e1c8(struct Screen *screen, int index, int enabled);
 extern void func_0017a164(struct Screen *screen, int state);
 extern void func_00175dcc(struct WidgetController *panel);
 extern void func_001b4aa0(struct L041HandwritingPanel *panel);
-extern void func_00179d48(struct AnimationOwner *owner, int panel_index, int element_index, int enabled);
+extern void func_00179d48(struct W6ListController *owner, int panel_index, int element_index, int enabled);
 extern void func_00177c58(struct L041InitializeScreen *screen, int selection);
-extern void func_0016f930(const struct InputOwner *owner, int index);
-extern void func_00175a90(struct InputOwner *owner, int index, int active);
-extern void func_00175a5c(struct AnimationOwner *owner, int index,
+extern void func_0016f930(const struct W6ListController *owner, int index);
+extern void func_00175a90(struct W6ListController *owner, int index, int active);
+extern void func_00175a5c(struct W6ListController *owner, int index,
                           float x, float y, float width, float height);
 extern void func_001758e4(struct L041Accessory *accessory);
 extern int func_0017abf8(int channel, int sound);
 void func_001e0afc(struct L041InitializeScreen *screen);
+int func_001689c8(struct L041InitializeScreen *state);
+void func_001debb4(struct L041InitializeScreen *screen);
+extern void func_001dd6c8(struct L041InitializeScreen *screen);
+extern void func_001dfcb0(struct L041InitializeScreen *screen);
+extern void func_001de4f8(struct L041InitializeScreen *screen);
+extern void func_001dfe88(struct L041InitializeScreen *screen);
+extern void func_001df9d0(struct L041InitializeScreen *screen);
+extern void func_001de638(struct L041InitializeScreen *screen);
+extern void func_001df028(struct L041InitializeScreen *screen);
+extern void func_001decc0(struct L041InitializeScreen *screen);
+extern void func_001692f8(struct L041InitializeScreen *screen, int enabled);
 #ifdef __cplusplus
 }
 #endif
@@ -218,8 +227,6 @@ void func_001de2c0(struct L041InitializeScreen *screen);
 void func_00168dd0(struct L041InitializeScreen *screen, int enabled);
 /* The same +0x6c animation object is passed to positioning and hint control. */
 void func_0016f174(struct AnimationState *state, int enabled);
-void func_00179d48(struct AnimationOwner *owner, int panel_index,
-                  int element_index, int enabled);
 /* [INFERENCE] Erased accessor/lifecycle identities are not recovered. */
 int TU924_page_count(const struct ItemPageSet *set);
 void TU924_reset_prompts(struct L041PromptTable *table);

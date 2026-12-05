@@ -1,7 +1,7 @@
 #ifndef GAME_TRANSITION_CONTROLLER_H
 #define GAME_TRANSITION_CONTROLLER_H
 
-struct AnimationOwner;
+struct W6ListController;
 /* Existing accepted transition-controller view; field roles are descriptive. */
 struct TransitionController {
     unsigned char reserved00[0x34];
@@ -14,7 +14,7 @@ struct TransitionController {
 };
 struct W11jTransitionScreen {
     unsigned char reserved00[0x4c];
-    struct AnimationOwner *animations;
+    struct W6ListController *animations;
     unsigned char reserved50[0x3c];
     struct TransitionController *group;
     int depth;

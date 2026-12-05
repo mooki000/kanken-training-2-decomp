@@ -131,38 +131,38 @@ extern "C" void func_001e0afc(struct L041InitializeScreen *screen)
         func_00179160(screen->display, 6, 0.4f, 0.45f);
         func_00179160(screen->display, 7, 0.4f, 0.45f);
     }
-    if (screen->controls.list) {
-        func_001e9944(screen->controls.list);
+    if (screen->controls) {
+        func_001e9944(screen->controls);
         switch (screen->mode) {
         case 0:
         case 1:
         case 2:
-            func_00179600(screen->controls.list, 0, 1);
-            func_00179600(screen->controls.list, 1, 0);
+            func_00179600(screen->controls, 0, 1);
+            func_00179600(screen->controls, 1, 0);
             break;
         case 3:
-            func_00179600(screen->controls.list, 0, 0);
-            func_00179600(screen->controls.list, 1, 1);
+            func_00179600(screen->controls, 0, 0);
+            func_00179600(screen->controls, 1, 1);
             break;
         }
-        func_00179600(screen->controls.list, 2, 1);
-        func_00179600(screen->controls.list, 3, 0);
-        func_00179600(screen->controls.list, 4, 0);
-        func_00179600(screen->controls.list, 5, 0);
-        func_00179600(screen->controls.list, 6, 0);
-        func_00179600(screen->controls.list, 7, 0);
-        func_00179600(screen->controls.list, 8, 0);
-        func_00179d48(screen->controls.animation, screen->control_index, 1, 0);
+        func_00179600(screen->controls, 2, 1);
+        func_00179600(screen->controls, 3, 0);
+        func_00179600(screen->controls, 4, 0);
+        func_00179600(screen->controls, 5, 0);
+        func_00179600(screen->controls, 6, 0);
+        func_00179600(screen->controls, 7, 0);
+        func_00179600(screen->controls, 8, 0);
+        func_00179d48(screen->controls, screen->control_index, 1, 0);
         func_00177c58(screen, 0);
         clear_control_input(screen, 4);
         clear_control_input(screen, 5);
         clear_control_input(screen, 6);
         clear_control_input(screen, 7);
-        func_001770cc(screen->controls.animation, screen->control_index, 0);
-        func_001770cc(screen->controls.animation, 2, 0);
-        func_001770cc(screen->controls.animation, 8, 0);
-        func_00175a90(screen->controls.input, 8, 1);
-        func_00175a5c(screen->controls.animation, 8, 70.0f, -28.0f, 184.0f, 184.0f);
+        func_001770cc(screen->controls, screen->control_index, 0);
+        func_001770cc(screen->controls, 2, 0);
+        func_001770cc(screen->controls, 8, 0);
+        func_00175a90(screen->controls, 8, 1);
+        func_00175a5c(screen->controls, 8, 70.0f, -28.0f, 184.0f, 184.0f);
     }
     if (screen->accessory)
         func_001758e4(screen->accessory);
@@ -171,15 +171,13 @@ extern "C" void func_001e0afc(struct L041InitializeScreen *screen)
     case 1: func_0017abf8(0, 0x1000004); break;
     case 2: func_0017abf8(0, 0x1000005); break;
     }
-    /* [INFERENCE] The descriptor supplies the member identity; this object's
-     * relationship to the canonical opaque CallbackTarget is unrecovered. */
-    func_00177b10(reinterpret_cast<CallbackTarget *>(screen), data_00218718);
+    func_00177b10(screen, data_00218718);
     func_00175848();
 }
 
 static void clear_control_input(L041InitializeScreen *screen, int index)
 {
-    func_0016f930(screen->controls.input, index);
+    func_0016f930(screen->controls, index);
 }
 
 static void hide_alternate_item(L041InitializeScreen *screen, int index)

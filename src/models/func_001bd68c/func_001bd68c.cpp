@@ -9,7 +9,7 @@
 
 extern "C" void func_001bd68c(L035DrawingScreen *screen)
 {
-    switch (func_0017710c(reinterpret_cast<AnimationOwner *>(screen->list), 2)) {
+    switch (func_0017710c(screen->list, 2)) {
     case 0:
         if (func_0016e03c(screen->panel, 0)) {
             func_0016dbc4(screen->input);
@@ -25,15 +25,15 @@ extern "C" void func_001bd68c(L035DrawingScreen *screen)
         screen->phase = 0;
         break;
     case 2:
-        func_001770cc(reinterpret_cast<AnimationOwner *>(screen->list), 0, 0);
-        func_001770cc(reinterpret_cast<AnimationOwner *>(screen->list), 1, 0);
-        func_001770cc(reinterpret_cast<AnimationOwner *>(screen->list), 2, 0);
+        func_001770cc(screen->list, 0, 0);
+        func_001770cc(screen->list, 1, 0);
+        func_001770cc(screen->list, 2, 0);
         func_001780c4(screen->list, 2, 0, 0);
         func_001780c4(screen->list, 2, 1, 0);
         screen->set_state(1);
         func_0017433c(0, (int)func_0017adb4() * 60);
         func_00181b68(7, 1, 1);
-        func_00177b10(reinterpret_cast<CallbackTarget *>(screen), data_00218498);
+        func_00177b10(screen, data_00218498);
         return;
     }
 

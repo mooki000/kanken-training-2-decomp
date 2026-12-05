@@ -28,7 +28,7 @@ struct ItemPageSet {
     int index;
     short metric8;
     short metrica;
-    unsigned char reserved0c[4];
+    int identifier;
     int count;                          /* 0x10 */
     struct ItemPage **pages;                /* 0x14 */
     /* [INFERENCE] The original configuration call follows this same +0x18
