@@ -1,0 +1,12 @@
+#include "engine/scene.h"
+#include "game/scene_lifecycle.h"
+#include "game/screen.h"
+
+void Scene_ResetDisplayLayers(void)
+{
+    int index;
+    for (index = 0; index < 8; ++index) {
+        func_00196144(3, index);
+        func_00196144(4, index);
+    }
+}
