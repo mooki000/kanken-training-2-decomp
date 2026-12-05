@@ -599,7 +599,7 @@
   },
   "_ZN15LayoutSubobjectC1Ev": {
    "address": 1144392,
-   "evidence": "c008: src/engine/graphics/gfx_layout_draw_storage_ctor.cpp whole-function MATCH emits an external _ZN15LayoutSubobjectC1Ev reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
+   "evidence": "c008: src/wave14/func_0010e17c.cpp whole-function MATCH emits an external _ZN15LayoutSubobjectC1Ev reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
   },
   "_ZN15LayoutSubobjectC2Ev": {
    "address": 1144392,
@@ -621,7 +621,7 @@
   },
   "_ZN15LayoutDrawStateC1Ev": {
    "address": 1175236,
-   "evidence": "c008: src/engine/graphics/gfx_layout_draw_storage_ctor.cpp whole-function MATCH emits an external _ZN15LayoutDrawStateC1Ev reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
+   "evidence": "c008: src/wave14/func_0010e17c.cpp whole-function MATCH emits an external _ZN15LayoutDrawStateC1Ev reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
   },
   "_ZN15LayoutDrawStateC2Ev": {
    "address": 1175236,
@@ -750,7 +750,7 @@
   },
   "_ZN19LayoutParameterBaseC1Ev": {
    "address": 1202852,
-   "evidence": "c008: src/nw4c/lyt/lyt_layout_draw_state_ctor.cpp whole-function MATCH emits an external _ZN19LayoutParameterBaseC1Ev reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
+   "evidence": "c008: src/wave14/func_0011eec4.cpp whole-function MATCH emits an external _ZN19LayoutParameterBaseC1Ev reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
   },
   "_ZN2nw4font10RectDrawer13InitializeCMDEPvS2_PKvjb": {
    "address": 1203032,
@@ -1806,7 +1806,7 @@
   },
   "Display_SetLinkActive": {
    "address": 1435976,
-   "evidence": "[INFERENCE] Forwards active flag to BoundDisplayObject's linked object via func_0015e954 (src/engine/layout/display_set_link_active.c; 23 referencing units)."
+   "evidence": "[INFERENCE] Forwards active flag to BoundDisplayObject's linked object via func_0015e954 (src/wave6/func_0015e948.c; 23 referencing units)."
   },
   "WidgetController_Destroy": {
    "address": 1436580,
@@ -2045,12 +2045,12 @@
   "DrawingInput_GetTopCandidate": {
    "address": 1495772,
    "kind": "function",
-   "evidence": "[INFERENCE] Returns W10DrawingInput->characters[0] when count > 0, else 0 (src/wave10/func_0016d2dc.c)."
+   "evidence": "[INFERENCE] Returns W10DrawingInput->characters[0] when count > 0, else 0 (src/hwr/bridge/drawing_input_get_top_candidate.c)."
   },
   "DrawingInput_IsIdle": {
    "address": 1495804,
    "kind": "function",
-   "evidence": "[INFERENCE] Returns W10DrawingInput->state == 4 (src/wave10/func_0016d2fc.c)."
+   "evidence": "[INFERENCE] Returns W10DrawingInput->state == 4 (src/hwr/bridge/drawing_input_is_idle.c)."
   },
   "DrawingInput_Release": {
    "address": 1495824,
@@ -2604,11 +2604,11 @@
   },
   "Archive_LookupEntryOffset": {
    "address": 1582748,
-   "evidence": "[INFERENCE] Looks up byte offset of entry index in archive id's TOC table data_0024225c (src/engine/archive/archive_lookup.c; called by Archive_ProcessQueue)."
+   "evidence": "[INFERENCE] Looks up byte offset of entry index in archive id's TOC table data_0024225c (src/wave9/func_0018269c.c; called by Archive_ProcessQueue)."
   },
   "Display_SetPaneVisible": {
    "address": 1582844,
-   "evidence": "[INFERENCE] Sets visibility flag bit 0 on BoundDisplayObject's primary nw::lyt pane (src/engine/layout/display_set_pane_visible.c; called by AppMainUpdate fade curtains and 27 units)."
+   "evidence": "[INFERENCE] Sets visibility flag bit 0 on BoundDisplayObject's primary nw::lyt pane (src/wave6/func_001826fc.c; called by AppMainUpdate fade curtains and 27 units)."
   },
   "Display_SetPaneAlpha": {
    "address": 1582876,
@@ -2672,7 +2672,7 @@
   },
   "Archive_LookupCacheEntry": {
    "address": 1593840,
-   "evidence": "[INFERENCE] Looks up or finds a free slot in archive slice cache table data_00242264 (src/engine/archive/archive_lookup.c; called by Archive_ProcessQueue)."
+   "evidence": "[INFERENCE] Looks up or finds a free slot in archive slice cache table data_00242264 (src/wave9/func_0018269c.c; called by Archive_ProcessQueue)."
   },
   "DisplayQueue_Unlink": {
    "address": 1593996,
@@ -2997,7 +2997,7 @@
   },
   "_ZN13ServiceResultC1E6Result": {
    "address": 1657396,
-   "evidence": "c008: src/sdk/fs/fs_service_object_close.cpp whole-function MATCH emits an external _ZN13ServiceResultC1E6Result reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
+   "evidence": "c008: src/wave14/func_0010b92c.cpp whole-function MATCH emits an external _ZN13ServiceResultC1E6Result reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
   },
   "CTR_FND_ExpHeapAllocate": {
    "address": 1659140,
@@ -3025,7 +3025,7 @@
   },
   "Display_UpdateSlotFlag": {
    "address": 1661448,
-   "evidence": "[INFERENCE] Clears (0), sets (1), or toggles (2) bit 1 on FlagDisplayObject slot flags (src/engine/layout/display_update_slot_flag.c; 24 referencing units)."
+   "evidence": "[INFERENCE] Clears (0), sets (1), or toggles (2) bit 1 on FlagDisplayObject slot flags (src/wave6/func_00195a08.c; 24 referencing units)."
   },
   "Engine_TeardownPools": {
    "address": 1661520,
@@ -3077,7 +3077,7 @@
   },
   "Archive_GetEntryData": {
    "address": 1667488,
-   "evidence": "[INFERENCE] Resolves loaded data pointer for an archive entry (or embedded darc via data_0023fd80); called by Display_BindLayoutFromArchive, font loaders, and Archive_LoadEcdFontImage (src/engine/archive/archive_lookup.c)."
+   "evidence": "[INFERENCE] Resolves loaded data pointer for an archive entry (or embedded darc via data_0023fd80); called by Display_BindLayoutFromArchive, font loaders, and Archive_LoadEcdFontImage (src/wave9/func_0018269c.c)."
   },
   "ArchiveStreamWorker_WaitAndRelease": {
    "address": 1668072,
@@ -3953,11 +3953,11 @@
   },
   "_ZN2nw4font14CharStrmReader17ReadNextCharUTF16Ev": {
    "address": 1945684,
-   "evidence": "c010 prereview F05: the exact canonical native member selected by data_0021c64c+0x18, aligned with types-fontgfxa14c1f61 and its actual wchar_t stream. Accepted identity moves to src/nw4c/font/font_CharStrmReader_ReadNextCharUTF16.cpp; no Copy alias or duplicate emission remains."
+   "evidence": "c010 prereview F05: the exact canonical native member selected by data_0021c64c+0x18, aligned with types-fontgfxa14c1f61 and its actual wchar_t stream. Accepted identity moves to src/wave13/func_001db054.cpp; no Copy alias or duplicate emission remains."
   },
   "_ZN2nw4font14CharStrmReader18ReadNextCharCP1252Ev": {
    "address": 1945704,
-   "evidence": "c010 prereview F05: the exact canonical native member selected by data_0021c64c+0x10, aligned with types-fontgfx70ac3e9. Accepted identity moves to src/nw4c/font/font_CharStrmReader_ReadNextCharCP1252.cpp; no Copy alias or duplicate emission remains."
+   "evidence": "c010 prereview F05: the exact canonical native member selected by data_0021c64c+0x10, aligned with types-fontgfx70ac3e9. Accepted identity moves to src/wave13/func_001db068.cpp; no Copy alias or duplicate emission remains."
   },
   "_ZN15TextDecoderBaseC1Ev": {
    "address": 1945860,
@@ -4461,7 +4461,7 @@
   },
   "_ZNK2nw3lyt4Pane19MakeUniformDataSelfEPhP14LayoutDrawInfoP19LayoutRenderContext": {
    "address": 2032048,
-   "evidence": "c010 native reentry: exact emitted const native Pane self-definition MATCH at 0x001f01b0; original native Pane-family vtables at 0x00224170/0x002243f8 place this cursor-result endpoint at +0x68, anchored by six accepted native Pane members. Source/object hashes and witnesses: scratch/integrator/c010/DEFERRAL-REENTRY-native-r1.json. The accepted identity stays at src/nw4c/lyt/lyt_Pane_MakeUniformDataSelf.cpp."
+   "evidence": "c010 native reentry: exact emitted const native Pane self-definition MATCH at 0x001f01b0; original native Pane-family vtables at 0x00224170/0x002243f8 place this cursor-result endpoint at +0x68, anchored by six accepted native Pane members. Source/object hashes and witnesses: scratch/integrator/c010/DEFERRAL-REENTRY-native-r1.json. The accepted identity stays at src/wave8/func_001f01b0.cpp."
   },
   "_ZNK2nw3lyt7TextBox11GetMaterialEj": {
    "address": 2036652,
