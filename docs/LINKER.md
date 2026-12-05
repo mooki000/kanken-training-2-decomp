@@ -24,7 +24,8 @@ was adopted in `docs/STATUS.md` (2026-10-23). The `v19` label is retired and nev
 `armlink5-inline-branchnop-v19`, sealed FAIL in `scratch/review/linker-v19/{claude,codex}/SEAL.json`).
 This revision proposes **v1.22** in `docs/GATES.md` admitting **`armlink5-inline-branchnop-v20`**
 (v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols in
-non-allocated `GRP_COMDAT` member sections with injective nested-combination keys). V1.22 activates
+valid ELF gABI non-allocated `GRP_COMDAT` member sections, carried by per-symbol object identity
+without altering frozen models). V1.22 activates
 only after independent cross-family approval and Main's integrated full suite; defaults remain
 `v2`/`none`, and aggregation never authorizes U1.
 Original model: ArmlinkInline, 2026-10-16; removed-callee extension: LinkerRemovedCallee, 2026-10-17.
@@ -86,9 +87,9 @@ The older v3 review fixes below preceded its adoption. V4 never changes v3's fro
 | `armlink5-inline-branchnop-v17` | selectable historical implementation/draft; **never adopted**, review FAIL | global copy vetoes/full receipt scope; empty declarations disappear and early historical receipts are rejected |
 | `armlink5-inline-branchnop-v18` | frozen opt-in, adopted gates v1.20; implementation PASS | complete raw group/ownership census, own-original witness and per-unit composition proofs, modern positive full receipts and era-scoped historical verification |
 | `armlink5-inline-branchnop-v19` (`1cecd2e13`) | **retired**, never adopted | nested `ObjectFile.combine()` collided `UNALLOCATED_` keys and reused declined 2026-10-25 Thumb `v19` label; sealed FAIL in `scratch/review/linker-v19/{claude,codex}/SEAL.json` |
-| `armlink5-inline-branchnop-v20` | opt-in, gates v1.22 proposal (pending independent review) | v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols defined in non-allocated members of matching `GRP_COMDAT` groups (same `(group_signature, section_name, sh_type, sh_flags)`, e.g. ARMCC 4.1/5.04 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` inside COMDAT group `__ARM_common_memcpy4_5`), with injective nested-combine keys; allocated relocations targeting such symbols refuse |
+| `armlink5-inline-branchnop-v20` | opt-in, gates v1.22 proposal (pending independent review) | v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols defined in non-allocated members of valid ELF gABI `GRP_COMDAT` groups (`sh_flags == 0`, group header preceding all members, same `(group_signature, section_name, sh_type, sh_flags)`, e.g. ARMCC 4.1/5.04 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` inside COMDAT group `__ARM_common_memcpy4_5`), tracked by per-symbol object identity; allocated relocations targeting any non-allocated group member refuse |
 
-## Function-entry alias identity (v6 only)
+## Function-entry alias identity (introduced in v6, inherited by v8/v18/v20)
 
 ARMCC 5.04, under the frozen `game` profile, emits native C1/C2 constructors and both
 virtual and non-virtual D1/D2 destructors as same-entry `STT_FUNC` symbols, with a nonzero
@@ -96,9 +97,9 @@ size on only one sibling. That size can exclude a trailing literal pool. The ABI
 [complete/base construction and destruction](https://itanium-cxx-abi.github.io/cxx-abi/abi.html#mangling-special-ctor-dtor);
 the names alone **never** prove that two implementations are identical.
 
-Only the explicit **`armlink5-inline-branchnop-v6`** selection enables this identity
-extension. V6 composes the independently reviewed v4 baseline with the alias rules
-and bound-placement correction below, adopted under gates v1.18. V4's approved
+Explicit **`armlink5-inline-branchnop-v6`** (and its adopted/proposed successors `v8`, `v18`,
+and `v20`) enables this identity extension. V6 composes the independently reviewed v4 baseline
+with the alias rules and bound-placement correction below, adopted under gates v1.18. V4's approved
 source series is `21c2bd4` + `e72fb34` + `5187259` (sealed review:
 `scratch/review/r1-jumptables-r3/REVIEW.md`, PASS_WITH_QUALIFICATIONS).
 `strict-v1`, v2, v3 and v4 retain their original alias behavior: no sibling-name binding
@@ -125,7 +126,7 @@ proof above; mismatched pool bytes remain MISMATCH and a short section remains E
 
 The default v2 model still refuses an entirely unbound destructor. V6 does not invent
 an original image address: an entirely unbound helper must satisfy every R1 requirement.
-Only v6 evaluates R1's full-section-entry check using the proven identical aliases above;
+V6 (and successors `v8`, `v18`, `v20`) evaluates R1's full-section-entry check using the proven identical aliases above;
 the original-address exclusion, code/ABI, call-site and all-reference checks remain mandatory.
 An allocated `.ARM.exidx` relocation to the helper is still a live reference and prevents
 removal. Global data or untyped definitions are not function aliases and prevent v6 removal.
@@ -285,8 +286,9 @@ before adoption; a private MATCH does not grant credit.
 
 The v9–v17 sections below describe historical author proposals and their recorded results,
 not adopted gate authority. References to frozen v1.19 or a proposed v1.20 inside those
-records describe that historical stage. Every v11–v17 draft was never adopted; the current
-v18 exact-text proposal is the normative section and adoption boundary in `docs/GATES.md`.
+records describe that historical stage. Every v11–v17 draft was never adopted; v1.20 (`v18`)
+was subsequently adopted on 2026-10-23 (`docs/STATUS.md`), and the current v1.22 proposal
+(`v20`) is the pending normative revision in `docs/GATES.md`.
 
 ## Unreferenced deleting destructors (recorded v9; never adopted, rule U1)
 
@@ -1065,18 +1067,24 @@ Only **`armlink5-inline-branchnop-v20`** enables `nonallocated_comdat_signatures
 every v18 R1, L1, and U1 rule verbatim):
 
 - `ObjectFile.__init__` records `(group_signature, section_name, sh_type, sh_flags)` in
-  `nonallocated_comdat_members` for every non-allocated member of a valid, issue-free
-  `GRP_COMDAT` (`flags == 1`) `SHT_GROUP`.
-- `ObjectFile.combine()` prefixes both integer and already-prefixed `"UNALLOCATED_..."` section
-  keys with `UNALLOCATED_<owner>_` so nested combinations remain globally injective (tested with
-  zero pass/fail or output-byte changes to frozen `strict-v1`..`v18`).
+  `nonallocated_comdat_members` (and per-symbol `symbol_nonalloc_comdat[id(sym)]`) **only** for
+  non-allocated members of a valid, issue-free ELF gABI `GRP_COMDAT` (`flags == 1`) `SHT_GROUP`
+  with `sh_flags == 0` and group section header preceding every member section header
+  (`group_index < member`). All non-allocated members of any `SHT_GROUP` are also recorded in
+  `symbol_nonalloc_group`.
+- `ObjectFile.combine()` leaves `sym.shndx` remapping bit-for-bit identical to pre-v19 (zero
+  behavioral or diagnostic change to frozen `strict-v1`..`v18`) while carrying
+  `symbol_nonalloc_comdat` and `symbol_nonalloc_group` directly by `Symbol` object identity
+  (exact same idiom as `symbol_origins` and `symbol_owners`), making nested-combination
+  collisions impossible at arbitrary nesting depth.
 - `ObjectFile.resolve_definitions(nonallocated_comdat_signatures=True)` admits duplicate
   `STB_GLOBAL`/`STB_WEAK` `STT_OBJECT` symbols (`st_value == 0`, `st_size == 0`, equal binding
   and visibility) only when zero `group_declaration_issues` exist across the combined build and
-  every occurrence belongs to `nonallocated_comdat_members` with identical
+  every occurrence belongs to `symbol_nonalloc_comdat` with identical
   `(group_signature, section_name, sh_type, sh_flags)`.
-- Any allocated relocation targeting a symbol in `nonallocated_comdat_members` fails closed with
-  `LinkError` even if unrelated `group_declaration_issues` are present; all occurrences remain in
+- Any allocated relocation targeting a symbol in `symbol_nonalloc_comdat` or
+  `symbol_nonalloc_group` fails closed with `LinkError` even if unrelated
+  `group_declaration_issues` or malformed group headers are present; all occurrences remain in
   `definition_namespace` so personality `R_ARM_NONE` checks are unchanged.
 
 Activation of v1.22 follows `### V20 adoption sequencing` in `docs/GATES.md` (independent
@@ -1202,8 +1210,8 @@ any catalogued function and not general dead-code removal:
    successors fail closed; r0 may be a result, and I1 requires no inputs. The post-site clobber
    check remains mandatory for entry-argument forwarding. This bounds ABI consistency in the
    decoded CFG, not historical helper identity, argument meanings or original source provenance.
-   V3 keeps its frozen CFG behavior. Only explicitly selected v4 or v6 enables the bounded-switch
-   policy described below; v4's range/return refinements are not applied to v3.
+   V3 keeps its frozen CFG behavior. Explicitly selected v4 (and its successors v6, v8, v18, v20)
+   enables the bounded-switch policy described below; v4's range/return refinements are not applied to v3.
 5. After inlining, **every** reference to the section in every supplied allocated section must
    be gone, even in an otherwise unplaced section. A function pointer, `B` tail call,
    `R_ARM_NONE` dependency, incompatible I3 condition or non-ABI site raises `LinkError`; the
@@ -1453,10 +1461,11 @@ MATCH 240/240 bytes**, one `inline_insn` at **+0x7c**, and the 8-byte `w16_set_s
 The rewrite retains `target: null`. Results are under
 `scratch/integrator/linker-v3-f08/w16d/func_001456e4/`; this opt-in match is not accepted credit.
 
-## Jump tables in the call-context CFG (v4 and v6)
+## Jump tables in the call-context CFG (introduced in v4, inherited by v6/v8/v18/v20)
 
 The `r1-jumptables` extension resolves two bounded ARM compiler switch idioms inside R1's
-**original-code CFG** only under explicitly selected **`armlink5-inline-branchnop-v4`** or **`armlink5-inline-branchnop-v6`**.
+**original-code CFG** under explicitly selected **`armlink5-inline-branchnop-v4`** (and its
+successors **`v6`**, **`v8`**, **`v18`**, **`v20`**).
 Frozen strict/v2/v3 policies retain their exact prior behavior, including v3's original caller
 decoding and return classification. It does not add a helper shape, a rewriting rule or relaxed
 byte comparison. Every R1 retention, retained-callee equality, reference-elimination,
