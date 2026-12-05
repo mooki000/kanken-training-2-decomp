@@ -2,6 +2,17 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-05 — Readability mega-rehome `r002-rehome-c-clean-r4` accepted (seq 17)
+
+**Accepted:** 2,832 functions / 310,736 B (seq 17: `r002-rehome-c-clean-r4`, pure readability mega-rehome, byte-identical `code.bin` and ExeFS `.code`). Denominator **v16** (history v13): 4,545 creditable functions / 1,120,082 B (`27.74%`).
+- **What landed:** Verbatim (`git R100`, 0 source-byte edits, 0 header edits) rehoming of **1,651 pure `.c` units (1,679 functions)** from legacy staging folders into `src/{sdk,nw4c,hwr,engine,game}/` with full base provenance/qualification metadata preserved, plus **673 `[INFERENCE]`-labeled semantic names** in `config/names.json` (`1,230` entries total).
+- **Readability metrics (`tools/readability_report.py`):**
+  - Rehomed into `src/{sdk,nw4c,hwr,engine,game}/`: **1,735 / 2,754 units (63.00%)** (`1,802` functions / `115,380 B`).
+  - Descriptive filenames: **1,807 / 2,754 units (65.61%)**.
+  - Semantic names (creditable): **914 / 4,545 (20.11%)** (`724 / 2,832` matched = `25.56%`; `15/199` non-C; `163` data/BSS).
+- **Reviews & known issues:** Both independent cross-family reviewers passed with `0` blockers and `0` majors (`claude-r002-c-clean-r4` `PASS_WITH_QUALIFICATIONS`, `codex-r002-c-clean-r4b` `PASS_WITH_QUALIFICATIONS`). Known issues published in `docs/known-issues-r002-rehome-c-clean-r4.md` (124 ARMCC extensions, 14 `inline_nop` callers, 17 counted-loop codegen shapes).
+- **Next:** Land combined Phase 1+2 contract remediation & held-function unlock checkpoints (`r003-wave-a-and-r008`, `r004-wave-b-scenes`, `r005-wave-gh-gpu-heap`, `r006-nw4c-cutover`, plus near-miss & `never_matched` sweeps) and rehome remaining C++ / flagged units.
+
 ## 2026-12-05 — Readability Phase 1 started; `r001-scene-dispatch-r2` accepted (seq 16)
 
 **Accepted:** 2,832 functions / 310,736 B (seq 16: `r001-scene-dispatch-r2`, pure readability round, byte-identical `code.bin` and ExeFS `.code`). Denominator **v16** (history v13): 4,545 creditable functions / 1,120,082 B (**27.74%**). Gates **v1.20**.

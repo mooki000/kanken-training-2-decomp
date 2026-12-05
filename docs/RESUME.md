@@ -2,6 +2,14 @@
 
 Current entry on top.
 
+## 2026-12-05 — Readability mega-rehome `r002-rehome-c-clean-r4` (seq 17) accepted; Phase 2 waves landing next
+
+**State:** `docs/STATUS.md` top entry. Accepted 2,832 functions / 310,736 B (seq 17, `r002-rehome-c-clean-r4`); denominator v16 (4,545 / 1,120,082 B); gates v1.20. **Concurrency cap: 12 subagents** (raised by user 2026-12-05).
+- `1,735 / 2,754` units (`63.00%`) now live in semantic subsystem folders `src/{sdk,nw4c,hwr,engine,game}/`; `914 / 4,545` creditable functions (`20.11%`) carry evidence-backed names (`config/names.json` = 1,230 entries).
+- Verified Phase 1+2 remediation overlays ready in `scratch/workers/`: Wave-A + `r008` (`+8` new fns / `+1,976 B` + `42` `r008` descriptors `116.9 KB`), Wave-B SceneBase (`+72` new fns / `+16,716 B`), Wave-G/H GPU cursor + heap (`+26` new fns / `+4,832 B`), NW4C Wave 1–3 + C/F (`+15` net fns / `+2,496 B`), Wave I+D+E held (`+27` new fns / `+3,408 B`), Near-Miss B (`+12` new near-misses / `+2,032 B`).
+- Compiler provenance finding: DMP `libnn_gx.a` (`76.3 KB` decompiled to clean C across Workers 6 & 7) requires a pre-b713 ARMCC 4.1 minor build not currently in `.cache/toolchain/`.
+- **Next:** Land `r003-wave-a-and-r008` (Seq 18) → `r004-wave-b-scenes` (Seq 19) → `r005-wave-gh-gpu-heap` → `r006-nw4c-cutover` → Phase 2 matched checkpoints + remaining C++ rehome.
+
 ## 2026-12-05 — Readability Phase 1 underway (`r001-scene-dispatch-r2` seq 16 accepted; Linux workstation)
 
 **State:** `docs/STATUS.md` top entry. Accepted 2,832 functions / 310,736 B (seq 16, `r001-scene-dispatch-r2`); denominator v16 (4,545 / 1,120,082 B); gates v1.20. **Concurrency cap: 8 subagents** (`docs/rulings/2026-10-26-readability-then-100-and-port-direction.md`).
