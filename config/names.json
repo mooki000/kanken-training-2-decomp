@@ -1308,11 +1308,11 @@
     },
     "_ZN2nw4font14CharStrmReader17ReadNextCharUTF16Ev": {
       "address": 1945684,
-      "evidence": "c010 prereview F05: the exact canonical native member selected by data_0021c64c+0x18, aligned with types-fontgfxa14c1f61 and its actual wchar_t stream. Accepted identity moves to src/wave13/func_001db054.cpp; no Copy alias or duplicate emission remains."
+      "evidence": "c010 prereview F05: the exact canonical native member selected by data_0021c64c+0x18, aligned with types-fontgfxa14c1f61 and its actual wchar_t stream. Accepted identity moves to src/nw4c/font/font_CharStrmReader_ReadNextCharUTF16.cpp; no Copy alias or duplicate emission remains."
     },
     "_ZN2nw4font14CharStrmReader18ReadNextCharCP1252Ev": {
       "address": 1945704,
-      "evidence": "c010 prereview F05: the exact canonical native member selected by data_0021c64c+0x10, aligned with types-fontgfx70ac3e9. Accepted identity moves to src/wave13/func_001db068.cpp; no Copy alias or duplicate emission remains."
+      "evidence": "c010 prereview F05: the exact canonical native member selected by data_0021c64c+0x10, aligned with types-fontgfx70ac3e9. Accepted identity moves to src/nw4c/font/font_CharStrmReader_ReadNextCharCP1252.cpp; no Copy alias or duplicate emission remains."
     },
     "_ZN15TextDecoderBaseC1Ev": {
       "address": 1945860,
@@ -1556,7 +1556,7 @@
     },
     "_ZNK2nw3lyt4Pane19MakeUniformDataSelfEPhP14LayoutDrawInfoP19LayoutRenderContext": {
       "address": 2032048,
-      "evidence": "c010 native reentry: exact emitted const native Pane self-definition MATCH at 0x001f01b0; original native Pane-family vtables at 0x00224170/0x002243f8 place this cursor-result endpoint at +0x68, anchored by six accepted native Pane members. Source/object hashes and witnesses: scratch/integrator/c010/DEFERRAL-REENTRY-native-r1.json. The accepted identity stays at src/wave8/func_001f01b0.cpp."
+      "evidence": "c010 native reentry: exact emitted const native Pane self-definition MATCH at 0x001f01b0; original native Pane-family vtables at 0x00224170/0x002243f8 place this cursor-result endpoint at +0x68, anchored by six accepted native Pane members. Source/object hashes and witnesses: scratch/integrator/c010/DEFERRAL-REENTRY-native-r1.json. The accepted identity stays at src/nw4c/lyt/lyt_Pane_MakeUniformDataSelf.cpp."
     },
     "_ZNK2nw3lyt7TextBox11GetMaterialEj": {
       "address": 2036652,
