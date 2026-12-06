@@ -33,8 +33,10 @@ static inline int is_success(Result result)
 
 static inline void check_result(unsigned pc, Result result)
 {
-    /* Qualification: preserve the diagnostic PC capture before the result test
-     * (matches src/wave9/func_001c44c0.cpp). */
+    /* ARMCC extension intrinsics: __schedule_barrier() here and __current_pc()
+     * at the callers below preserve the diagnostic PC capture before the result
+     * test (matches src/wave9/func_001c44c0.cpp; qualified in checkpoint
+     * known-issues). */
     __schedule_barrier();
     switch (result.failed()) {
     case 0: break;
@@ -95,6 +97,13 @@ static inline void notify_error(FsFileStreamLayout *self, Result result)
 extern "C" int func_001d3384(FsFileStreamLayout *self, void *buffer, unsigned int size)
 {
     unsigned int pos = self->file_position.Tell();
+    /* ORIGINAL BUG: When `pos + size` exceeds `base_offset + base_size`, the
+     * remaining length is rounded up to a 32-byte multiple via
+     * `((base_offset + base_size - pos) + 31u) & ~31u`, which can exceed the
+     * caller's requested `size` (e.g. base_offset=0, base_size=1, pos=0,
+     * size=2 forwards 32 bytes to func_0019d5e4) and overrun `buffer` unless
+     * callers satisfy an undocumented 32-byte destination-capacity precondition.
+     * [INFERENCE] Whether gameplay passes unaligned buffers here is unproved. */
     if (self->base_offset + self->base_size < pos + size) {
         size = ((self->base_offset + self->base_size - pos) + 31u) & ~31u;
     }

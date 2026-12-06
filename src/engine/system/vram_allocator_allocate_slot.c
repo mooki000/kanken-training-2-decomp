@@ -34,6 +34,12 @@ int func_0018d280(struct VramAllocator *allocator, unsigned size,
     end = addr + bank_size;
     prev = nodes;
     curr = nodes->next;
+    /* ORIGINAL BUG: `(unsigned)(curr->address - addr) < size` subtracts `addr`
+     * from `curr->address` after alignment can advance `addr` past `curr->address`;
+     * the negative difference wraps to a large unsigned value, ending the loop
+     * early and inserting an unsorted node that overlaps an existing allocation
+     * (e.g. requests (3,1), (3,8), (1,16), (10,1) on one 16-byte-aligned bank).
+     * [INFERENCE] Whether gameplay ever triggers this sequence is unproved. */
     while (curr != 0 && addr + size <= end &&
            (unsigned)(curr->address - addr) < size) {
         prev = curr;
