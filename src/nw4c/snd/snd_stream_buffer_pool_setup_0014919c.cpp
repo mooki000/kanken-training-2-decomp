@@ -42,7 +42,11 @@ extern "C" bool func_0014919c(BufferPool_0014919c *pool,
     /* ORIGINAL BUG: pool and start_ptr are not null-checked; (block_size + 3u)
      * wraps unsigned if block_size > 0xfffffffcu; and the end-of-range test
      * treats (ptr - end_ptr) as a signed difference after already mutating
-     * every block descriptor in all three lists. */
+     * every block descriptor in all three lists. [INFERENCE] If end_ptr marks
+     * the end of the backing array and the block descriptors request more space
+     * than available, ptr += stride can also advance beyond one-past-the-end of
+     * the array before the final bounds check, limiting standard-C++ failure-
+     * path pointer-arithmetic semantics. */
     unsigned char *ptr = *start_ptr;
     if ((static_cast<unsigned int>((uintptr_t)ptr) & 0x1fu) != 0)
         return false;
