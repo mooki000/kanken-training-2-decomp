@@ -13,7 +13,7 @@ extern "C" {
 #endif
 extern void func_001b4310(struct AnimationState *component);
 extern void func_001ad7a0(struct Component001ad7a0 *component);
-extern void func_001b6098(struct CharacterPanel *component);
+extern void func_001b6098(struct W24ExtendedWidgetScreen *component);
 extern void func_001b4d58(struct SoundResourceCache *component);
 extern int func_001b6604(struct PairCollection *group);
 extern void func_001ebb14(struct ScreenResourceManager *manager, struct DisplayResource4c *entry);

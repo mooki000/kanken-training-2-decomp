@@ -1,36 +1,36 @@
 #include "game/animation.h"
 
-static __forceinline void set_element_active(struct W6ListItem *element, int enabled)
+static __forceinline void set_element_active(struct AnimationChild *element, int enabled)
 {
-    struct BoundDisplayObject *object;
+    struct DisplayObject *object;
     if (element->flags & 8)
         enabled = 0;
     object = element->object;
     if (object == 0)
         return;
-    switch (func_0017a9a0(&object->base, 0)) {
+    switch (func_0017a9a0(object, 0)) {
     case 3:
-        func_00195a08(&object->base, 0, enabled);
+        func_00195a08(object, 0, enabled);
         break;
     case 5:
-        func_0015e948(&object->base, enabled);
+        func_0015e948(object, enabled);
         break;
     case 6:
-        func_001826fc(&object->base, enabled);
+        func_001826fc(object, enabled);
         break;
     }
 }
 
-void func_00179d48(struct W6ListController *owner, int panel_index, int element_index, int enabled)
+void func_00179d48(struct AnimationOwner *owner, int panel_index, int element_index, int enabled)
 {
-    struct W6ListGroup *panel = owner->lists[panel_index];
-    struct W6ListItem *element;
-    if (panel == 0 || panel->items == 0 || panel->items[element_index] == 0)
+    struct Animation *panel = owner->animations[panel_index];
+    struct AnimationChild *element;
+    if (panel == 0 || panel->children == 0 || panel->children[element_index] == 0)
         return;
-    element = panel->items[element_index];
+    element = panel->children[element_index];
     if (enabled)
         element->flags &= ~8u;
     else
         element->flags |= 8u;
-    set_element_active(panel->items[element_index], enabled);
+    set_element_active(panel->children[element_index], enabled);
 }

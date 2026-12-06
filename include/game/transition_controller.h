@@ -3,10 +3,10 @@
 
 #include "game/selection_collections.h"
 
-struct W6ListController;
+struct AnimationOwner;
 struct W11jTransitionScreen {
     unsigned char reserved00[0x4c];
-    struct W6ListController *animations;
+    struct AnimationOwner *animations;
     unsigned char reserved50[0x3c];
     struct PairCollection *group;
     int depth;

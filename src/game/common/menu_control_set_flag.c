@@ -1,12 +1,12 @@
 #include "game/selection.h"
 
-void func_00179068(struct W6ListController *control, int index, int enabled)
+void func_00179068(struct W7dMenuControl *control, int index, int enabled)
 {
-    struct W6ListGroup *group = control->lists[index];
-    if (group != 0) {
+    unsigned *flags = control->flags[index];
+    if (flags != 0) {
         if (enabled)
-            group->flags |= 4;
+            *flags |= 4;
         else
-            group->flags &= ~4u;
+            *flags &= ~4u;
     }
 }

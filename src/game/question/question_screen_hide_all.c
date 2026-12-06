@@ -1,7 +1,6 @@
 #include "game/screen.h"
-#include "game/selection_collections.h"
 
-void func_001b7598(struct ChoiceCollection *screen)
+void func_001b7598(struct Screen *screen)
 {
     int index;
     for (index = 0; index < screen->count; ++index) {

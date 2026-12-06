@@ -15,7 +15,7 @@ struct DetailController {
     struct MessageLayout *text;
     struct CharacterPanel *menu;
     unsigned char reserved80[4];
-    struct ChoiceCollection *indicators;
+    struct Screen *indicators;
 };
 
 

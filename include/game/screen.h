@@ -470,6 +470,7 @@ extern void func_001816c0(struct BoundDisplayObject *object, float x, float y, f
 extern void func_00179964(struct WidgetController *screen);
 extern void func_00179398(struct WidgetController *screen, int index, int enabled);
 extern void func_00168f10(struct WidgetController *screen, int enabled);
+extern void func_001b7424(struct Screen *screen, int selected);
 extern void func_0014d000(struct BoundDisplayObject *object, const struct DisplayTexCoords *coordinates);
 extern void func_00181620(struct BoundDisplayObject *object, unsigned char red,
                           unsigned char green, unsigned char blue, unsigned char alpha);
@@ -493,8 +494,10 @@ extern void func_00181700(struct BoundDisplayObject *object, float x, float y, f
 extern void func_00181734(struct BoundDisplayObject *object, float width, float height);
 extern void func_001826fc(struct DisplayObject *object, int active);
 extern void func_00195a08(struct DisplayObject *object, int index, int active);
+extern void func_0016e1d0(struct Screen *screen, int index, int enabled);
 extern unsigned char func_0017a9a0(const struct DisplayObject *object, int index);
 extern void func_0017a968(struct DisplayObject *object, const struct NameTable *table, int index, int mode);
+extern void func_001b7c9c(struct Screen *screen, int index, int value, const struct NameTable *const *labels);
 extern void func_0017a9ac(struct Screen *screen);
 extern void func_00170e50(struct Screen *screen, int index);
 extern void func_0017a6f4(struct Screen *screen, int index);

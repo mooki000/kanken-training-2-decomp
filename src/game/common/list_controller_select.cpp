@@ -12,11 +12,11 @@ extern "C" void func_001e8934(struct W6ListController *controller, int index)
             continue;
         if (group->preserve_selected != 0 && choice->id == group->selected)
             continue;
-        choice->countdown = 0;
+        choice->state = 0;
         choice->flags &= ~6;
         int frame = choice->frame;
         choice->saved_frame = frame;
-        func_0017a968(choice->object ? &choice->object->base : 0, choice->table, frame, 1);
+        func_0017a968(choice->object, choice->table, frame, 1);
         choice->value = 0;
     }
     if (group->mode != -1)

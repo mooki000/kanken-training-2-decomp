@@ -12,14 +12,6 @@
 #include <string.h>
 
 #ifdef __cplusplus
-extern "C" {
-#endif
-extern int func_0015e31c(unsigned value, unsigned parameter);
-#ifdef __cplusplus
-}
-#endif
-
-#ifdef __cplusplus
 /* [INFERENCE] Native identities and roles; layouts follow matching consumers. */
 struct ScreenInitializationState;
 struct ScreenInitializationState;
@@ -81,6 +73,7 @@ extern void func_00167f7c(struct MenuOptionGroup *options, int selection);
 extern int func_0017abf8(int channel, int sound);
 extern void func_00181b68(int channel, int mode, int enabled);
 extern int func_00177124(int channel);
+extern int func_0015e31c(unsigned value, unsigned parameter);
 extern int func_0015e2b4(int value);
 extern int func_001b6d44(struct MenuOptionGroup *options);
 extern int func_001b7f50(struct MenuOptionGroup *options);

@@ -1,6 +1,6 @@
 #include "game/selection_components.h"
 
-void func_001e9e7c(struct W6ListController *collection)
+void func_001e9e7c(struct Component001e9e7c *collection)
 {
     int index;
     for (index = 0; index < 20; ++index)
