@@ -4,7 +4,7 @@
 
 static void show_text(struct W6ListItem *item, int mode)
 {
-    func_0017a968(&item->object->base, item->table, item->saved_frame, mode);
+    func_0017a968(item->object, item->table, item->saved_frame, mode);
 }
 
 static void set_item_value(struct W6ListItem *item, int value, bool enabled)
@@ -29,11 +29,11 @@ static void set_item_value(struct W6ListItem *item, int value, bool enabled)
         break;
     }
     show_text(item, mode);
-    if (value == 1 && !enabled && item->behavior == 1)
-        item->countdown = 1;
+    if (value == 1 && !enabled && item->active == 1)
+        item->state = 1;
 }
 
-void func_001e981c(struct W6ListController *screen, int group_index, int index, int value)
+void func_001e981c(void *screen, int group_index, int index, int value)
 {
     struct W6ListController *owner = screen;
     struct W6ListGroup *group = owner->lists[group_index];
@@ -49,3 +49,4 @@ void func_001e981c(struct W6ListController *screen, int group_index, int index, 
         return;
     set_item_value(item, value, group->preserve_selected != 0);
 }
+

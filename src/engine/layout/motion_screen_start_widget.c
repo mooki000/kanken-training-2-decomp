@@ -9,9 +9,9 @@ extern void func_0016ec84(struct MotionState *state, int first, int last);
 
 
 
-void func_001e96d4(struct W6ListController *screen, int index, const struct MotionKey *keys)
+void func_001e96d4(struct MotionScreen *screen, int index, const struct MotionKey *keys)
 {
-    struct W6ListGroup *widget = screen->lists[index];
+    struct AnimatedWidget *widget = screen->widgets[index];
     if (widget) {
         widget->flags |= 0x10;
         widget->base[0] = 0.0f;

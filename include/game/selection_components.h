@@ -32,7 +32,7 @@ struct DeferredResourceEntry16 {
     unsigned key;
     unsigned fields[3];
 };
-struct W6ListController;
+struct Component001e9e7c;
 struct TransformTarget;
 #ifdef __cplusplus
 extern "C" {
@@ -54,8 +54,8 @@ extern void func_001dcdd0(struct W11TextResource *list);
 extern void func_001dcf4c(struct PackedRecordSet *list);
 extern void func_001b3564(struct W11jItemController *controller);
 extern void func_001b38c4(struct W11jItemController *controller, int index);
-extern void func_001e9e7c(struct W6ListController *collection);
-extern void func_001e8c74(struct W6ListController *collection, int index);
+extern void func_001e9e7c(struct Component001e9e7c *collection);
+extern void func_001e8c74(struct Component001e9e7c *collection, int index);
 #ifdef __cplusplus
 }
 #endif

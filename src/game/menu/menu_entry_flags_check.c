@@ -1,8 +1,14 @@
-#include "game/selection.h"
+struct FlaggedEntry {
+    unsigned int flags;
+};
+struct FlaggedEntryArray {
+    unsigned char reserved00[0x20];
+    struct FlaggedEntry *entries[];
+};
 
-void func_001e96b4(struct W6ListController *array, int index)
+void func_001e96b4(struct FlaggedEntryArray *array, int index)
 {
-    struct W6ListGroup *entry = array->lists[index];
+    struct FlaggedEntry *entry = array->entries[index];
     if (entry)
         entry->flags |= 0x40;
 }

@@ -1,8 +1,7 @@
 #ifndef GAME_CONTROLLER_H
 #define GAME_CONTROLLER_H
 
-#include "game/motion_screen.h"
-#include "game/selection_collections.h"
+struct MotionScreen;
 #ifdef __cplusplus
 class ScreenController;
 #endif
@@ -25,20 +24,21 @@ public:
     virtual void slot07();
     virtual void finish();
     unsigned char reserved04[0x48];
-    W6ListController *motions;
+    MotionScreen *motions;
     unsigned char reserved50[0x1c];
     AnimationState *animation;
     unsigned char reserved70[0x14];
-    ChoiceCollection *indicators;
+    Screen *indicators;
     unsigned char reserved88[0x300];
     void *resource;
 };
 
 extern "C" {
 
-void func_0017457c(W6ListController *screen);
+void func_0017457c(MotionScreen *screen);
 void func_0015fc3c(ScreenController *controller);
 int func_0017a210(const AnimationState *state);
+void func_0017a164(Screen *screen, int state);
 }
 #endif
 

@@ -7,7 +7,7 @@ struct W19PracticeScreen {
     unsigned char reserved00[0x14];
     struct W10DrawingInput *effects;
     unsigned char reserved18[0x34];
-    struct W6ListController *control;
+    struct W7dMenuControl *control;
     unsigned char reserved50[0x7c];
     int item_index;
     unsigned reservedd0;
