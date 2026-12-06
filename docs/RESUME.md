@@ -2,6 +2,20 @@
 
 Current entry on top.
 
+## 2026-12-06 — Seq 18 (`c018-zero-header-mega-harvest-r8`) finalized & pushed; Gates v1.22 adopted; 6 active workers
+
+**Pushed `main`:** seq 18 `c018-zero-header-mega-harvest-r8`. Accepted **2,856 / 4,545 functions (`62.84%`)**, **315,416 / 1,120,082 B (`28.16%`)**; **63.32%** of units in subsystem folders (`1,759 / 2,778`), **65.91%** descriptive filenames, **20.13%** semantically named. Gates **v1.22** (`armlink5-inline-branchnop-v20`) officially adopted with double cross-family approval (`claude-v20-r6` PASS, `codex-v20-r6` PASS_WITH_QUALIFICATIONS).
+
+**Concurrency cap:** strictly **6** concurrent subagents total (user directive, zero nested subagents/workflows).
+**Active workers (`6/6`):** `D6` (`game-engine-med-nm`), `D14` (`big-scenes-enter-update`, 83.6 KB pool), `D15` (`big-engine-training-504`, 41.6 KB pool), `D16` (`hwr-finisher-v2`, 28.8 KB pool), `D17` (`fresh-512-2048-game`, 57.6 KB pool), `D18` (`fresh-256-444-sweep`, 22.1 KB pool).
+
+**Ready verified harvest queue on disk (stacked behind Seq 18):**
+- **Seq 19 (`c019-unlock-excluded-overlay`):** `scratch/workers/unlock-excluded-40kb/` (`+29` spotless fns / `+15,068 B` after excluding 2 `offsetof` units `func_001e958c`/`func_001e9f70`, `v6 + L1`, unified HWR + `6,720 B` `func_0010e888`).
+- **Seq 20 (`r003a-r008-descriptors`):** `scratch/workers/r003-r3-clean-split/partA_r008_descriptors/` (`47` moves incl. `42` `r008` descriptors `116.9 KB`, `6` headers, `+1` fn `+40 B`, `v6 + L1`, `1,551/1,551 MATCH`).
+- **Seq 21 (`r003b-scenes-native-cpp`):** `scratch/workers/r003-r3-clean-split/partB_scenes_native_cpp/` (`+97` new fns / `+28,544 B`, `21/21` U1 destructors under `v20 + L1`, all `claude F01–F15` & `codex F01–F08` resolved).
+- **Seq 22 (`c022-zero-header-wave2`):** finished harvests `nm-engine-game` (`46` zero-hdr `11,976 B`), `nm17-64-sweep` (`19` zero-hdr `4,552 B`), `nm65-256-high-yield` (`6` zero-hdr `4,316 B`), `nm65-256-batch2` (`10` zero-hdr `3,848 B`), `sdk-nw4c-65-256` (`3` zero-hdr `1,960 B`), `nw4c-close-finisher` (`+11` fns `4,484 B`), `ultra-close-finisher` (`1` zero-hdr `420 B`).
+- **Seq 23 (`r005-nw4c-gpu-heap`):** `scratch/workers/nw4c-gh-merge/` (`+40` fns / `+7.1 KB` with `func_0013e18c` withdrawn).
+
 ## 2026-12-05 14:08 — PAUSED (quota). All agents stopped; nothing in flight.
 
 **Pushed `main`:** seq 17 `r002-rehome-c-clean-r4` (`9db0a283f`). Accepted 2,832 / 4,545 fns, 310,736 / 1,120,082 B (27.74%); 63.00% of units in subsystem folders, 20.11% named.

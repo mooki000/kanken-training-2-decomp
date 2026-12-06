@@ -2,6 +2,17 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-06 — Phase 2 zero-header harvest `c018-zero-header-mega-harvest-r8` accepted (seq 18)
+
+**Accepted:** **2,856 / 4,545 functions (`62.84%`) / 315,416 / 1,120,082 B (`28.16%`)** through seq 18 (`c018-zero-header-mega-harvest-r8`, `+24` brand-new functions / `+4,680 B`, byte-identical `code.bin` and ExeFS `.code`, `armlink5-inline-branchnop-v6` + `anonymous-string-records-v1`, Gates v1.22).
+- **What landed:** **24** brand-new Phase 2 units (**19 pure-C** `3,156 B`, **5 C++** `1,524 B`), with **0 revised existing units**, **0 edits to `include/`**, **0 moves**, **1** new R1 caller (`func_001dfcb0`, reusing accepted `r41279_item_category`), **1** added `[INFERENCE]` name (`_ZNK2nw3snd8internal8BankFile13InfoBlockBody13GetInstrumentEi`), and **8** discharged held-contract residue entries (`func_00135f1c`, `func_00140c98`, `func_001472a4`, `func_00170e58`, `func_00183758`, `func_001af258`, `func_001d2f90`, `func_001d9ca0`).
+- **Readability metrics (`tools/readability_report.py`):**
+  - Rehomed into `src/{sdk,nw4c,hwr,engine,game}/`: **1,759 / 2,778 units (63.32%)** (`1,826` functions / `120,060 B`).
+  - Descriptive filenames: **1,831 / 2,778 units (65.91%)**.
+  - Semantic names (creditable): **915 / 4,545 (20.13%)** (`728 / 2,856` matched = `25.49%`; `15/199` non-C; `163` data/BSS; `config/names.json` = `1,231` entries).
+- **Reviews & known issues:** Both independent cross-family reviewers passed with `0` blockers (`claude-c018-r8` `PASS_WITH_QUALIFICATIONS`, `codex-c018-r8` `PASS_WITH_QUALIFICATIONS` with `0` blockers / `0` majors). Known issues published in `docs/known-issues-c018-zero-header-mega-harvest-r8.md`.
+- **Next:** Land Seq 19 (`c019-unlock-excluded-overlay`, `+29` fns / `+15,068 B`), Seq 20 (`r003a-r008-descriptors`, `47` moves + `+1` fn), Seq 21 (`r003b-scenes-native-cpp`, `+97` fns / `+28,544 B` under `v20`), Seq 22 (`c022-zero-header-wave2` from `D7`/`D8`/`D9`/`D10`/`D11`/`D12`/`D13`), and Seq 23 (`r005-nw4c-gpu-heap`).
+
 ## 2026-12-05 — Gates v1.22 adopted (`armlink5-inline-branchnop-v20`, between seq 17 and seq 18)
 
 **Adopted:** Gates **v1.22** on top of frozen v1.20, admitting opt-in **`armlink5-inline-branchnop-v20`** between finalized seq 17 (`r002-rehome-c-clean-r4`, `9db0a283f`) and seq 18 (no active in-flight checkpoint changed; historical selections/receipts preserved; `armlink5-inline-branchnop-v19` retired and never adopted; defaults remain `v2`/`none`).

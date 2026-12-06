@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "Accepted ledger as of checkpoint r002-rehome-c-clean-r4.",
+ "note": "Accepted ledger as of checkpoint c018-zero-header-mega-harvest-r8.",
  "units": [
   {
    "source": "src/pilot/pilot_b.c",
@@ -22107,6 +22107,222 @@
     "func_0019ecf8"
    ],
    "author": "C012IntakeCodex canonical contract migration"
+  },
+  {
+   "source": "src/engine/archive/archive_release_toc_entry.c",
+   "profile": "game",
+   "functions": [
+    "func_001951dc"
+   ],
+   "author": "c019-harvest:shader-startup",
+   "reason": "Archive TOC entry release reconciled to canonical game/resource_tables.h and game/scheduler.h (zero header edits)."
+  },
+  {
+   "source": "src/engine/layout/screen_set_four_slots_active.c",
+   "profile": "game",
+   "functions": [
+    "func_001af258"
+   ],
+   "author": "c019-harvest:wave-dei-held",
+   "reason": "Discharged c011-r5 ResourceEvent* hold in pure C using canonical game/screen.h (zero header edits)."
+  },
+  {
+   "source": "src/engine/layout/screen_slot_enable_and_label.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00170e58"
+   ],
+   "author": "c019-harvest:wave-dei-held",
+   "reason": "Discharged c011-r5 WidgetSlot.object ResourceEvent* hold with cast-free &event->base upcast (zero header edits)."
+  },
+  {
+   "source": "src/engine/system/tagged_buffer_init.c",
+   "profile": "game",
+   "functions": [
+    "func_00135f1c"
+   ],
+   "author": "c019-harvest:wave-dei-held",
+   "reason": "Discharged held-contract residue using canonical bss_0049cbc0.allocation.{buffer,count,capacity} from game/runtime.h (zero header edits)."
+  },
+  {
+   "source": "src/game/training/training_item_category_step.c",
+   "profile": "game",
+   "functions": [
+    "func_001dfcb0"
+   ],
+   "author": "c019-harvest:sdk-crt-engine-nm",
+   "reason": "Training item category state-machine step reusing accepted r41279_item_category accessor in src/models/func_001ddde4/item_accessors.c (zero header edits)."
+  },
+  {
+   "source": "src/hwr/hwr_classify_stroke_direction.c",
+   "profile": "middleware",
+   "functions": [
+    "func_0015ad74"
+   ],
+   "author": "c018-harvest:hwr-cl08-finisher",
+   "reason": "Pure-C PUX HWR 2.0.1 16-direction stroke octant classifier (zero header edits, zero external dependencies)."
+  },
+  {
+   "source": "src/hwr/hwr_compute_histogram_quartiles.c",
+   "profile": "middleware",
+   "functions": [
+    "func_00158f28"
+   ],
+   "author": "c019-harvest:hwr-cl08",
+   "reason": "Clean zero-header-edit HWR histogram quartile computation (pure C, middleware profile)."
+  },
+  {
+   "source": "src/hwr/hwr_sort_recognition_candidates.c",
+   "profile": "middleware",
+   "functions": [
+    "func_0017b4ac"
+   ],
+   "author": "c018-harvest:hwr-cl08-finisher",
+   "reason": "Pure-C PUX HWR 2.0.1 recognition candidate quicksort on canonical struct RecognitionList (zero header edits)."
+  },
+  {
+   "source": "src/nw4c/gfx_SceneNode__CreateCallbacks.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001cb4d0"
+   ],
+   "author": "c019-harvest:nw4c-big-never-matched",
+   "reason": "Authentic NintendoWare4Ctr nw::gfx::SceneNode::CreateCallbacks matching under game profile using existing config/names.json symbol (zero header edits)."
+  },
+  {
+   "source": "src/nw4c/snd/snd_MmlParser_ReadArg.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00164efc"
+   ],
+   "author": "c019-harvest:nm-nw4c-audio",
+   "reason": "NW4C MmlParser::ReadArg adapted against existing game/audio_voice.h (zero header edits)."
+  },
+  {
+   "source": "src/nw4c/snd/snd_bank_file_get_instrument.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f44bc"
+   ],
+   "author": "c018-harvest:nw4c-close-finisher",
+   "reason": "Authentic NW4C nw::snd::internal::BankFile::InfoBlockBody::GetInstrument using canonical <nw/snd/snd_BankFile.h> (zero header edits)."
+  },
+  {
+   "source": "src/nw4c/snd/snd_sequence_auxiliary_command.c",
+   "profile": "middleware",
+   "functions": [
+    "func_001d2f90"
+   ],
+   "author": "c019-harvest:wave-dei-held",
+   "reason": "Discharged C011R6-SWEEP-02 in pure C with derived struct SequenceAuxiliaryEvent and cast-free &event->base upcast (zero header edits)."
+  },
+  {
+   "source": "src/nw4c/snd/snd_sound_subsystem_init.c",
+   "profile": "middleware",
+   "functions": [
+    "func_001472a4"
+   ],
+   "author": "c019-harvest:wave-dei-held",
+   "reason": "Discharged held-contract residue using canonical SoundSubsystem.master_volume fields in game/audio_voice.h (zero header edits)."
+  },
+  {
+   "source": "src/nw4c/snd/snd_sound_type1_is_enabled.c",
+   "profile": "middleware",
+   "functions": [
+    "func_00140c98"
+   ],
+   "author": "c019-harvest:wave-dei-held",
+   "reason": "Discharged held-contract residue reconciled to canonical const struct SoundType1Details* in game/sound_format.h (zero header edits)."
+  },
+  {
+   "source": "src/nw4c/snd/snd_stream_buffer_release.c",
+   "profile": "middleware",
+   "functions": [
+    "func_001d9ca0"
+   ],
+   "author": "c019-harvest:wave-dei-held",
+   "reason": "Discharged c010 downcast hold in pure C with derived struct BufferReleaseEvent; placed under src/nw4c/snd/ as NW4C sound command callback (zero header edits)."
+  },
+  {
+   "source": "src/nw4c/snd/snd_voice_stop.c",
+   "profile": "game",
+   "functions": [
+    "func_00183758"
+   ],
+   "author": "c019-harvest:wave-dei-held",
+   "reason": "Discharged held-contract residue reconciled to AudioVoice in game/audio_voice.h and game/scene_lifecycle.h; upgraded to game profile (zero header edits)."
+  },
+  {
+   "source": "src/sdk/apt/apt_ipc_00060040_get_applet_info.c",
+   "profile": "middleware",
+   "functions": [
+    "func_0013effc"
+   ],
+   "author": "c019-harvest:nm-sdk-sys",
+   "reason": "CTR-SDK APT IPC command 0x00060040 using ctr/ipc.h helpers and typed response command layout (zero header edits)."
+  },
+  {
+   "source": "src/sdk/crt/crt_aeabi_errno_addr.c",
+   "profile": "game",
+   "functions": [
+    "func_001a00a4"
+   ],
+   "author": "c019-harvest:nm-sdk-sys",
+   "reason": "ARM EABI __aeabi_errno_addr completing struct RuntimeLibraryContext from game/runtime_library_context.h; cast-free, game profile (zero header edits)."
+  },
+  {
+   "source": "src/sdk/fs/fs_file_session_require_handle_b.c",
+   "profile": "middleware",
+   "functions": [
+    "func_001822d4"
+   ],
+   "author": "c019-harvest:nm-engine-game",
+   "reason": "CTR-SDK FS file-session handle guard using game/file_handle.h and __current_pc() (zero header edits)."
+  },
+  {
+   "source": "src/sdk/fs/fs_service_list_append.c",
+   "profile": "sdk",
+   "functions": [
+    "func_0012dbf0"
+   ],
+   "author": "c019-harvest:nm17-64-sweep",
+   "reason": "CTR-SDK FS service-list append using canonical game/service_list.h (zero header edits)."
+  },
+  {
+   "source": "src/sdk/fs/fs_translate_service_result.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0019e81c"
+   ],
+   "author": "c019-harvest:nm-sdk-sys",
+   "reason": "CTR-SDK FS service-result translator reconciled to game/service_result.h ServiceResult (zero header edits)."
+  },
+  {
+   "source": "src/sdk/gx/gsp_ipc_00130042_get_gpu_status.c",
+   "profile": "middleware",
+   "functions": [
+    "func_00137c84"
+   ],
+   "author": "c019-harvest:nm-sdk-sys",
+   "reason": "CTR-SDK GSP IPC command 0x00130042 using ctr/ipc.h helpers (zero header edits)."
+  },
+  {
+   "source": "src/sdk/misc/ac_ipc_00010000_create_default_config.c",
+   "profile": "game",
+   "functions": [
+    "func_001362f0"
+   ],
+   "author": "c019-harvest:nm-sdk-sys",
+   "reason": "CTR-SDK AC IPC command 0x00010000 using canonical CtrIpcWideValue and ctrIpcStaticBufferDescriptor from ctr/ipc.h (game profile, zero header edits)."
+  },
+  {
+   "source": "src/sdk/os/os_init_device_memory_arena.c",
+   "profile": "middleware",
+   "functions": [
+    "func_0010bef8"
+   ],
+   "author": "c019-harvest:nm-sdk-sys",
+   "reason": "CTR-SDK device-memory arena initialization using existing game/memory_arena.h and game/service_availability.h (zero header edits)."
   }
  ]
 }

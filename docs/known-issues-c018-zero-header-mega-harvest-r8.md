@@ -27,10 +27,10 @@ Per `docs/rulings/2026-10-17-armcc-extensions.md`, all **5 units** using documen
 | `func_001a00a4` | `src/sdk/crt/crt_aeabi_errno_addr.c` | `game` | `__schedule_barrier()` (1x direct) | ARM EABI `__aeabi_errno_addr` (see codegen-shape qualification in §6). |
 | `func_001822d4` | `src/sdk/fs/fs_file_session_require_handle_b.c` | `middleware` | `__current_pc()` (1x direct); `__forceinline` (`CheckResult`) | CTR-SDK FS file-session handle guard passing caller PC to fatal result handler `func_0019d6c4`. |
 
-## 2. Linker-Model Rewrites & Helper Reuse (`1` R1 Caller)
+## 2. Linker-Model Rewrites & Helper Reuse (`1` New R1 Caller)
 
-- **`inline_nop` sites:** `0`. **`branchnop` sites:** `0`. **`L1` string-record rewrites:** `0`.
-- **`inline_insn` (R1 removed-callee) sites:** **1 unit**:
+- **New-unit rewrites (`24` new units):** `0` new `inline_nop` sites, `0` new `branchnop` sites, `0` new `L1` string-record pools. (Across the full `2,775`-unit checkpoint receipts `a` and `b`, inherited seq 17 units account for `212` `branchnop` sites, `66` `inline_nop` sites, and `1` `L1` anonymous string pool with `49` records.)
+- **New `inline_insn` (R1 removed-callee) sites:** **1 unit**:
   - **`func_001dfcb0` (`src/game/training/training_item_category_step.c`, 472 B, `game`):**
     - Reuses the already-accepted helper `r41279_item_category(const struct MenuItem *item)` defined in `src/models/func_001ddde4/item_accessors.c` (declared in `include/game/text.h:55`). Carries the explicit `[INFERENCE]` comment at the call site.
     - Standalone `match.py` note: because `src/models/func_001ddde4/item_accessors.c` also defines an unreferenced sibling helper (`r41279_item_identifier`), standalone `match.py` requires passing a single-helper copy of `r41279_item_category`; full builds A and B link the existing `item_accessors.c` verbatim.
@@ -75,10 +75,16 @@ All **15 non-`game`-profiled units** (`3,072 B`) live exclusively under genuine 
 - **Unchecked `func_0017a4e8(...)` lookup site:** `func_001dfcb0` (`src/game/training/training_item_category_step.c`, 1 comment) passes potentially null `page` to `func_0017a49c` and passes its returned item to `r41279_item_category`.
 - **32-bit wrap arithmetic without input bounds:** `func_00164efc` (`src/nw4c/snd/snd_MmlParser_ReadArg.cpp`, 2 comments: `ReadVar` unbounded 7-bit shift and `case 4` `(max - min + 1) * rand` 32-bit wrap when `min == -32768`, `max == 32767`, `rand == 32768`), expressed with defined `u32` intermediates.
 
-## 6. Codegen-Shape Qualifications (`claude-c018` `F02`/`F03`)
+## 6. Codegen-Shape Qualifications (`claude-c018` `F02`/`F03` & `claude-c018-r8` `F01`)
 
 - **`func_001a00a4` (`src/sdk/crt/crt_aeabi_errno_addr.c`):** `if (errno_address == 0) __schedule_barrier();` preserves the original ARMCC flag-setting `cmp` without runtime side effect (codegen-shape qualification).
 - **`func_0010bef8` (`src/sdk/os/os_init_device_memory_arena.c`, `codex-c018-r2 F02` / `claude-c018-r2 F01`):** `struct PageInfo` is 4 B (`sizeof(PageInfo) == 4`, `sizeof(PageInfo[2]) == 8`). Declaring `struct PageInfo page[2]` and using `page[0]` preserves the original 24-byte stack frame's slot placement (`scalar` or `page[1]` retains the 24-byte frame size but alters stack-slot offsets; stack-slot placement qualification).
+- **Semantically neutral register-allocation/scheduling locals recorded per `claude-c018-r8 F01` (zero dead code, identical semantics):**
+  - `func_001951dc` (`src/engine/archive/archive_release_toc_entry.c`): scoped `int invalid_id = -1; entry->id = invalid_id;` preserves ARMCC's store schedule.
+  - `func_0012dbf0` (`src/sdk/fs/fs_service_list_append.c`): `unsigned zero = 0;` and single-case `switch (result >> 31)` preserve ARMCC's register allocation and branch sequence.
+  - `func_0013effc` (`src/sdk/apt/apt_ipc_00060040_get_applet_info.c`): local aliases `out_pid`/`out_media`/`out_reg`/`out_load`/`out_attr` preserve ARMCC's argument save order across `svcSendSyncRequest`.
+  - `func_00137c84` (`src/sdk/gx/gsp_ipc_00130042_get_gpu_status.c`): local aliases `out2`/`out4` preserve ARMCC's argument register assignment across `svcSendSyncRequest`.
+  - `func_0019e81c` (`src/sdk/fs/fs_translate_service_result.cpp`): local `Result selected = code;` preserves ARMCC's switch-result register assignment.
 
 ## 7. Discharged Held-Contract Residue Entries (8 Total)
 
