@@ -52,6 +52,28 @@ inline void Pane::UnbindAnimationSelf(AnimTransform* pAnimTrans)
     internal::UnbindAnimationLink(&m_AnimList, pAnimTrans);
 }
 
+inline Material* Pane::GetMaterial() const
+{
+    if (GetMaterialNum() > 0)
+    {
+        return GetMaterial(0);
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+inline Material* Pane::GetMaterial(u32 idx) const
+{
+    return NULL;
+}
+
+inline u8 Pane::GetMaterialNum() const
+{
+    return 0;
+}
+
 } // namespace lyt
 } // namespace nw
 
