@@ -28,7 +28,10 @@ unsigned func_001c5424(struct PathSlice *output, const struct PathSlice *compone
                     slice.text = cursor + 1;
                     goto done;
                 }
-                /* ORIGINAL BUG: rewind across consecutive '/' does not check cursor > root. */
+                /* ORIGINAL BUG: `*--cursor` does not check `cursor > root`, so even a
+                 * single leading '/' (e.g. "/a" with cursor == root) reads `root[-1]` and
+                 * continues rewinding before `root`; the loop-bottom `--cursor` can likewise
+                 * form a pointer before `root` ([INFERENCE] gameplay reachability unproved). */
                 while (*--cursor == '/') {
                 }
                 end = cursor;
