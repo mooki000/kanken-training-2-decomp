@@ -1,0 +1,684 @@
+{
+  "schema_version": 1,
+  "note": "pkg1_partA_plus_f1f59b8: Part A r008 game descriptor rehomes (42 descriptors / 116,916 B, 47 total moves) + ResourceDescriptor default ctor (+40 B) + dialog descriptor tables initializer func_001f59b8 (+9,156 B) = +2 fns / +9,196 B on top of c019-r4 under v6+L1.",
+  "units": [
+    {
+      "source": "src/engine/layout/resource_descriptor_default_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00164b7c"
+      ],
+      "author": "phase2-wave-a-r008",
+      "reason": "Recovered held_contract (r008_bonus_held) under unified Wave A / r008 headers"
+    },
+    {
+      "source": "src/game/ability/descriptors_diagnostic_icons.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002131b4"
+      ],
+      "author": "c009-large",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/ability/descriptors_text_styles.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00206848"
+      ],
+      "author": "w10i",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/common/descriptors_bottom_bg.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00206afc"
+      ],
+      "author": "c009-large",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/common/descriptors_buttons.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001f7d7c"
+      ],
+      "author": "s1f7d7c",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/common/descriptors_headers.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002102b4"
+      ],
+      "author": "L046; duplicate delivery w18b reconciled",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/common/descriptors_layouts.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00209ec8"
+      ],
+      "author": "s209ec8",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/common/descriptors_mascot.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00207274"
+      ],
+      "author": "w10f",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/common/descriptors_numeric_digits.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00202ca8"
+      ],
+      "author": "s202ca8",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/common/descriptors_objects.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002073fc"
+      ],
+      "author": "s2073fc",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/common/descriptors_scroll_cursors.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00210084"
+      ],
+      "author": "L002",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/common/descriptors_top_bg.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00205380"
+      ],
+      "author": "c009-large",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/common/descriptors_windows.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0020e460"
+      ],
+      "author": "s20e460",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/common/list_controller_select.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e8934"
+      ],
+      "author": "r4007",
+      "reason": "Rehome accepted func_001e8934 from src/checkpoint10/ to src/game/common/list_controller_select.cpp (preserving seq-17 selection.h contract)"
+    },
+    {
+      "source": "src/game/dialog_descriptor_tables_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001f59b8"
+      ],
+      "author": "phase2-big-engine-training-504",
+      "reason": "Native C++ static initializer func_001f59b8 (9,156 B) populating dialog SoundTriggerDescriptor and FloatPropertyDescriptor tables via tagged placement new."
+    },
+    {
+      "source": "src/game/dictionary/descriptors_dictionary_frames.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0020e038"
+      ],
+      "author": "L002",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/dictionary/descriptors_idiom_text_styles.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00212598"
+      ],
+      "author": "w10i",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/dictionary/descriptors_kanji_text_styles.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00212434"
+      ],
+      "author": "w10i",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/exam/descriptors_new_badge.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00213140"
+      ],
+      "author": "w10f",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/exam/descriptors_result_icons.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002126f0"
+      ],
+      "author": "w10f",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/exam/descriptors_text_styles.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00205aa8"
+      ],
+      "author": "s205aa8",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/extra/descriptors_credits_label.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002129e4"
+      ],
+      "author": "w10f",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/menu/descriptors_calendar_days.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00213798"
+      ],
+      "author": "L002",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/menu/descriptors_calendar_months.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00212b60"
+      ],
+      "author": "c009-large",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/menu/descriptors_top_labels.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00213d3c"
+      ],
+      "author": "L003",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/mykanken/descriptors_text_styles.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002066ac"
+      ],
+      "author": "w10i",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/question/descriptors_answer_dialog.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0020f858"
+      ],
+      "author": "r4064",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/question/descriptors_answer_frames.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0020fa08"
+      ],
+      "author": "c009-large",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/question/descriptors_choice_text_styles.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002059b8"
+      ],
+      "author": "w10i",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/question/descriptors_handwriting_text_styles.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001f4fb0"
+      ],
+      "author": "w10i",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/question/descriptors_question_prompts.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00203a68"
+      ],
+      "author": "cmodels:func_00203a68",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/question/descriptors_question_ui.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00210964"
+      ],
+      "author": "s210964",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/question/descriptors_scrollbar.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0020e3b0"
+      ],
+      "author": "w10f",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/record/descriptors_graph_history.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00212874"
+      ],
+      "author": "w10f",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/record/descriptors_mountain_progress.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00209bcc"
+      ],
+      "author": "L002",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/record/descriptors_radar_labels.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002095c0"
+      ],
+      "author": "L046",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/record/descriptors_text_styles.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00204454"
+      ],
+      "author": "s204454",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/title/descriptors_bottom_logo.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002122f4"
+      ],
+      "author": "w10f",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/title/descriptors_top_logo.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00210620"
+      ],
+      "author": "L002",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/training/descriptors_text_styles.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002062b4"
+      ],
+      "author": "L002",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/user/descriptors_grade_badges.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0021521c"
+      ],
+      "author": "w10f",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/user/descriptors_select_bottom.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002145f4"
+      ],
+      "author": "w10f",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/user/descriptors_select_top.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00214468"
+      ],
+      "author": "w10f",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/user/descriptors_setup_bottom.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002153f4"
+      ],
+      "author": "c009-large",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/game/user/descriptors_setup_top.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00214794"
+      ],
+      "author": "c009-large",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/wave17/func_001e7108.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7108"
+      ],
+      "author": "c009-wave17",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/wave18/func_00164bcc.cpp",
+      "profile": "sdk",
+      "functions": [
+        "func_00164bcc"
+      ],
+      "author": "c009-wave18",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/wave4/func_0019ffa4.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0019ffa4"
+      ],
+      "author": "Wave4Author0",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    },
+    {
+      "source": "src/wave8/func_00193110.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00193110"
+      ],
+      "author": "w8a",
+      "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+    }
+  ],
+  "moves": [
+    {
+      "function": "func_00164bcc",
+      "from": "src/wave18/func_00164bcc.c",
+      "to": "src/wave18/func_00164bcc.cpp"
+    },
+    {
+      "function": "func_00193110",
+      "from": "src/wave8/func_00193110.c",
+      "to": "src/wave8/func_00193110.cpp"
+    },
+    {
+      "function": "func_0019ffa4",
+      "from": "src/wave4/func_0019ffa4.c",
+      "to": "src/wave4/func_0019ffa4.cpp"
+    },
+    {
+      "function": "func_001e7108",
+      "from": "src/wave17/func_001e7108.c",
+      "to": "src/wave17/func_001e7108.cpp"
+    },
+    {
+      "function": "func_001e8934",
+      "from": "src/checkpoint10/func_001e8934.cpp",
+      "to": "src/game/common/list_controller_select.cpp"
+    },
+    {
+      "function": "func_001f4fb0",
+      "from": "src/wave10/func_001f4fb0.cpp",
+      "to": "src/game/question/descriptors_handwriting_text_styles.cpp"
+    },
+    {
+      "function": "func_001f7d7c",
+      "from": "src/solo/func_001f7d7c.cpp",
+      "to": "src/game/common/descriptors_buttons.cpp"
+    },
+    {
+      "function": "func_00202ca8",
+      "from": "src/solo/func_00202ca8.cpp",
+      "to": "src/game/common/descriptors_numeric_digits.cpp"
+    },
+    {
+      "function": "func_00203a68",
+      "from": "src/models/func_00203a68/func_00203a68.cpp",
+      "to": "src/game/question/descriptors_question_prompts.cpp"
+    },
+    {
+      "function": "func_00204454",
+      "from": "src/solo/func_00204454.cpp",
+      "to": "src/game/record/descriptors_text_styles.cpp"
+    },
+    {
+      "function": "func_00205380",
+      "from": "src/large/func_00205380.cpp",
+      "to": "src/game/common/descriptors_top_bg.cpp"
+    },
+    {
+      "function": "func_002059b8",
+      "from": "src/wave10/func_002059b8.cpp",
+      "to": "src/game/question/descriptors_choice_text_styles.cpp"
+    },
+    {
+      "function": "func_00205aa8",
+      "from": "src/solo/func_00205aa8.cpp",
+      "to": "src/game/exam/descriptors_text_styles.cpp"
+    },
+    {
+      "function": "func_002062b4",
+      "from": "src/wave10/func_002062b4.cpp",
+      "to": "src/game/training/descriptors_text_styles.cpp"
+    },
+    {
+      "function": "func_002066ac",
+      "from": "src/wave10/func_002066ac.cpp",
+      "to": "src/game/mykanken/descriptors_text_styles.cpp"
+    },
+    {
+      "function": "func_00206848",
+      "from": "src/wave10/func_00206848.cpp",
+      "to": "src/game/ability/descriptors_text_styles.cpp"
+    },
+    {
+      "function": "func_00206afc",
+      "from": "src/large/func_00206afc.cpp",
+      "to": "src/game/common/descriptors_bottom_bg.cpp"
+    },
+    {
+      "function": "func_00207274",
+      "from": "src/wave10/func_00207274.cpp",
+      "to": "src/game/common/descriptors_mascot.cpp"
+    },
+    {
+      "function": "func_002073fc",
+      "from": "src/solo/func_002073fc.cpp",
+      "to": "src/game/common/descriptors_objects.cpp"
+    },
+    {
+      "function": "func_002095c0",
+      "from": "src/large/func_002095c0.cpp",
+      "to": "src/game/record/descriptors_radar_labels.cpp"
+    },
+    {
+      "function": "func_00209bcc",
+      "from": "src/wave10/func_00209bcc.cpp",
+      "to": "src/game/record/descriptors_mountain_progress.cpp"
+    },
+    {
+      "function": "func_00209ec8",
+      "from": "src/solo/func_00209ec8.cpp",
+      "to": "src/game/common/descriptors_layouts.cpp"
+    },
+    {
+      "function": "func_0020e038",
+      "from": "src/wave10/func_0020e038.cpp",
+      "to": "src/game/dictionary/descriptors_dictionary_frames.cpp"
+    },
+    {
+      "function": "func_0020e3b0",
+      "from": "src/wave10/func_0020e3b0.cpp",
+      "to": "src/game/question/descriptors_scrollbar.cpp"
+    },
+    {
+      "function": "func_0020e460",
+      "from": "src/solo/func_0020e460.cpp",
+      "to": "src/game/common/descriptors_windows.cpp"
+    },
+    {
+      "function": "func_0020f858",
+      "from": "src/checkpoint10/func_0020f858.cpp",
+      "to": "src/game/question/descriptors_answer_dialog.cpp"
+    },
+    {
+      "function": "func_0020fa08",
+      "from": "src/large/func_0020fa08.cpp",
+      "to": "src/game/question/descriptors_answer_frames.cpp"
+    },
+    {
+      "function": "func_00210084",
+      "from": "src/wave10/func_00210084.cpp",
+      "to": "src/game/common/descriptors_scroll_cursors.cpp"
+    },
+    {
+      "function": "func_002102b4",
+      "from": "src/large/func_002102b4.cpp",
+      "to": "src/game/common/descriptors_headers.cpp"
+    },
+    {
+      "function": "func_00210620",
+      "from": "src/wave10/func_00210620.cpp",
+      "to": "src/game/title/descriptors_top_logo.cpp"
+    },
+    {
+      "function": "func_00210964",
+      "from": "src/solo/func_00210964.cpp",
+      "to": "src/game/question/descriptors_question_ui.cpp"
+    },
+    {
+      "function": "func_002122f4",
+      "from": "src/wave10/func_002122f4.cpp",
+      "to": "src/game/title/descriptors_bottom_logo.cpp"
+    },
+    {
+      "function": "func_00212434",
+      "from": "src/wave10/func_00212434.cpp",
+      "to": "src/game/dictionary/descriptors_kanji_text_styles.cpp"
+    },
+    {
+      "function": "func_00212598",
+      "from": "src/wave10/func_00212598.cpp",
+      "to": "src/game/dictionary/descriptors_idiom_text_styles.cpp"
+    },
+    {
+      "function": "func_002126f0",
+      "from": "src/wave10/func_002126f0.cpp",
+      "to": "src/game/exam/descriptors_result_icons.cpp"
+    },
+    {
+      "function": "func_00212874",
+      "from": "src/wave10/func_00212874.cpp",
+      "to": "src/game/record/descriptors_graph_history.cpp"
+    },
+    {
+      "function": "func_002129e4",
+      "from": "src/wave10/func_002129e4.cpp",
+      "to": "src/game/extra/descriptors_credits_label.cpp"
+    },
+    {
+      "function": "func_00212b60",
+      "from": "src/large/func_00212b60.cpp",
+      "to": "src/game/menu/descriptors_calendar_months.cpp"
+    },
+    {
+      "function": "func_00213140",
+      "from": "src/wave10/func_00213140.cpp",
+      "to": "src/game/exam/descriptors_new_badge.cpp"
+    },
+    {
+      "function": "func_002131b4",
+      "from": "src/large/func_002131b4.cpp",
+      "to": "src/game/ability/descriptors_diagnostic_icons.cpp"
+    },
+    {
+      "function": "func_00213798",
+      "from": "src/wave10/func_00213798.cpp",
+      "to": "src/game/menu/descriptors_calendar_days.cpp"
+    },
+    {
+      "function": "func_00213d3c",
+      "from": "src/wave10/func_00213d3c.cpp",
+      "to": "src/game/menu/descriptors_top_labels.cpp"
+    },
+    {
+      "function": "func_00214468",
+      "from": "src/wave10/func_00214468.cpp",
+      "to": "src/game/user/descriptors_select_top.cpp"
+    },
+    {
+      "function": "func_002145f4",
+      "from": "src/wave10/func_002145f4.cpp",
+      "to": "src/game/user/descriptors_select_bottom.cpp"
+    },
+    {
+      "function": "func_00214794",
+      "from": "src/large/func_00214794.cpp",
+      "to": "src/game/user/descriptors_setup_top.cpp"
+    },
+    {
+      "function": "func_0021521c",
+      "from": "src/wave10/func_0021521c.cpp",
+      "to": "src/game/user/descriptors_grade_badges.cpp"
+    },
+    {
+      "function": "func_002153f4",
+      "from": "src/large/func_002153f4.cpp",
+      "to": "src/game/user/descriptors_setup_bottom.cpp"
+    }
+  ]
+}

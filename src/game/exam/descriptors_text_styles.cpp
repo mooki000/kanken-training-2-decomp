@@ -6,7 +6,8 @@
 /* [INFERENCE] Descriptor name and the roles of the two floating-point fields.
  * The two constructors establish kind 0, or kind 1 with a float pair and RGBA. */
 
-/* Same ABI as func_0019ffa4(unsigned, const void *) in src/wave4/func_0019ffa4.c.
+/* Tagged allocation via ::operator new(size_t, const void *) throw() in
+ * src/wave4/func_0019ffa4.cpp (same ABI as historical func_0019ffa4).
  * [INFERENCE] The unused tag is the game's nonthrowing allocation form. */
 
 
