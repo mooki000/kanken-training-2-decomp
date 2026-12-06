@@ -39,7 +39,7 @@ int func_0018d280(struct VramAllocator *allocator, unsigned size,
         prev = curr;
         curr = curr->next;
         addr = prev->address + prev->size;
-        addr = (unsigned char *)(((uintptr_t)(addr + alignment - 1)) & ~(uintptr_t)(alignment - 1));
+        addr = (unsigned char *)(((uintptr_t)addr + (uintptr_t)(alignment - 1)) & ~(uintptr_t)(alignment - 1));
     }
 
     if (addr + size > end) {

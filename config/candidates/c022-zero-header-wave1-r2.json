@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "note": "c022-zero-header-wave1-r2: 47 brand-new zero-header-edit units (30 pure C, 17 C++; 50 functions, +10,244 B) resolving codex-c022 F01-F07/F09 under v6+L1.",
+  "units": [
+    {
+      "source": "src/engine/layout/display_configure_textured_quad.c",
+      "profile": "game",
+      "functions": [
+        "func_001e5b30"
+      ]
+    },
+    {
+      "source": "src/game/title/title_bottom_logo_select.c",
+      "profile": "game",
+      "functions": [
+        "func_00167f7c"
+      ]
+    },
+    {
+      "source": "src/game/title/title_top_logo_select.c",
+      "profile": "game",
+      "functions": [
+        "func_00168118"
+      ]
+    },
+    {
+      "source": "src/hwr/hwr_quantize_segment_direction.c",
+      "profile": "middleware",
+      "functions": [
+        "func_0017affc"
+      ]
+    },
+    {
+      "source": "src/engine/system/vram_allocator_allocate_slot.c",
+      "profile": "game",
+      "functions": [
+        "func_0018d280"
+      ]
+    },
+    {
+      "source": "src/nw4c/snd/snd_stream_sound_player_start.c",
+      "profile": "middleware",
+      "functions": [
+        "func_001d7f5c"
+      ]
+    },
+    {
+      "source": "src/hwr/hwr_get_char_class_mask.c",
+      "profile": "middleware",
+      "functions": [
+        "func_0017b178"
+      ]
+    },
+    {
+      "source": "src/hwr/hwr_deduplicate_rough_candidates.c",
+      "profile": "middleware",
+      "functions": [
+        "func_00159a68"
+      ]
+    },
+    {
+      "source": "src/nw4c/snd/snd_stream_read_adpcm_seek.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001d46f8"
+      ]
+    },
+    {
+      "source": "src/sdk/gx/gx_nngx_set_displaybuffer_storage.c",
+      "profile": "middleware",
+      "functions": [
+        "func_0011dab4"
+      ]
+    },
+    {
+      "source": "src/nw4c/snd/snd_strm_player_finish.c",
+      "profile": "middleware",
+      "functions": [
+        "func_001d81ec"
+      ]
+    },
+    {
+      "source": "src/nw4c/snd/snd_stream_load_seek_info.c",
+      "profile": "middleware",
+      "functions": [
+        "func_00169fb0"
+      ]
+    },
+    {
+      "source": "src/sdk/snd/dsp_load_component.c",
+      "profile": "middleware",
+      "functions": [
+        "func_00185050"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_draw_command_state_set_secondary.c",
+      "profile": "game",
+      "functions": [
+        "func_001659fc"
+      ]
+    },
+    {
+      "source": "src/nw4c/snd/snd_wave_setup_command.c",
+      "profile": "middleware",
+      "functions": [
+        "func_001d38d4"
+      ]
+    },
+    {
+      "source": "src/sdk/snd/ndsp_aux_calc_channel_cost.c",
+      "profile": "middleware",
+      "functions": [
+        "func_00154004"
+      ]
+    },
+    {
+      "source": "src/nw4c/snd/snd_command_opcode_09.c",
+      "profile": "middleware",
+      "functions": [
+        "func_001913fc"
+      ]
+    },
+    {
+      "source": "src/nw4c/snd/snd_command_opcode_0a.c",
+      "profile": "middleware",
+      "functions": [
+        "func_001d296c"
+      ]
+    },
+    {
+      "source": "src/nw4c/snd/snd_command_opcode_0b.c",
+      "profile": "middleware",
+      "functions": [
+        "func_001d2b8c"
+      ]
+    },
+    {
+      "source": "src/engine/scene/transition_curtain_is_active.c",
+      "profile": "game",
+      "functions": [
+        "func_00177124"
+      ]
+    },
+    {
+      "source": "src/sdk/os/os_setup_heap_for_new.c",
+      "profile": "game",
+      "functions": [
+        "func_00106fbc"
+      ]
+    },
+    {
+      "source": "src/nw4c/snd/snd_SequenceTrack_InitParam.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001d528c"
+      ]
+    },
+    {
+      "source": "src/engine/system/item_code_lookup_a.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001178d4"
+      ]
+    },
+    {
+      "source": "src/engine/system/item_code_lookup_b.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00117bb4"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_TextBox__AdjustTextPos.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001f13bc"
+      ]
+    },
+    {
+      "source": "src/nw4c/ut/ut_ResDicPatricia_Get.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001f00a4"
+      ]
+    },
+    {
+      "source": "src/sdk/snd/ndsp_worker_start.cpp",
+      "profile": "sdk",
+      "functions": [
+        "func_0014b17c"
+      ]
+    },
+    {
+      "source": "src/nw4c/font/font_Font_GetCharStrmReader_wchar.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001f4cf8"
+      ]
+    },
+    {
+      "source": "src/sdk/snd/dsp_flush_data_cache.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00183034"
+      ]
+    },
+    {
+      "source": "src/game/record/record_mountain_set_marker.c",
+      "profile": "game",
+      "functions": [
+        "func_001af00c"
+      ]
+    },
+    {
+      "source": "src/sdk/math/math_atan2_fidx.c",
+      "profile": "sdk",
+      "functions": [
+        "func_001c5c7c"
+      ]
+    },
+    {
+      "source": "src/game/title/title_bottom_logo_prepare.c",
+      "profile": "game",
+      "functions": [
+        "func_001b7e9c"
+      ]
+    },
+    {
+      "source": "src/sdk/gx/gx_nngx_get_swap_count.c",
+      "profile": "middleware",
+      "functions": [
+        "func_00106fe8"
+      ]
+    },
+    {
+      "source": "src/game/record/record_mountain_slot_create.c",
+      "profile": "game",
+      "functions": [
+        "func_001702fc"
+      ]
+    },
+    {
+      "source": "src/nw4c/snd/snd_curve_eval.c",
+      "profile": "sdk",
+      "functions": [
+        "func_0017dff4"
+      ]
+    },
+    {
+      "source": "src/nw4c/snd/snd_stream_setup_command.c",
+      "profile": "middleware",
+      "functions": [
+        "func_001d9a34"
+      ]
+    },
+    {
+      "source": "src/nw4c/snd/snd_wave_prepare_command.c",
+      "profile": "middleware",
+      "functions": [
+        "func_001d3a20"
+      ]
+    },
+    {
+      "source": "src/nw4c/font/font_get_char_widths_nw.c",
+      "profile": "middleware",
+      "functions": [
+        "func_001efd08"
+      ]
+    },
+    {
+      "source": "src/nw4c/snd/snd_fs_file_stream_read.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001d3384"
+      ]
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_text_box_set_font.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001cf83c"
+      ]
+    },
+    {
+      "source": "src/nw4c/snd/snd_seq_player_set_track_param.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001512fc",
+        "func_001514f4",
+        "func_0017e3d8"
+      ]
+    },
+    {
+      "source": "src/engine/archive/save_fs_transfer_chunk.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0019000c"
+      ]
+    },
+    {
+      "source": "src/nw4c/snd/snd_stream_queue_push_locked.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_0014a7e0"
+      ]
+    },
+    {
+      "source": "src/game/dev/dev_stub20_scene_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7db0"
+      ]
+    },
+    {
+      "source": "src/game/dev/dev_stub05_scene_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ebf18"
+      ]
+    },
+    {
+      "source": "src/nw4c/snd/snd_object_manager_set_frame_samples.c",
+      "profile": "game",
+      "functions": [
+        "func_001470d0"
+      ],
+      "author": "c022-r2-remediation",
+      "reason": "Rebound func_001470d0 onto canonical ObjectManager frame-sampling fields (codex-c022 F01)"
+    },
+    {
+      "source": "src/nw4c/snd/snd_sound_archive_open_stream.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_00143df4",
+        "func_00181eac"
+      ],
+      "author": "c022-r2-remediation",
+      "reason": "Unified func_00143df4 and func_00181eac into one SoundArchiveFull TU (codex-c022 F03)"
+    }
+  ],
+  "moves": []
+}

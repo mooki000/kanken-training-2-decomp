@@ -5,8 +5,6 @@ struct ItemCodeInfo {
     char code[32];
 };
 
-namespace {
-
 struct ItemNode {
     unsigned char pad00[0x10];
     const unsigned int *ids;
@@ -14,6 +12,12 @@ struct ItemNode {
     const AttributeMapping *entries;
     unsigned int entry_count;
 };
+
+struct ItemNodeRef {
+    const ItemNode *node;
+};
+
+namespace {
 
 struct ItemLookup {
     explicit ItemLookup(const ItemNode *n) : node(n) {}
@@ -43,10 +47,6 @@ static ItemCodeInfo read_item_code(const ItemNode *node)
 }
 
 } // namespace
-
-struct ItemNodeRef {
-    const ItemNode *node;
-};
 
 extern "C" ItemCodeInfo func_001178d4(const ItemNodeRef *ref)
 {
