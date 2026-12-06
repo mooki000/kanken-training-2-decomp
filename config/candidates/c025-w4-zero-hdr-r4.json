@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "note": "pkg_w4_zero_hdr r3: 13 zero-header Wave-4 units (D29/D31/D32/D33), +13 fns / +2,128 B; resolves codex-c025-r2-a/b F01 (ServiceList remainder+18 & char*/const char* pointer contract in func_00193234) and F02 doc qualifications.",
+  "units": [
+    {
+      "source": "src/sdk/gx/gx_gl_release_texture_binding.c",
+      "profile": "middleware",
+      "functions": [
+        "func_0018c9d4"
+      ],
+      "author": "wave4-d29",
+      "reason": "GL texture binding memory release helper (D29 zero-header pure C)"
+    },
+    {
+      "source": "src/game/ability/ability_icons_prepare.c",
+      "profile": "game",
+      "functions": [
+        "func_001c2020"
+      ],
+      "author": "wave4-d29",
+      "reason": "Ability icon display handles initializer (D29 zero-header pure C)"
+    },
+    {
+      "source": "src/engine/layout/message_layout_set_slot_enabled.c",
+      "profile": "game",
+      "functions": [
+        "func_00170dc0"
+      ],
+      "author": "wave4-d31",
+      "reason": "MessageLayout slot activation dispatcher (D31 zero-header pure C)"
+    },
+    {
+      "source": "src/game/question/choice_panel_select_mode_slot.c",
+      "profile": "game",
+      "functions": [
+        "func_00179e5c"
+      ],
+      "author": "wave4-d31",
+      "reason": "Choice panel mode slot selector (D31 zero-header pure C)"
+    },
+    {
+      "source": "src/sdk/fs/fs_service_object_dispatch_attr.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00193234"
+      ],
+      "author": "wave4-d31",
+      "reason": "FS ServiceObject mounted metadata dispatch (D31 zero-header C++; hardened to canonical ServiceList::remainder+18 and char*/const char* pointer contracts)"
+    },
+    {
+      "source": "src/nw4c/snd/snd_worker_thread_stop.c",
+      "profile": "middleware",
+      "functions": [
+        "func_00185d74"
+      ],
+      "author": "wave4-d31",
+      "reason": "Sound WorkerThread stop/join/cleanup (D31 zero-header pure C; documented ARMCC extensions)"
+    },
+    {
+      "source": "src/engine/layout/utf16_append_bounded.c",
+      "profile": "game",
+      "functions": [
+        "func_00177bf4"
+      ],
+      "author": "wave4-d31",
+      "reason": "Bounded UTF-16 string append (D31 zero-header pure C)"
+    },
+    {
+      "source": "src/nw4c/font/text_writer_calc_string_rect.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_0013420c"
+      ],
+      "author": "wave4-d32",
+      "reason": "TextWriterBase multi-line string bounding-rect accumulator (D32 zero-header C++)"
+    },
+    {
+      "source": "src/nw4c/font/glyph_upload_texture_sheet.c",
+      "profile": "game",
+      "functions": [
+        "func_00137154"
+      ],
+      "author": "wave4-d32",
+      "reason": "Font glyph texture sheet GL upload helper (D32 zero-header pure C; deduplicated func_00182db4 via game/functions.h)"
+    },
+    {
+      "source": "src/nw4c/snd/snd_SequenceSoundPlayer_InitGlobalVariables.c",
+      "profile": "middleware",
+      "functions": [
+        "func_0014744c"
+      ],
+      "author": "wave4-d33",
+      "reason": "Sequence sound global variable table initializer (D33 zero-header pure C; documented volatile-pointer qualification)"
+    },
+    {
+      "source": "src/engine/layout/quad_slot_owner_destroy.c",
+      "profile": "game",
+      "functions": [
+        "func_001af304"
+      ],
+      "author": "wave4-d33",
+      "reason": "Four-slot display owner destructor (D33 zero-header pure C)"
+    },
+    {
+      "source": "src/sdk/fs/fs_mount_read_entries.c",
+      "profile": "sdk",
+      "functions": [
+        "func_00138e78"
+      ],
+      "author": "wave4-d33",
+      "reason": "FS mount list slice reader (D33 zero-header pure C, sdk profile)"
+    },
+    {
+      "source": "src/nw4c/snd/snd_stream_buffer_pool_setup_0014919c.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_0014919c"
+      ],
+      "author": "wave4-d33",
+      "reason": "Three-list stream buffer block pool slicer (D33 zero-header C++; hardened to uintptr_t/intptr_t with documented late-bounds pointer-arithmetic qualification)"
+    }
+  ]
+}
