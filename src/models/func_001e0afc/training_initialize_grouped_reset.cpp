@@ -43,7 +43,12 @@ extern "C" void func_001e0afc(struct L041InitializeScreen *screen)
     screen->free_mode = screen->mode != 1;
     /* [INFERENCE] This accessor and the prompt/optional lifecycle identities
      * below were erased by armlink; supplied definitions do not recover their
-     * historical identities or prove original outlining. */
+     * historical identities or prove original outlining.
+     * ORIGINAL BUG: passes data_0023ecf4 directly to TU924_page_count without
+     * checking whether data_0023ecf4 is NULL (it is initialized via the
+     * nothrow tagged allocator in func_00210964, which can return NULL on
+     * allocation failure, and TU924_page_count dereferences set->count
+     * unconditionally; func_0019efd0 above checks only queue state). */
     screen->page_count = TU924_page_count(data_0023ecf4);
     if (screen->mode == 1) {
         func_001dc170(0);
