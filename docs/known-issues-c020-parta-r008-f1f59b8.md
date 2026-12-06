@@ -1,8 +1,8 @@
-# Known Issues — `c020-partA-r008-f1f59b8`
+# Known Issues — `c020-parta-r008-f1f59b8`
 
 ## Scope & Summary
 
-`c020-partA-r008-f1f59b8` applies cleanly on top of finalized **Seq 19 (`c019-unlock-excluded-core-r6`, `088507e1e`)**.
+`c020-parta-r008-f1f59b8` applies cleanly on top of finalized **Seq 19 (`c019-unlock-excluded-core-r6`, `088507e1e`)**.
 It combines the `r008` descriptor rehoming & native constructor/allocator cleanup (`47` moves incl. `42` `r008` game descriptors `116,916 B` + `ResourceDescriptor::ResourceDescriptor()` `func_00164b7c` `+40 B`) with the newly matched **`func_001f59b8` (`9,156 B`, `src/game/dialog_descriptor_tables_init.cpp`)**, with **zero** scene-hierarchy changes, **zero** `W6ListController` churn, and **no linker-model transition**.
 
 - **Models:** Frozen `docs/GATES.md` **v1.22**; **`armlink5-inline-branchnop-v6`** + **`anonymous-string-records-v1`** (`model_transition_required: false`).
