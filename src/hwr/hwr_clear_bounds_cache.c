@@ -1,23 +1,9 @@
 #include "game/hwr_runtime.h"
 
-struct ChannelResetEntry {
-    unsigned short state;
-    unsigned short reserved02[3];
-};
-extern struct ChannelResetEntry bss_004e1dfc[];
-
 int func_00157f90(void)
 {
-    struct ChannelResetEntry *entry = bss_004e1dfc;
-    unsigned short count;
-    if (*data_00243888 & 1) {
-        ++entry;
-        entry->state = 0;
-    }
-    for (count = (unsigned short)((*data_00243888 + 32) >> 1); count != 0; --count) {
-        entry[1].state = 0;
-        entry += 2;
-        entry->state = 0;
-    }
+    unsigned short i;
+    for (i = 0; i < *data_00243888 + 32; ++i)
+        bss_004e1e04.scratch.bounds_cache[i].max_y = 0;
     return 1;
 }

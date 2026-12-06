@@ -7,6 +7,7 @@ void func_0016c020(struct WidgetSlot **slots, int index, float x, float y)
     if (!slot)
         return;
     object = (struct BoundDisplayObject *)slot->object;
+    /* ORIGINAL BUG: an existing slot's null object is not checked before the stores. */
     object->base.position[0] = x;
     object->base.position[1] = y;
     switch (func_0017a9a0(&object->base, 0)) {

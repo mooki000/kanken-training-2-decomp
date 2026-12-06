@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "note": "Orthogonal header & HWR core unlock overlay r3 (c019-unlock-excluded-core-r3) under armlink5-inline-branchnop-v6 + anonymous-string-records-v1: resolves both codex-c019-r2 blockers F01 (reconciles src/hwr/hwr_clear_bounds_cache.c onto unified bss_004e1e04.scratch.bounds_cache[i].max_y = 0, retiring overlapping bss_004e1dfc/ChannelResetEntry) and F02 (adds ORIGINAL BUG comment on unchecked slot->object dereference in src/engine/layout/widget_slot_set_position.c); adds 25 newly matched functions (+14,092 B) + 1 R1 companion helper + 31 updated existing callers across 19 orthogonal headers.",
+  "units": [
+    {
+      "source": "src/engine/archive/archive_queue_thread_main.c",
+      "profile": "game",
+      "functions": [
+        "func_00110f1c"
+      ],
+      "author": "unlock-excluded-40kb:shader-startup",
+      "reason": "Archive work-queue thread loop via WorkQueue.stop and func_001900ac in orthogonal include/game/service_state.h."
+    },
+    {
+      "source": "src/engine/layout/display_surface_set_rotation.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0015e5d4"
+      ],
+      "author": "unlock-excluded-40kb:wave-dei-held",
+      "reason": "Discharged held-contract residue via SurfaceTextState rotation/flags in orthogonal include/game/text_renderer.h."
+    },
+    {
+      "source": "src/engine/layout/widget_slot_apply_layout.c",
+      "profile": "game",
+      "functions": [
+        "func_001667e8"
+      ],
+      "author": "unlock-excluded-40kb:nm17-64-sweep",
+      "reason": "Shared widget-slot layout helper; moved func_0016c07c/func_0016c020/func_001667e8 prototypes into orthogonal include/game/widget_slots.h."
+    },
+    {
+      "source": "src/engine/system/scheduler_tick_suspend.c",
+      "profile": "game",
+      "functions": [
+        "func_00141c74"
+      ],
+      "author": "unlock-excluded-40kb:wave-dei-held",
+      "reason": "Scheduler suspend tick; declared func_00141c74 in include/game/scheduler.h and updated engine_main_loop_step.c / engine_suspend_loop_step.c."
+    },
+    {
+      "source": "src/game/common/item_page_set_populate.c",
+      "profile": "game",
+      "functions": [
+        "func_001e6df8"
+      ],
+      "extra_sources": [
+        "src/models/func_001e6df8/item_page_limit.c"
+      ],
+      "author": "unlock-excluded-40kb:sdk-crt-engine-nm",
+      "reason": "ItemPageSet population loop; unified SelectionAction/W8EntryList callers (question_session_dispatch_builder.c, func_00167860.cpp) onto canonical struct ItemPageSet* via include/game/item_entries.h."
+    },
+    {
+      "source": "src/game/common/question_bank_init_categories.c",
+      "profile": "game",
+      "functions": [
+        "func_0010e888"
+      ],
+      "author": "unlock-excluded-40kb:shader-startup",
+      "reason": "6,720 B startup category bank initializer; moved func_0010e888 prototype into include/game/startup.h and removed inline extern from accepted engine_startup_init.c."
+    },
+    {
+      "source": "src/game/user/user_save_reset_payload.c",
+      "profile": "game",
+      "functions": [
+        "func_00190e44"
+      ],
+      "author": "unlock-excluded-40kb:nm17-64-sweep",
+      "reason": "Replaced reserved61d8 pointer-punning with typed NotificationGradeSummary[12] in include/game/notification.h and removed redundant inline externs from user_save_init.c / user_save_reset_all_slots.c."
+    },
+    {
+      "source": "src/hwr/hwr_apply_charset_flags.c",
+      "profile": "middleware",
+      "functions": [
+        "func_0014a9dc"
+      ],
+      "author": "unlock-excluded-40kb:hwr-cl08",
+      "reason": "PUX HWR 2.0.1 charset flag converter; declared func_0014a9dc/func_0014c4cc in canonical HWR headers and updated hwr_set_charset_flags.c."
+    },
+    {
+      "source": "src/hwr/hwr_build_grid_lookup_tables.c",
+      "profile": "middleware",
+      "functions": [
+        "func_00158b64"
+      ],
+      "author": "unlock-excluded-40kb:hwr-cl08-finisher",
+      "reason": "PUX HWR 2.0.1 grid LUT builder migrated onto unified struct HwrScratchBuffer bss_004e1e04 in include/game/hwr_runtime.h."
+    },
+    {
+      "source": "src/hwr/hwr_check_stroke_intersection.c",
+      "profile": "middleware",
+      "functions": [
+        "func_0015c5b4"
+      ],
+      "author": "unlock-excluded-40kb:hwr-cl08",
+      "reason": "PUX HWR 2.0.1 stroke-intersection predicate migrated onto canonical struct HwrWorkspace in include/game/hwr_runtime.h."
+    },
+    {
+      "source": "src/hwr/hwr_compact_segment_nodes.c",
+      "profile": "middleware",
+      "functions": [
+        "func_00157fe8"
+      ],
+      "author": "unlock-excluded-40kb:hwr-cl08",
+      "reason": "PUX HWR 2.0.1 segment-node compactor migrated onto canonical struct HwrWorkspace in include/game/hwr_runtime.h."
+    },
+    {
+      "source": "src/hwr/hwr_extract_template_features.c",
+      "profile": "middleware",
+      "functions": [
+        "func_0015d1b8"
+      ],
+      "author": "unlock-excluded-40kb:hwr-cl08",
+      "reason": "PUX HWR 2.0.1 template feature extractor migrated onto canonical struct HwrWorkspace in include/game/hwr_runtime.h (0 shadow casts)."
+    },
+    {
+      "source": "src/hwr/hwr_pack_stroke_features.c",
+      "profile": "middleware",
+      "functions": [
+        "func_0017d8a8"
+      ],
+      "author": "unlock-excluded-40kb:hwr-cl08",
+      "reason": "PUX HWR 2.0.1 stroke feature packer migrated onto canonical struct RecognitionState + struct HwrWorkspace in include/game/hwr_runtime.h."
+    },
+    {
+      "source": "src/hwr/hwr_prune_short_segments.c",
+      "profile": "middleware",
+      "functions": [
+        "func_0015b07c"
+      ],
+      "author": "unlock-excluded-40kb:hwr-cl08",
+      "reason": "PUX HWR 2.0.1 short-segment pruner migrated onto canonical struct HwrWorkspace in include/game/hwr_runtime.h (0 shadow casts)."
+    },
+    {
+      "source": "src/hwr/hwr_score_bucket_candidates.c",
+      "profile": "middleware",
+      "functions": [
+        "func_0015c734"
+      ],
+      "author": "unlock-excluded-40kb:hwr-cl08",
+      "reason": "PUX HWR 2.0.1 bucket candidate scorer migrated onto canonical RecognitionCandidate + HwrScratchBuffer in include/game/hwr_runtime.h."
+    },
+    {
+      "source": "src/hwr/hwr_terminate_engine.c",
+      "profile": "middleware",
+      "functions": [
+        "func_0014dae0"
+      ],
+      "author": "unlock-excluded-40kb:hwr-cl08",
+      "reason": "PUX HWR 2.0.1 engine terminator reconciled to caller ABI func_0014dae0(unsigned unused) in include/game/hwr_runtime.h (0 interfaces / 0 argcheck issues)."
+    },
+    {
+      "source": "src/models/func_001e6df8/item_page_limit.c",
+      "profile": "game",
+      "functions": [],
+      "author": "unlock-excluded-40kb:sdk-crt-engine-nm",
+      "reason": "[INFERENCE] Companion candidate-only armlink-inlined ItemPage::limit setter for func_001e6df8 (0 credit)."
+    },
+    {
+      "source": "src/nw4c/snd/aux_delay_set_param.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_00151b90"
+      ],
+      "author": "unlock-excluded-40kb:nm-engine-game",
+      "reason": "NW4C AuxDelay parameter setter; moved func_00183034 declaration into include/game/audio_dsp.h and updated dsp_flush_data_cache_thunk.c."
+    },
+    {
+      "source": "src/nw4c/snd/snd_FxReverb_ctor.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001d2790"
+      ],
+      "author": "unlock-excluded-40kb:nw4c-big-never-matched",
+      "reason": "NW4C FxReverb::FxReverb() via orthogonal retail Param fields in include/nw/snd/snd_FxReverb.h (0 _ZTV/_ZTI/_ZTS emitted)."
+    },
+    {
+      "source": "src/nw4c/snd/snd_sound_archive_read_stream_ext_info.c",
+      "profile": "middleware",
+      "functions": [
+        "func_001f17a8"
+      ],
+      "author": "unlock-excluded-40kb:wave-dei-held",
+      "reason": "Discharged held-contract residue via read_extension slot in orthogonal include/game/archive.h."
+    },
+    {
+      "source": "src/nw4c/snd/snd_sound_archive_read_stream_info.c",
+      "profile": "middleware",
+      "functions": [
+        "func_001f1750"
+      ],
+      "author": "unlock-excluded-40kb:wave-dei-held",
+      "reason": "Discharged held-contract residue via read_stream slot in orthogonal include/game/archive.h."
+    },
+    {
+      "source": "src/nw4c/snd/snd_voice_state_init.c",
+      "profile": "middleware",
+      "functions": [
+        "func_001d57e4"
+      ],
+      "author": "unlock-excluded-40kb:nm-sdk-sys",
+      "reason": "Audio voice state initializer; unified struct BaseState + func_0016a068 in orthogonal include/game/sound_base_state.h with zero casts."
+    },
+    {
+      "source": "src/sdk/apt/apt_get_applet_man_info.c",
+      "profile": "sdk",
+      "functions": [
+        "func_00115354"
+      ],
+      "author": "unlock-excluded-40kb:nm-sdk-sys",
+      "reason": "CTR-SDK APT GetAppletManInfo wrapper; moved func_00123538 declaration into include/game/applet.h."
+    },
+    {
+      "source": "src/sdk/fs/fs_verify_mount_entries.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0012d7cc"
+      ],
+      "author": "unlock-excluded-40kb:nm-sdk-sys",
+      "reason": "Mount entry verifier; unified func_00138d7c/func_00138db4/func_0012d7cc (struct Result) in include/game/service_protocol.h and updated fs_mount_count_entries.c."
+    },
+    {
+      "source": "src/sdk/gx/gx_ctr_add_dma_command.c",
+      "profile": "game",
+      "functions": [
+        "func_001375bc"
+      ],
+      "author": "unlock-excluded-40kb:nm17-64-sweep",
+      "reason": "CTR-SDK GX DMA transfer command builder; declared func_001375bc in include/game/graphics_state.h and updated gx_nngx_add_dma_command.c."
+    },
+    {
+      "source": "src/sdk/misc/cfg_acquire_i_session.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001216b8"
+      ],
+      "author": "unlock-excluded-40kb:nm17-64-sweep",
+      "reason": "CTR-SDK CFG:I session acquire; unified data_00243770/data_002438a4/data_00220b5c[2]/func_0012e7f8 (struct Result) in include/game/service_clients.h."
+    }
+  ]
+}
