@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "Accepted ledger as of checkpoint c020-parta-r008-f1f59b8-r2.",
+ "note": "Accepted ledger as of checkpoint c021-pkg2-bound-display-contracts-r5.",
  "units": [
   {
    "source": "src/pilot/pilot_b.c",
@@ -22623,6 +22623,13 @@
    ],
    "author": "w8a",
    "reason": "Part A r008 descriptor rehome / native C++ constructor conversion"
+  },
+  {
+   "source": "src/engine/scene/helpers/destroy_text_writer_copy.c",
+   "profile": "game",
+   "functions": [],
+   "author": "r003-r3-partB-remediation",
+   "reason": "Concrete typed R1 helper destroy_text_writer_copy(TextWriterState *) replacing void* func_00174480 (claude F05)"
   }
  ]
 }
