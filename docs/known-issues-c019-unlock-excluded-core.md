@@ -24,12 +24,12 @@ Per `docs/rulings/2026-10-17-armcc-extensions.md`, all **3 new units** (plus upd
 | `func_00115354` | `src/sdk/apt/apt_get_applet_man_info.c` | `sdk` | `__current_pc()` | Passes caller PC to CTR-SDK fatal handler `func_00192afc` on failed `GetAppletManInfo`. |
 | `func_001d57e4` | `src/nw4c/snd/snd_voice_state_init.c` | `middleware` | `__schedule_barrier()` | Preserves ARMCC initialization schedule for NW4C voice state fields. |
 
-## 3. Linker-Model Rewrites & Helper Reuse (`2` New R1 Callers)
+## 3. Linker-Model Rewrites & Helper Reuse (`2` New `inline_insn` Units: `1` New Removed-Callee R1 Caller + `1` Catalogued-Callee `inline_insn` Unit)
 
-- **New-unit rewrites (`25` new functions):** `0` new `inline_nop` sites, `0` new `branchnop` sites, `0` new `L1` string-record pools. (Full checkpoint receipts retain inherited seq 18 `branchnop`, `inline_nop`, and `L1` pool counts; because `revised_headers` is non-empty, `accept.py` also conservatively surfaces unchanged inherited R1 callers in `dependency_reviews`.)
-- **New `inline_insn` (R1 removed-callee) sites (`2` new units, `5` sites total):**
-  - **`func_001e6df8` (`src/game/common/item_page_set_populate.c`, 328 B, `game`):** `1` `inline_insn` site via candidate-only companion helper `src/models/func_001e6df8/item_page_limit.c` (`set_item_page_limit`, 0 separate credit, marked `[INFERENCE]`).
-  - **`func_0014dae0` (`src/hwr/hwr_terminate_engine.c`, 56 B, `middleware`):** `4` `inline_insn` sites (armlink-inlined HWR state teardown calls, marked `[INFERENCE]`).
+- **New-unit rewrites (`25` new functions):** `0` new `inline_nop` sites, `0` new `branchnop` sites, `0` new `L1` string-record pools. (Full checkpoint receipts retain inherited seq 18 `branchnop`, `inline_nop`, and `L1` pool counts; because `revised_headers` is non-empty, `accept.py` also conservatively includes `32` unchanged inherited removed-callee R1 callers alongside new `func_001e6df8` for `33` total `removed_review_callers`.)
+- **New `inline_insn` sites (`2` new units, `5` sites total):**
+  - **`func_001e6df8` (`src/game/common/item_page_set_populate.c`, 328 B, `game`):** `1` removed-callee R1 `inline_insn` site via candidate-only companion helper `src/models/func_001e6df8/item_page_limit.c` (`set_item_page_limit`, 0 separate credit, marked `[INFERENCE]`).
+  - **`func_0014dae0` (`src/hwr/hwr_terminate_engine.c`, 56 B, `middleware`):** `4` catalogued-callee `inline_insn` sites targeting catalogued return-zero function `0x001c7a1c` (no removed-callee companion helper).
 
 ## 4. C++ Units (5 New + 1 Revised Accepted = 6 Touched C++ Units, Unchecked by C-Only `interfaces.py` & `argcheck.py`)
 
