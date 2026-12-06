@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: GPL-3.0-only
- * Adapted from NintendoWare4Ctr gfx_MeshRenderer.cpp at
- * 15ddb5632db5a6f0d2f46e3827fc78df468684bd; see src/nw4c/LICENSE.txt.
+ * Adapted from ctrdecomp/NintendoWare4Ctr sources/libraries/gfx/gfx_MeshRenderer.cpp
+ * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
+ * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
+ * Modified 2026-12-06: isolated MeshRenderer::SetMatrixPalette definition using public headers.
+ * GNU GPL version 3; see src/nw4c/LICENSE.txt and THIRD_PARTY.md.
  * [INFERENCE] Native method identity; original TU membership is not established.
  */
 #include <preinclude.h>

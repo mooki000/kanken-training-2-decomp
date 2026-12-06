@@ -3,7 +3,7 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-12-06: standalone pixel-based texture mapper cleanup dispatch provider.
- * GNU GPL version 3; see LICENSE.txt.
+ * GNU GPL version 3; see src/nw4c/LICENSE.txt and THIRD_PARTY.md.
  */
 #include "game/resource_dispatch.h"
 

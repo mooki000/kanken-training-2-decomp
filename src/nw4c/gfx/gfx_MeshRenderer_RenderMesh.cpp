@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: GPL-3.0-only
- * Adapted from ctrdecomp/NintendoWare4Ctr gfx_MeshRenderer.cpp, pinned commit
- * 15ddb5632db5a6f0d2f46e3827fc78df468684bd.
+ * Adapted from ctrdecomp/NintendoWare4Ctr sources/libraries/gfx/gfx_MeshRenderer.cpp
+ * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
+ * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
+ * Modified 2026-12-06: isolated MeshRenderer::RenderMesh definition using public headers.
+ * GNU GPL version 3; see src/nw4c/LICENSE.txt and THIRD_PARTY.md.
  * [INFERENCE] Native RenderMesh identity follows the shape dispatch, material
  * selection, command-cache submission and particle-count guard contracts.
  */

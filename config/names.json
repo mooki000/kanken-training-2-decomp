@@ -5726,11 +5726,6 @@
       "kind": "function",
       "evidence": "[INFERENCE] Phase 2 C07/nw_lyt held: 0x001cc1d4 is nw::lyt::GroupContainer::AppendGroup(Group*)."
     },
-    "_ZN2nw3lyt18AnimTransformBasicC1Ev": {
-      "address": 1887820,
-      "kind": "function",
-      "evidence": "[INFERENCE] nw::lyt::AnimTransformBasic::AnimTransformBasic() C1 constructor (called by Layout::CreateAnimTransform)."
-    },
     "_ZN2nw3lyt4Pane11AnimateSelfEj": {
       "address": 1889156,
       "kind": "function",
@@ -5751,11 +5746,6 @@
       "kind": "function",
       "evidence": "[INFERENCE] nw::lyt::Layout::CreateAnimTransform(); byte-exact match under game profile."
     },
-    "_ZN2nw3lyt6Layout19DeleteAnimTransformEPNS0_13AnimTransformE": {
-      "address": 1894808,
-      "kind": "function",
-      "evidence": "[INFERENCE] nw::lyt::Layout::DeleteAnimTransform(AnimTransform*); byte-exact match under game profile."
-    },
     "_ZN2nw3lyt6Layout5BuildEPKvPNS0_16ResourceAccessorE": {
       "address": 1894888,
       "kind": "function",
@@ -5775,11 +5765,6 @@
       "address": 1899992,
       "kind": "function",
       "evidence": "[INFERENCE] nw::lyt::Material::Animate(); byte-exact match under game profile."
-    },
-    "_ZN2nw3snd8internal18BufferedFileStreamC1EPNS_2io10FileStreamE": {
-      "address": 1916696,
-      "kind": "function",
-      "evidence": "[INFERENCE] Complete-object C1 alias of existing _ZN2nw3snd8internal18BufferedFileStreamC2EPNS_2io10FileStreamE at 0x001d3f18."
     },
     "_ZN2nw4font10CharWriter10PrintGlyphEfRKNS0_5GlyphE": {
       "address": 1941004,
@@ -5820,11 +5805,6 @@
       "address": 2050904,
       "kind": "function",
       "evidence": "[INFERENCE] Phase 2 C06/nw_font held: 0x001f4b58 is ResFontBase::GetGlyph(Glyph*, CharCode) const."
-    },
-    "_ZTVN2nw3snd8internal18BufferedFileStreamE": {
-      "address": 2246420,
-      "kind": "data",
-      "evidence": "[INFERENCE] Itanium vtable base (data_0022471c - 8) for nw::snd::internal::BufferedFileStream."
     }
   }
 }

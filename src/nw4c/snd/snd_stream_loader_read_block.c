@@ -1,10 +1,12 @@
 /* [INFERENCE] nw::snd stream block reader and loop/seek state machine. */
 
 struct StreamIo;
+/* [INFERENCE] Vtable layout corresponds to nw::io::FileStream (GetSize at slot 15,
+ * Seek(s32 offset, u32 origin) at slot 16, GetPosition at slot 21). */
 struct StreamIoVtable {
     void *slots[15];
     unsigned (*get_size)(struct StreamIo *self);
-    void (*seek)(struct StreamIo *self, unsigned offset, int origin);
+    void (*seek)(struct StreamIo *self, int offset, unsigned origin);
     void *slots2[4];
     unsigned (*get_position)(struct StreamIo *self);
 };
@@ -116,7 +118,7 @@ int func_001d7318(struct StreamLoaderView *self, struct StreamTaskOut *task,
 
     if (self->cur_block > self->last_block && self->info->loop_flag) {
         self->cur_block = self->loop_start_block;
-        self->stream->vtable->seek(self->stream, self->loop_start_file_pos, 0);
+        self->stream->vtable->seek(self->stream, (int)self->loop_start_file_pos, 0u);
         if (self->loop_start_block != 0) {
             if (!decode_cur_block(self, buffers)) {
                 return 0;
