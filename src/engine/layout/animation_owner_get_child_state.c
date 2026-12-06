@@ -1,13 +1,13 @@
 #include "game/animation.h"
 
-int func_00171d88(const struct AnimationOwner *owner, int index, int child_index)
+int func_00171d88(const struct W6ListController *owner, int index, int child_index)
 {
     int text = -1;
-    struct Animation *const *slot = &owner->animations[index];
+    struct W6ListGroup *const *slot = &owner->lists[index];
     if (*slot && child_index >= 0) {
-        const struct AnimationChild *child = (*slot)->children[child_index];
+        const struct W6ListItem *child = (*slot)->items[child_index];
         if (child)
-            text = child->text_index;
+            text = child->saved_frame;
     }
     return text;
 }

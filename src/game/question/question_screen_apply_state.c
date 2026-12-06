@@ -1,6 +1,7 @@
 #include "game/screen.h"
+#include "game/selection_collections.h"
 
-void func_0017a164(struct Screen *screen, int state)
+void func_0017a164(struct ChoiceCollection *screen, int state)
 {
     switch (state) {
     case 0:

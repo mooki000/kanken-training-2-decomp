@@ -1,12 +1,9 @@
-struct W11jEnableControl {
-    unsigned char reserved00[0x74];
-    unsigned char disabled;
-};
+#include "game/selection.h"
 
-void func_00177b28(struct W11jEnableControl *control, int enabled)
+void func_00177b28(struct W6ListController *control, int enabled)
 {
     if (enabled)
-        control->disabled = 0;
+        control->refreshing = 0;
     else
-        control->disabled = 1;
+        control->refreshing = 1;
 }

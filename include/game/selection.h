@@ -12,7 +12,9 @@ struct ParameterValue;
 struct ScalarCollection;
 
 #include "game/category_pattern.h"
+#include "game/list_controller.h"
 #include "game/w11_control.h"
+#include "game/runtime.h"
 
 #include <stdint.h>
 
@@ -29,34 +31,7 @@ struct SelectionState {
     short successes;
 };
 
-/* Preserve the prepared id/state/frame/saved_frame members. The new list
- * setter recovers only the formerly reserved +8 label and +0xe active fields. */
-struct W6ListItem {
-    struct DisplayObject *object;
-    const struct NameTable *table;
-    short label_index, id;
-    unsigned short flags;
-    unsigned char active, state;
-    signed char frame, saved_frame;
-    short value;
-};
 
-struct W6ListGroup {
-    unsigned int reserved00;
-    int count;
-    struct W6ListItem **items;
-    unsigned char reserved0c[0x6c];
-    int mode;
-    int selected;
-    int preserve_selected;
-};
-
-struct W6ListController {
-    unsigned reserved00[8]; /* retain four-byte prefix alignment in C and C++ */
-    struct W6ListGroup *lists[20];
-    unsigned char reserved70[4];
-    unsigned char refreshing;
-};
 
 struct W6CategoryItem { int kind; short values[2][2]; };
 
@@ -114,13 +89,7 @@ struct MetadataEntry {
     int index;
 };
 
-/* The pointer vector is variable-sized; only its +0x20 base is established. */
-struct W7dMenuControl {
-    unsigned char reserved00[0x20];
-#ifndef __cplusplus
-    unsigned *flags[];
-#endif
-};
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -140,15 +109,25 @@ extern void func_001780c4(struct W6ListController *controller, int list, int ite
 extern int func_00178144(void);
 extern void func_00178e98(struct W6ListController *controller, int index);
 extern int func_00178f84(struct W6ListController *controller, int index);
-extern void func_00179068(struct W7dMenuControl *control, int index, int enabled);
+extern void func_00179068(struct W6ListController *control, int index, int enabled);
+extern void func_00177b28(struct W6ListController *control, int enabled);
+extern void func_00175a5c(struct W6ListController *owner, int index,
+                          float x, float y, float width, float height);
+extern void func_00179e40(struct W6ListController *owner, int index,
+                          float x, float y, float width, float height);
+extern void func_0016f930(const struct W6ListController *owner, int index);
+extern void func_00175a90(struct W6ListController *owner, int index, int active);
+extern void func_00179d48(struct W6ListController *owner, int panel_index, int element_index, int enabled);
 extern int func_00179148(void);
 extern int func_001795bc(void);
 extern void func_001e8934(struct W6ListController *controller, int index);
+extern void func_001e89e8(struct W6ListController *controller, int group_index, int item_index, int label, int mode);
+extern void func_001e96b4(struct W6ListController *controller, int index);
 extern void func_001e9944(struct W6ListController *controller);
 extern void func_001e9950(struct W6ListController *controller);
 extern void func_00179600(struct W6ListController *controller, int index, int active);
-extern void func_001e9818(void *screen, int index, int first, int second);
-extern void func_001e981c(void *screen, int group_index, int index, int value);
+extern void func_001e9818(struct W6ListController *controller, int index, int first, int second);
+extern void func_001e981c(struct W6ListController *controller, int group_index, int index, int value);
 extern void func_00173d8c(struct W6HandlePanel10 *panel, int resource);
 extern void func_0016f888(struct W6HandlePanel10 *panel);
 extern struct ParameterValue *func_00172988(struct ParameterValue *parameter);

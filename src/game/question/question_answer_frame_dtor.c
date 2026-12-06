@@ -1,8 +1,7 @@
-/* [INFERENCE] Widget-group type; the cleanup wrapper preserves the object pointer. */
-struct W24ExtendedWidgetScreen;
-extern void func_001b5114(struct W24ExtendedWidgetScreen *screen);
+#include "game/character_panel.h"
 
-struct W24ExtendedWidgetScreen *func_001b63ec(struct W24ExtendedWidgetScreen *screen)
+/* [INFERENCE] CharacterPanel destructor wrapper preserves the object pointer. */
+struct CharacterPanel *func_001b63ec(struct CharacterPanel *screen)
 {
     func_001b5114(screen);
     return screen;
