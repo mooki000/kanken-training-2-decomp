@@ -61,7 +61,7 @@ struct TimingState {
  * use a source-defined protocol retaining each concrete callable type. */
 typedef void (*ObjectDestructor)(void *object);
 
-struct Screen; struct W11jWidgetGroup; struct W6HandlePanel10;
+struct Screen; struct WidgetController; struct SelectionSet2; struct W6HandlePanel10; struct ChoiceCollection;
 struct R41169OptionalPanel; struct ScalarCollection; struct RecordSet; struct W11jVisualOwner; struct W8DisplaySet;
 #ifdef __cplusplus
 extern "C" {
@@ -182,7 +182,7 @@ extern int func_00156f04(void);
 extern int func_00156f50(void);
 extern void func_0015cab4(void);
 extern void func_0015ea60(struct FlagDisplayObject *, int, int);
-extern int func_0015eb90(struct Screen *);
+extern int func_0015eb90(struct WidgetController *);
 extern int func_0015f5b0(const struct ItemPage *);
 extern int func_00169974(void);
 extern void func_00169b58(void);
@@ -223,13 +223,13 @@ extern void func_0019eb4c(void);
 extern void func_0019eb60(int, int);
 extern int func_0019f2e8(void);
 extern int func_001acc1c(struct Screen *);
-extern int func_001acebc(struct W11jWidgetGroup *);
+extern int func_001acebc(struct SelectionSet2 *);
 extern int func_001ad134(struct W6HandlePanel10 *);
 extern void func_001adff8(struct W19SelectionPanel *);
 extern int func_001af244(struct Screen *);
 extern int func_001b4718(struct R41169OptionalPanel *);
 extern int func_001b6b88(struct ScalarCollection *);
-extern int func_001b7c88(struct Screen *);
+extern int func_001b7c88(struct ChoiceCollection *);
 extern void *func_001c0e44(void *);
 extern void func_001c31c0(struct AssetSlot **);
 extern void func_001c3618(struct AssetSlot **);

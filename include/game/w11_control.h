@@ -31,15 +31,8 @@ struct W11jVisualOwner {
     struct W11jVisualNode *nodes[];
 #endif
 };
-struct W11jGroupSlot { struct DisplayObject *object; int state; };
-struct W11jWidgetGroup {
-    unsigned char reserved00[0x0c];
-    struct W11jGroupSlot *slots[10];
-    signed char active;
-    unsigned char enabled, complete, reserved37;
-    float elapsed, duration;
-    int mode;
-};
+struct SelectionSet2;
+struct PairCollection;
 struct AnimationState {
     unsigned char reserved00[0x10];
     void *primary;
@@ -136,8 +129,8 @@ extern void func_0016ff68(struct W11ControlScreen *screen, int index, int enable
 extern void func_0016ff08(struct W11ControlScreen *screen, int index, float x, float y);
 extern void func_0016de28(struct AnimationState *state, int enabled);
 extern void func_0016f208(struct AnimationState *state, int index, int enabled);
-extern void func_001729bc(struct W11jWidgetGroup *group);
-extern void func_001729e4(struct W11jWidgetGroup *group);
+extern void func_001729bc(struct SelectionSet2 *group);
+extern void func_001729e4(struct PairCollection *group);
 extern void func_001758e4(struct W11jItemController *controller);
 extern int func_00177564(const struct W11jItemController *views, int index);
 extern void func_001779ec(struct W11jItemController *views, int index, int kind, int enabled);

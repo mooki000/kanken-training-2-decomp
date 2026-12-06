@@ -13,11 +13,12 @@ struct W8DisplaySet;
 struct W6HandlePanel10;
 struct ScalarCollection;
 struct R41169OptionalPanel;
-struct W11jWidgetGroup;
+struct SelectionSet2;
 struct AnimationState;
 struct Component001ad7a0;
-struct Component001b6098;
+struct W24ExtendedWidgetScreen;
 struct SoundResourceCache;
+struct ChoiceCollection;
 struct PairCollection;
 struct DisplayUpdateEntry4c {
     struct DisplayObject *object;
@@ -44,7 +45,7 @@ struct DisplayUpdateManager {
     struct W11jVisualOwner *component48;
     struct Component001e9e7c *component4c;
     struct W8DisplaySet *component50;
-    struct Screen *component54;
+    struct WidgetController *component54;
     void *component58;
     struct W6HandlePanel10 *component5c;
     struct Screen *component60;
@@ -52,11 +53,11 @@ struct DisplayUpdateManager {
     struct R41169OptionalPanel *component68;
     struct AnimationState *component6c;
     struct Screen *component70;
-    struct W11jWidgetGroup *component74;
+    struct SelectionSet2 *component74;
     struct Component001ad7a0 *component78;
-    struct Component001b6098 *component7c;
+    struct W24ExtendedWidgetScreen *component7c;
     struct SoundResourceCache *component80;
-    struct Screen *component84;
+    struct ChoiceCollection *component84;
     struct W19SelectionPanel *component88;
     struct PairCollection *component8c;
 };
@@ -65,7 +66,7 @@ extern "C" {
 #endif
 extern void func_001b4310(struct AnimationState *component);
 extern void func_001ad7a0(struct Component001ad7a0 *component);
-extern void func_001b6098(struct Component001b6098 *component);
+extern void func_001b6098(struct W24ExtendedWidgetScreen *component);
 extern void func_001b4d58(struct SoundResourceCache *component);
 extern int func_001b6604(struct PairCollection *group);
 extern void func_001ebb14(struct DisplayUpdateManager *manager, struct DisplayUpdateEntry4c *entry);
