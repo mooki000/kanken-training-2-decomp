@@ -1,6 +1,7 @@
 #include "game/screen.h"
+#include "game/selection_collections.h"
 
-inline void WidgetSlot::set_active(int enabled)
+inline void ChoiceDisplayHandle::set_active(int enabled)
 {
     struct ResourceEvent *event = this->object;
     struct DisplayObject *object;
@@ -20,16 +21,16 @@ inline void WidgetSlot::set_active(int enabled)
     }
 }
 
-extern "C" void func_0016e1d0(Screen *screen, int index, int enabled)
+extern "C" void func_0016e1d0(ChoiceCollection *screen, int index, int enabled)
 {
-    WidgetSlot *slot = screen->slots[index];
+    ChoiceDisplayHandle *slot = screen->entries[index];
     if (slot) {
         switch (index) {
         case 0x31:
         case 0x32:
-            slot->state.label.enabled = enabled;
+            slot->active = enabled;
             if (enabled == 0)
-                slot->state.label.label_index = -1;
+                slot->selected = -1;
             break;
         }
         slot->set_active(enabled);

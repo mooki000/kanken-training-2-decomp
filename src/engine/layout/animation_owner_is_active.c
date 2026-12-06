@@ -1,7 +1,7 @@
 #include "game/animation.h"
 
-int func_00174324(const struct AnimationOwner *owner, int index)
+int func_00174324(const struct W6ListController *owner, int index)
 {
-    const struct Animation *animation = owner->animations[index];
-    return animation != 0 ? (animation->flags & 1) : 0;
+    const struct W6ListGroup *group = owner->lists[index];
+    return group != 0 ? (group->flags & 1) : 0;
 }

@@ -1,16 +1,16 @@
 #include "game/animation.h"
 
-void func_001770cc(struct AnimationOwner *owner, int index, int enabled)
+void func_001770cc(struct W6ListController *owner, int index, int enabled)
 {
-    struct Animation *animation = owner->animations[index];
-    if (animation != 0) {
+    struct W6ListGroup *group = owner->lists[index];
+    if (group != 0) {
         if (enabled) {
-            animation->flags |= 2;
-            animation->frame = -1;
+            group->flags |= 2;
+            group->selected = -1;
         } else {
-            animation->flags &= ~2u;
+            group->flags &= ~2u;
         }
-        animation->previous = 0.0f;
-        animation->elapsed = 0.0f;
+        group->base[1] = 0.0f;
+        group->base[0] = 0.0f;
     }
 }

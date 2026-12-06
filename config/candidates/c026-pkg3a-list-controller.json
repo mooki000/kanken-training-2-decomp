@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "note": "pkg3a_list_controller_clean (on Seq 23 e3c4d03fc / c023-zero-header-wave2-r5): Unified W6ListController/W6ListGroup/W6ListItem (+2 new fns / +372 B), +0x84 ChoiceCollection & +0x7c CharacterPanel unification, C-visible func_0015e31c in playback_screen.h (0 #223-D), C99 first-member conversion in list_apply_name_table.c / list_item_show_text.c / ui_item_input_update.c (0 null-member UB). Leaves CallbackTarget, SceneObject, SceneDispatch, and all 42 wave16 scene wrappers completely untouched for atomic cutover in pkg4_atomic_scene_hierarchy_v20.",
+  "units": [
+    {
+      "source": "src/game/common/list_apply_name_table.c",
+      "profile": "game",
+      "functions": [
+        "func_001e89e8"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "pkg3a unified W6ListController/W6ListGroup/W6ListItem (+2 new fns / +372 B), +0x84 ChoiceCollection & +0x7c CharacterPanel unification; no CallbackTarget/scene-dispatch changes"
+    },
+    {
+      "source": "src/game/common/list_set_visible.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00179600"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "pkg3a unified W6ListController/W6ListGroup/W6ListItem (+2 new fns / +372 B), +0x84 ChoiceCollection & +0x7c CharacterPanel unification; no CallbackTarget/scene-dispatch changes"
+    }
+  ],
+  "moves": []
+}

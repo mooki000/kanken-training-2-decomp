@@ -10,9 +10,9 @@
 
 
 
-void func_001e9754(struct MotionScreen *screen, int index, float start, float finish, float duration)
+void func_001e9754(struct W6ListController *screen, int index, float start, float finish, float duration)
 {
-    struct AnimatedWidget *widget = screen->widgets[index];
+    struct W6ListGroup *widget = screen->lists[index];
     float from = start;
     float to = finish;
     float seconds = duration;

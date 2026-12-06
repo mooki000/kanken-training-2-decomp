@@ -27,6 +27,8 @@ void set_character_panel_minimum(struct CharacterPanel *panel, int minimum);
 extern void func_001b5a34(struct CharacterPanel *panel, int mode);
 extern void func_0017939c(struct CharacterPanel *panel, int enabled);
 extern void func_00168f40(struct CharacterPanel *panel, int value);
+extern void func_001b5114(struct CharacterPanel *panel);
+extern struct CharacterPanel *func_001b63ec(struct CharacterPanel *panel);
 #ifdef __cplusplus
 }
 #endif

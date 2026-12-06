@@ -1,6 +1,7 @@
 #include "game/screen.h"
+#include "game/selection_collections.h"
 
-static __forceinline void clearSelections(struct Screen *screen)
+static __forceinline void clearSelections(struct ChoiceCollection *screen)
 {
     int index;
     for (index = 0; index < screen->count; ++index) {
@@ -11,7 +12,7 @@ static __forceinline void clearSelections(struct Screen *screen)
     }
 }
 
-void func_001b7424(struct Screen *screen, int selected)
+void func_001b7424(struct ChoiceCollection *screen, int selected)
 {
     int index;
     screen->selected = selected;

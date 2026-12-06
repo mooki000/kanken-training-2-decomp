@@ -33,10 +33,9 @@ struct AssetSlot { struct ResourceEvent *asset; };
  * The deferred NEW scene family does not complete or replace that model. */
 struct W17SceneVTable;
 struct RecordSet;
-struct Component001e9e7c;
 struct Component001af424;
 struct Component001ad7a0;
-struct W24ExtendedWidgetScreen;
+struct CharacterPanel;
 struct SoundResourceCache;
 struct ChoiceCollection;
 struct PairCollection;
@@ -55,7 +54,7 @@ struct DisplayResource50 {
  * per-frame update dispatch (func_001eb7a4), and teardown (func_00176e24).
  * [INFERENCE] Slots +0x60 (29 handles) and +0x70 (4 handles) use the over-broad
  * opaque `struct Screen *` view matching func_001671d4 and func_001af258;
- * +0x4c/+0x58/+0x78 remain unrecovered opaque component tags. */
+ * +0x58/+0x78 remain unrecovered opaque component tags (+0x4c is W6ListController *). */
 struct ScreenResourceManager {
     const struct W17SceneVTable *vtable;
     unsigned reserved04;
@@ -72,7 +71,7 @@ struct ScreenResourceManager {
     struct RecordSet *component00;
     struct W11jItemController *component01;
     struct W11jVisualOwner *component02;
-    struct Component001e9e7c *component03;
+    struct W6ListController *component03;
     struct W8DisplaySet *component04;
     struct WidgetController *component05;
     struct Component001af424 *component06;
@@ -84,7 +83,7 @@ struct ScreenResourceManager {
     struct Screen *component12;
     struct SelectionSet2 *component13;
     struct Component001ad7a0 *component14;
-    struct W24ExtendedWidgetScreen *component15;
+    struct CharacterPanel *component15;
     struct SoundResourceCache *component16;
     struct ChoiceCollection *component17;
     struct W19SelectionPanel *component18;
@@ -185,7 +184,7 @@ extern void func_001e7cb8(struct ScreenResourceManager *scene);
 extern void func_001ebe20(struct ScreenResourceManager *scene);
 extern void func_001b3434(struct W11jItemController *component);
 extern void func_001ea87c(struct W11jVisualOwner *component);
-extern void func_001e9cdc(struct Component001e9e7c *component);
+extern void func_001e9cdc(struct W6ListController *component);
 extern void func_00168454(struct WidgetController *component);
 extern void func_001af424(struct Component001af424 *component);
 extern void func_001acff0(struct W6HandlePanel10 *component);
@@ -196,7 +195,7 @@ extern void func_001b41b8(struct AnimationState *component);
 extern void func_001aeb30(struct Screen *component);
 extern void func_001acd38(struct SelectionSet2 *component);
 extern void func_001ad708(struct Component001ad7a0 *component);
-extern void func_001b5e44(struct W24ExtendedWidgetScreen *component);
+extern void func_001b5e44(struct CharacterPanel *component);
 extern void func_001b494c(struct SoundResourceCache *component);
 extern void func_001b7604(struct ChoiceCollection *component);
 extern void func_001ae140(struct W19SelectionPanel *component);
