@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "Accepted ledger as of checkpoint c022-zero-header-wave1-r3.",
+ "note": "Accepted ledger as of checkpoint c023-zero-header-wave2-r5.",
  "units": [
   {
    "source": "src/pilot/pilot_b.c",
@@ -22959,6 +22959,83 @@
    ],
    "author": "c022-r2-remediation",
    "reason": "Unified func_00143df4 and func_00181eac into one SoundArchiveFull TU (codex-c022 F03)"
+  },
+  {
+   "source": "src/nw4c/snd/snd_counted_list_count.c",
+   "profile": "game",
+   "functions": [
+    "func_001f4784"
+   ]
+  },
+  {
+   "source": "src/sdk/snd/ndsp_channel_state_set_alignment.c",
+   "profile": "game",
+   "functions": [
+    "func_001c5a08"
+   ]
+  },
+  {
+   "source": "src/nw4c/font/font_set_texture_sheets.c",
+   "profile": "game",
+   "functions": [
+    "func_0019d9d8"
+   ]
+  },
+  {
+   "source": "src/engine/audio/audio_manager_get_channel_resource.c",
+   "profile": "game",
+   "functions": [
+    "func_00172994"
+   ]
+  },
+  {
+   "source": "src/sdk/apt/apt_calc_capture_buffer_layout.c",
+   "profile": "middleware",
+   "functions": [
+    "func_00142e70"
+   ]
+  },
+  {
+   "source": "src/sdk/fs/fs_resolve_parent_path_slice.c",
+   "profile": "middleware",
+   "functions": [
+    "func_001c5424"
+   ]
+  },
+  {
+   "source": "src/game/menu/menu_top_label_bar_set_slot.c",
+   "profile": "game",
+   "functions": [
+    "func_001c2f10"
+   ]
+  },
+  {
+   "source": "src/nw4c/gfx_ResPixelBasedTextureMapper_Cleanup.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001c8af0"
+   ]
+  },
+  {
+   "source": "src/sdk/os/static_init_mutex_49ee70.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001f563c"
+   ]
+  },
+  {
+   "source": "src/sdk/os/static_init_mutex_49eeb8.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001f57d4"
+   ]
+  },
+  {
+   "source": "src/sdk/os/static_init_mutex_4b4fb4.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00212ae8"
+   ]
   }
  ]
 }
