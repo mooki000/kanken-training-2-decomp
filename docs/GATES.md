@@ -10,18 +10,27 @@ Revisions:
   and obligations verbatim) except that `ObjectFile.resolve_definitions()` admits duplicate
   `STB_GLOBAL`/`STB_WEAK` `STT_OBJECT` symbols (`st_value == 0`, `st_size == 0`, identical
   binding and visibility) when every occurrence is defined in a non-allocated member section of
-  a valid, issue-free `GRP_COMDAT` (`flags == 1`) `SHT_GROUP` (ELF gABI `sh_flags == 0` and
-  group section header preceding every member section header, `group_index < member`) with
-  matching `(group_signature, section_name, sh_type, sh_flags)` (such as ARMCC 4.1 and ARMCC
-  5.04 DWARF `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` symbols defined in non-allocated
+  an issue-free `GRP_COMDAT` (`flags == 1`) `SHT_GROUP` satisfying all checked header/reference
+  invariants — `sh_size % 4 == 0`, `sh_flags == 0`, `sh_addr == 0`, zero or power-of-two
+  `sh_addralign`, `sh_entsize == 4`, `sh_link == .symtab`, non-empty signature,
+  `group_index < member` for every member, member `sh_addr == 0` and zero or power-of-two
+  `sh_addralign`, and no outside-group section-header reference (`sh_link`, `SHF_INFO_LINK`
+  `sh_info`, or allocated `SHT_REL`/`SHT_RELA` `sh_info`) targeting the member — with matching
+  `(group_signature, section_name, sh_type, sh_flags)` (such as ARMCC 4.1 and ARMCC 5.04 DWARF
+  `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` symbols defined in non-allocated
   `.debug_frame` members of the `__ARM_common_memcpy4_5` COMDAT group across multiple
   translation units, regardless of compiler profile), and zero `group_declaration_issues` exist
-  across the combined build. Per-symbol non-allocated COMDAT provenance (`symbol_nonalloc_comdat`)
-  is carried by symbol object identity across arbitrary `ObjectFile.combine()` nesting without
+  across the combined build. Non-allocated `SHT_REL` sections outside `SHT_GROUP` whose
+  `sh_info` targets a group member (as ARMCC 4.1 and 5.04 emit for `.rel.debug_frame` and
+  `.rel.ARM.exidx`) are explicitly tolerated as unallocated debug/companion relocation tables;
+  this rule enforces the enumerated invariants above rather than complete generic ELF gABI
+  §3.9 validation. Per-symbol non-allocated COMDAT provenance (`symbol_nonalloc_comdat`) is
+  carried by symbol object identity across arbitrary `ObjectFile.combine()` nesting without
   modifying `strict-v1`..`v18` section remapping or diagnostics. Allocated relocations targeting
-  any non-allocated group member symbol fail closed (`LinkError`), and all occurrences remain in
-  `definition_namespace` so personality `R_ARM_NONE` exclusions remain unchanged. Frozen `v18`
-  and all earlier models (`strict-v1`..`v18`) are unmodified; defaults remain `v2`/`none`.
+  any non-allocated group member symbol (`symbol_nonalloc_group`) fail closed (`LinkError`),
+  and all occurrences remain in `definition_namespace` so personality `R_ARM_NONE` exclusions
+  remain unchanged. Frozen `v18` and all earlier models (`strict-v1`..`v18`) are unmodified;
+  defaults remain `v2`/`none`.
 - **v1.20** (2026-10-23): only the new, explicitly selected immutable model
   `armlink5-inline-branchnop-v18` permits U1 removal of an original-unbound, unrooted
   deleting-destructor D0 section witnessed by the same direct original object's retained
@@ -275,12 +284,12 @@ The earlier revision entries and normative blocks preserve the final accepted te
   `4886bfc5fe81c2349c044c216ef6814064d6d5763f06ba024569dbae1c095ea9`. The branch's later
   merge of main (`70fe237`) reconciles `docs/LINKER.md` status text only.
 
-The v1.20 implementation is separately reviewed at `scratch/review/linker-v18/codex/`
+The v1.20 implementation was separately reviewed at `scratch/review/linker-v18/codex/`
 (PASS, no findings; source `4a071371317fd0c0ac49074632f4c5316ecfea0f`, evidence/documentation
-tip `fdc61f7ef6863e2eacde2d20fab4a5d861dbaf56`). Its seal explicitly does **not** approve
-exact v18 gate text or adoption. The v1.20 text in this file and `docs/LINKER.md` requires
-separate exact-text approval, bound to their committed hashes in
-`scratch/integrator/linker-unref/GATES-v1.20-TEXT-r2.json`, before the v18 sequence below.
+tip `fdc61f7ef6863e2eacde2d20fab4a5d861dbaf56`). Historically, that seal did **not** itself
+approve exact v18 gate text or adoption; separate exact-text approval (bound to the committed
+hashes in `scratch/integrator/linker-unref/GATES-v1.20-TEXT-r2.json`) preceded v1.20's recorded
+adoption on 2026-10-23 (`docs/STATUS.md`).
 The v11–v17 author drafts, including the unchanged v16-era `GATES-DRAFT.md`, remain
 never-adopted historical evidence, not accepted v18 text.
 
@@ -482,11 +491,16 @@ the G4 "no duplicate global definitions" requirement (and v1.16 rehoming G4's "e
 duplicate-global checks" below) retains every existing refusal for allocated, non-COMDAT,
 mismatched, or referenced globals, and permits **only** the narrow v1.22 exception: duplicate
 `STB_GLOBAL`/`STB_WEAK` `STT_OBJECT` symbols (`st_value == 0`, `st_size == 0`, identical
-binding and visibility) whose every occurrence is defined in a non-allocated member section of a
-valid, issue-free `GRP_COMDAT` (`flags == 1`) `SHT_GROUP` (`sh_flags == 0`, group section header
-preceding every member section header) with identical `(group_signature, section_name, sh_type,
-sh_flags)` across a combined build with zero `group_declaration_issues`, and with no allocated
-relocation targeting any non-allocated group member symbol (e.g. ARMCC 4.1/5.04 DWARF
+binding and visibility) whose every occurrence is defined in a non-allocated member section of an
+issue-free `GRP_COMDAT` (`flags == 1`) `SHT_GROUP` satisfying all checked v1.22 header/reference
+invariants (`sh_size % 4 == 0`, `sh_flags == 0`, `sh_addr == 0`, zero or power-of-two
+`sh_addralign`, `sh_entsize == 4`, `sh_link == .symtab`, non-empty signature,
+`group_index < member` for all members, member `sh_addr == 0` and zero or power-of-two
+`sh_addralign`, and no outside-group `sh_link`, `SHF_INFO_LINK` `sh_info`, or allocated
+`SHT_REL`/`SHT_RELA` `sh_info` targeting the member; ARMCC's non-allocated `.rel.debug_frame`
+`SHT_REL` `sh_info` is explicitly tolerated) with identical `(group_signature, section_name,
+sh_type, sh_flags)` across a combined build with zero `group_declaration_issues`, and with no
+allocated relocation targeting any non-allocated group member symbol (e.g. ARMCC 4.1/5.04 DWARF
 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` group-member symbols). All earlier models
 (`strict-v1`..`v18`) continue to refuse these duplicates unchanged.
 
@@ -780,11 +794,14 @@ Records: `accept/<cp>/` (exclusive-create JSON; FAIL kept), `docs/progress-histo
   of both the v20 implementation and these exact committed gate texts, run Main's integrated
   full suite, close every active checkpoint under its frozen evidence, and record v1.22 on top
   of frozen v1.20 between checkpoints before the first prepare selecting v20. Verify every
-  non-allocated COMDAT duplicate satisfies the exact v1.22 predicate (zero `group_declaration_issues`,
-  ELF gABI `SHT_GROUP` `sh_flags == 0` with `group_index < member` for all members, identical
-  `(group_signature, section_name, sh_type, sh_flags)`, `STT_OBJECT`, zero value/size,
-  identical binding/visibility, no allocated relocation targeting any non-allocated group member)
-  and that retired `v19` remains unselectable.
+  non-allocated COMDAT duplicate satisfies the exact enumerated v1.22 predicate (zero
+  `group_declaration_issues`, `SHT_GROUP` `sh_size % 4 == 0`, `sh_flags == 0`, `sh_addr == 0`,
+  zero or power-of-two `sh_addralign`, `group_index < member` for all members, member
+  `sh_addr == 0` and zero or power-of-two `sh_addralign`, no outside-group `sh_link`,
+  `SHF_INFO_LINK`, or allocated `SHT_REL`/`SHT_RELA` `sh_info` reference to the member,
+  identical `(group_signature, section_name, sh_type, sh_flags)`, `STT_OBJECT`, zero
+  value/size, identical binding/visibility, no allocated relocation targeting any non-allocated
+  group member) and that retired `v19` remains unselectable.
 - Inspect every original SHT_GROUP declaration and ownership witness, including empty,
   zero-sized and filtered/nonallocated cases. Establish each affected copy/member's own
   removal proof and complete metadata/target agreement; signatures, outer unit labels

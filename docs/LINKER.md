@@ -24,7 +24,7 @@ was adopted in `docs/STATUS.md` (2026-10-23). The `v19` label is retired and nev
 `armlink5-inline-branchnop-v19`, sealed FAIL in `scratch/review/linker-v19/{claude,codex}/SEAL.json`).
 This revision proposes **v1.22** in `docs/GATES.md` admitting **`armlink5-inline-branchnop-v20`**
 (v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols in
-valid ELF gABI non-allocated `GRP_COMDAT` member sections, carried by per-symbol object identity
+checked non-allocated `GRP_COMDAT` member sections, carried by per-symbol object identity
 without altering frozen models). V1.22 activates
 only after independent cross-family approval and Main's integrated full suite; defaults remain
 `v2`/`none`, and aggregation never authorizes U1.
@@ -87,7 +87,7 @@ The older v3 review fixes below preceded its adoption. V4 never changes v3's fro
 | `armlink5-inline-branchnop-v17` | selectable historical implementation/draft; **never adopted**, review FAIL | global copy vetoes/full receipt scope; empty declarations disappear and early historical receipts are rejected |
 | `armlink5-inline-branchnop-v18` | frozen opt-in, adopted gates v1.20; implementation PASS | complete raw group/ownership census, own-original witness and per-unit composition proofs, modern positive full receipts and era-scoped historical verification |
 | `armlink5-inline-branchnop-v19` (`1cecd2e13`) | **retired**, never adopted | nested `ObjectFile.combine()` collided `UNALLOCATED_` keys and reused declined 2026-10-25 Thumb `v19` label; sealed FAIL in `scratch/review/linker-v19/{claude,codex}/SEAL.json` |
-| `armlink5-inline-branchnop-v20` | opt-in, gates v1.22 proposal (pending independent review) | v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols defined in non-allocated members of valid ELF gABI `GRP_COMDAT` groups (`sh_flags == 0`, group header preceding all members, same `(group_signature, section_name, sh_type, sh_flags)`, e.g. ARMCC 4.1/5.04 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` inside COMDAT group `__ARM_common_memcpy4_5`), tracked by per-symbol object identity; allocated relocations targeting any non-allocated group member refuse |
+| `armlink5-inline-branchnop-v20` | opt-in, gates v1.22 proposal (pending independent review) | v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols defined in non-allocated members of checked `GRP_COMDAT` groups (`sh_size % 4 == 0`, `sh_flags == 0`, `sh_addr == 0`, power-of-two `sh_addralign`, group header preceding all members, member `sh_addr == 0` and power-of-two `sh_addralign`, no outside `sh_link`/`SHF_INFO_LINK`/allocated-`SHT_REL` `sh_info`, same `(group_signature, section_name, sh_type, sh_flags)`, e.g. ARMCC 4.1/5.04 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` inside COMDAT group `__ARM_common_memcpy4_5`), tracked by per-symbol object identity; allocated relocations targeting any non-allocated group member refuse |
 
 ## Function-entry alias identity (introduced in v6, inherited by v8/v18/v20)
 
@@ -1068,10 +1068,17 @@ every v18 R1, L1, and U1 rule verbatim):
 
 - `ObjectFile.__init__` records `(group_signature, section_name, sh_type, sh_flags)` in
   `nonallocated_comdat_members` (and per-symbol `symbol_nonalloc_comdat[id(sym)]`) **only** for
-  non-allocated members of a valid, issue-free ELF gABI `GRP_COMDAT` (`flags == 1`) `SHT_GROUP`
-  with `sh_flags == 0` and group section header preceding every member section header
-  (`group_index < member`). All non-allocated members of any `SHT_GROUP` are also recorded in
-  `symbol_nonalloc_group`.
+  non-allocated members of an issue-free `GRP_COMDAT` (`flags == 1`) `SHT_GROUP` satisfying all
+  checked header/reference invariants: `sh_size % 4 == 0`, `sh_flags == 0`, `sh_addr == 0`,
+  zero or power-of-two `sh_addralign`, `sh_entsize == 4`, `sh_link == .symtab`, non-empty
+  signature, `group_index < member` for every member, member `sh_addr == 0` and zero or
+  power-of-two `sh_addralign`, and no outside-group `sh_link`, `SHF_INFO_LINK` `sh_info`, or
+  allocated `SHT_REL`/`SHT_RELA` `sh_info` targeting the member. Non-allocated `SHT_REL`
+  sections outside `SHT_GROUP` whose `sh_info` points at a group member (such as ARMCC 4.1 and
+  5.04 `.rel.debug_frame` and `.rel.ARM.exidx`) are explicitly tolerated because real ARMCC
+  omits `.rel.*` from `SHT_GROUP`; v20 enforces the enumerated checks above rather than generic
+  full ELF gABI §3.9 validation. All non-allocated members of any `SHT_GROUP` are also recorded
+  in `symbol_nonalloc_group`.
 - `ObjectFile.combine()` leaves `sym.shndx` remapping bit-for-bit identical to pre-v19 (zero
   behavioral or diagnostic change to frozen `strict-v1`..`v18`) while carrying
   `symbol_nonalloc_comdat` and `symbol_nonalloc_group` directly by `Symbol` object identity
@@ -1188,7 +1195,8 @@ any catalogued function and not general dead-code removal:
    retention keeps its section, not necessarily the BL.
 3. The section is executable, word-aligned, wholly code, non-Thumb and non-NOBITS, with all
    function entries at offset zero spanning the whole section. Frozen v3 and v4
-   require each symbol's recorded size to equal that extent. Only v6 permits the proven
+   require each symbol's recorded size to equal that extent. V6 (and its successors v8, v18,
+   v20, plus recorded historical drafts v9–v17) permits the proven
    identical zero-size entry aliases above to share a full-sized sibling's extent.
    No relocation is allowed except the nonreferencing
    `R_ARM_V4BX` marker. I1/I2 judge its own generated bytes, with all existing
@@ -1579,7 +1587,8 @@ payload and legacy classification checks remain. Match/build/compid selectors in
 acceptance tests bind both receipts/history and reopen unchanged R1 callers on v3→v4 transition.
 New build receipts also bind `tools/linker_models.py` in their harness hashes, so the registry's
 selected policy flags are input-bound; historical receipts are not rewritten. The census has
-an explicit `--linker-model` selector and enables v4's CFG only for explicitly selected v4/v6.
+an explicit `--linker-model` selector and enables v4's CFG for explicitly selected v4 and its
+successors (`v6`, `v8`, `v18`, `v20`, and recorded historical drafts `v9`–`v17`).
 
 Independent reviewers must re-derive the compare's decoded immediate, unsigned bound/count,
 same-index and flag preservation, entry/dominance proof, every slot and the default edge from

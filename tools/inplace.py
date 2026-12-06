@@ -717,6 +717,10 @@ class GroupDeclaration:
     issues: tuple[str, ...]
 
 
+def _valid_elf_align(value: int) -> bool:
+    return value == 0 or (value > 0 and (value & (value - 1)) == 0)
+
+
 class ObjectFile:
     """The allocatable sections, symbols and REL relocations of one armcc object."""
 
@@ -865,14 +869,38 @@ class ObjectFile:
                             if member not in allocated and 0 < member < elf.num_sections():
                                 self.nonallocated_group_members.add(member)
                         if (flags == 1 and not issues and declared
+                                and s["sh_size"] % 4 == 0
                                 and s["sh_flags"] == 0
+                                and s["sh_addr"] == 0
+                                and _valid_elf_align(s["sh_addralign"])
                                 and all(group_index < member for member in members)):
-                            for member in members:
-                                if member not in allocated and 0 < member < elf.num_sections():
+                            member_set = set(members)
+                            nonalloc_candidates = [
+                                member for member in members
+                                if member not in allocated and 0 < member < elf.num_sections()
+                            ]
+                            if nonalloc_candidates:
+                                ext_ref = set()
+                                for other_idx, other_s in enumerate(elf.iter_sections()):
+                                    if other_idx in member_set or other_idx == group_index:
+                                        continue
+                                    if other_s["sh_link"] in member_set:
+                                        ext_ref.add(other_s["sh_link"])
+                                    is_nonalloc_rel = (other_s["sh_type"] == "SHT_REL"
+                                                       and not (other_s["sh_flags"] & SH_FLAGS.SHF_ALLOC))
+                                    if not is_nonalloc_rel:
+                                        if ((other_s["sh_flags"] & SH_FLAGS.SHF_INFO_LINK
+                                             or other_s["sh_type"] in ("SHT_REL", "SHT_RELA"))
+                                                and other_s["sh_info"] in member_set):
+                                            ext_ref.add(other_s["sh_info"])
+                                for member in nonalloc_candidates:
                                     target = elf.get_section(member)
-                                    self.nonallocated_comdat_members[member] = (
-                                        declared, target.name, str(target["sh_type"]), int(target["sh_flags"]),
-                                    )
+                                    if (target["sh_addr"] == 0
+                                            and _valid_elf_align(target["sh_addralign"])
+                                            and member not in ext_ref):
+                                        self.nonallocated_comdat_members[member] = (
+                                            declared, target.name, str(target["sh_type"]), int(target["sh_flags"]),
+                                        )
             for index, section in enumerate(elf.iter_sections()):
                 owners = memberships.get(index, [])
                 if (section["sh_flags"] & SH_FLAGS.SHF_GROUP and len(owners) != 1
@@ -1111,7 +1139,7 @@ class ObjectFile:
                                 and reference.kind != symbol.kind):
                             raise LinkError(f"{section.name}: supplied symbol kind disagrees with its reference")
                 if nonallocated_comdat_signatures and (id(symbol) in nonalloc_comdat or id(symbol) in nonalloc_group):
-                    raise LinkError(f"{section.name}: allocated relocation cannot bind to nonallocated COMDAT signature {symbol.name!r}")
+                    raise LinkError(f"{section.name}: allocated relocation cannot bind to nonallocated group member symbol {symbol.name!r}")
                 if symbol.kind not in ("STT_NOTYPE", "STT_FUNC", "STT_OBJECT", "STT_SECTION"):
                     raise LinkError(f"{section.name}: unsupported supplied symbol kind {symbol.kind}")
                 relocations.append(replace(relocation, symbol=symbol, reference=reference))
