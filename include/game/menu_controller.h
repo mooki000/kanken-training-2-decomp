@@ -24,7 +24,7 @@ struct MenuControllerState {
     struct HorizontalLabelLayout *labels;
     struct AnimationOwner *animations;
     unsigned char reserved50[0x3c];
-    struct TransitionController *group;
+    struct PairCollection *group;
     int depth;
     /* [INFERENCE] Capacity follows the next observed member at +0xe0. */
     int stages[19];
@@ -35,7 +35,7 @@ extern "C" {
 #endif
 /* [INFERENCE] Erased secondary update and state-accessor identities remain unknown. */
 void tu441_update_secondary(struct Tu441SecondaryController *controller);
-signed char tu441_transition_active(const struct TransitionController *controller);
+signed char tu441_transition_active(const struct PairCollection *controller);
 int func_00171e30(void);
 void func_001c1080(void *object);
 void func_0016337c(struct MenuControllerState *state, int current);

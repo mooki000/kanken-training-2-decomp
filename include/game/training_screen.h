@@ -16,7 +16,7 @@
 struct ColorPanel;
 struct TextPanel;
 struct FooterPanel;
-struct TransitionController;
+struct PairCollection;
 struct SelectionGrid {
     unsigned char reserved00[0x3c];
     int selected;
@@ -51,7 +51,7 @@ struct TrainingScreen {
     struct MessageLayout *message;
     struct CharacterPanel *characters;
     unsigned char reserved80[0xc];
-    struct TransitionController *transition;
+    struct PairCollection *transition;
     int layer;
     int previous_layer;
     int states[3];

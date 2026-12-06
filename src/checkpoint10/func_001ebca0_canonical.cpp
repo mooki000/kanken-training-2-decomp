@@ -7,7 +7,7 @@ static inline void set_size(BoundDisplayObject *object, UpdateVec2 size)
     func_00181734(object, size.x, size.y);
 }
 /* [INFERENCE] The unused first argument is the owning update context. */
-void func_001ebca0(ScreenResourceManager *owner, PendingDisplayUpdate *update)
+void func_001ebca0(DisplayUpdateManager *owner, PendingDisplayUpdate *update)
 {
     if (update->dirty) {
         if (update->dirty & 0x100)

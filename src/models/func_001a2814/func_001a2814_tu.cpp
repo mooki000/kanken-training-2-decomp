@@ -3,7 +3,7 @@
 /* [INFERENCE] Shared text/group accessors and the state-stack setter model
  * repeated operations. Historical TU membership and helper names are unknown. */
 static int child_text(const struct AnimationOwner *owner, int animation, int child);
-static struct TransitionController *transition_group(const struct MenuControllerState *screen);
+static struct PairCollection *transition_group(const struct MenuControllerState *screen);
 static void set_current_stage(struct MenuControllerState *screen, int stage);
 
 void func_001a2814(struct MenuControllerState *state)
@@ -85,7 +85,7 @@ static int child_text(const struct AnimationOwner *owner, int animation, int chi
     return func_00171d88(owner, animation, child);
 }
 
-static struct TransitionController *transition_group(const struct MenuControllerState *screen)
+static struct PairCollection *transition_group(const struct MenuControllerState *screen)
 {
     return screen->group;
 }
