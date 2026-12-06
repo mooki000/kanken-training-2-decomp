@@ -5,11 +5,13 @@
 #define NW_RELEASE
 #include <preinclude.h>
 #include <nw/snd/snd_BankFile.h>
-using namespace nw::snd::internal;
-extern "C" const BankFile::Instrument *func_001f44bc(const BankFile::InfoBlockBody *self, u32 programNo)
+
+namespace nw { namespace snd { namespace internal {
+
+const BankFile::Instrument *BankFile::InfoBlockBody::GetInstrument(int programNo) const
 {
     const Util::ReferenceTable *refTable = static_cast<const Util::ReferenceTable *>(
-        nw::ut::AddOffsetToPtr(self, self->toInstrumentReferenceTable.offset));
+        nw::ut::AddOffsetToPtr(this, this->toInstrumentReferenceTable.offset));
     const Util::Reference &ref = refTable->item[programNo];
     switch (ref.typeId) {
     case 0x5900:
@@ -20,3 +22,5 @@ extern "C" const BankFile::Instrument *func_001f44bc(const BankFile::InfoBlockBo
         return NULL;
     }
 }
+
+} } }

@@ -37,6 +37,8 @@ void func_001dfcb0(struct L041InitializeScreen *screen)
             struct ItemPage *page;
             struct MenuItem *item;
             func_001ddfb4(screen, 1);
+            /* ORIGINAL BUG: func_0017a4e8 may return NULL when the page table is empty or
+             * unallocated; func_0017a49c and r41279_item_category are invoked without a NULL check. */
             page = func_0017a4e8(data_0023ecf4, screen->page);
             item = func_0017a49c(page, screen->item, 0);
             /* [INFERENCE] Reuse the existing typed signed-byte accessor.

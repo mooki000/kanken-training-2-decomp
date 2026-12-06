@@ -25,13 +25,15 @@ struct MmlParser {
 
     s32 ReadVar(const u8 **ptr) const
     {
-        s32 val = 0;
+        /* ORIGINAL BUG: ReadVar shifts a 32-bit accumulator with no continuation-byte length bound;
+         * computing in u32 avoids C++ signed left-shift UB while preserving exact 32-bit wrap. */
+        u32 val = 0;
         u8 b;
         do {
             b = ReadByte(ptr);
             val = (val << 7) | (b & 0x7f);
         } while (b & 0x80);
-        return val;
+        return static_cast<s32>(val);
     }
 
     vs16 *GetVariablePtr(struct SequencePlayer *player, struct AnimationTrack *track, int varNo) const
@@ -72,7 +74,11 @@ extern "C" s32 func_00164efc(const MmlParser *self, const u8 **ptr,
         s32 min = static_cast<s16>(self->Read16(ptr));
         s32 max = static_cast<s16>(self->Read16(ptr));
         u32 rand = func_00180418();
-        arg = min + (((max - min + 1) * static_cast<s32>(rand)) >> 16);
+        /* ORIGINAL BUG: For min == -32768, max == 32767 and RNG output 32768, (max - min + 1) * rand
+         * equals 0x80000000 and wraps to negative before >> 16, yielding a result outside [min, max].
+         * Multiplying as u32 reproduces the original ARM 32-bit low-word arithmetic without signed UB. */
+        s32 scaled = static_cast<s32>(static_cast<u32>(max - min + 1) * rand);
+        arg = min + (scaled >> 16);
         break;
     }
     default:

@@ -5604,6 +5604,11 @@
    "address": 1899992,
    "kind": "function",
    "evidence": "[INFERENCE] Exact ARMCC C++ mangled symbol for nw::lyt::Material::Animate() emitted by src/nw4c/lyt_Material__Animate.cpp; byte-exact MATCH at 0x001cfdd8 (76 B) under game profile."
+  },
+  "_ZNK2nw3snd8internal8BankFile13InfoBlockBody13GetInstrumentEi": {
+   "address": 2049212,
+   "kind": "function",
+   "evidence": "[INFERENCE] Exact ARMCC C++ mangled symbol for nw::snd::internal::BankFile::InfoBlockBody::GetInstrument(int) const emitted by src/nw4c/snd/snd_bank_file_get_instrument.cpp; matches include/nw/snd/snd_BankFile.h:40 and byte-exact MATCH at 0x001f44bc (68 B) under middleware profile."
   }
  }
 }

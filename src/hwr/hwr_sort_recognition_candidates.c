@@ -1,3 +1,4 @@
+#include <stdint.h>
 #include "game/hwr_runtime.h"
 
 void func_0017b4ac(struct RecognitionList *candidates, short first, short last)
@@ -16,12 +17,12 @@ void func_0017b4ac(struct RecognitionList *candidates, short first, short last)
     while (i <= j) {
         while (entries[i].score < pivot_score ||
                (entries[i].score == pivot_score &&
-                entries[i].candidate < pivot_candidate)) {
+                (uintptr_t)entries[i].candidate < (uintptr_t)pivot_candidate)) {
             i++;
         }
         while (entries[j].score > pivot_score ||
                (entries[j].score == pivot_score &&
-                entries[j].candidate > pivot_candidate)) {
+                (uintptr_t)entries[j].candidate > (uintptr_t)pivot_candidate)) {
             j--;
         }
         if (i <= j) {
