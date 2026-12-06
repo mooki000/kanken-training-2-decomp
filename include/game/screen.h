@@ -6,7 +6,6 @@ struct PairStorage;
 struct W10DrawingInput;
 struct Material;
 struct W19SelectionPanel;
-struct DisplayUpdateManager;
 struct ScreenResourceManager;
 
 
@@ -214,8 +213,9 @@ struct DisplayVertexArray {
 };
 
 struct UpdateVec2 { float x, y; };
-/* [INFERENCE] Partial deferred-update record; its context input remains
- * supplied even though this entry does not inspect it. */
+/* [INFERENCE] Partial deferred-update record (0x6c stride at
+ * ScreenResourceManager::third); its context input remains supplied even
+ * though func_001ebca0 does not inspect it. */
 struct PendingDisplayUpdate {
     struct ResourceEvent *object;
     struct Vector3 position;
@@ -229,7 +229,7 @@ struct PendingDisplayUpdate {
     struct DisplayTexCoords coordinates;
     unsigned char color[4];
     unsigned char reserved60[8];
-    int animation;
+    int texture_slot;
 };
 
 struct Material;
@@ -464,7 +464,7 @@ extern void func_0014d02c(struct DisplayVertexPane *pane, unsigned index,
 extern void func_0014e504(struct DisplayVertexPane *pane, unsigned count);
 extern void func_0014e50c(struct DisplayVertexArray *vertices, unsigned count);
 extern void func_0017f7f8(struct DisplayVertexArray *vertices, unsigned capacity);
-extern void func_001ebca0(struct DisplayUpdateManager *owner, struct PendingDisplayUpdate *update);
+extern void func_001ebca0(struct ScreenResourceManager *owner, struct PendingDisplayUpdate *update);
 extern void func_001815a8(struct BoundDisplayObject *object, int screen, int index);
 extern void func_001816c0(struct BoundDisplayObject *object, float x, float y, float z);
 extern void func_00179964(struct WidgetController *screen);

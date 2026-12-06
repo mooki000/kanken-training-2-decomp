@@ -4,24 +4,6 @@
 #include "game/runtime.h"
 
 #include "game/resource_runtime.h"
-extern void func_001b3434(struct Component001b3434 *component);
-extern void func_001ea87c(struct Component001ea87c *component);
-extern void func_001e9cdc(struct Component001e9cdc *component);
-extern void func_001af424(struct Component001af424 *component);
-extern void func_001acff0(struct Component001acff0 *component);
-extern void func_001b6a0c(struct Component001b6a0c *component);
-extern void func_001b45ac(struct Component001b45ac *component);
-extern void func_001b41b8(struct Component001b41b8 *component);
-extern void func_001aeb30(struct Component001aeb30 *component);
-extern void func_001acd38(struct Component001acd38 *component);
-extern void func_001ad708(struct Component001ad708 *component);
-extern void func_001b5e44(struct Component001b5e44 *component);
-extern void func_001b494c(struct Component001b494c *component);
-extern void func_001b7604(struct Component001b7604 *component);
-extern void func_001ae140(struct Component001ae140 *component);
-extern void func_001b64b0(struct Component001b64b0 *component);
-
-
 
 void func_00176e24(struct ScreenResourceManager *manager)
 {

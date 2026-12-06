@@ -9,7 +9,7 @@ struct W11TextResource;
 struct PackedRecordSet;
 struct W11jItemController;
 
-/* Published component at DisplayUpdateManager +0x88. The tail wrapper also
+/* Published component at ScreenResourceManager +0x88. The tail wrapper also
  * supplies its reached count even though the input updater ignores that word. */
 struct W19SelectionPanel {
     struct WidgetController controller;

@@ -6,14 +6,14 @@ static inline void set_size(BoundDisplayObject *object, UpdateVec2 size)
 {
     func_00181734(object, size.x, size.y);
 }
-/* [INFERENCE] The unused first argument is the owning update context. */
-void func_001ebca0(DisplayUpdateManager *owner, PendingDisplayUpdate *update)
+/* [INFERENCE] The unused first argument is the owning scene resource manager. */
+void func_001ebca0(ScreenResourceManager *owner, PendingDisplayUpdate *update)
 {
     if (update->dirty) {
         if (update->dirty & 0x100)
             func_001815a8(&update->object->bound, update->screen, 0);
         if (update->dirty & 0x80)
-            func_00181100(&update->object->bound, update->animation, 0);
+            func_00181100(&update->object->bound, update->texture_slot, 0);
         if (update->dirty & 0x40)
             set_size(&update->object->bound, update->size);
         if (update->dirty & 1) {

@@ -24,7 +24,6 @@ struct W17WideCollection;
 struct W18DisplayCollection;
 struct W18WideDisplayCollection;
 struct ModeDispatchObject;
-struct DisplayUpdateManager;
 struct W6SelectionScreen;
 
 #include "game/notification.h"
@@ -166,27 +165,27 @@ struct W17SceneVTable {
 struct W17InactiveSceneVTable : W17SceneVTable {
     unsigned reserved18;
     unsigned reserved1c;
-    void (*finish)(DisplayUpdateManager *scene);
+    void (*finish)(ScreenResourceManager *scene);
 };
 struct W18SceneAVTable : W17SceneVTable {
     void (*prepare)(W23FlowScreen *scene);
     unsigned reserved1c;
-    void (*finish)(DisplayUpdateManager *scene);
+    void (*finish)(ScreenResourceManager *scene);
 };
 struct W18SceneBVTable : W17SceneVTable {
     void (*prepare)(W6SelectionReset *scene);
     unsigned reserved1c;
-    void (*finish)(DisplayUpdateManager *scene);
+    void (*finish)(ScreenResourceManager *scene);
 };
 struct W18SceneCVTable : W17SceneVTable {
     void (*prepare)(ModeDispatchObject *scene);
     unsigned reserved1c;
-    void (*finish)(DisplayUpdateManager *scene);
+    void (*finish)(ScreenResourceManager *scene);
 };
 struct W17SelectionSceneVTable : W17SceneVTable {
     void (*prepare)(W6SelectionScreen *scene);
     unsigned reserved1c;
-    void (*finish)(DisplayUpdateManager *scene);
+    void (*finish)(ScreenResourceManager *scene);
 };
 struct W18SceneB {
     ScreenResourceManager base;
