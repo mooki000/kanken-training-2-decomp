@@ -54,6 +54,8 @@ void func_00163488(struct ExamScene *screen, int from_list)
                 func_00174210(screen->base.selector, 1);
             return;
         }
+        /* ORIGINAL BUG: selected is not range-checked against [0, 31] before
+         * computing 1U << selected (func_001795bc returns a signed global). */
         if (flags & (1U << selected)) {
             switch (selected) {
             case 1: case 3:

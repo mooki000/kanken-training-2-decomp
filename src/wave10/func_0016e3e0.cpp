@@ -1,4 +1,4 @@
-#include "game/screen.h"
+#include "game/character_panel.h"
 
 inline void WidgetSlot::set_active(int enabled)
 {
@@ -18,9 +18,9 @@ inline void WidgetSlot::set_active(int enabled)
     }
 }
 
-extern "C" void func_0016e3e0(struct WidgetController *screen, int index, int value)
+extern "C" void func_0016e3e0(struct CharacterPanel *screen, int index, int value)
 {
-    struct WidgetSlot *slot = widget_slots(screen)[index];
+    struct WidgetSlot *slot = screen->slots[index];
     if (slot == 0 || slot->object == 0)
         return;
     func_0017a968(widget_display(slot), bss_00246f4c[index], value, 0);

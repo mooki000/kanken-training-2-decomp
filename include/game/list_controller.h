@@ -11,7 +11,7 @@
  * item: sizeof == 0x30 (operator new(0x30) in func_001748ec).
  * Merges W6ListItem, AnimationChild, InputItem, and W22UiItem with zero overlap. */
 struct W6ListItem {
-    struct BoundDisplayObject *object;  /* +0x00 */
+    struct ResourceEvent *object;       /* +0x00 (initial subobject BoundDisplayObject::base) */
     const struct NameTable *table;      /* +0x04 */
     short label_index;                  /* +0x08 */
     short id;                           /* +0x0a */
@@ -57,5 +57,14 @@ struct W6ListController {
     unsigned char reserved70[4];        /* +0x70..+0x73 */
     unsigned char refreshing;           /* +0x74 */
 };
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern void func_001e8810(struct W6ListController *screen, int index);
+extern void func_001e9ea4(struct W6ListController *screen, int index);
+#ifdef __cplusplus
+}
+#endif
 
 #endif

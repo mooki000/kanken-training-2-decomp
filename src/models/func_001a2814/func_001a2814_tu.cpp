@@ -19,6 +19,9 @@ void ExamScene::onUpdate()
         if (controls && func_00174324(controls, 2)) {
             float x, y;
             for (int i = 0; i < 12; ++i) {
+                /* ORIGINAL BUG: func_00179030 returns without writing x and y
+                 * when child i is null, leaving them uninitialized on i == 0 or
+                 * stale on subsequent iterations. */
                 func_00179030(controls, 2, i, &x, &y);
                 func_00171db8(controls, 3, i, x, y);
                 func_00171db8(controls, 4, i, x + 25.0f, y + 40.0f);

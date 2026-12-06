@@ -1,6 +1,7 @@
 #ifndef GAME_MESSAGES_H
 #define GAME_MESSAGES_H
 #include <stdbool.h>
+#include <stddef.h>
 #include "game/screen.h"
 #include "game/text_choices.h"
 #include "game/packed_records.h"
@@ -53,8 +54,8 @@ extern int func_001dd3a4(int category, int kind);
  * UTF-16 pointer contract as MessageLayout's existing assignment routine;
  * its author-proposed attribute semantics are not independently recovered. */
 extern const unsigned short *func_001dcbd4(const struct W11TextResource *resource, int index);
-extern void func_0017a43c(struct MessageLayout *layout, const unsigned short *left,
-                          const unsigned short *right, int index);
+extern void func_0017a43c(struct MessageLayout *layout, const wchar_t *left,
+                          const wchar_t *right, int index);
 extern float func_0017a424(const struct MessageLayout *layout);
 extern void func_00177198(struct MessageLayout *layout, const struct W11TextResource *archive, int index);
 extern void func_00177354(struct MessageLayout *layout, int character);
@@ -65,7 +66,7 @@ extern void func_001775e0(struct MessageLayout *layout);
 extern void func_0017771c(struct MessageLayout *layout, unsigned audio_id);
 extern void func_001757dc(struct MessageLayout *state);
 extern void func_001ad3c8(struct MessageLayout *layout, int index,
-                          const unsigned short *left, const unsigned short *right);
+                          const wchar_t *left, const wchar_t *right);
 extern void func_001ad5a8(struct MessageLayout *layout, int index);
 /* These helpers receive the same layout object, not an unrelated handle-array
  * owner. The original forwards its first address, without a receiver cast. */

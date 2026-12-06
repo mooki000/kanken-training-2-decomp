@@ -1,11 +1,11 @@
-#include "game/screen.h"
-static __forceinline int widget_has_flag(struct WidgetController *screen, int index, unsigned int mask)
+#include "game/character_panel.h"
+static __forceinline int widget_has_flag(struct CharacterPanel *screen, int index, unsigned int mask)
 {
-    struct WidgetSlot *slot = widget_slots(screen)[index];
+    struct WidgetSlot *slot = screen->slots[index];
     return slot != 0 && slot->object != 0 && (slot->state.flags & mask);
 }
 
-void func_001b54ec(struct WidgetController *screen, int enabled)
+void func_001b54ec(struct CharacterPanel *screen, int enabled)
 {
     int index = 0;
     if (enabled) {

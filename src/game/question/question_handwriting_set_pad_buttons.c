@@ -1,7 +1,7 @@
-#include "game/screen.h"
+#include "game/character_panel.h"
 
 
-void func_00168f10(struct WidgetController *screen, int enabled)
+void func_00168f10(struct CharacterPanel *screen, int enabled)
 {
     int index;
     for (index = 19; index <= 26; ++index)

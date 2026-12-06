@@ -22,7 +22,7 @@ static void set_character(struct CharacterPanel *screen, int index, unsigned sho
     else if (screen->minimum > index)
         index = screen->minimum;
     screen->selected = index;
-    func_0016e648(&screen->controller, index + 11, character);
+    func_0016e648(screen, index + 11, character);
 }
 
 int func_00179ed4(struct CharacterPanel *screen, int compact)
@@ -34,12 +34,12 @@ int func_00179ed4(struct CharacterPanel *screen, int compact)
         if (has_character(screen, selected + 11)) {
 selected_character:
             if (selected == 6) {
-                func_0016e648(&screen->controller, 17, 0);
+                func_0016e648(screen, 17, 0);
             } else if (selected != -1) {
                 for (i = 0; i < 6; ++i) {
                     if (i >= selected) {
                         set_character(screen, i, get_character(screen, i + 12));
-                        func_0016e648(&screen->controller, i + 12, 0);
+                        func_0016e648(screen, i + 12, 0);
                     }
                 }
             }
@@ -52,7 +52,7 @@ selected_character:
     } else {
         screen->selected = 0;
         for (i = 11; i <= 18; ++i)
-            func_0016e648(&screen->controller, i, 0);
+            func_0016e648(screen, i, 0);
     }
     return 0;
 }

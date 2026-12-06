@@ -3,11 +3,12 @@
 
 #include "game/screen.h"
 
-/* Generic slot operations consume the WidgetController prefix, not the
- * different extent of a menu Screen. The selection fields fix 28 slot positions. */
+/* 27-slot character/handwriting panel (+0x78 primary flag, +0x7c character_count). */
 struct CharacterPanel {
     struct WidgetController controller;
-    struct WidgetSlot *slots[28];
+    struct WidgetSlot *slots[27];           /* 0x0c..0x77 */
+    unsigned char primary;                  /* 0x78 */
+    unsigned char reserved79[3];
     int character_count;                    /* 0x7c */
     int minimum;                            /* 0x80 */
     unsigned char reserved84[0x0c];

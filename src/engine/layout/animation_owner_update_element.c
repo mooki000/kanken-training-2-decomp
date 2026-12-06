@@ -2,21 +2,23 @@
 
 static __forceinline void set_element_active(struct W6ListItem *element, int enabled)
 {
-    struct BoundDisplayObject *object;
+    struct ResourceEvent *event;
+    struct DisplayObject *object;
     if (element->flags & 8)
         enabled = 0;
-    object = element->object;
-    if (object == 0)
+    event = element->object;
+    if (event == 0)
         return;
-    switch (func_0017a9a0(&object->base, 0)) {
+    object = &event->bound.base;
+    switch (func_0017a9a0(object, 0)) {
     case 3:
-        func_00195a08(&object->base, 0, enabled);
+        func_00195a08(object, 0, enabled);
         break;
     case 5:
-        func_0015e948(&object->base, enabled);
+        func_0015e948(object, enabled);
         break;
     case 6:
-        func_001826fc(&object->base, enabled);
+        func_001826fc(object, enabled);
         break;
     }
 }

@@ -26,6 +26,9 @@ int func_001e9af8(struct W6ListItem *item, const struct PointerState *pointer)
                     }
                     if (item->saved_frame < item->table->count - 1) {
                         ++item->saved_frame;
+                        /* ORIGINAL BUG: saved_frame is not lower-bound checked;
+                         * a negative value (e.g. -2 incremented to -1) reads
+                         * item->table->names[item->saved_frame] out of bounds. */
                         if (!item->table->names[item->saved_frame]) {
                             do {
                                 ++item->saved_frame;

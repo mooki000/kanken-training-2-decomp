@@ -26,9 +26,10 @@ struct W8TextTable {
 
 struct MenuItem {
 #ifdef __cplusplus
-    /* [INFERENCE] Only the deleting-destructor slot at +0x00 is invoked from C++
-     * (func_0015f5e4); the remaining 0x234 bytes match the C TextTable/MenuItem
-     * layout identically (sizeof == 0x238 in both C and C++). */
+    /* [INFERENCE] Only the vtable pointer at object +0x00 and deleting-
+     * destructor slot at vtable +0x04 are invoked from C++ (func_0015f5e4);
+     * the remaining 0x234 bytes match the C TextTable/MenuItem layout
+     * identically (sizeof == 0x238 in both C and C++). */
     virtual ~MenuItem();
     unsigned reserved04[2];
     unsigned identifier;                    /* +0x0c */

@@ -1,13 +1,13 @@
-#include "game/screen.h"
+#include "game/character_panel.h"
 
-static __forceinline void clear_widget_lock(struct WidgetController *screen, int index)
+static __forceinline void clear_widget_lock(struct CharacterPanel *screen, int index)
 {
-    struct WidgetSlot *slot = widget_slots(screen)[index];
+    struct WidgetSlot *slot = screen->slots[index];
     if (slot != 0 && slot->object != 0)
         slot->state.flags &= ~2u;
 }
 
-void func_001b5ddc(struct WidgetController *screen)
+void func_001b5ddc(struct CharacterPanel *screen)
 {
     func_0016e7e0(screen, 8, 0);
     func_0016e7e0(screen, 9, 0);

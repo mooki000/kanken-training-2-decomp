@@ -23,6 +23,6 @@ void func_001af154(struct Screen *screen, int current, int total)
                          object->position[0], object->position[1], object->position[2]);
             break;
         }
-        func_001701b4(&screen->controller, 3, 1);
+        func_001701b4(screen, 3, 1);
     }
 }

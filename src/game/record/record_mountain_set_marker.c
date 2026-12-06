@@ -49,6 +49,6 @@ void func_001af00c(struct Screen *screen, int mode, int current, int total)
                           bound->base.position[0], bound->base.position[1], bound->base.position[2]);
             break;
         }
-        func_001701b4(&screen->controller, 1, 1);
+        func_001701b4(screen, 1, 1);
     }
 }

@@ -1,10 +1,10 @@
 #include "game/selection.h"
-static inline void set_display_visible(BoundDisplayObject *object, int active) {
+static inline void set_display_visible(ResourceEvent *object, int active) {
     if (!object) return;
-    switch (func_0017a9a0(&object->base, 0)) {
-    case 3: func_00195a08(&object->base, 0, active); break;
-    case 6: func_001826fc(&object->base, active); break;
-    case 5: func_0015e948(&object->base, active); break;
+    switch (func_0017a9a0(&object->bound.base, 0)) {
+    case 3: func_00195a08(&object->bound.base, 0, active); break;
+    case 6: func_001826fc(&object->bound.base, active); break;
+    case 5: func_0015e948(&object->bound.base, active); break;
     }
 }
 static inline void set_group_visible(W6ListGroup *group, int active) {

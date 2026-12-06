@@ -51,7 +51,7 @@ struct W11jItemController;
 struct W11jVisualOwner;
 struct W6ListController;
 struct W8DisplaySet;
-struct WidgetController;
+struct TopBgPanel;
 struct Screen;
 struct W6Selector;
 struct W6HandlePanel10;
@@ -105,7 +105,7 @@ struct ScreenResourceManager {
     struct W11jVisualOwner *numbers;               /* +0x48 (func_001ea020, component02) */
     struct W6ListController *controls;             /* +0x4c (func_001e8a38, component03) */
     struct W8DisplaySet *display;                  /* +0x50 (func_001eade0, component04) */
-    struct WidgetController *buttons;              /* +0x54 (func_0015eae0, component05) */
+    struct TopBgPanel *buttons;                    /* +0x54 (func_0015eae0, component05) */
     struct W6Selector *selector;                   /* +0x58 (func_001af370, component06) */
     struct W6HandlePanel10 *handle_panel;          /* +0x5c (func_001acf28, component07) */
     struct Screen *navigation;                     /* +0x60 (func_001671d4, component08) */
@@ -143,7 +143,7 @@ extern void func_00176e24(struct ScreenResourceManager *manager);
 extern void func_001dd638(struct ScreenResourceManager *screen);
 extern void func_001eaed8(struct W8DisplaySet *screen);
 extern void func_001e3548(struct RecordSet *component);
-extern void func_00168454(struct WidgetController *component);
+extern void func_00168454(struct TopBgPanel *component);
 extern void func_001682e8(struct Screen *component);
 extern void func_001c3c50(struct TransformTarget **slots);
 extern void func_001c3218(struct AssetSlot **slots);
@@ -158,7 +158,7 @@ extern struct RecordSet *func_001e3380(void);
 extern struct W11jItemController *func_001b3344(void);
 extern struct W11jVisualOwner *func_001ea020(void);
 extern struct W6ListController *func_001e8a38(void);
-extern struct WidgetController *func_0015eae0(void);
+extern struct TopBgPanel *func_0015eae0(void);
 extern struct W6Selector *func_001af370(void);
 extern struct W6HandlePanel10 *func_001acf28(void);
 extern struct Screen *func_001671d4(void);
@@ -195,7 +195,7 @@ extern void func_001b3564(struct W11jItemController *component);
 extern int func_001eaaac(struct W11jVisualOwner *component);
 extern void func_001e9e7c(struct W6ListController *component);
 extern int func_001eaf70(struct W8DisplaySet *component);
-extern int func_0015eb90(struct WidgetController *component);
+extern int func_0015eb90(struct TopBgPanel *component);
 extern int func_001ad134(struct W6HandlePanel10 *component);
 extern int func_001acc1c(struct Screen *component);
 extern int func_001b6b88(struct ScalarCollection *component);

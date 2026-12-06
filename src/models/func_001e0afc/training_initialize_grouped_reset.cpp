@@ -68,8 +68,7 @@ void QuestionHandwritingScene::onInit()
     TU924_reset_prompts(screen->prompts);
     if (screen->message) {
         func_00176c6c(screen->message);
-        func_0017a43c(screen->message, reinterpret_cast<const unsigned short *>(L"\x3000"),
-                     reinterpret_cast<const unsigned short *>(L"\x3000"), 0);
+        func_0017a43c(screen->message, L"\x3000", L"\x3000", 0);
         func_00170db4(screen->message, 1);
     }
     if (screen->buttons) {

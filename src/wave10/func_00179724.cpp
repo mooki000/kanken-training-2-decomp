@@ -3,7 +3,7 @@
 static __forceinline void enable_control(struct CharacterPanel *screen, int index)
 {
     struct WidgetSlot *slot;
-    func_0016e7e0(&screen->controller, index, 1);
+    func_0016e7e0(screen, index, 1);
     slot = screen->slots[index];
     if (slot != 0 && slot->object != 0)
         slot->state.flags &= ~1u;
@@ -13,7 +13,7 @@ template <int Label>
 static __forceinline void set_control_label(struct CharacterPanel *screen, int index)
 {
     struct WidgetSlot *slot;
-    func_0016e3e0(&screen->controller, index, Label);
+    func_0016e3e0(screen, index, Label);
     slot = screen->slots[index];
     if (slot != 0 && slot->object != 0)
         slot->state.flags &= ~1u;
@@ -21,10 +21,10 @@ static __forceinline void set_control_label(struct CharacterPanel *screen, int i
 
 void func_00179724(struct CharacterPanel *screen, int primary, int secondary)
 {
-    func_0016e7e0(&screen->controller, 0, 0);
-    func_0016e7e0(&screen->controller, 1, 0);
-    func_0016e7e0(&screen->controller, 2, 0);
-    func_0016e7e0(&screen->controller, 3, 0);
+    func_0016e7e0(screen, 0, 0);
+    func_0016e7e0(screen, 1, 0);
+    func_0016e7e0(screen, 2, 0);
+    func_0016e7e0(screen, 3, 0);
     if (screen->slots[0] != 0 && screen->slots[0]->object != 0)
         screen->slots[0]->state.flags |= 1;
     if (screen->slots[1] != 0 && screen->slots[1]->object != 0)

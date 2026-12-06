@@ -11,7 +11,7 @@
 extern "C" {
 extern int func_0019efd0(void);
 extern void func_00176d98(void);
-extern void func_00176b24(WidgetController *set);
+extern void func_00176b24(TopBgPanel *set);
 extern void func_0017697c(Screen *set);
 extern int func_00170234(int channel);
 extern void func_0017433c(int channel, int duration);

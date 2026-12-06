@@ -1,4 +1,4 @@
-#include "game/screen.h"
+#include "game/character_panel.h"
 
 static __forceinline void set_widget_active(struct WidgetSlot *slot, int enabled)
 {
@@ -20,9 +20,9 @@ static __forceinline void set_widget_active(struct WidgetSlot *slot, int enabled
     }
 }
 
-void func_0016e7e0(struct WidgetController *screen, int index, int enabled)
+void func_0016e7e0(struct CharacterPanel *screen, int index, int enabled)
 {
-    struct WidgetSlot *slot = widget_slots(screen)[index];
+    struct WidgetSlot *slot = screen->slots[index];
     if (slot == 0)
         return;
     if (enabled)

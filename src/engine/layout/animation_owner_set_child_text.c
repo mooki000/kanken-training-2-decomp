@@ -19,7 +19,7 @@ static void update_text(struct W6ListController *owner, int index, int child_ind
     if (child) {
         /* ORIGINAL BUG: a null child->object is forwarded as a null display
          * object through func_0017a968 to func_00195900 without a guard. */
-        func_0017a968(child->object ? &child->object->base : 0, child->table, text, mode);
+        func_0017a968(child->object ? &child->object->bound.base : 0, child->table, text, mode);
         child->saved_frame = text;
     }
 }

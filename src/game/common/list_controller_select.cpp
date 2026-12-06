@@ -18,7 +18,7 @@ extern "C" void func_001e8934(struct W6ListController *controller, int index)
         choice->saved_frame = frame;
         /* ORIGINAL BUG: a null choice->object is forwarded as a null display
          * object through func_0017a968 to func_00195900 without a guard. */
-        func_0017a968(choice->object ? &choice->object->base : 0, choice->table, frame, 1);
+        func_0017a968(choice->object ? &choice->object->bound.base : 0, choice->table, frame, 1);
         choice->value = 0;
     }
     if (group->mode != -1)

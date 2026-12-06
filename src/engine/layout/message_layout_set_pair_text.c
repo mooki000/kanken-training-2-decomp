@@ -9,8 +9,8 @@ static void set_animation(struct MessageEntry *entry, float x, float y)
     }
 }
 
-void func_0017a43c(struct MessageLayout *layout, const unsigned short *left,
-                   const unsigned short *right, int index)
+void func_0017a43c(struct MessageLayout *layout, const wchar_t *left,
+                   const wchar_t *right, int index)
 {
     struct MessageEntry *entry;
     func_001ad3c8(layout, index, left, right);

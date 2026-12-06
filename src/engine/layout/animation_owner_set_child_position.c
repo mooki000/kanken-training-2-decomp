@@ -10,7 +10,7 @@ void func_00171db8(struct W6ListController *owner, int index, int child_index, f
             child->x = x;
             child->y = y;
             /* ORIGINAL BUG: child->object is dereferenced without a null check. */
-            object = child->object;
+            object = &child->object->bound;
             object->base.position[0] = x;
             object->base.position[1] = y;
             switch (func_0017a9a0(&object->base, 0)) {

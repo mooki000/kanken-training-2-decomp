@@ -18,7 +18,7 @@ struct ExtendedWorkspace;
 struct FlagDisplayObject;
 struct KernelHandleOwner;
 struct MotionState;
-struct NavigationState;
+struct QuestionChoiceScene;
 struct W10DrawingInput;
 struct NotificationPayload;
 struct Heap;
@@ -51,7 +51,7 @@ struct TimingState {
  * use a source-defined protocol retaining each concrete callable type. */
 typedef void (*ObjectDestructor)(void *object);
 
-struct Screen; struct WidgetController; struct SelectionSet2; struct W6HandlePanel10; struct ChoiceCollection;
+struct Screen; struct TopBgPanel; struct WidgetController; struct SelectionSet2; struct W6HandlePanel10; struct ChoiceCollection;
 struct R41169OptionalPanel; struct ScalarCollection; struct RecordSet; struct W11jVisualOwner; struct W8DisplaySet;
 #ifdef __cplusplus
 extern "C" {
@@ -172,7 +172,7 @@ extern int func_00156f04(void);
 extern int func_00156f50(void);
 extern void func_0015cab4(void);
 extern void func_0015ea60(struct FlagDisplayObject *, int, int);
-extern int func_0015eb90(struct WidgetController *);
+extern int func_0015eb90(struct TopBgPanel *);
 extern int func_0015f5b0(const struct ItemPage *);
 extern int func_00169974(void);
 extern void func_00169b58(void);
@@ -184,7 +184,7 @@ extern void func_0016f55c(int, int, unsigned int, unsigned int, unsigned int, fl
 extern void func_0016fa18(int);
 extern void func_0016fa38(int);
 extern int func_00174430(void);
-extern int func_00178e9c(struct NavigationState *, int, int);
+extern int func_00178e9c(struct QuestionChoiceScene *, int, int);
 extern int func_00179ed4(struct CharacterPanel *, int);
 extern void func_0017e8bc(struct ExtendedWorkspace *);
 extern void func_00180314(int);

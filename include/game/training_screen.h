@@ -39,7 +39,7 @@ extern void func_001dbc84(void);
 extern void func_001e3050(struct QuestionHandwritingScene *screen);
 extern int func_00173620(void);
 extern void func_00176c6c(struct MessageLayout *layout);
-extern void func_00176ae8(struct WidgetController *screen, int first, int second);
+extern void func_00176ae8(struct TopBgPanel *screen, int first, int second);
 extern void func_0017673c(struct AnimationState *state);
 extern void func_00175dcc(struct CharacterPanel *panel);
 extern void func_001b4aa0(struct SoundResourceCache *panel);

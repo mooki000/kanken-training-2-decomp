@@ -11,25 +11,25 @@ static void reset_slot(struct WidgetSlot *slot)
 }
 
 static void release_widget(struct WidgetSlot *slot,
-                           struct WidgetController *controller, int index)
+                           struct TopBgPanel *controller, int index)
 {
     if (slot->object)
         func_00183208(slot->object);
-    reset_slot(widget_slots(controller)[index]);
+    reset_slot(controller->slots[index]);
     func_001852f4(slot);
-    widget_slots(controller)[index] = 0;
+    controller->slots[index] = 0;
 }
 
-static void clear_controller(struct WidgetController *controller)
+static void clear_controller(struct TopBgPanel *controller)
 {
     int index;
     for (index = 0; index < 24; ++index) {
-        struct WidgetSlot *slot = widget_slots(controller)[index];
+        struct WidgetSlot *slot = controller->slots[index];
         if (slot)
             release_widget(slot, controller, index);
     }
 }
-struct WidgetController *func_0015eba4(struct WidgetController *controller)
+struct TopBgPanel *func_0015eba4(struct TopBgPanel *controller)
 {
     clear_controller(controller);
     return controller;

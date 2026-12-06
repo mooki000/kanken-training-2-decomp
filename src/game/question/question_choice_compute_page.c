@@ -1,20 +1,13 @@
 #include "game/functions.h"
 #include "game/item_pages.h"
+#include "game/scene_classes.h"
 
-struct NavigationState {
-    unsigned char reserved00[0xb4];
-    int item;
-    int count;
-    int page;
-};
-
-
-int func_00178e9c(struct NavigationState *state, int step, int select_item)
+int func_00178e9c(struct QuestionChoiceScene *state, int step, int select_item)
 {
     struct ItemPage *page;
     if (state->page == 0 && step < 0)
         return 0;
-    if (state->page == state->count - 1 && step > 0)
+    if (state->page == state->page_count - 1 && step > 0)
         return 0;
     state->page += step;
     if (select_item) {

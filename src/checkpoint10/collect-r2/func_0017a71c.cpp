@@ -21,9 +21,9 @@ static bool set_slot_active(WidgetSlot *slot, int enabled)
     return true;
 }
 
-extern "C" void func_0017a71c(WidgetController *screen, int index, int enabled)
+extern "C" void func_0017a71c(TopBgPanel *screen, int index, int enabled)
 {
-    WidgetSlot *slot = widget_slots(screen)[index];
+    WidgetSlot *slot = screen->slots[index];
     if (slot == 0)
         return;
     if (!set_slot_active(slot, enabled))
@@ -31,6 +31,7 @@ extern "C" void func_0017a71c(WidgetController *screen, int index, int enabled)
     ResourceEvent *object = slot->object;
     if (object != 0) {
         const NameTable *table = bss_0024445c[index];
+        /* ORIGINAL BUG: the table pointer is used without a null check. */
         if (table->count > 0)
             func_0017a968(&object->bound.base, table, 0, 0);
     }

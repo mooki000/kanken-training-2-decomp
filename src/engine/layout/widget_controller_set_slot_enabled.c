@@ -20,9 +20,9 @@ static __forceinline void set_active(struct WidgetSlot *slot, int enabled)
     }
 }
 
-void func_001701b4(struct WidgetController *controller, int index, int enabled)
+void func_001701b4(struct Screen *controller, int index, int enabled)
 {
-    struct WidgetSlot *slot = widget_slots(controller)[index];
+    struct WidgetSlot *slot = controller->slots[index];
     if (slot != 0)
         set_active(slot, enabled);
 }
