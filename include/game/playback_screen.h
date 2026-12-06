@@ -27,7 +27,7 @@ extern void func_001b6d2c(struct MenuOptionGroup *options);
 extern void func_001b7f38(struct MenuOptionGroup *options);
 extern struct ParameterValue *func_001757d0(struct ParameterValue *parameter);
 extern struct ParameterValue *func_00175648(struct ParameterValue *parameter);
-extern void func_00175654(struct WidgetController *list, struct ParameterValue *const *values);
+extern void func_00175654(struct TopBgPanel *list, struct ParameterValue *const *values);
 extern void func_001754d0(struct Screen *list, struct ParameterValue *const *values);
 extern struct ArrayOwner *func_00174cc8(struct ArrayOwner *owner, int index, int count, ...);
 extern struct ArrayOwner *func_00174cb0(struct ArrayOwner *owner);
