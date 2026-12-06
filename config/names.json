@@ -5594,6 +5594,16 @@
   "_ZZ16matrix34IdentityvE14identity_value": {
    "address": 5124644,
    "evidence": "scratch/authors/w8c/match/func_00180234/final-2/func_00180234.result.json: whole-function MATCH proves placement of the twelve-float identity static"
+  },
+  "_ZN2nw3lyt4Pane11AnimateSelfEj": {
+   "address": 1889156,
+   "kind": "function",
+   "evidence": "[INFERENCE] Exact ARMCC C++ mangled symbol for nw::lyt::Pane::AnimateSelf(u32) emitted by src/nw4c/lyt_Pane__AnimateSelf.cpp; byte-exact MATCH at 0x001cd384 (184 B) under game profile."
+  },
+  "_ZN2nw3lyt8Material7AnimateEv": {
+   "address": 1899992,
+   "kind": "function",
+   "evidence": "[INFERENCE] Exact ARMCC C++ mangled symbol for nw::lyt::Material::Animate() emitted by src/nw4c/lyt_Material__Animate.cpp; byte-exact MATCH at 0x001cfdd8 (76 B) under game profile."
   }
  }
 }
