@@ -26,7 +26,7 @@ struct CategoryScreen {
     struct W6Selector *selector;
     struct W6HandlePanel10 *handle_panel;
     struct Screen *navigation;
-    struct L041Dialog *other_panel;
+    struct ScalarCollection *other_panel;
     void *category_panel;
     unsigned char reserved6c[4];
     struct L044ProgressPanel *progress;

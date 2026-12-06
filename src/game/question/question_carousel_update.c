@@ -22,7 +22,7 @@ void func_001791fc(struct CarouselScreen *screen, int enabled)
     event = slot->object;
     if (event == 0)
         return;
-    object = &event->base;
+    object = &event->bound.base;
     {
         int type = func_0017a9a0(object, 0);
         if (type == 3)

@@ -7,32 +7,32 @@ static inline void set_size(BoundDisplayObject *object, UpdateVec2 size)
     func_00181734(object, size.x, size.y);
 }
 /* [INFERENCE] The unused first argument is the owning update context. */
-void func_001ebca0(void *owner, PendingDisplayUpdate *update)
+void func_001ebca0(ScreenResourceManager *owner, PendingDisplayUpdate *update)
 {
     if (update->dirty) {
         if (update->dirty & 0x100)
-            func_001815a8(update->object, update->screen, 0);
+            func_001815a8(&update->object->bound, update->screen, 0);
         if (update->dirty & 0x80)
-            func_00181100(update->object, update->animation, 0);
+            func_00181100(&update->object->bound, update->animation, 0);
         if (update->dirty & 0x40)
-            set_size(update->object, update->size);
+            set_size(&update->object->bound, update->size);
         if (update->dirty & 1) {
             const Vector3 *value = &update->position;
-            func_00181700(update->object, value->x, value->y, value->z);
+            func_00181700(&update->object->bound, value->x, value->y, value->z);
         }
         if (update->dirty & 8) {
             const UpdateVec2 *value = &update->scale;
-            func_001816e0(update->object, value->x, value->y);
+            func_001816e0(&update->object->bound, value->x, value->y);
         }
         if (update->dirty & 4) {
             const Vector3 *value = &update->rotation;
-            func_001816c0(update->object, value->x, value->y, value->z);
+            func_001816c0(&update->object->bound, value->x, value->y, value->z);
         }
         if (update->dirty & 0x20)
-            func_0014d000(update->object, &update->coordinates);
+            func_0014d000(&update->object->bound, &update->coordinates);
         if (update->dirty & 0x10) {
             const unsigned char *color = update->color;
-            func_00181620(update->object, color[0], color[1], color[2], color[3]);
+            func_00181620(&update->object->bound, color[0], color[1], color[2], color[3]);
         }
         update->dirty = 0;
     }

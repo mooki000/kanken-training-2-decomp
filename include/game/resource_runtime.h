@@ -2,6 +2,10 @@
 #define GAME_RESOURCE_RUNTIME_H
 #include "game/runtime.h"
 #include "game/screen.h"
+#include "game/messages.h"
+#include "game/packed_records.h"
+#include "game/selection.h"
+#include "game/w11_control.h"
 
 /* [INFERENCE] Resource-event names; array stride and active/owned-pointer fields
  * are established by cleanup and registry consumers, not zero stores alone. */
@@ -43,29 +47,7 @@ struct DisplayResource6c {
     unsigned char reserved04[0x64];
     int texture_slot;
 };
-struct W17SecondaryState {
-    unsigned reserved00[2];
-    unsigned value;
-    unsigned active;
-};
-struct W17PrimaryState {
-    unsigned reserved00[3];
-    unsigned value;
-    unsigned active;
-};
-/* This cleanup owns resource events; compatible slot offsets alone do not
- * establish identity with the generic display-handle class. */
-struct W24TextSlot {
-    struct ResourceEvent *object;
-    struct WidgetPosition position;
-    struct WidgetPosition scale;
-    unsigned char color[4];
-    unsigned short text[64];
-};
-struct W24TextScreen {
-    unsigned char reserved00[0x1300];
-    struct W24TextSlot *slots[32];
-};
+
 
 struct ScreenResourceManager {
     const struct W17SceneVTable *vtable;
@@ -78,13 +60,13 @@ struct ScreenResourceManager {
     int first_count, second_count, third_count;
     unsigned char reserved2c[8];
     int index;
-    struct W17SecondaryState *secondary;
-    struct W17PrimaryState *primary;
-    struct W17SelectionOwner *component00;
+    struct PackedRecordSet *secondary;
+    struct W11TextResource *primary;
+    struct RecordSet *component00;
     struct Component001b3434 *component01;
     struct Component001ea87c *component02;
     struct Component001e9cdc *component03;
-    struct W24TextScreen *component04;
+    struct W8DisplaySet *component04;
     struct Component00168454 *component05;
     struct Component001af424 *component06;
     struct Component001acff0 *component07;
@@ -112,16 +94,15 @@ struct TrainingMenuScene {
     unsigned char reservedd8[0x2b0];
     void *transient;
 };
-struct MenuRowManager;
 struct PagedMenuSceneA {
     struct ScreenResourceManager base;
     unsigned char reserved90[0x3e4];
-    struct MenuRowManager *rows;
+    struct W11ControlScreen *rows;
 };
 struct PagedMenuSceneB {
     struct ScreenResourceManager base;
     unsigned char reserved90[0x440];
-    struct MenuRowManager *rows;
+    struct W11ControlScreen *rows;
 };
 /* Both natural cleanup entries pass this receiver to resource cleanup and
  * preserve the same base index; no independent menu-prefix identity is used. */
@@ -182,8 +163,8 @@ extern void func_0019d3b4(struct ResourceEvent *event);
 extern void func_00183208(struct ResourceEvent *event);
 extern void func_0018663c(struct ResourceEvent *event);
 extern void func_00176e24(struct ScreenResourceManager *manager);
-extern void func_001eaed8(struct W24TextScreen *screen);
-extern void func_001e3548(struct W17SelectionOwner *component);
+extern void func_001eaed8(struct W8DisplaySet *screen);
+extern void func_001e3548(struct RecordSet *component);
 extern void func_00179a48(struct TrainingMenuScene *scene, int active);
 extern void func_00161650(struct TrainingMenuScene *scene);
 extern void func_001a7444(struct ScreenResourceManager *scene);
@@ -202,11 +183,11 @@ extern void func_001e3ec8(struct GridCleanupScreen *screen);
 extern void func_001e8024(struct MotionCleanupScreen *screen);
 extern void func_001e8738(struct MotionCleanupScreen *screen);
 extern const struct W17SceneVTable data_002237b4, data_00223890;
-extern int func_0017731c(struct W17SecondaryState *state);
-extern int func_00177160(struct W17PrimaryState *state);
+extern int func_0017731c(struct PackedRecordSet *state);
+extern int func_00177160(struct W11TextResource *state);
 /* [INFERENCE] Unlocated opaque endpoints: their receivers follow retained
  * natural cleanup callers; complete owners and result contracts stay qualified. */
-extern void func_0016d394(struct MenuRowManager *rows);
+extern void func_0016d394(struct W11ControlScreen *rows);
 extern void func_001c3c50(struct GeometryAssetSlot **slots);
 extern void func_001b8ba0(struct PagedMenuSceneA *scene);
 extern void func_001ba1f8(struct PagedMenuSceneA *scene);

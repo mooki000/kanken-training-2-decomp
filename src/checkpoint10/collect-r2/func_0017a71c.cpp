@@ -7,15 +7,15 @@ static bool set_slot_active(WidgetSlot *slot, int enabled)
     ResourceEvent *object = slot->object;
     if (object == 0)
         return false;
-    switch (func_0017a9a0(&object->base, 0)) {
+    switch (func_0017a9a0(&object->bound.base, 0)) {
     case 3:
-        func_00195a08(&object->base, 0, enabled);
+        func_00195a08(&object->bound.base, 0, enabled);
         break;
     case 6:
-        func_001826fc(&object->base, enabled);
+        func_001826fc(&object->bound.base, enabled);
         break;
     case 5:
-        func_0015e948(&object->base, enabled);
+        func_0015e948(&object->bound.base, enabled);
         break;
     }
     return true;
@@ -32,7 +32,7 @@ extern "C" void func_0017a71c(Screen *screen, int index, int enabled)
     if (object != 0) {
         const NameTable *table = bss_0024445c[index];
         if (table->count > 0)
-            func_0017a968(&object->base, table, 0, 0);
+            func_0017a968(&object->bound.base, table, 0, 0);
     }
 }
 

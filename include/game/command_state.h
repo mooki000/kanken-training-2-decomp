@@ -1,20 +1,22 @@
 #ifndef GAME_COMMAND_STATE_H
 #define GAME_COMMAND_STATE_H
 
+#include <stddef.h>
 #include "game/property_descriptor.h"
+#include "game/runtime.h"
 
 /* [INFERENCE] Command/parameter roles; the fields and constructor stores are
  * evidenced. Distinct object identities are not equated just for sharing offsets. */
 struct W11HandleA { int id; };
 struct W11HandleB { int id; };
 struct ArrayOwner { int index, count; void *elements; };
-struct W11SingleState { int status; };
 struct W11ControlState { unsigned char reserved00[8]; int status08; int status0c; };
 struct ParameterValue { int value; };
 struct VectorParameter { int kind, first, second; float x, y, z; const wchar_t *extra; };
 struct ParameterRecord { int kind, first, second, third; float x, y, z; };
 
 struct CommandResetContext;
+struct RecordSet;
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -27,6 +29,7 @@ extern void func_0017a938(const struct NameTable *const *table, int count,
                           unsigned option);
 extern void func_001670ec(int operation, const struct NameTable *const *table,
                           int count, int selection, int transition, unsigned option);
+extern void *func_0019d788(unsigned size);
 #ifdef __cplusplus
 }
 #endif
@@ -34,10 +37,14 @@ extern void func_001670ec(int operation, const struct NameTable *const *table,
 struct W11BaseCommand {
     W11BaseCommand();
     virtual ~W11BaseCommand();
+    /* [INFERENCE] Non-throwing allocation/placement wrappers matching global operator new (0x0019d788)
+     * without conflicting with ARMCC <new>'s throwing ::operator new declaration. */
+    static __forceinline void *operator new(size_t size) throw() { return func_0019d788(size); }
+    static __forceinline void *operator new(size_t, void *p) throw() { return p; }
 };
 struct W11PositionCommand : W11BaseCommand {
     W11PositionCommand();
-    W11PositionCommand(int resource, int kind, unsigned option, float x, float y, float z);
+    W11PositionCommand(unsigned short resource, unsigned short kind, float x, float y, float z, unsigned option = 0);
     virtual ~W11PositionCommand();
     short resource;
     short kind;
@@ -56,7 +63,7 @@ extern void func_001811b8(void);
 extern void func_00181a4c(int kind, int first, int second, int value, unsigned flags);
 /* [INFERENCE] Same bound content receiver used by status/reset consumers;
  * category and enabled are full words even though the parent stores a byte. */
-extern void func_00171a34(struct W11SingleState *content, int category,
+extern void func_00171a34(struct RecordSet *content, int category,
                         int index, int enabled);
 #ifdef __cplusplus
 }

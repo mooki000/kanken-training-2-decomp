@@ -36,7 +36,7 @@ struct ServiceCoordinator;
 struct AnimationState;
 struct PromptManager;
 struct StreamManager;
-struct StyleOwner;
+struct W8DisplaySet;
 
 /* Domain entries use the same count-and-sentinel intrusive list as pool users. */
 
@@ -61,6 +61,8 @@ struct TimingState {
  * use a source-defined protocol retaining each concrete callable type. */
 typedef void (*ObjectDestructor)(void *object);
 
+struct Screen; struct W11jWidgetGroup; struct W6HandlePanel10;
+struct R41169OptionalPanel; struct ScalarCollection; struct RecordSet; struct W11jVisualOwner; struct W8DisplaySet;
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -101,8 +103,8 @@ extern void func_001e37dc(void *object);
 extern void register_drawing_input_cleanup(struct W10DrawingInput *object,
     struct W10DrawingInput *(*destroy)(struct W10DrawingInput *),
     void (*image_base)(void));
-extern void register_style_owner_cleanup(struct StyleOwner *object,
-    struct StyleOwner *(*destroy)(struct StyleOwner *), void (*image_base)(void));
+extern void register_style_owner_cleanup(struct W8DisplaySet *object,
+    struct W8DisplaySet *(*destroy)(struct W8DisplaySet *), void (*image_base)(void));
 extern void register_animation_state_cleanup(struct AnimationState *object,
     struct AnimationState *(*destroy)(struct AnimationState *),
     void (*image_base)(void));
@@ -180,7 +182,7 @@ extern int func_00156f04(void);
 extern int func_00156f50(void);
 extern void func_0015cab4(void);
 extern void func_0015ea60(struct FlagDisplayObject *, int, int);
-extern int func_0015eb90(struct Component0015eb90 *);
+extern int func_0015eb90(struct Screen *);
 extern int func_0015f5b0(const struct ItemPage *);
 extern int func_00169974(void);
 extern void func_00169b58(void);
@@ -220,14 +222,14 @@ extern void func_0019eb24(void);
 extern void func_0019eb4c(void);
 extern void func_0019eb60(int, int);
 extern int func_0019f2e8(void);
-extern int func_001acc1c(struct Component001acc1c *);
-extern int func_001acebc(struct Component001acebc *);
-extern int func_001ad134(struct Component001ad134 *);
+extern int func_001acc1c(struct Screen *);
+extern int func_001acebc(struct W11jWidgetGroup *);
+extern int func_001ad134(struct W6HandlePanel10 *);
 extern void func_001adff8(struct W19SelectionPanel *);
-extern int func_001af244(struct Component001af244 *);
-extern int func_001b4718(struct Component001b4718 *);
-extern int func_001b6b88(struct Component001b6b88 *);
-extern int func_001b7c88(struct Component001b7c88 *);
+extern int func_001af244(struct Screen *);
+extern int func_001b4718(struct R41169OptionalPanel *);
+extern int func_001b6b88(struct ScalarCollection *);
+extern int func_001b7c88(struct Screen *);
 extern void *func_001c0e44(void *);
 extern void func_001c31c0(struct AssetSlot **);
 extern void func_001c3618(struct AssetSlot **);
@@ -241,9 +243,9 @@ extern void func_001dc064(int);
 extern void func_001dc084(int);
 extern void func_001dc0a4(int);
 extern void func_001dc3a4(int);
-extern void func_001e358c(struct DeferredRequest *);
-extern int func_001eaaac(struct Component001eaaac *);
-extern int func_001eaf70(struct Component001eaf70 *);
+extern void func_001e358c(struct RecordSet *);
+extern int func_001eaaac(struct W11jVisualOwner *);
+extern int func_001eaf70(struct W8DisplaySet *);
 extern void func_001eb1cc(struct W10DrawingInput *, unsigned int);
 extern void func_00176dc8(int index);
 extern void func_00181e44(void);

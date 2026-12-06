@@ -1,5 +1,6 @@
 #ifndef GAME_NOTIFICATION_H
 #define GAME_NOTIFICATION_H
+#include <stddef.h>
 
 struct W14ValuePair;
 
@@ -117,7 +118,7 @@ extern struct SavedNotification bss_00280af0;
 extern struct NotificationPayload bss_00280af8;
 extern void func_0015d6e0(int value);
 extern void func_00190e44(struct NotificationPayload *payload);
-extern unsigned short *func_00172008(int index);
+extern wchar_t *func_00172008(int index);
 extern void func_00172d48(int index);
 extern void func_0016fccc(int selection);
 extern int func_001758d4(void);

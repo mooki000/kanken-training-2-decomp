@@ -2,6 +2,7 @@
 #define GAME_CHOICE_SCREEN_H
 #include "game/screen.h"
 #include "game/selection.h"
+#include "game/selection_collections.h"
 
 /* Accepted choice-scene view. The +0x4c list owner is not equated with the
  * AnimationOwner view in the deferred phase dispatcher without owner evidence. */
@@ -15,7 +16,7 @@ struct W8ScreenState {
     struct W6Selector *first_resource;
     struct W6HandlePanel10 *second_resource;
     struct Screen *selector;
-    struct Screen *other;
+    struct ScalarCollection *other;
     unsigned char reserved68[0x2c];
     int phase;
     unsigned char reserved98[4];

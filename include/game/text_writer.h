@@ -30,7 +30,8 @@ extern "C" {
 extern void func_00192720(void *destination, const void *source, unsigned size);
 extern unsigned func_00186afc(struct TextWriterState *writer, struct TextBounds *bounds,
                           const unsigned short **cursor, int length);
-extern void func_00174480(void *object);
+/* [INFERENCE] Candidate-only TextWriterState copy destructor inlined and removed by armlink. */
+extern void destroy_text_writer_copy(struct TextWriterState *writer);
 extern unsigned func_0016471c(struct TextWriterState *writer, struct TextBounds *bounds,
                           const unsigned short **cursor, int length);
 }

@@ -3,10 +3,10 @@
 static void set_display_active(struct ResourceEvent *object, int enabled)
 {
     if (!object) return;
-    switch (func_0017a9a0(&object->base, 0)) {
-    case 3: func_00195a08(&object->base, 0, enabled); break;
-    case 6: func_001826fc(&object->base, enabled); break;
-    case 5: func_0015e948(&object->base, enabled); break;
+    switch (func_0017a9a0(&object->bound.base, 0)) {
+    case 3: func_00195a08(&object->bound.base, 0, enabled); break;
+    case 6: func_001826fc(&object->bound.base, enabled); break;
+    case 5: func_0015e948(&object->bound.base, enabled); break;
     }
 }
 

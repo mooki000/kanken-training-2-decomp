@@ -13,7 +13,7 @@ inline void WidgetSlot::set_active(int enabled)
     struct DisplayObject *object;
     if (event == 0)
         return;
-    object = &event->base;
+    object = &event->bound.base;
     switch (func_0017a9a0(object, 0)) {
     case 3:
         func_00195a08(object, 0, enabled);
@@ -37,7 +37,7 @@ static inline void set_index(WidgetSlot *slot, int index)
         slot->state.flags &= ~8u;
     else
         slot->state.flags |= 8;
-    func_0017a968(&slot->object->base, bss_00246f4c[7], index, 0);
+    func_0017a968(&slot->object->bound.base, bss_00246f4c[7], index, 0);
 }
 
 extern "C" void func_001794e8(struct W7hDisplayPanel *panel, int index)

@@ -97,10 +97,8 @@ void func_0016fca0(int enabled);
 #ifdef __cplusplus
 }
 #endif
-struct L041Dialog;
 struct L041HandwritingPanel;
 struct L041PromptTable;
-struct L041Accessory;
 struct R41169OptionalPanel;
 union L041InitializeControls {
     struct AnimationOwner *animation;
@@ -109,14 +107,14 @@ union L041InitializeControls {
 };
 struct L041InitializeScreen {
     unsigned char reserved00[0x44];
-    struct L041Accessory *accessory;
+    struct W11jItemController *accessory;
     struct W11jVisualOwner *clock;
     union L041InitializeControls controls;
     struct W8DisplaySet *display;
     struct Screen *selection;
     unsigned char reserved58[8];
     struct Screen *alternate;
-    struct L041Dialog *dialog;
+    struct ScalarCollection *dialog;
     struct R41169OptionalPanel *optional_panel;
     struct AnimationState *scroll;
     unsigned char reserved70[8];
@@ -197,7 +195,6 @@ extern void func_0016f930(const struct InputOwner *owner, int index);
 extern void func_00175a90(struct InputOwner *owner, int index, int active);
 extern void func_00175a5c(struct AnimationOwner *owner, int index,
                           float x, float y, float width, float height);
-extern void func_001758e4(struct L041Accessory *accessory);
 extern int func_0017abf8(int channel, int sound);
 void func_001e0afc(struct L041InitializeScreen *screen);
 #ifdef __cplusplus

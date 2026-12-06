@@ -2,13 +2,13 @@
 #include "game/runtime.h"
 #include "game/screen.h"
 
-StyleOwner *func_001eade0(void)
+W8DisplaySet *func_001eade0(void)
 {
     if ((data_0023ecdc & 1) == 0 && func_00191c80(&data_0023ecdc)) {
-        StyleOwner *owner = &bss_00245364;
+        W8DisplaySet *owner = &bss_00245364;
         for (int i = 0; i < 32; ++i) {
-            if (owner->slots[i] == 0)
-                owner->slots[i] = new (data_002232d5) W8DisplayHandle;
+            if (owner->handles[i] == 0)
+                owner->handles[i] = new (data_002232d5) W8DisplayHandle;
         }
         /* [INFERENCE] Typed source-only no-op registration; original call
          * identity is erased. It neither stores nor invokes this callback. */

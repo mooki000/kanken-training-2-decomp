@@ -1,15 +1,12 @@
 #include "game/functions.h"
 #include "game/resource_runtime.h"
 
-
-
-
-int func_0017731c(struct W17SecondaryState *state)
+int func_0017731c(struct PackedRecordSet *state)
 {
-    if (state->active) {
+    if (state->records) {
         func_0019d95c(15, 1, 0);
-        state->active = 0;
+        state->records = 0;
     }
-    state->value = 0;
+    state->state = 0;
     return 0;
 }

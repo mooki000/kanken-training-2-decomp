@@ -2,7 +2,13 @@
 #define GAME_SOUND_CACHE_REGISTRATION_H
 #include "game/functions.h"
 
-struct SoundResourceCache;
+struct SoundResourceCache {
+    unsigned char reserved00[0x50];
+    unsigned enabled;
+    int current;
+    unsigned reserved58;
+    int previous;
+};
 #ifdef __cplusplus
 extern "C" {
 #endif

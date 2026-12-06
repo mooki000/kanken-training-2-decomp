@@ -5,8 +5,11 @@ struct CategoryPattern;
 struct Screen;
 struct SelectionCallbacks;
 struct SelectionInterface;
-struct SelectionHintPanel;
+struct W11jWidgetGroup;
 struct W8DisplaySet;
+struct R41169OptionalPanel;
+struct ParameterValue;
+struct ScalarCollection;
 
 #include "game/category_pattern.h"
 #include "game/w11_control.h"
@@ -93,7 +96,8 @@ struct GlyphRecord {
 };
 
 struct RecordSet {
-    unsigned char reserved00[8];
+    int state;
+    int resource_index;
     const struct GlyphRecord *records;
 };
 
@@ -146,6 +150,13 @@ extern void func_00179600(struct W6ListController *controller, int index, int ac
 extern void func_001e9818(void *screen, int index, int first, int second);
 extern void func_001e981c(void *screen, int group_index, int index, int value);
 extern void func_00173d8c(struct W6HandlePanel10 *panel, int resource);
+extern void func_0016f888(struct W6HandlePanel10 *panel);
+extern struct ParameterValue *func_00172988(struct ParameterValue *parameter);
+extern struct ParameterValue *func_0017280c(struct ParameterValue *parameter);
+extern struct ParameterValue *func_001725e8(struct ParameterValue *parameter);
+extern void func_00172818(struct W6Selector *target, struct ParameterValue *const *parameters);
+extern void func_001725f4(struct W6HandlePanel10 *target, struct ParameterValue *const *parameters);
+extern void func_0017245c(struct ScalarCollection *target, struct ParameterValue *const *parameters);
 extern void func_00190b1c(int category, int kind, int x, int y, int width, int height);
 extern void func_00190c1c(int category, int kind, int count, ...);
 extern void func_00190d0c(int category, int count, ...);
@@ -207,16 +218,15 @@ extern int func_001dd61c(int category);
 extern void func_00190dc0(int category);
 extern int func_00171bf0(int category, int kind);
 extern void func_00173350(int sound);
-extern void func_00173408(struct SelectionHintPanel *panel, int state);
+extern void func_00173408(struct W11jWidgetGroup *panel, int state);
 extern int func_00173608(void);
 extern int func_00172994(int channel);
 extern void func_001dd6c8(struct W6SelectionScreen *screen);
 extern void func_00173630(struct W6ListController *controller, int list, int resource);
 extern void func_0017365c(struct W6ListController *controller, int list, int resource,
                           unsigned preserve, int source_list, int select);
-extern void func_00173e48(struct SelectionHintPanel *panel, int active);
-extern void func_00173ef4(struct Screen *screen);
-extern void func_00173fb4(struct Screen *screen);
+extern void func_00173e48(struct W11jWidgetGroup *panel, int active);
+extern void func_00173ef4(struct R41169OptionalPanel *panel);
 extern int func_00174444(void);
 extern int func_00174470(void);
 extern void func_0017a034(struct W11jVisualOwner *owner, int index, int value);
@@ -225,6 +235,21 @@ extern void func_001a2e6c(struct W6SelectionScreen *screen, int from_list);
 extern void func_001b472c(void *screen, int index);
 extern int func_001dc150(void);
 extern int func_001dc160(void);
+extern void func_00173068(int category);
+extern void func_00173058(int selection);
+extern void func_00172fdc(int previous);
+extern void func_00172f38(struct RecordSet *records);
+extern bool func_00172f28(const struct RecordSet *records);
+extern void func_00172e60(struct RecordSet *records);
+extern void func_001dc204(int mode);
+extern int func_00175838(void);
+extern void func_001dc580(int index, int *year, int *month, int *day);
+extern int func_001dc318(int index);
+extern void func_001db964(int group, int index, unsigned *value, float *x, float *y);
+extern void func_0015d6bc(int question);
+extern void func_0015e260(void);
+extern int func_001682b4(void);
+extern void func_0015d770(void);
 #ifdef __cplusplus
 }
 #endif

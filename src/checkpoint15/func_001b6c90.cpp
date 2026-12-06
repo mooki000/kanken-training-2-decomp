@@ -6,7 +6,7 @@ static void initializeDisplay(struct DisplayHandle *handle, int index, float dep
     struct ResourceEvent *object = func_0017a818(table, 3, 0, 0.0f, 0.0f, depth);
     /* ORIGINAL BUG: label setup is not skipped if allocation fails. */
     if (table->count > 0)
-        func_0017a968(&object->base, table, 0, 0);
+        func_0017a968(&object->bound.base, table, 0, 0);
     handle->object = object;
 }
 

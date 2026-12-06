@@ -1,22 +1,23 @@
-#include "game/text_resources.h"
+#include "game/item_pages.h"
+#include "game/runtime.h"
 
-extern "C" void func_00172f50(OwnedElementListW22E *list)
+extern "C" void func_00172f50(ItemPageSet *list)
 {
-    if (list->count > 0 && list->entries != 0) {
+    if (list->count > 0 && list->pages != 0) {
         for (int i = 0; i < list->count; ++i) {
-            if (list->entries[i] != 0) {
-                delete list->entries[i];
-                list->entries[i] = 0;
+            if (list->pages[i] != 0) {
+                delete list->pages[i];
+                list->pages[i] = 0;
             }
         }
-        func_0019e08c(list->entries);
+        func_0019e08c(list->pages);
     }
-    list->active = 0;
-    list->kind = -1;
-    list->first = 0;
-    list->second = 0;
-    list->selected = -1;
+    list->kind = 0;
+    list->variant = -1;
+    list->metric8 = 0;
+    list->metrica = 0;
+    list->identifier = -1;
     list->count = 0;
-    list->entries = 0;
-    list->remaining = 0;
+    list->pages = 0;
+    list->content = 0;
 }

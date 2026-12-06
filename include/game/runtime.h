@@ -128,6 +128,8 @@ extern void func_0016ec28(struct MotionState *state, int frame);
 extern void func_0016e924(struct MotionState *state, float delta);
 extern const struct MotionKey data_002188e8[4];
 extern const struct MotionKey data_002180fc[3];
+extern const struct MotionKey data_00218508[3];
+extern const struct MotionKey data_00218980[3];
 extern unsigned char *func_00152d48(struct BitmapPool *pool);
 extern void func_0017e5f4(struct BitmapPool *pool, const void *element);
 extern struct BufferOwner bss_002d4270;

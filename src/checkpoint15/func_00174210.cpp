@@ -7,7 +7,7 @@ static void set_active(SelectorReference *reference, int active)
     if (!reference)
         return;
     ResourceEvent *object = reference->object;
-    DisplayObject *display = object ? &object->base : 0;
+    DisplayObject *display = object ? &object->bound.base : 0;
     if (!display)
         return;
     switch (func_0017a9a0(display, 0)) {
@@ -31,7 +31,7 @@ static void replaceDisplay(struct W6Selector *selector,
             struct ResourceEvent *object = func_0017a818(table, 3, 1, 0.0f, 0.0f, 1.0f);
             /* ORIGINAL BUG: label setup is not skipped if allocation fails. */
             if (table->count > 0)
-                func_0017a968(&object->base, table, 0, 1);
+                func_0017a968(&object->bound.base, table, 0, 1);
             handle->object = object;
         }
     }

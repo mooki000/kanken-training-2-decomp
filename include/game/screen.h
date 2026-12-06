@@ -5,6 +5,8 @@
 struct PairStorage;
 struct W10DrawingInput;
 struct Material;
+struct W19SelectionPanel;
+struct ScreenResourceManager;
 
 
 /* Menu screen with widget slots (partial). Offsets are fixed by the original code. */
@@ -25,20 +27,8 @@ struct DisplayObject {
     unsigned char types[2];                 /* 0x92 */
 };
 
-/* Resource-pool entries expose the same display prefix used by handle clients.
- * The cleanup/allocation paths establish the containing record, not just padding. */
 struct EventResource;
-struct ResourceEvent {
-    struct DisplayObject base;
-    struct EventResource *resources[2];
-    unsigned reserved9c;
-    unsigned active;
-    float reserveda4;
-    unsigned paira8[2];
-    unsigned char reservedb0[0x10];
-    unsigned char cleanupc0;
-    unsigned char reservedc1[0xb];
-};
+struct ResourceEvent;
 
 struct DisplaySurface;
 struct LayoutContainer;
@@ -130,15 +120,29 @@ struct DisplayBinding {
     struct DisplayPane *pane;
 };
 
+/* Evidenced by func_00135268 (0xcc pool stride), func_0018663c (init), and
+ * func_0019d3b4 (calls DisplayQueue_Dequeue/Unlink directly on pool entries):
+ * BoundDisplayObject (0xc4 B) is the exact embedded prefix of ResourceEvent (0xcc B),
+ * with bindings[0..1] at +0x94..+0x9b and active at +0xa0 (no overlap). */
 struct BoundDisplayObject {
-    struct DisplayObject base;
-    struct DisplayBinding *bindings[5];
-    int screen;
-    int index;
-    struct BoundDisplayObject *next;
-    struct BoundDisplayObject *next_secondary;
-    unsigned char reservedb8[8];
-    unsigned char queued;
+    struct DisplayObject base;                /* +0x00..+0x93 */
+    struct DisplayBinding *bindings[2];       /* +0x94..+0x9b */
+    unsigned reserved9c;                      /* +0x9c */
+    unsigned active;                          /* +0xa0 */
+    float reserveda4;                         /* +0xa4 */
+    int screen;                               /* +0xa8 */
+    int index;                                /* +0xac */
+    struct BoundDisplayObject *next;          /* +0xb0 */
+    struct BoundDisplayObject *next_secondary;/* +0xb4 */
+    unsigned char reservedb8[8];              /* +0xb8..+0xbf */
+    unsigned char queued;                     /* +0xc0 */
+    unsigned char reservedc1[3];              /* +0xc1..+0xc3 */
+};
+
+struct ResourceEvent {
+    struct BoundDisplayObject bound;          /* +0x00..+0xc3 */
+    int reservedc4;                           /* +0xc4 */
+    int reservedc8;                           /* +0xc8 */
 };
 
 struct DisplayObjectList {
@@ -174,10 +178,6 @@ struct MenuOptionGroup {
 struct Screen;
 struct ScreenInitializationState;
 struct W8DisplaySet;
-struct WidgetActionState {
-    unsigned char reserved00[0xbc];
-    unsigned active;
-};
 struct DisplayQueueFlags {
     unsigned char reserved00[2];
     unsigned char enabled;
@@ -216,7 +216,7 @@ struct UpdateVec2 { float x, y; };
 /* [INFERENCE] Partial deferred-update record; its context input remains
  * supplied even though this entry does not inspect it. */
 struct PendingDisplayUpdate {
-    struct BoundDisplayObject *object;
+    struct ResourceEvent *object;
     struct Vector3 position;
     struct Vector3 rotation;
     struct UpdateVec2 scale;
@@ -271,7 +271,7 @@ struct MotionPair {
 };
 
 struct W8DisplayHandle {
-    struct DisplayObject *object;
+    struct ResourceEvent *object;
     struct MotionPair position;
     struct MotionPair scale;
     unsigned char color[4];
@@ -292,21 +292,11 @@ struct W8DisplayHandle {
 #endif
 };
 
+/* Unified 32-handle display set (bss_00245364, func_001eade0, func_001eaed8). */
 struct W8DisplaySet {
     unsigned char reserved00[0x1300];
-#ifndef __cplusplus
-    struct W8DisplayHandle *handles[];
-#endif
+    struct W8DisplayHandle *handles[32];
 };
-
-#ifdef __cplusplus
-/* The style singleton owns exactly 32 handles after the shared display prefix;
- * other W8DisplaySet clients still use only their evidenced flexible prefix. */
-struct StyleOwner {
-    W8DisplaySet base;
-    W8DisplayHandle *slots[32];
-};
-#endif
 
 struct AnimationContext {
     const struct NameTable *first;
@@ -387,7 +377,7 @@ struct WidgetSlot {
  * genuine initial subobject. Preserve null when taking that base view. */
 static __forceinline struct DisplayObject *widget_display(struct WidgetSlot *slot)
 {
-    return slot->object != 0 ? &slot->object->base : 0;
+    return slot->object != 0 ? &slot->object->bound.base : 0;
 }
 
 
@@ -431,21 +421,21 @@ extern void func_00176b24(struct Screen *selection);
 extern void func_0017697c(struct Screen *selection);
 extern void func_0015eac8(struct DisplayObject *object, int index, float value);
 extern void func_001701b4(struct WidgetController *controller, int index, int enabled);
-extern void func_00175b8c(void *screen);
+extern void func_00175b8c(struct W8DisplaySet *screen);
 extern void func_00179160(struct W8DisplaySet *set, int index, float x, float y);
 extern void func_00166eb0(struct W8DisplaySet *set, int index, float x, float y);
 extern unsigned data_0023ecdc;
-extern struct StyleOwner bss_00245364;
-extern struct StyleOwner *func_001eb0d0(struct StyleOwner *owner);
-extern struct StyleOwner *func_001eade0(void);
+extern struct W8DisplaySet bss_00245364;
+extern struct W8DisplaySet *func_001eb0d0(struct W8DisplaySet *owner);
+extern struct W8DisplaySet *func_001eade0(void);
 extern struct ResourceEvent *func_0017a818(const struct NameTable *table,
     int screen, int active, float x, float y, float z);
-extern void func_00175ab8(void *screen, int index,
+extern void func_00175ab8(struct W8DisplaySet *screen, int index,
                          int red, int green, int blue, int alpha);
 extern void func_00166eac(struct W8DisplaySet *screen, int index, float x, float y);
 extern void func_00175848(void);
 extern void func_001e807c(struct ScreenInitializationState *state);
-extern void func_001adabc(struct WidgetActionState *state);
+extern void func_001adabc(struct W19SelectionPanel *state);
 extern void func_00196230(int screen, int index);
 extern void func_00196144(int screen, int index);
 extern void func_00176d98(void);
@@ -455,7 +445,7 @@ extern void func_00181448(struct BoundDisplayObject *object);
 extern void func_0019637c(struct BoundDisplayObject *object,
                           struct BoundDisplayObject **head, int primary);
 extern void func_0018528c(struct BoundDisplayObject *object);
-extern void func_001af258(struct Screen *screen, int enabled);
+extern void func_001af258(struct Screen *panel, int enabled);
 extern const struct NameTable *bss_00246f4c[];
 extern void func_0016e7e0(struct WidgetController *controller, int index, int enabled);
 extern void func_001b5b60(struct WidgetController *controller, int index, int value);
@@ -473,9 +463,13 @@ extern void func_0014d02c(struct DisplayVertexPane *pane, unsigned index,
 extern void func_0014e504(struct DisplayVertexPane *pane, unsigned count);
 extern void func_0014e50c(struct DisplayVertexArray *vertices, unsigned count);
 extern void func_0017f7f8(struct DisplayVertexArray *vertices, unsigned capacity);
-extern void func_001ebca0(void *owner, struct PendingDisplayUpdate *update);
+extern void func_001ebca0(struct ScreenResourceManager *owner, struct PendingDisplayUpdate *update);
 extern void func_001815a8(struct BoundDisplayObject *object, int screen, int index);
 extern void func_001816c0(struct BoundDisplayObject *object, float x, float y, float z);
+extern void func_00179964(struct WidgetController *screen);
+extern void func_00179398(struct WidgetController *screen, int index, int enabled);
+extern void func_00168f10(struct WidgetController *screen, int enabled);
+extern void func_001b7424(struct Screen *screen, int selected);
 extern void func_0014d000(struct BoundDisplayObject *object, const struct DisplayTexCoords *coordinates);
 extern void func_00181620(struct BoundDisplayObject *object, unsigned char red,
                           unsigned char green, unsigned char blue, unsigned char alpha);
@@ -499,7 +493,6 @@ extern void func_00181700(struct BoundDisplayObject *object, float x, float y, f
 extern void func_00181734(struct BoundDisplayObject *object, float width, float height);
 extern void func_001826fc(struct DisplayObject *object, int active);
 extern void func_00195a08(struct DisplayObject *object, int index, int active);
-extern void func_0016de90(struct Screen *screen, int index);
 extern void func_0016e1d0(struct Screen *screen, int index, int enabled);
 extern unsigned char func_0017a9a0(const struct DisplayObject *object, int index);
 extern void func_0017a968(struct DisplayObject *object, const struct NameTable *table, int index, int mode);
@@ -520,7 +513,6 @@ extern struct BoundDisplayObject *data_00242250;
 extern void func_0018695c(struct BoundDisplayObject *object,
                           struct BoundDisplayObject **head, int primary);
 extern void func_001eafa0(void *screen, int index, const unsigned short *text);
-extern void func_0016de90(struct Screen *screen, int index);
 
 #ifdef __cplusplus
 }

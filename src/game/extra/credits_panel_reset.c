@@ -11,7 +11,7 @@ void func_001c1794(struct PromptManager *manager)
         struct ResourceEvent *event = manager->handles[0]->objects[1];
         const struct NameTable *table = data_0023f004[0];
         if (event != 0 && table->count > 0)
-            func_0017a968(&event->base, table, 0, 0);
+            func_0017a968(&event->bound.base, table, 0, 0);
     }
     manager->delay = 8.0f;
 }

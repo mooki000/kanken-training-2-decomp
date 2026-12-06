@@ -4,6 +4,16 @@
 #include "game/screen.h"
 #include "game/selection_components.h"
 
+struct W11TextResource;
+struct PackedRecordSet;
+struct RecordSet;
+struct W11jItemController;
+struct W11jVisualOwner;
+struct W8DisplaySet;
+struct W6HandlePanel10;
+struct ScalarCollection;
+struct R41169OptionalPanel;
+struct W11jWidgetGroup;
 struct Component001b4310;
 struct Component001ad7a0;
 struct Component001b6098;
@@ -27,26 +37,26 @@ struct DisplayUpdateManager {
     unsigned reserved14[3];
     int count4c, count50, count6c;
     unsigned reserved2c[3];
-    struct DeferredResourceList20 *component38;
-    struct DeferredResourceList16 *component3c;
-    struct DeferredRequest *component40;
-    struct Component001b3564 *component44;
-    struct Component001eaaac *component48;
+    struct PackedRecordSet *component38;
+    struct W11TextResource *component3c;
+    struct RecordSet *component40;
+    struct W11jItemController *component44;
+    struct W11jVisualOwner *component48;
     struct Component001e9e7c *component4c;
-    struct Component001eaf70 *component50;
-    struct Component0015eb90 *component54;
+    struct W8DisplaySet *component50;
+    struct Screen *component54;
     void *component58;
-    struct Component001ad134 *component5c;
-    struct Component001acc1c *component60;
-    struct Component001b6b88 *component64;
-    struct Component001b4718 *component68;
+    struct W6HandlePanel10 *component5c;
+    struct Screen *component60;
+    struct ScalarCollection *component64;
+    struct R41169OptionalPanel *component68;
     struct Component001b4310 *component6c;
-    struct Component001af244 *component70;
-    struct Component001acebc *component74;
+    struct Screen *component70;
+    struct W11jWidgetGroup *component74;
     struct Component001ad7a0 *component78;
     struct Component001b6098 *component7c;
     struct Component001b4d58 *component80;
-    struct Component001b7c88 *component84;
+    struct Screen *component84;
     struct W19SelectionPanel *component88;
     struct TransitionController *component8c;
 };

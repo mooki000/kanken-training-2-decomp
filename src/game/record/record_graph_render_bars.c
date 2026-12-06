@@ -19,7 +19,7 @@ static void create_bar(struct L044TrainingFrame *panel, int index)
         float height = 11.0f;
         struct ResourceEvent *object = func_0016eea4(
             81, 212, 204, 255, 4, 0, 2, width, height, x, y, z);
-        func_00180358(object != 0 ? &object->base : 0, -1, 0);
+        func_00180358(object != 0 ? &object->bound.base : 0, -1, 0);
         slot->object = object;
     }
 }

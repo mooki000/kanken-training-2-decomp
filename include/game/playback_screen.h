@@ -27,7 +27,7 @@ struct ScreenInitializationState : CallbackTarget {
     unsigned char reserved58[8];
     struct Screen *alternate;
     unsigned char reserved64[0x24];
-    struct WidgetActionState *action;
+    struct W19SelectionPanel *action;
     unsigned reserved8c;
     int mode;
     float elapsed;

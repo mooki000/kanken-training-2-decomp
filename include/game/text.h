@@ -5,10 +5,13 @@
 
 /* Fixed prefix; the counted UTF-16 pointer vector follows at 0x2c. */
 struct TextTable {
-    unsigned reserved00[4];
+    unsigned reserved00[3];
+    unsigned identifier;                    /* +0x0c */
     unsigned char reserved10;
     signed char kind;
-    unsigned char reserved12[0x0e];
+    unsigned char reserved12[6];
+    int hint_id;                            /* +0x18 */
+    unsigned reserved1c;
     int action_first;
     int action_second;
     signed char count;

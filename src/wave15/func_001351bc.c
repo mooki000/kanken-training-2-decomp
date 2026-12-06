@@ -8,7 +8,7 @@ extern void func_0019d3b4(struct ResourceEvent *event);
 
 static __inline void release_event(struct ResourceEvent *event)
 {
-    if (event->active) {
+    if (event->bound.active) {
         func_0019d3b4(event);
         --data_00242238.active_count;
     }

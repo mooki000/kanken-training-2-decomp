@@ -1,8 +1,10 @@
 #ifndef GAME_SELECTION_COLLECTIONS_H
 #define GAME_SELECTION_COLLECTIONS_H
 #include "game/runtime.h"
-#include "game/resource_runtime.h"
 
+struct ResourceEvent;
+
+#ifdef __cplusplus
 /* [INFERENCE] Allocation-backed owner names. Null initialization and the
  * actual cleanup endpoint establish ResourceEvent pointers here; these small
  * allocations are not aliases of the larger DisplayHandle or WidgetSlot. */
@@ -49,13 +51,42 @@ struct HandleCollection : MaskDimensions {
                 entries[i] = new (data_002232d5) Handle;
     }
 };
-struct PairCollection : HandleCollection<PairHandle, 10> { ~PairCollection(); };
+struct PairCollection : HandleCollection<PairHandle, 10> {
+#else
+struct PairCollection {
+    unsigned char reserved00[0x34];
+#endif
+    unsigned char active;
+    unsigned char paused;
+    unsigned char complete;
+    unsigned char reserved37;
+    float elapsed;
+    float duration;
+    int mode;
+#ifdef __cplusplus
+    ~PairCollection();
+#endif
+};
+
+#ifdef __cplusplus
 struct ScalarCollection : HandleCollection<ScalarHandle, 20> { ~ScalarCollection(); };
 typedef HandleCollection<ChoiceDisplayHandle, 55> ChoiceCollection;
+typedef char assert_pair_collection_size[sizeof(struct PairCollection) == 0x44 ? 1 : -1];
 extern "C" {
+extern void func_00183208(struct ResourceEvent *event);
 SelectionSet2 *func_001aced0(SelectionSet2 *state);
 PairCollection *func_001b6400(void);
 ScalarCollection *func_001b695c(void);
+void func_0016de90(struct ScalarCollection *collection, int index);
 ChoiceCollection *func_001b7cf8(ChoiceCollection *collection);
 }
+#else
+struct ScalarCollection;
+extern void func_00183208(struct ResourceEvent *event);
+extern struct PairCollection *func_001b6400(void);
+extern struct ScalarCollection *func_001b695c(void);
+extern void func_0016de90(struct ScalarCollection *collection, int index);
+void func_0016de90(struct ScalarCollection *collection, int index);
+#endif
+
 #endif

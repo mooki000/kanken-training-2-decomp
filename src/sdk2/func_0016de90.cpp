@@ -1,7 +1,9 @@
+#include "game/selection_collections.h"
 #include "game/screen.h"
-static inline void set_active(struct WidgetSlot *slot, int active)
+
+static inline void set_active(ScalarHandle *slot, int active)
 {
-    struct DisplayObject *object = widget_display(slot);
+    DisplayObject *object = slot->object != 0 ? &slot->object->bound.base : 0;
     if (object == 0)
         return;
     switch (func_0017a9a0(object, 0)) {
@@ -11,14 +13,14 @@ static inline void set_active(struct WidgetSlot *slot, int active)
     }
 }
 
-static inline void set_entry_active(struct Screen *screen, int index, int active)
+static inline void set_entry_active(ScalarCollection *collection, int index, int active)
 {
-    struct WidgetSlot *slot = screen->slots[index];
+    ScalarHandle *slot = collection->entries[index];
     if (slot != 0 && slot->object != 0)
         set_active(slot, active);
 }
 
-void func_0016de90(struct Screen *screen, int index)
+void func_0016de90(ScalarCollection *collection, int index)
 {
-    set_entry_active(screen, index, 0);
+    set_entry_active(collection, index, 0);
 }

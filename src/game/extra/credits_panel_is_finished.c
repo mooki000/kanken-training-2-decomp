@@ -11,7 +11,7 @@ int func_001c1924(const struct PromptManager *manager)
         struct ResourceEvent *event = manager->handles[0]->objects[0];
         const struct NameTable *table = data_0023f004[0];
         if (event != 0 && table->count > 0) {
-            if (func_00195874(&event->base, 0) != 0)
+            if (func_00195874(&event->bound.base, 0) != 0)
                 return 0;
         }
     }

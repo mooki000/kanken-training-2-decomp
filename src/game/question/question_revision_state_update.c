@@ -1,12 +1,6 @@
-struct RevisionState {
-    unsigned char reserved00[0x50];
-    unsigned enabled;
-    int current;
-    unsigned reserved58;
-    int previous;
-};
+#include "game/sound_cache_registration.h"
 
-int func_001b4920(struct RevisionState *state)
+int func_001b4920(struct SoundResourceCache *state)
 {
     if (state->enabled && state->previous != state->current) {
         state->previous = state->current;

@@ -11,7 +11,7 @@ void func_001869f0(void)
 {
     if (bss_0049db78.option_b && bss_0049db78.active && bss_0049db78.pending) {
         if (bss_0049db78.event) {
-            if (bss_0049db78.event->active) {
+            if (bss_0049db78.event->bound.active) {
                 func_0019d3b4(bss_0049db78.event);
                 --data_00242238.active_count;
             }
