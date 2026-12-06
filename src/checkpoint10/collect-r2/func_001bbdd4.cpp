@@ -4,6 +4,7 @@
 #include "game/animation.h"
 #include "game/notification.h"
 #include "game/training_screen.h"
+#include "game/drawing_screen.h"
 
 /* [INFERENCE] Address adjacency did not establish a shared class or TU with
  * the dictionary-search callback. This unit owns the option-application helper. */
@@ -26,13 +27,13 @@ static void apply_choice(int value, void (*set_value)(int), int maximum)
     }
 }
 
-extern "C" void func_001bbdd4(TrainingScreen *screen)
+extern "C" void func_001bbdd4(IdiomDictionaryScene *screen)
 {
-    switch (screen->states[screen->layer]) {
+    switch (screen->states[screen->mode]) {
     case 11:
         func_0016c60c(screen, 2);
-        screen->states[screen->layer] = 12;
-        screen->initialized = 0;
+        screen->states[screen->mode] = 12;
+        screen->counter = 0;
         break;
     case 12:
     {
@@ -56,17 +57,17 @@ extern "C" void func_001bbdd4(TrainingScreen *screen)
             }
         }
         if (func_0017710c(screen->controls, 3) == 0) {
-            screen->states[screen->layer] = 13;
-            screen->initialized = 0;
+            screen->states[screen->mode] = 13;
+            screen->counter = 0;
         }
         break;
     }
     case 13:
         func_0016c60c(screen, 0);
-        func_0016dae8(screen, screen->mode, 0);
-        int temporary = screen->layer;
-        screen->layer = screen->previous_layer;
-        screen->previous_layer = temporary;
+        func_0016dae8(screen, screen->input_mode, 0);
+        int temporary = screen->mode;
+        screen->mode = screen->previous_mode;
+        screen->previous_mode = temporary;
         break;
     }
 }

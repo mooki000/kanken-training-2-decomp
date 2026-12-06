@@ -5634,6 +5634,702 @@
   "_ZTV9NameTable": {
    "address": 2242140,
    "evidence": "[INFERENCE] Vtable header 8 bytes before ROM address point 0x00223664 (slots 0..1 VFE-null, slot 2 = 0x0015f5a4)."
+  },
+  "_ZN11RecordScene6onExitEv": {
+   "address": 2021408,
+   "evidence": "[INFERENCE] Wave B: Scene 13 (RecordScene) onExit (vtable slot[5])"
+  },
+  "_ZN11RecordScene6onInitEv": {
+   "address": 2021492,
+   "evidence": "[INFERENCE] Wave B: Scene 13 (RecordScene) onInit (vtable slot[3])"
+  },
+  "_ZN11RecordScene8onUpdateEv": {
+   "address": 2029316,
+   "evidence": "[INFERENCE] Wave B: Scene 13 (RecordScene) onUpdate (vtable slot[4])"
+  },
+  "_ZN11RecordSceneC1Ev": {
+   "address": 2029456,
+   "evidence": "[INFERENCE] Wave B: Scene 13 (RecordScene) C1 ctor"
+  },
+  "_ZN11RecordSceneC2Ev": {
+   "address": 2029456,
+   "evidence": "[INFERENCE] Wave B: Scene 13 (RecordScene) C2 ctor"
+  },
+  "_ZN11RecordSceneD1Ev": {
+   "address": 2029492,
+   "evidence": "[INFERENCE] Wave B: Scene 13 (RecordScene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN11RecordSceneD2Ev": {
+   "address": 2029492,
+   "evidence": "[INFERENCE] Wave B: Scene 13 (RecordScene) D2 dtor (vtable slot[0])"
+  },
+  "_ZN12CreditsScene6onExitEv": {
+   "address": 1797556,
+   "evidence": "[INFERENCE] Wave B: Scene 06 (CreditsScene) onExit (vtable slot[5])"
+  },
+  "_ZN12CreditsScene6onInitEv": {
+   "address": 1797620,
+   "evidence": "[INFERENCE] Wave B: Scene 06 (CreditsScene) onInit (vtable slot[3])"
+  },
+  "_ZN12CreditsScene7onEnterEv": {
+   "address": 1797828,
+   "evidence": "[INFERENCE] Wave B: Scene 06 (CreditsScene) onEnter (vtable slot[2])"
+  },
+  "_ZN12CreditsScene8onUpdateEv": {
+   "address": 1798416,
+   "evidence": "[INFERENCE] Wave B: Scene 06 (CreditsScene) onUpdate (vtable slot[4])"
+  },
+  "_ZN12CreditsSceneC1Ev": {
+   "address": 1798804,
+   "evidence": "[INFERENCE] Wave B: Scene 06 (CreditsScene) C1 ctor"
+  },
+  "_ZN12CreditsSceneC2Ev": {
+   "address": 1798804,
+   "evidence": "[INFERENCE] Wave B: Scene 06 (CreditsScene) C2 ctor"
+  },
+  "_ZN12CreditsSceneD1Ev": {
+   "address": 1798840,
+   "evidence": "[INFERENCE] Wave B: Scene 06 (CreditsScene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN12CreditsSceneD2Ev": {
+   "address": 1798840,
+   "evidence": "[INFERENCE] Wave B: Scene 06 (CreditsScene) D2 dtor (vtable slot[0])"
+  },
+  "_ZN13MainMenuScene6onExitEv": {
+   "address": 1771724,
+   "evidence": "[INFERENCE] Wave B: Scene 04 (MainMenuScene) onExit (vtable slot[5])"
+  },
+  "_ZN13MainMenuScene6onInitEv": {
+   "address": 1771896,
+   "evidence": "[INFERENCE] Wave B: Scene 04 (MainMenuScene) onInit (vtable slot[3])"
+  },
+  "_ZN13MainMenuSceneC1Ev": {
+   "address": 1782364,
+   "evidence": "[INFERENCE] Wave B: Scene 04 (MainMenuScene) C1 ctor"
+  },
+  "_ZN13MainMenuSceneC2Ev": {
+   "address": 1782364,
+   "evidence": "[INFERENCE] Wave B: Scene 04 (MainMenuScene) C2 ctor"
+  },
+  "_ZN13MainMenuSceneD1Ev": {
+   "address": 1782400,
+   "evidence": "[INFERENCE] Wave B: Scene 04 (MainMenuScene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN13MainMenuSceneD2Ev": {
+   "address": 1782400,
+   "evidence": "[INFERENCE] Wave B: Scene 04 (MainMenuScene) D2 dtor (vtable slot[0])"
+  },
+  "_ZN13MyKankenScene11onSubUpdateEv": {
+   "address": 1734612,
+   "evidence": "[INFERENCE] Wave B: Scene 08 (MyKankenScene) onSubUpdate (vtable slot[6])"
+  },
+  "_ZN13MyKankenScene6onExitEv": {
+   "address": 1737188,
+   "evidence": "[INFERENCE] Wave B: Scene 08 (MyKankenScene) onExit (vtable slot[5])"
+  },
+  "_ZN13MyKankenScene6onInitEv": {
+   "address": 1737252,
+   "evidence": "[INFERENCE] Wave B: Scene 08 (MyKankenScene) onInit (vtable slot[3])"
+  },
+  "_ZN13MyKankenScene8onUpdateEv": {
+   "address": 1750244,
+   "evidence": "[INFERENCE] Wave B: Scene 08 (MyKankenScene) onUpdate (vtable slot[4])"
+  },
+  "_ZN13MyKankenSceneC1Ev": {
+   "address": 1750300,
+   "evidence": "[INFERENCE] Wave B: Scene 08 (MyKankenScene) C1 ctor"
+  },
+  "_ZN13MyKankenSceneC2Ev": {
+   "address": 1750300,
+   "evidence": "[INFERENCE] Wave B: Scene 08 (MyKankenScene) C2 ctor"
+  },
+  "_ZN13MyKankenSceneD1Ev": {
+   "address": 1750336,
+   "evidence": "[INFERENCE] Wave B: Scene 08 (MyKankenScene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN13MyKankenSceneD2Ev": {
+   "address": 1750336,
+   "evidence": "[INFERENCE] Wave B: Scene 08 (MyKankenScene) D2 dtor (vtable slot[0])"
+  },
+  "_ZN13NameEditScene11onSubUpdateEv": {
+   "address": 1982264,
+   "evidence": "[INFERENCE] Wave B: Scene 14 (NameEditScene) onSubUpdate (vtable slot[6])"
+  },
+  "_ZN13NameEditScene6onExitEv": {
+   "address": 1983500,
+   "evidence": "[INFERENCE] Wave B: Scene 14 (NameEditScene) onExit (vtable slot[5])"
+  },
+  "_ZN13NameEditScene7onEnterEv": {
+   "address": 1984668,
+   "evidence": "[INFERENCE] Wave B: Scene 14 (NameEditScene) onEnter (vtable slot[2])"
+  },
+  "_ZN13NameEditScene8onUpdateEv": {
+   "address": 1986964,
+   "evidence": "[INFERENCE] Wave B: Scene 14 (NameEditScene) onUpdate (vtable slot[4])"
+  },
+  "_ZN13NameEditSceneC1Ev": {
+   "address": 1988184,
+   "evidence": "[INFERENCE] Wave B: Scene 14 (NameEditScene) C1 ctor"
+  },
+  "_ZN13NameEditSceneC2Ev": {
+   "address": 1988184,
+   "evidence": "[INFERENCE] Wave B: Scene 14 (NameEditScene) C2 ctor"
+  },
+  "_ZN13NameEditSceneD1Ev": {
+   "address": 1988220,
+   "evidence": "[INFERENCE] Wave B: Scene 14 (NameEditScene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN13NameEditSceneD2Ev": {
+   "address": 1988220,
+   "evidence": "[INFERENCE] Wave B: Scene 14 (NameEditScene) D2 dtor (vtable slot[0])"
+  },
+  "_ZN13TrainingScene11onSubUpdateEv": {
+   "address": 1715612,
+   "evidence": "[INFERENCE] Wave B: Scene 09 (TrainingScene) onSubUpdate (vtable slot[6])"
+  },
+  "_ZN13TrainingScene6onExitEv": {
+   "address": 1720444,
+   "evidence": "[INFERENCE] Wave B: Scene 09 (TrainingScene) onExit (vtable slot[5])"
+  },
+  "_ZN13TrainingScene8onUpdateEv": {
+   "address": 1733608,
+   "evidence": "[INFERENCE] Wave B: Scene 09 (TrainingScene) onUpdate (vtable slot[4])"
+  },
+  "_ZN13TrainingSceneC1Ev": {
+   "address": 1733664,
+   "evidence": "[INFERENCE] Wave B: Scene 09 (TrainingScene) C1 ctor"
+  },
+  "_ZN13TrainingSceneC2Ev": {
+   "address": 1733664,
+   "evidence": "[INFERENCE] Wave B: Scene 09 (TrainingScene) C2 ctor"
+  },
+  "_ZN13TrainingSceneD1Ev": {
+   "address": 1733700,
+   "evidence": "[INFERENCE] Wave B: Scene 09 (TrainingScene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN13TrainingSceneD2Ev": {
+   "address": 1733700,
+   "evidence": "[INFERENCE] Wave B: Scene 09 (TrainingScene) D2 dtor (vtable slot[0])"
+  },
+  "_ZN14DevStub05Scene6onExitEv": {
+   "address": 2014752,
+   "evidence": "[INFERENCE] Wave B: Scene 05 (DevStub05Scene) onExit (vtable slot[5])"
+  },
+  "_ZN14DevStub05Scene6onInitEv": {
+   "address": 2014808,
+   "evidence": "[INFERENCE] Wave B: Scene 05 (DevStub05Scene) onInit (vtable slot[3])"
+  },
+  "_ZN14DevStub05Scene8onUpdateEv": {
+   "address": 2015348,
+   "evidence": "[INFERENCE] Wave B: Scene 05 (DevStub05Scene) onUpdate (vtable slot[4])"
+  },
+  "_ZN14DevStub05SceneC1Ev": {
+   "address": 2015528,
+   "evidence": "[INFERENCE] Wave B: Scene 05 (DevStub05Scene) C1 ctor"
+  },
+  "_ZN14DevStub05SceneC2Ev": {
+   "address": 2015528,
+   "evidence": "[INFERENCE] Wave B: Scene 05 (DevStub05Scene) C2 ctor"
+  },
+  "_ZN14DevStub05SceneD1Ev": {
+   "address": 2015564,
+   "evidence": "[INFERENCE] Wave B: Scene 05 (DevStub05Scene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN14DevStub05SceneD2Ev": {
+   "address": 2015564,
+   "evidence": "[INFERENCE] Wave B: Scene 05 (DevStub05Scene) D2 dtor (vtable slot[0])"
+  },
+  "_ZN14DevStub18Scene6onExitEv": {
+   "address": 1995060,
+   "evidence": "[INFERENCE] Wave B: Scene 18 (DevStub18Scene) onExit (vtable slot[5])"
+  },
+  "_ZN14DevStub18Scene6onInitEv": {
+   "address": 1995116,
+   "evidence": "[INFERENCE] Wave B: Scene 18 (DevStub18Scene) onInit (vtable slot[3])"
+  },
+  "_ZN14DevStub18Scene7onEnterEv": {
+   "address": 1995308,
+   "evidence": "[INFERENCE] Wave B: Scene 18 (DevStub18Scene) onEnter (vtable slot[2])"
+  },
+  "_ZN14DevStub18Scene8onUpdateEv": {
+   "address": 1995672,
+   "evidence": "[INFERENCE] Wave B: Scene 18 (DevStub18Scene) onUpdate (vtable slot[4])"
+  },
+  "_ZN14DevStub18SceneC1Ev": {
+   "address": 1995852,
+   "evidence": "[INFERENCE] Wave B: Scene 18 (DevStub18Scene) C1 ctor"
+  },
+  "_ZN14DevStub18SceneC2Ev": {
+   "address": 1995852,
+   "evidence": "[INFERENCE] Wave B: Scene 18 (DevStub18Scene) C2 ctor"
+  },
+  "_ZN14DevStub18SceneD1Ev": {
+   "address": 1995888,
+   "evidence": "[INFERENCE] Wave B: Scene 18 (DevStub18Scene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN14DevStub18SceneD2Ev": {
+   "address": 1995888,
+   "evidence": "[INFERENCE] Wave B: Scene 18 (DevStub18Scene) D2 dtor (vtable slot[0])"
+  },
+  "_ZN14DevStub19Scene6onExitEv": {
+   "address": 1996132,
+   "evidence": "[INFERENCE] Wave B: Scene 19 (DevStub19Scene) onExit (vtable slot[5])"
+  },
+  "_ZN14DevStub19Scene6onInitEv": {
+   "address": 1996188,
+   "evidence": "[INFERENCE] Wave B: Scene 19 (DevStub19Scene) onInit (vtable slot[3])"
+  },
+  "_ZN14DevStub19Scene8onUpdateEv": {
+   "address": 1997804,
+   "evidence": "[INFERENCE] Wave B: Scene 19 (DevStub19Scene) onUpdate (vtable slot[4])"
+  },
+  "_ZN14DevStub19SceneC1Ev": {
+   "address": 1997900,
+   "evidence": "[INFERENCE] Wave B: Scene 19 (DevStub19Scene) C1 ctor"
+  },
+  "_ZN14DevStub19SceneC2Ev": {
+   "address": 1997900,
+   "evidence": "[INFERENCE] Wave B: Scene 19 (DevStub19Scene) C2 ctor"
+  },
+  "_ZN14DevStub19SceneD1Ev": {
+   "address": 1997936,
+   "evidence": "[INFERENCE] Wave B: Scene 19 (DevStub19Scene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN14DevStub19SceneD2Ev": {
+   "address": 1997936,
+   "evidence": "[INFERENCE] Wave B: Scene 19 (DevStub19Scene) D2 dtor (vtable slot[0])"
+  },
+  "_ZN14DevStub20Scene6onExitEv": {
+   "address": 1998008,
+   "evidence": "[INFERENCE] Wave B: Scene 20 (DevStub20Scene) onExit (vtable slot[5])"
+  },
+  "_ZN14DevStub20Scene6onInitEv": {
+   "address": 1998064,
+   "evidence": "[INFERENCE] Wave B: Scene 20 (DevStub20Scene) onInit (vtable slot[3])"
+  },
+  "_ZN14DevStub20Scene8onUpdateEv": {
+   "address": 1998604,
+   "evidence": "[INFERENCE] Wave B: Scene 20 (DevStub20Scene) onUpdate (vtable slot[4])"
+  },
+  "_ZN14DevStub20SceneC1Ev": {
+   "address": 1998776,
+   "evidence": "[INFERENCE] Wave B: Scene 20 (DevStub20Scene) C1 ctor"
+  },
+  "_ZN14DevStub20SceneC2Ev": {
+   "address": 1998776,
+   "evidence": "[INFERENCE] Wave B: Scene 20 (DevStub20Scene) C2 ctor"
+  },
+  "_ZN14DevStub20SceneD1Ev": {
+   "address": 1998812,
+   "evidence": "[INFERENCE] Wave B: Scene 20 (DevStub20Scene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN14DevStub20SceneD2Ev": {
+   "address": 1998812,
+   "evidence": "[INFERENCE] Wave B: Scene 20 (DevStub20Scene) D2 dtor (vtable slot[0])"
+  },
+  "_ZN14UserSetupScene6onExitEv": {
+   "address": 1827200,
+   "evidence": "[INFERENCE] Wave B: Scene 03 (UserSetupScene) onExit (vtable slot[5])"
+  },
+  "_ZN14UserSetupSceneC1Ev": {
+   "address": 1838384,
+   "evidence": "[INFERENCE] Wave B: Scene 03 (UserSetupScene) C1 ctor"
+  },
+  "_ZN14UserSetupSceneC2Ev": {
+   "address": 1838384,
+   "evidence": "[INFERENCE] Wave B: Scene 03 (UserSetupScene) C2 ctor"
+  },
+  "_ZN14UserSetupSceneD1Ev": {
+   "address": 1838420,
+   "evidence": "[INFERENCE] Wave B: Scene 03 (UserSetupScene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN14UserSetupSceneD2Ev": {
+   "address": 1838420,
+   "evidence": "[INFERENCE] Wave B: Scene 03 (UserSetupScene) D2 dtor (vtable slot[0])"
+  },
+  "_ZN15UserSelectScene6onExitEv": {
+   "address": 1811072,
+   "evidence": "[INFERENCE] Wave B: Scene 02 (UserSelectScene) onExit (vtable slot[5])"
+  },
+  "_ZN15UserSelectScene6onInitEv": {
+   "address": 1811256,
+   "evidence": "[INFERENCE] Wave B: Scene 02 (UserSelectScene) onInit (vtable slot[3])"
+  },
+  "_ZN15UserSelectSceneC1Ev": {
+   "address": 1816768,
+   "evidence": "[INFERENCE] Wave B: Scene 02 (UserSelectScene) C1 ctor"
+  },
+  "_ZN15UserSelectSceneC2Ev": {
+   "address": 1816768,
+   "evidence": "[INFERENCE] Wave B: Scene 02 (UserSelectScene) C2 ctor"
+  },
+  "_ZN15UserSelectSceneD1Ev": {
+   "address": 1816804,
+   "evidence": "[INFERENCE] Wave B: Scene 02 (UserSelectScene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN15UserSelectSceneD2Ev": {
+   "address": 1816804,
+   "evidence": "[INFERENCE] Wave B: Scene 02 (UserSelectScene) D2 dtor (vtable slot[0])"
+  },
+  "_ZN16TitleScreenScene6onExitEv": {
+   "address": 1998884,
+   "evidence": "[INFERENCE] Wave B: Scene 01 (TitleScreenScene) onExit (vtable slot[5])"
+  },
+  "_ZN16TitleScreenScene6onInitEv": {
+   "address": 1998972,
+   "evidence": "[INFERENCE] Wave B: Scene 01 (TitleScreenScene) onInit (vtable slot[3])"
+  },
+  "_ZN16TitleScreenScene7onEnterEv": {
+   "address": 1999356,
+   "evidence": "[INFERENCE] Wave B: Scene 01 (TitleScreenScene) onEnter (vtable slot[2])"
+  },
+  "_ZN16TitleScreenScene8onUpdateEv": {
+   "address": 2000108,
+   "evidence": "[INFERENCE] Wave B: Scene 01 (TitleScreenScene) onUpdate (vtable slot[4])"
+  },
+  "_ZN16TitleScreenSceneC1Ev": {
+   "address": 2000660,
+   "evidence": "[INFERENCE] Wave B: Scene 01 (TitleScreenScene) C1 ctor"
+  },
+  "_ZN16TitleScreenSceneC2Ev": {
+   "address": 2000660,
+   "evidence": "[INFERENCE] Wave B: Scene 01 (TitleScreenScene) C2 ctor"
+  },
+  "_ZN16TitleScreenSceneD1Ev": {
+   "address": 2000696,
+   "evidence": "[INFERENCE] Wave B: Scene 01 (TitleScreenScene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN16TitleScreenSceneD2Ev": {
+   "address": 2000696,
+   "evidence": "[INFERENCE] Wave B: Scene 01 (TitleScreenScene) D2 dtor (vtable slot[0])"
+  },
+  "_ZN16TitleSplashScene6onExitEv": {
+   "address": 1980444,
+   "evidence": "[INFERENCE] Wave B: Scene 00 (TitleSplashScene) onExit (vtable slot[5])"
+  },
+  "_ZN16TitleSplashScene6onInitEv": {
+   "address": 1980540,
+   "evidence": "[INFERENCE] Wave B: Scene 00 (TitleSplashScene) onInit (vtable slot[3])"
+  },
+  "_ZN16TitleSplashScene7onEnterEv": {
+   "address": 1980764,
+   "evidence": "[INFERENCE] Wave B: Scene 00 (TitleSplashScene) onEnter (vtable slot[2])"
+  },
+  "_ZN16TitleSplashScene8onUpdateEv": {
+   "address": 1981172,
+   "evidence": "[INFERENCE] Wave B: Scene 00 (TitleSplashScene) onUpdate (vtable slot[4])"
+  },
+  "_ZN16TitleSplashSceneC1Ev": {
+   "address": 1982116,
+   "evidence": "[INFERENCE] Wave B: Scene 00 (TitleSplashScene) C1 ctor"
+  },
+  "_ZN16TitleSplashSceneC2Ev": {
+   "address": 1982116,
+   "evidence": "[INFERENCE] Wave B: Scene 00 (TitleSplashScene) C2 ctor"
+  },
+  "_ZN16TitleSplashSceneD1Ev": {
+   "address": 1982152,
+   "evidence": "[INFERENCE] Wave B: Scene 00 (TitleSplashScene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN16TitleSplashSceneD2Ev": {
+   "address": 1982152,
+   "evidence": "[INFERENCE] Wave B: Scene 00 (TitleSplashScene) D2 dtor (vtable slot[0])"
+  },
+  "_ZN17AbilityIntroScene6onExitEv": {
+   "address": 1753068,
+   "evidence": "[INFERENCE] Wave B: Scene 10 (AbilityIntroScene) onExit (vtable slot[5])"
+  },
+  "_ZN17AbilityIntroScene6onInitEv": {
+   "address": 1753152,
+   "evidence": "[INFERENCE] Wave B: Scene 10 (AbilityIntroScene) onInit (vtable slot[3])"
+  },
+  "_ZN17AbilityIntroScene8onUpdateEv": {
+   "address": 1755908,
+   "evidence": "[INFERENCE] Wave B: Scene 10 (AbilityIntroScene) onUpdate (vtable slot[4])"
+  },
+  "_ZN17AbilityIntroSceneC1Ev": {
+   "address": 1756048,
+   "evidence": "[INFERENCE] Wave B: Scene 10 (AbilityIntroScene) C1 ctor"
+  },
+  "_ZN17AbilityIntroSceneC2Ev": {
+   "address": 1756048,
+   "evidence": "[INFERENCE] Wave B: Scene 10 (AbilityIntroScene) C2 ctor"
+  },
+  "_ZN17AbilityIntroSceneD1Ev": {
+   "address": 1756084,
+   "evidence": "[INFERENCE] Wave B: Scene 10 (AbilityIntroScene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN17AbilityIntroSceneD2Ev": {
+   "address": 1756084,
+   "evidence": "[INFERENCE] Wave B: Scene 10 (AbilityIntroScene) D2 dtor (vtable slot[0])"
+  },
+  "_ZN18AbilityDetourScene6onExitEv": {
+   "address": 1825844,
+   "evidence": "[INFERENCE] Wave B: Scene 17 (AbilityDetourScene) onExit (vtable slot[5])"
+  },
+  "_ZN18AbilityDetourScene6onInitEv": {
+   "address": 1825916,
+   "evidence": "[INFERENCE] Wave B: Scene 17 (AbilityDetourScene) onInit (vtable slot[3])"
+  },
+  "_ZN18AbilityDetourScene7onEnterEv": {
+   "address": 1826168,
+   "evidence": "[INFERENCE] Wave B: Scene 17 (AbilityDetourScene) onEnter (vtable slot[2])"
+  },
+  "_ZN18AbilityDetourScene8onUpdateEv": {
+   "address": 1827008,
+   "evidence": "[INFERENCE] Wave B: Scene 17 (AbilityDetourScene) onUpdate (vtable slot[4])"
+  },
+  "_ZN18AbilityDetourSceneC1Ev": {
+   "address": 1827076,
+   "evidence": "[INFERENCE] Wave B: Scene 17 (AbilityDetourScene) C1 ctor"
+  },
+  "_ZN18AbilityDetourSceneC2Ev": {
+   "address": 1827076,
+   "evidence": "[INFERENCE] Wave B: Scene 17 (AbilityDetourScene) C2 ctor"
+  },
+  "_ZN18AbilityDetourSceneD1Ev": {
+   "address": 1827112,
+   "evidence": "[INFERENCE] Wave B: Scene 17 (AbilityDetourScene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN18AbilityDetourSceneD2Ev": {
+   "address": 1827112,
+   "evidence": "[INFERENCE] Wave B: Scene 17 (AbilityDetourScene) D2 dtor (vtable slot[0])"
+  },
+  "_ZN18W11PositionCommandC1Ettfffj": {
+   "address": 1527196,
+   "evidence": "[INFERENCE] Wave B+: W11PositionCommand(unsigned short, unsigned short, float, float, float, unsigned) (same AAPCS registers r0-r3, s0-s2 as 0x00174d9c)"
+  },
+  "_ZN19QuestionChoiceScene6onExitEv": {
+   "address": 1447504,
+   "evidence": "[INFERENCE] Wave B: Scene 12 (QuestionChoiceScene) onExit (vtable slot[5])"
+  },
+  "_ZN19QuestionChoiceScene8onUpdateEv": {
+   "address": 1453836,
+   "evidence": "[INFERENCE] Wave B: Scene 12 (QuestionChoiceScene) onUpdate (vtable slot[4])"
+  },
+  "_ZN19QuestionChoiceSceneC1Ev": {
+   "address": 1453944,
+   "evidence": "[INFERENCE] Wave B: Scene 12 (QuestionChoiceScene) C1 ctor"
+  },
+  "_ZN19QuestionChoiceSceneC2Ev": {
+   "address": 1453944,
+   "evidence": "[INFERENCE] Wave B: Scene 12 (QuestionChoiceScene) C2 ctor"
+  },
+  "_ZN19QuestionChoiceSceneD1Ev": {
+   "address": 1453980,
+   "evidence": "[INFERENCE] Wave B: Scene 12 (QuestionChoiceScene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN20IdiomDictionaryScene11onSubUpdateEv": {
+   "address": 1817628,
+   "evidence": "[INFERENCE] Wave B: Scene 16 (IdiomDictionaryScene) onSubUpdate (vtable slot[6])"
+  },
+  "_ZN20IdiomDictionaryScene6onExitEv": {
+   "address": 1819960,
+   "evidence": "[INFERENCE] Wave B: Scene 16 (IdiomDictionaryScene) onExit (vtable slot[5])"
+  },
+  "_ZN20IdiomDictionaryScene8onUpdateEv": {
+   "address": 1824304,
+   "evidence": "[INFERENCE] Wave B: Scene 16 (IdiomDictionaryScene) onUpdate (vtable slot[4])"
+  },
+  "_ZN20IdiomDictionarySceneC1Ev": {
+   "address": 1825092,
+   "evidence": "[INFERENCE] Wave B: Scene 16 (IdiomDictionaryScene) C1 ctor"
+  },
+  "_ZN20IdiomDictionarySceneC2Ev": {
+   "address": 1825092,
+   "evidence": "[INFERENCE] Wave B: Scene 16 (IdiomDictionaryScene) C2 ctor"
+  },
+  "_ZN20IdiomDictionarySceneD1Ev": {
+   "address": 1825128,
+   "evidence": "[INFERENCE] Wave B: Scene 16 (IdiomDictionaryScene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN20IdiomDictionarySceneD2Ev": {
+   "address": 1825128,
+   "evidence": "[INFERENCE] Wave B: Scene 16 (IdiomDictionaryScene) D2 dtor (vtable slot[0])"
+  },
+  "_ZN20KanjiDictionaryScene11onSubUpdateEv": {
+   "address": 1802176,
+   "evidence": "[INFERENCE] Wave B: Scene 15 (KanjiDictionaryScene) onSubUpdate (vtable slot[6])"
+  },
+  "_ZN20KanjiDictionaryScene6onExitEv": {
+   "address": 1805216,
+   "evidence": "[INFERENCE] Wave B: Scene 15 (KanjiDictionaryScene) onExit (vtable slot[5])"
+  },
+  "_ZN20KanjiDictionaryScene8onUpdateEv": {
+   "address": 1810108,
+   "evidence": "[INFERENCE] Wave B: Scene 15 (KanjiDictionaryScene) onUpdate (vtable slot[4])"
+  },
+  "_ZN20KanjiDictionarySceneC1Ev": {
+   "address": 1810900,
+   "evidence": "[INFERENCE] Wave B: Scene 15 (KanjiDictionaryScene) C1 ctor"
+  },
+  "_ZN20KanjiDictionarySceneC2Ev": {
+   "address": 1810900,
+   "evidence": "[INFERENCE] Wave B: Scene 15 (KanjiDictionaryScene) C2 ctor"
+  },
+  "_ZN20KanjiDictionarySceneD1Ev": {
+   "address": 1810936,
+   "evidence": "[INFERENCE] Wave B: Scene 15 (KanjiDictionaryScene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN20KanjiDictionarySceneD2Ev": {
+   "address": 1810936,
+   "evidence": "[INFERENCE] Wave B: Scene 15 (KanjiDictionaryScene) D2 dtor (vtable slot[0])"
+  },
+  "_ZN21ScreenResourceManager8onFinishEv": {
+   "address": 2013092,
+   "evidence": "[INFERENCE] Wave B: ScreenResourceManager::onFinish slot[8] (0x001eb7a4)"
+  },
+  "_ZN21ScreenResourceManagerC2Eiii": {
+   "address": 1524868,
+   "evidence": "[INFERENCE] Wave B: ScreenResourceManager base ctor C2 (0x00174484)"
+  },
+  "_ZN21ScreenResourceManagerD2Ev": {
+   "address": 1524864,
+   "evidence": "[INFERENCE] Wave B: ScreenResourceManager base dtor D2 (0x00174480)"
+  },
+  "_ZN24QuestionHandwritingScene6onExitEv": {
+   "address": 1968680,
+   "evidence": "[INFERENCE] Wave B: Scene 11 (QuestionHandwritingScene) onExit (vtable slot[5])"
+  },
+  "_ZN24QuestionHandwritingScene6onInitEv": {
+   "address": 1968892,
+   "evidence": "[INFERENCE] Wave B: Scene 11 (QuestionHandwritingScene) onInit (vtable slot[3])"
+  },
+  "_ZN24QuestionHandwritingSceneC1Ev": {
+   "address": 1978992,
+   "evidence": "[INFERENCE] Wave B: Scene 11 (QuestionHandwritingScene) C1 ctor"
+  },
+  "_ZN24QuestionHandwritingSceneC2Ev": {
+   "address": 1978992,
+   "evidence": "[INFERENCE] Wave B: Scene 11 (QuestionHandwritingScene) C2 ctor"
+  },
+  "_ZN24QuestionHandwritingSceneD1Ev": {
+   "address": 1979028,
+   "evidence": "[INFERENCE] Wave B: Scene 11 (QuestionHandwritingScene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN24QuestionHandwritingSceneD2Ev": {
+   "address": 1979028,
+   "evidence": "[INFERENCE] Wave B: Scene 11 (QuestionHandwritingScene) D2 dtor (vtable slot[0])"
+  },
+  "_ZN9ExamScene6onExitEv": {
+   "address": 1704448,
+   "evidence": "[INFERENCE] Wave B: Scene 07 (ExamScene) onExit (vtable slot[5])"
+  },
+  "_ZN9ExamScene8onUpdateEv": {
+   "address": 1714196,
+   "evidence": "[INFERENCE] Wave B: Scene 07 (ExamScene) onUpdate (vtable slot[4])"
+  },
+  "_ZN9ExamSceneC1Ev": {
+   "address": 1714676,
+   "evidence": "[INFERENCE] Wave B: Scene 07 (ExamScene) C1 ctor"
+  },
+  "_ZN9ExamSceneC2Ev": {
+   "address": 1714676,
+   "evidence": "[INFERENCE] Wave B: Scene 07 (ExamScene) C2 ctor"
+  },
+  "_ZN9ExamSceneD1Ev": {
+   "address": 1714712,
+   "evidence": "[INFERENCE] Wave B: Scene 07 (ExamScene) D1 dtor (vtable slot[0])"
+  },
+  "_ZN9ExamSceneD2Ev": {
+   "address": 1714712,
+   "evidence": "[INFERENCE] Wave B: Scene 07 (ExamScene) D2 dtor (vtable slot[0])"
+  },
+  "_ZTV11RecordScene": {
+   "address": 2242860,
+   "evidence": "[INFERENCE] Wave B: Scene 13 (RecordScene) vtable header (0x00223934 - 8)"
+  },
+  "_ZTV12CreditsScene": {
+   "address": 2242096,
+   "evidence": "[INFERENCE] Wave B: Scene 06 (CreditsScene) vtable header (0x00223638 - 8)"
+  },
+  "_ZTV13MainMenuScene": {
+   "address": 2242052,
+   "evidence": "[INFERENCE] Wave B: Scene 04 (MainMenuScene) vtable header (0x0022360c - 8)"
+  },
+  "_ZTV13MyKankenScene": {
+   "address": 2241940,
+   "evidence": "[INFERENCE] Wave B: Scene 08 (MyKankenScene) vtable header (0x0022359c - 8)"
+  },
+  "_ZTV13NameEditScene": {
+   "address": 2242520,
+   "evidence": "[INFERENCE] Wave B: Scene 14 (NameEditScene) vtable header (0x002237e0 - 8)"
+  },
+  "_ZTV13TrainingScene": {
+   "address": 2241896,
+   "evidence": "[INFERENCE] Wave B: Scene 09 (TrainingScene) vtable header (0x00223570 - 8)"
+  },
+  "_ZTV14DevStub05Scene": {
+   "address": 2242816,
+   "evidence": "[INFERENCE] Wave B: Scene 05 (DevStub05Scene) vtable header (0x00223908 - 8)"
+  },
+  "_ZTV14DevStub18Scene": {
+   "address": 2242564,
+   "evidence": "[INFERENCE] Wave B: Scene 18 (DevStub18Scene) vtable header (0x0022380c - 8)"
+  },
+  "_ZTV14DevStub19Scene": {
+   "address": 2242608,
+   "evidence": "[INFERENCE] Wave B: Scene 19 (DevStub19Scene) vtable header (0x00223838 - 8)"
+  },
+  "_ZTV14DevStub20Scene": {
+   "address": 2242652,
+   "evidence": "[INFERENCE] Wave B: Scene 20 (DevStub20Scene) vtable header (0x00223864 - 8)"
+  },
+  "_ZTV14UserSetupScene": {
+   "address": 2242372,
+   "evidence": "[INFERENCE] Wave B: Scene 03 (UserSetupScene) vtable header (0x0022374c - 8)"
+  },
+  "_ZTV15UserSelectScene": {
+   "address": 2242224,
+   "evidence": "[INFERENCE] Wave B: Scene 02 (UserSelectScene) vtable header (0x002236b8 - 8)"
+  },
+  "_ZTV16TitleScreenScene": {
+   "address": 2242696,
+   "evidence": "[INFERENCE] Wave B: Scene 01 (TitleScreenScene) vtable header (0x00223890 - 8)"
+  },
+  "_ZTV16TitleSplashScene": {
+   "address": 2242476,
+   "evidence": "[INFERENCE] Wave B: Scene 00 (TitleSplashScene) vtable header (0x002237b4 - 8)"
+  },
+  "_ZTV17AbilityIntroScene": {
+   "address": 2241984,
+   "evidence": "[INFERENCE] Wave B: Scene 10 (AbilityIntroScene) vtable header (0x002235c8 - 8)"
+  },
+  "_ZTV18AbilityDetourScene": {
+   "address": 2242328,
+   "evidence": "[INFERENCE] Wave B: Scene 17 (AbilityDetourScene) vtable header (0x00223720 - 8)"
+  },
+  "_ZTV19QuestionChoiceScene": {
+   "address": 2241808,
+   "evidence": "[INFERENCE] Wave B: Scene 12 (QuestionChoiceScene) vtable header (0x00223518 - 8)"
+  },
+  "_ZTV20IdiomDictionaryScene": {
+   "address": 2242284,
+   "evidence": "[INFERENCE] Wave B: Scene 16 (IdiomDictionaryScene) vtable header (0x002236f4 - 8)"
+  },
+  "_ZTV20KanjiDictionaryScene": {
+   "address": 2242180,
+   "evidence": "[INFERENCE] Wave B: Scene 15 (KanjiDictionaryScene) vtable header (0x0022368c - 8)"
+  },
+  "_ZTV21ScreenResourceManager": {
+   "address": 2242756,
+   "evidence": "[INFERENCE] Wave B: ScreenResourceManager base vtable header (_ZTV = 0x002238cc - 8)"
+  },
+  "_ZTV24QuestionHandwritingScene": {
+   "address": 2242432,
+   "evidence": "[INFERENCE] Wave B: Scene 11 (QuestionHandwritingScene) vtable header (0x00223788 - 8)"
+  },
+  "_ZTV9ExamScene": {
+   "address": 2241852,
+   "evidence": "[INFERENCE] Wave B: Scene 07 (ExamScene) vtable header (0x00223544 - 8)"
+  },
+  "_Znwj": {
+   "address": 1693576,
+   "evidence": "[INFERENCE] Wave B+: global operator new(unsigned) (HeapManager_AllocDefault, 0x0019d788)"
+  },
+  "__sti___20_scene_singletons_cpp_5f0803e0": {
+   "address": 2111504,
+   "evidence": "[INFERENCE] Wave B: compiler-generated __sti__ static initializer for all 21 global scene singletons (SceneSingletons_StaticInit)"
   }
  }
 }

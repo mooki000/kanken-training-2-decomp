@@ -8,7 +8,7 @@ void func_00166eb0(struct W8DisplaySet *set, int index, float x, float y)
         int type;
         handle->position.x = x;
         handle->position.y = y;
-        object = handle->object;
+        object = &handle->object->base;
         object->position[0] = x;
         object->position[1] = y;
         type = func_0017a9a0(object, 0);

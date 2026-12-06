@@ -33,7 +33,7 @@ static void set_item_value(struct W6ListItem *item, int value, bool enabled)
         item->countdown = 1;
 }
 
-void func_001e981c(void *screen, int group_index, int index, int value)
+void func_001e981c(struct W6ListController *screen, int group_index, int index, int value)
 {
     struct W6ListController *owner = screen;
     struct W6ListGroup *group = owner->lists[group_index];

@@ -17,7 +17,7 @@ static void apply_choice(int value, void (*set_value)(int), int maximum)
     }
 }
 
-void func_001b8238(struct TrainingScreen *screen)
+void func_001b8238(struct KanjiDictionaryScene *screen)
 {
     int temporary;
     switch (screen->states[screen->layer]) {
@@ -28,7 +28,7 @@ void func_001b8238(struct TrainingScreen *screen)
         break;
     case 13:
     {
-        int value = func_00178f84(screen->controls, 4);
+        int value = func_00178f84(screen->base.controls, 4);
         if (value != -1) {
             int selection;
             apply_choice(value, func_0016fccc, 3);
@@ -43,11 +43,11 @@ void func_001b8238(struct TrainingScreen *screen)
                 }
             }
         } else {
-            value = func_00178f84(screen->controls, 5);
+            value = func_00178f84(screen->base.controls, 5);
             if (value != -1)
                 apply_choice(value, func_0016fca0, 2);
         }
-        if (func_0017710c(screen->controls, 3) == 0) {
+        if (func_0017710c(screen->base.controls, 3) == 0) {
             screen->states[screen->layer] = 14;
             screen->initialized = 0;
         }

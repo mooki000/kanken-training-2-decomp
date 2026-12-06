@@ -4,13 +4,13 @@
 
 
 
-static __forceinline void set_state(struct TrainingScreen *screen, int state)
+static __forceinline void set_state(struct KanjiDictionaryScene *screen, int state)
 {
     screen->states[screen->layer] = state;
     screen->initialized = 0;
 }
 
-static __forceinline void change_layer(struct TrainingScreen *screen, int layer, int state)
+static __forceinline void change_layer(struct KanjiDictionaryScene *screen, int layer, int state)
 {
     int previous = screen->layer;
     screen->layer = layer;
@@ -18,7 +18,7 @@ static __forceinline void change_layer(struct TrainingScreen *screen, int layer,
     screen->previous_layer = previous;
 }
 
-void func_001b8908(struct TrainingScreen *screen)
+void func_001b8908(struct KanjiDictionaryScene *screen)
 {
     switch (screen->states[screen->layer]) {
     case 2:
@@ -27,7 +27,7 @@ void func_001b8908(struct TrainingScreen *screen)
             func_0016d600(screen, screen->mode, 1);
             func_00177520(screen->message);
             func_00177b84(screen->message, 0);
-            func_0017a258(screen->navigation, 100.0f, 260.0f);
+            func_0017a258(screen->animation, 100.0f, 260.0f);
             func_001770cc(screen->controls, 0, 0);
             func_001770cc(screen->controls, 1, 0);
             func_001770cc(screen->controls, 2, 0);
@@ -51,8 +51,8 @@ void func_001b8908(struct TrainingScreen *screen)
         if (L034_get_selected(screen->characters) != screen->selected)
             screen->selected = L034_get_selected(screen->characters);
         if (func_0017710c(screen->controls, 1) != -1) {
-            func_0016dbc4(screen->drawing);
-            func_0016d4f8(screen->drawing);
+            func_0016dbc4(screen->controller);
+            func_0016d4f8(screen->controller);
             change_layer(screen, 2, 12);
         } else {
             switch (func_00178f84(screen->controls, 0)) {

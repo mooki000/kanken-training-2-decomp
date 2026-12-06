@@ -1,23 +1,13 @@
-#include "game/screen.h"
+#include "game/character_panel.h"
 
-struct W11jFlagBinding {
-    struct DisplayObject *object;
-    unsigned flags;
-};
-
-struct W11jBindingOwner {
-    unsigned char reserved00[0x30];
-    struct W11jFlagBinding *binding;
-};
-
-void func_0017939c(struct W11jBindingOwner *owner, int enabled)
+void func_0017939c(struct CharacterPanel *owner, int enabled)
 {
-    struct W11jFlagBinding *binding = owner->binding;
+    struct WidgetSlot *binding = owner->slots[9];
     if (enabled) {
         if (binding != 0 && binding->object != 0)
-            binding->flags &= ~1u;
+            binding->state.flags &= ~1u;
     } else {
         if (binding != 0 && binding->object != 0)
-            binding->flags |= 1;
+            binding->state.flags |= 1;
     }
 }

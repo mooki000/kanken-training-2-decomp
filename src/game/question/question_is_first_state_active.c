@@ -1,8 +1,7 @@
-#include "game/sound_track.h"
+#include "game/packed_records.h"
 #include <stdbool.h>
 
-
-bool func_001dcebc(const struct DecoderState *decoder)
+bool func_001dcebc(const struct PackedRecordSet *state)
 {
-    return decoder->first_state == 1;
+    return state->state == 1;
 }

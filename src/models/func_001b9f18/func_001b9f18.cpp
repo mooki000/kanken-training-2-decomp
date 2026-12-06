@@ -2,19 +2,19 @@
 /* [INFERENCE] The drawing-state getter may have been armlink-inlined and removed;
  * the exact caller does not recover the historical getter identity or outlining. */
 
-static void set_state(TrainingScreen *screen, int state)
+static void set_state(KanjiDictionaryScene *screen, int state)
 {
     screen->states[screen->layer] = state;
     screen->initialized = 0;
 }
 
-void func_001b9f18(struct TrainingScreen *screen)
+void func_001b9f18(struct KanjiDictionaryScene *screen)
 {
     switch (func_0017710c(screen->controls, 2)) {
     case 0:
         if (func_0016e03c(screen->characters, 0)) {
-            func_0016dbc4(screen->drawing);
-            func_0016d4f8(screen->drawing);
+            func_0016dbc4(screen->controller);
+            func_0016d4f8(screen->controller);
             set_state(screen, 5);
         }
         return;
@@ -44,7 +44,7 @@ void func_001b9f18(struct TrainingScreen *screen)
             func_001780c4(screen->controls, 2, 0, 1);
             func_001780c4(screen->controls, 2, 1, 1);
 start_drawing:
-            func_0016dbc4(screen->drawing);
+            func_0016dbc4(screen->controller);
             screen->drawing_state = 1;
         } else {
             func_001780c4(screen->controls, 2, 0, 0);
@@ -53,14 +53,14 @@ start_drawing:
         }
         break;
     case 1:
-        if (scene_drawing_state(screen->drawing) == 2) {
+        if (scene_drawing_state(screen->controller) == 2) {
             screen->drawing_state = 2;
             func_001780c4(screen->controls, 2, 1, 1);
         }
         break;
     case 2:
-        if (func_0016d2fc(screen->drawing)) {
-            screen->character = func_0016d2dc(screen->drawing);
+        if (func_0016d2fc(screen->controller)) {
+            screen->character = func_0016d2dc(screen->controller);
             if (screen->character != 0) {
                 func_0016e61c(screen->characters, screen->selected, screen->character);
                 ++screen->selected;
@@ -72,5 +72,5 @@ start_drawing:
         }
         break;
     }
-    func_0016d038(screen->drawing);
+    func_0016d038(screen->controller);
 }

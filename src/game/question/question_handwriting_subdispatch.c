@@ -1,6 +1,6 @@
 #include "game/training_screen.h"
 
-static __inline void update_modal_state(struct L041InitializeScreen *screen)
+static __inline void update_modal_state(struct QuestionHandwritingScene *screen)
 {
     switch (screen->states[6]) {
     case 39:
@@ -10,7 +10,7 @@ static __inline void update_modal_state(struct L041InitializeScreen *screen)
         break;
     case 40:
         func_001dd6c8(screen);
-        if (func_0017710c(screen->controls, 3) == 0) {
+        if (func_0017710c(screen->base.controls, 3) == 0) {
             screen->states[screen->current] = 41;
             screen->phase = 0;
         }
@@ -27,7 +27,7 @@ static __inline void update_modal_state(struct L041InitializeScreen *screen)
     }
 }
 
-void func_001debb4(struct L041InitializeScreen *screen)
+void func_001debb4(struct QuestionHandwritingScene *screen)
 {
     switch (screen->current) {
     case 0: func_001dfcb0(screen); break;

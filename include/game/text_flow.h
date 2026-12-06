@@ -8,8 +8,10 @@
  * context and writer, not a second state record with coincident cursor offsets. */
 struct TextFlowState {
     const void *vtable;
-    unsigned char flags;
-    unsigned char reserved05[3];
+    union {
+        unsigned char flags;
+        unsigned int flags_word;
+    };
     int remaining;
     unsigned reserved0c;
     float fixed_width, height;
@@ -28,5 +30,9 @@ void func_0017a5f0(TextFlowState *state,
 void func_001af59c(TextFlowState *state,
                   nw::font::PrintContext<wchar_t> *receiver,
                   nw::ut::Rect *bounds);
+extern float func_0017a6c8(const nw::font::WideTextWriter *writer);
+extern float func_0017a690(const nw::font::WideTextWriter *writer);
+extern int func_0015ebfc(TextFlowState *state, int code,
+                         nw::font::PrintContext<wchar_t> *receiver);
 }
 #endif

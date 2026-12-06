@@ -1,18 +1,15 @@
 /* [INFERENCE] Split helper translation unit: with same-TU definitions ARMCC
  * removes the page accessor and erased lifecycle boundaries before linking.
  * Separating their natural definitions tests armlink inlining without noinline,
- * address escapes or retention directives. Training-screen initialization unit. Address adjacency
- * does not prove historical TU membership. The adjacent lesson scene has a
- * different layout and supplies no shared static needed by this initializer. */
+ * address escapes or retention directives. */
 #include "game/training_screen.h"
 
+static void clear_control_input(QuestionHandwritingScene *screen, int index);
+static void hide_alternate_item(QuestionHandwritingScene *screen, int index);
 
-
-static void clear_control_input(L041InitializeScreen *screen, int index);
-static void hide_alternate_item(L041InitializeScreen *screen, int index);
-
-extern "C" void func_001e0afc(struct L041InitializeScreen *screen)
+void QuestionHandwritingScene::onInit()
 {
+    QuestionHandwritingScene *screen = this;
     if (func_0019efd0())
         return;
     func_00176d98();
@@ -25,7 +22,7 @@ extern "C" void func_001e0afc(struct L041InitializeScreen *screen)
     screen->selected_part = -1;
     screen->kind = -1;
     screen->changed = 0;
-    screen->scroll_shown = 0;
+    screen->audio_phase = 0;
     screen->display_mode = 0;
     screen->progress = 0.0f;
     screen->score = 100;
@@ -38,7 +35,7 @@ extern "C" void func_001e0afc(struct L041InitializeScreen *screen)
     screen->choices[3] = 0;
     screen->choice_count = 0;
     screen->attempts = 0;
-    screen->first = 1;
+    screen->first_flag = 1;
     screen->identifier = -1;
     screen->free_mode = screen->mode != 1;
     /* [INFERENCE] This accessor and the prompt/optional lifecycle identities
@@ -70,51 +67,51 @@ extern "C" void func_001e0afc(struct L041InitializeScreen *screen)
                      reinterpret_cast<const unsigned short *>(L"\x3000"), 0);
         func_00170db4(screen->message, 1);
     }
-    if (screen->selection) {
-        func_00176b24(screen->selection);
-        func_00176ae8(screen->selection, 4, 8);
+    if (screen->buttons) {
+        func_00176b24(screen->buttons);
+        func_00176ae8(screen->buttons, 4, 8);
     }
-    if (screen->alternate) {
-        func_0017697c(screen->alternate);
-        func_001795cc(screen->alternate, 7, -1);
+    if (screen->navigation) {
+        func_0017697c(screen->navigation);
+        func_001795cc(screen->navigation, 7, -1);
         hide_alternate_item(screen, 8);
         hide_alternate_item(screen, 9);
         hide_alternate_item(screen, 13);
         hide_alternate_item(screen, 14);
     }
-    if (screen->dialog)
-        func_00172b38(screen->dialog);
+    if (screen->scalar)
+        func_00172b38(screen->scalar);
     if (screen->optional_panel)
         TU924_reset_optional(screen->optional_panel);
-    if (screen->scroll) {
-        func_0017673c(screen->scroll);
-        func_0017a258(screen->scroll, 100.0f, 100.0f);
+    if (screen->animation) {
+        func_0017673c(screen->animation);
+        func_0017a258(screen->animation, 100.0f, 100.0f);
     }
-    if (screen->action_panel) {
+    if (screen->indicators) {
         switch (screen->mode) {
         case 0:
         case 1:
         case 2:
-            func_001762ac(screen->action_panel, 0);
+            func_001762ac(screen->indicators, 0);
             break;
         case 3:
-            func_001762ac(screen->action_panel, 3);
+            func_001762ac(screen->indicators, 3);
             break;
         }
         if (screen->mode != 0)
-            func_0016e1c8(screen->action_panel, 5, 1);
-        if (screen->scroll)
-            func_0017a164(screen->action_panel, func_0017a210(screen->scroll));
+            func_0016e1c8(screen->indicators, 5, 1);
+        if (screen->animation)
+            func_0017a164(screen->indicators, func_0017a210(screen->animation));
     }
-    if (screen->answer_panel)
-        func_00175dcc(screen->answer_panel);
+    if (screen->characters)
+        func_00175dcc(screen->characters);
     if (screen->handwriting)
         func_001b4aa0(screen->handwriting);
-    if (screen->clock) {
-        func_00175d90(screen->clock);
-        func_00175d18(screen->clock, bss_00291230);
+    if (screen->numbers) {
+        func_00175d90(screen->numbers);
+        func_00175d18(screen->numbers, bss_00291230);
         if (screen->mode == 0)
-            func_0017a034(screen->clock, 0, screen->duration);
+            func_0017a034(screen->numbers, 0, screen->duration);
     }
     if (screen->display) {
         func_00175b8c(screen->display);
@@ -126,10 +123,10 @@ extern "C" void func_001e0afc(struct L041InitializeScreen *screen)
         func_00175ab8(screen->display, 5, 79, 79, 79, 255);
         func_00175ab8(screen->display, 6, 79, 79, 79, 255);
         func_00175ab8(screen->display, 7, 79, 79, 79, 255);
-        func_00179160(screen->display, 4, 0.4f, 0.45f);
-        func_00179160(screen->display, 5, 0.4f, 0.45f);
-        func_00179160(screen->display, 6, 0.4f, 0.45f);
-        func_00179160(screen->display, 7, 0.4f, 0.45f);
+        func_00179160(&screen->display->base, 4, 0.4f, 0.45f);
+        func_00179160(&screen->display->base, 5, 0.4f, 0.45f);
+        func_00179160(&screen->display->base, 6, 0.4f, 0.45f);
+        func_00179160(&screen->display->base, 7, 0.4f, 0.45f);
     }
     if (screen->controls) {
         func_001e9944(screen->controls);
@@ -164,8 +161,8 @@ extern "C" void func_001e0afc(struct L041InitializeScreen *screen)
         func_00175a90(screen->controls, 8, 1);
         func_00175a5c(screen->controls, 8, 70.0f, -28.0f, 184.0f, 184.0f);
     }
-    if (screen->accessory)
-        func_001758e4(screen->accessory);
+    if (screen->items)
+        func_001758e4(screen->items);
     switch (func_001758d4()) {
     case 0: func_0017abf8(0, 0x1000003); break;
     case 1: func_0017abf8(0, 0x1000004); break;
@@ -175,13 +172,12 @@ extern "C" void func_001e0afc(struct L041InitializeScreen *screen)
     func_00175848();
 }
 
-static void clear_control_input(L041InitializeScreen *screen, int index)
+static void clear_control_input(QuestionHandwritingScene *screen, int index)
 {
     func_0016f930(screen->controls, index);
 }
 
-static void hide_alternate_item(L041InitializeScreen *screen, int index)
+static void hide_alternate_item(QuestionHandwritingScene *screen, int index)
 {
-    func_00170e50(screen->alternate, index);
+    func_00170e50(screen->navigation, index);
 }
-

@@ -28,6 +28,9 @@ extern struct PromptManager *func_001c1970(struct PromptManager *manager);
 extern struct PromptManager *func_0016e270(void);
 extern void func_001c1700(struct PromptManager *manager);
 extern void func_001c1600(struct PromptManager *manager);
+extern void func_001c16e8(struct PromptManager *manager);
+extern void func_001c1668(struct PromptManager *manager);
+extern void func_001c17e4(struct PromptManager *manager, int enabled);
 #ifdef __cplusplus
 }
 #endif

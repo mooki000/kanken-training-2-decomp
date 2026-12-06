@@ -1,10 +1,6 @@
-struct AnimationModeRecord {
-    unsigned char reserved00[0x28];
-    int mode;
-    unsigned char reserved2c[0x28];
-};
+#include "game/w11_control.h"
 
-int func_00177b70(const struct AnimationModeRecord *records, int index)
+int func_00177b70(const struct W11jItemController *views, int index)
 {
-    return records[index].mode;
+    return views->records[index].current;
 }

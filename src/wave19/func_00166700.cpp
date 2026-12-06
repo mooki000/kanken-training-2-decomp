@@ -2,11 +2,9 @@
 #include "game/deferred_callback.h"
 #include "game/screen_transition.h"
 
-
-
-extern "C" void func_00166700(CategoryScreen *state, int mode)
+extern "C" void func_00166700(RecordScene *state, int mode)
 {
-    state->transition_mode = mode;
+    state->index = mode;
     func_00166ae8(state, 0, -1);
     if (mode == 4)
         func_0017433c(0, (int)func_0017adb4() * 60);

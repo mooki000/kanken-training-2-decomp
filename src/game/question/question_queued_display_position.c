@@ -1,27 +1,16 @@
-#include "game/screen.h"
+#include "game/character_panel.h"
 
-struct QueuedDisplayHandle {
-    struct BoundDisplayObject *object;
-    unsigned int flags;
-};
-
-struct QueuedDisplayState {
-    unsigned char reserved00[0x28];
-    struct QueuedDisplayHandle *handle;
-};
-
-
-void func_001793e4(struct QueuedDisplayState *state, int active)
+void func_001793e4(struct CharacterPanel *state, int active)
 {
-    struct QueuedDisplayHandle *handle = state->handle;
+    struct WidgetSlot *handle = state->slots[7];
     struct BoundDisplayObject *object;
     if (!handle || !handle->object)
         return;
-    func_001963f8(handle->object);
+    func_001963f8((struct BoundDisplayObject *)handle->object);
     if (active) {
-        if (state->handle && state->handle->object)
-            state->handle->flags &= ~1u;
-        object = handle->object;
+        if (state->slots[7] && state->slots[7]->object)
+            state->slots[7]->state.flags &= ~1u;
+        object = (struct BoundDisplayObject *)handle->object;
         object->base.position[2] = 2.7f;
         switch (func_0017a9a0(&object->base, 0)) {
         case 6:
@@ -32,9 +21,9 @@ void func_001793e4(struct QueuedDisplayState *state, int active)
             break;
         }
     } else {
-        if (state->handle && state->handle->object)
-            state->handle->flags |= 1;
-        object = handle->object;
+        if (state->slots[7] && state->slots[7]->object)
+            state->slots[7]->state.flags |= 1;
+        object = (struct BoundDisplayObject *)handle->object;
         object->base.position[2] = 0.6f;
         switch (func_0017a9a0(&object->base, 0)) {
         case 6:
@@ -45,5 +34,5 @@ void func_001793e4(struct QueuedDisplayState *state, int active)
             break;
         }
     }
-    func_00181448(handle->object);
+    func_00181448((struct BoundDisplayObject *)handle->object);
 }

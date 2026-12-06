@@ -1,0 +1,2297 @@
+{
+  "schema_version": 1,
+  "note": "Combined Wave-A + r008 + Wave-B + Tier-4 Scene unification (r003-wave-a-and-r008-r2) under armlink5-inline-branchnop-v20 + anonymous-string-records-v1: remediates all four codex-r003 blockers (F01 single native C++ CallbackTarget/ScreenResourceManager/21-Scene hierarchy retiring all legacy manual scene vtables, F02 unified IdiomDictionaryScene* Scene 16 receiver, F03 func_001b7dac withdrawn / data_0023efb4 removed, F04 typed W6ListController* on func_001e981c/001e9818); adds 101 new matched Phase 2 functions (+31,404 B) + 4 R1 companion helper-only units; rehomes 104 accepted functions (42 r008 game descriptors [116.9 KB] + 57 unified scene units + 5 renames) with full seq-17 base metadata preserved.",
+  "units": [
+    {
+      "source": "src/engine/layout/resource_descriptor_default_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00164b7c"
+      ],
+      "author": "phase2-wave-a-r008",
+      "reason": "Recovered held_contract (r008_bonus_held) under unified Wave A / r008 headers"
+    },
+    {
+      "source": "src/engine/scene/scene_00_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db660"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_00_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db624"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_01_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db73c"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_01_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db6c4"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_02_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db8f4"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_02_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db8a4"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_03_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db944"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_03_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db908"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_04_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db854"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_04_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db7dc"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_05_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db7b4"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_05_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db6d8"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_06_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db890"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_06_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db868"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_07_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db804"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_07_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db764"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_08_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db82c"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_08_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db78c"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_09_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db818"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_09_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db778"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_10_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db840"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_10_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db7a0"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_11_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db64c"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_11_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db610"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_12_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db7f0"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_12_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db750"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_13_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db7c8"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_13_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db6ec"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_14_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db674"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_14_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db638"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_15_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db8cc"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_15_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db87c"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_16_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db91c"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_16_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db8b8"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_17_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db930"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_17_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db8e0"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_18_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db700"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_18_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db688"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_19_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db714"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_19_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db69c"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_20_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db728"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_20_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db6b0"
+      ],
+      "author": "c009-wave16"
+    },
+    {
+      "source": "src/engine/scene/scene_base_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00174484"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/engine/scene/scene_base_on_finish.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001eb7a4"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/engine/scene/scene_singletons.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00203810"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/ability/descriptors_diagnostic_icons.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002131b4"
+      ],
+      "author": "c009-large"
+    },
+    {
+      "source": "src/game/ability/descriptors_text_styles.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00206848"
+      ],
+      "author": "w10i"
+    },
+    {
+      "source": "src/game/common/descriptors_bottom_bg.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00206afc"
+      ],
+      "author": "c009-large"
+    },
+    {
+      "source": "src/game/common/descriptors_buttons.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001f7d7c"
+      ],
+      "author": "s1f7d7c"
+    },
+    {
+      "source": "src/game/common/descriptors_headers.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002102b4"
+      ],
+      "author": "L046; duplicate delivery w18b reconciled"
+    },
+    {
+      "source": "src/game/common/descriptors_layouts.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00209ec8"
+      ],
+      "author": "s209ec8"
+    },
+    {
+      "source": "src/game/common/descriptors_mascot.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00207274"
+      ],
+      "author": "w10f"
+    },
+    {
+      "source": "src/game/common/descriptors_numeric_digits.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00202ca8"
+      ],
+      "author": "s202ca8"
+    },
+    {
+      "source": "src/game/common/descriptors_objects.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002073fc"
+      ],
+      "author": "s2073fc"
+    },
+    {
+      "source": "src/game/common/descriptors_scroll_cursors.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00210084"
+      ],
+      "author": "L002"
+    },
+    {
+      "source": "src/game/common/descriptors_top_bg.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00205380"
+      ],
+      "author": "c009-large"
+    },
+    {
+      "source": "src/game/common/descriptors_windows.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0020e460"
+      ],
+      "author": "s20e460"
+    },
+    {
+      "source": "src/game/common/item_pageset_set_content.c",
+      "profile": "game",
+      "functions": [],
+      "author": "scenes-tier4",
+      "reason": "Companion R1 8-byte scene accessor helper for Tier-4 scene units (inlined and removed by armlink)"
+    },
+    {
+      "source": "src/game/common/list_apply_name_table.c",
+      "profile": "game",
+      "functions": [
+        "func_001e89e8"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/common/list_controller_select.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e8934"
+      ],
+      "author": "r4007"
+    },
+    {
+      "source": "src/game/common/list_set_visible.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00179600"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/common/menu_row_accessors.c",
+      "profile": "game",
+      "functions": [],
+      "author": "scenes-tier4",
+      "reason": "Companion R1 8-byte scene accessor helper for Tier-4 scene units (inlined and removed by armlink)"
+    },
+    {
+      "source": "src/game/common/question_hint_accessor.c",
+      "profile": "game",
+      "functions": [],
+      "author": "scenes-tier4",
+      "reason": "Companion R1 8-byte item hint_id accessor split from question_item_accessors.c for scene_11_question_setup.cpp"
+    },
+    {
+      "source": "src/game/common/question_item_accessors.c",
+      "profile": "game",
+      "functions": [],
+      "author": "scenes-tier4",
+      "reason": "Companion R1 8-byte scene accessor helper for Tier-4 scene units (inlined and removed by armlink)"
+    },
+    {
+      "source": "src/game/common/text_flow_parse_tag.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0015ebfc"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/dictionary/descriptors_dictionary_frames.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0020e038"
+      ],
+      "author": "L002"
+    },
+    {
+      "source": "src/game/dictionary/descriptors_idiom_text_styles.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00212598"
+      ],
+      "author": "w10i"
+    },
+    {
+      "source": "src/game/dictionary/descriptors_kanji_text_styles.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00212434"
+      ],
+      "author": "w10i"
+    },
+    {
+      "source": "src/game/exam/descriptors_new_badge.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00213140"
+      ],
+      "author": "w10f"
+    },
+    {
+      "source": "src/game/exam/descriptors_result_icons.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002126f0"
+      ],
+      "author": "w10f"
+    },
+    {
+      "source": "src/game/exam/descriptors_text_styles.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00205aa8"
+      ],
+      "author": "s205aa8"
+    },
+    {
+      "source": "src/game/extra/descriptors_credits_label.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002129e4"
+      ],
+      "author": "w10f"
+    },
+    {
+      "source": "src/game/extra/name_edit_transition_update.c",
+      "profile": "game",
+      "functions": [
+        "func_001e42fc"
+      ],
+      "author": "phase2-wave-a-r008",
+      "reason": "Recovered held_contract (wave_a_new_held) under unified Wave A / r008 headers"
+    },
+    {
+      "source": "src/game/menu/descriptors_calendar_days.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00213798"
+      ],
+      "author": "L002"
+    },
+    {
+      "source": "src/game/menu/descriptors_calendar_months.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00212b60"
+      ],
+      "author": "c009-large"
+    },
+    {
+      "source": "src/game/menu/descriptors_top_labels.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00213d3c"
+      ],
+      "author": "L003"
+    },
+    {
+      "source": "src/game/mykanken/descriptors_text_styles.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002066ac"
+      ],
+      "author": "w10i"
+    },
+    {
+      "source": "src/game/mykanken/mykanken_scroll_arrows_update.c",
+      "profile": "game",
+      "functions": [
+        "func_001a78a4"
+      ],
+      "author": "phase2-wave-a-r008",
+      "reason": "Recovered held_contract (wave_a_new_held) under unified Wave A / r008 headers"
+    },
+    {
+      "source": "src/game/question/descriptors_answer_dialog.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0020f858"
+      ],
+      "author": "r4064"
+    },
+    {
+      "source": "src/game/question/descriptors_answer_frames.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0020fa08"
+      ],
+      "author": "c009-large"
+    },
+    {
+      "source": "src/game/question/descriptors_choice_text_styles.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002059b8"
+      ],
+      "author": "w10i"
+    },
+    {
+      "source": "src/game/question/descriptors_handwriting_text_styles.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001f4fb0"
+      ],
+      "author": "w10i"
+    },
+    {
+      "source": "src/game/question/descriptors_question_prompts.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00203a68"
+      ],
+      "author": "cmodels:func_00203a68"
+    },
+    {
+      "source": "src/game/question/descriptors_question_ui.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00210964"
+      ],
+      "author": "s210964"
+    },
+    {
+      "source": "src/game/question/descriptors_scrollbar.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0020e3b0"
+      ],
+      "author": "w10f"
+    },
+    {
+      "source": "src/game/question/question_handwriting_subdispatch.c",
+      "profile": "game",
+      "functions": [
+        "func_001debb4"
+      ],
+      "author": "phase2-wave-a-r008",
+      "reason": "Recovered held_contract (wave_a_new_held) under unified Wave A / r008 headers"
+    },
+    {
+      "source": "src/game/question/question_handwriting_toggle_hint.c",
+      "profile": "game",
+      "functions": [
+        "func_001689c8"
+      ],
+      "author": "phase2-wave-a-r008",
+      "reason": "Recovered held_contract (wave_a_new_held) under unified Wave A / r008 headers"
+    },
+    {
+      "source": "src/game/record/descriptors_graph_history.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00212874"
+      ],
+      "author": "w10f"
+    },
+    {
+      "source": "src/game/record/descriptors_mountain_progress.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00209bcc"
+      ],
+      "author": "L002"
+    },
+    {
+      "source": "src/game/record/descriptors_radar_labels.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002095c0"
+      ],
+      "author": "L046"
+    },
+    {
+      "source": "src/game/record/descriptors_text_styles.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00204454"
+      ],
+      "author": "s204454"
+    },
+    {
+      "source": "src/game/scenes/scene_00_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e3ea4"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_00_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e3ec8"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_00_enter_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e395c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_00_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e381c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_00_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e3af4"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_01_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e8714"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_01_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e8738"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_01_enter_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e81fc"
+      ],
+      "author": "c009-large"
+    },
+    {
+      "source": "src/game/scenes/scene_01_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e8024"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_01_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e84ec"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_02_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bb8c0"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_02_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bb8e4"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_02_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ba280"
+      ],
+      "author": "c009-wave18"
+    },
+    {
+      "source": "src/game/scenes/scene_02_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ba338"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_03_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c0d30"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_03_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c0d54"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_03_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001be180"
+      ],
+      "author": "c009-wave18"
+    },
+    {
+      "source": "src/game/scenes/scene_04_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b325c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_04_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b3280"
+      ],
+      "author": "c009-wave17"
+    },
+    {
+      "source": "src/game/scenes/scene_04_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b08cc"
+      ],
+      "author": "c009-wave17"
+    },
+    {
+      "source": "src/game/scenes/scene_04_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b0978"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_05_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ec128"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_05_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ec14c"
+      ],
+      "author": "c009-wave17"
+    },
+    {
+      "source": "src/game/scenes/scene_05_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ebe20"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_05_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ec074"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_06_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b7294"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_06_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b72b8"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_06_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b6ec4"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_06_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b6db4"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_06_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b6df4"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_06_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b7110"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_07_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a29f4"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_07_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a2a18"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_07_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a0200"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_07_scroll_arrows.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0016337c"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_08_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ab51c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_08_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ab540"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_08_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a81e4"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_08_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a8224"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_08_sub_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a77d4"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_09_category_update.c",
+      "profile": "game",
+      "functions": [
+        "func_001a2e6c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_09_controller.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a2fc4"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_09_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a7420"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_09_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a7444"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_09_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a407c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_09_sub_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a2d9c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_10_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001acb90"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_10_depart.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ab590"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_10_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001acbb4"
+      ],
+      "author": "c009-wave18"
+    },
+    {
+      "source": "src/game/scenes/scene_10_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001abfec"
+      ],
+      "author": "c009-wave18"
+    },
+    {
+      "source": "src/game/scenes/scene_10_flow.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ab680"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_10_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ac040"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_10_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001acb04"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_11_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e3270"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_11_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e3294"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_11_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e0a28"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_11_lesson_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001df028"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_11_question_setup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001686dc"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_12_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00162f78"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_12_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00161650"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_12_question_setup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0015f8f0"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_12_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00162f0c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_13_category_refresh.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ec1b8"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_13_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ef790"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_13_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ef7b4"
+      ],
+      "author": "c009-wave18"
+    },
+    {
+      "source": "src/game/scenes/scene_13_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ed820"
+      ],
+      "author": "c009-wave18"
+    },
+    {
+      "source": "src/game/scenes/scene_13_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ef704"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_14_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e5658"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_14_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e567c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_14_enter_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e489c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_14_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e440c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_14_sub_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e3f38"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_14_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e5194"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_15_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ba1d4"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_15_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ba1f8"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_15_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b8ba0"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_15_sub_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b7fc0"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_16_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bd944"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_16_detail_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bbfc4"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_16_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bd968"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_16_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bc538"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_16_sub_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bbc1c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_17_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001be104"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_17_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001be128"
+      ],
+      "author": "c009-wave18"
+    },
+    {
+      "source": "src/game/scenes/scene_17_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bdd78"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_17_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bdc34"
+      ],
+      "author": "c009-wave18"
+    },
+    {
+      "source": "src/game/scenes/scene_17_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bdc7c"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_17_mode_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bda14"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_17_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001be0c0"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_18_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e744c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_18_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7470"
+      ],
+      "author": "c009-wave17"
+    },
+    {
+      "source": "src/game/scenes/scene_18_enter_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e722c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_18_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7134"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_18_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7398"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_19_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7c4c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_19_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7c70"
+      ],
+      "author": "c009-wave17"
+    },
+    {
+      "source": "src/game/scenes/scene_19_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7564"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_19_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7bec"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_20_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7fb8"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_20_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7fdc"
+      ],
+      "author": "c009-wave17"
+    },
+    {
+      "source": "src/game/scenes/scene_20_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7cb8"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_20_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7f0c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_departure_transition.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001dd638"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/title/descriptors_bottom_logo.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002122f4"
+      ],
+      "author": "w10f"
+    },
+    {
+      "source": "src/game/title/descriptors_top_logo.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00210620"
+      ],
+      "author": "L002"
+    },
+    {
+      "source": "src/game/training/descriptors_text_styles.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002062b4"
+      ],
+      "author": "L002"
+    },
+    {
+      "source": "src/game/training/training_options_update.c",
+      "profile": "game",
+      "functions": [
+        "func_001b8238"
+      ],
+      "author": "phase2-wave-a-r008",
+      "reason": "Recovered held_contract (wave_a_new_held) under unified Wave A / r008 headers"
+    },
+    {
+      "source": "src/game/training/training_scroll_arrows_update.c",
+      "profile": "game",
+      "functions": [
+        "func_00171a98"
+      ],
+      "author": "phase2-wave-a-r008",
+      "reason": "Recovered held_contract (wave_a_new_held) under unified Wave A / r008 headers"
+    },
+    {
+      "source": "src/game/user/descriptors_grade_badges.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0021521c"
+      ],
+      "author": "w10f"
+    },
+    {
+      "source": "src/game/user/descriptors_select_bottom.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002145f4"
+      ],
+      "author": "w10f"
+    },
+    {
+      "source": "src/game/user/descriptors_select_top.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00214468"
+      ],
+      "author": "w10f"
+    },
+    {
+      "source": "src/game/user/descriptors_setup_bottom.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002153f4"
+      ],
+      "author": "c009-large"
+    },
+    {
+      "source": "src/game/user/descriptors_setup_top.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00214794"
+      ],
+      "author": "c009-large"
+    },
+    {
+      "source": "src/wave17/func_001e7108.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7108"
+      ],
+      "author": "c009-wave17"
+    },
+    {
+      "source": "src/wave18/func_00164bcc.cpp",
+      "profile": "sdk",
+      "functions": [
+        "func_00164bcc"
+      ],
+      "author": "c009-wave18"
+    },
+    {
+      "source": "src/wave4/func_0019ffa4.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0019ffa4"
+      ],
+      "author": "Wave4Author0"
+    },
+    {
+      "source": "src/wave8/func_00193110.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00193110"
+      ],
+      "author": "w8a"
+    }
+  ],
+  "moves": [
+    {
+      "function": "func_00164bcc",
+      "from": "src/wave18/func_00164bcc.c",
+      "to": "src/wave18/func_00164bcc.cpp"
+    },
+    {
+      "function": "func_00193110",
+      "from": "src/wave8/func_00193110.c",
+      "to": "src/wave8/func_00193110.cpp"
+    },
+    {
+      "function": "func_0019ffa4",
+      "from": "src/wave4/func_0019ffa4.c",
+      "to": "src/wave4/func_0019ffa4.cpp"
+    },
+    {
+      "function": "func_001abfec",
+      "from": "src/wave18/func_001abfec.cpp",
+      "to": "src/game/scenes/scene_10_exit_impl.cpp"
+    },
+    {
+      "function": "func_001acbb4",
+      "from": "src/wave18/func_001acbb4.cpp",
+      "to": "src/game/scenes/scene_10_dtor.cpp"
+    },
+    {
+      "function": "func_001b08cc",
+      "from": "src/wave17/func_001b08cc.cpp",
+      "to": "src/game/scenes/scene_04_exit_impl.cpp"
+    },
+    {
+      "function": "func_001b3280",
+      "from": "src/wave17/func_001b3280.cpp",
+      "to": "src/game/scenes/scene_04_dtor.cpp"
+    },
+    {
+      "function": "func_001ba280",
+      "from": "src/game/user/user_select_exit.c",
+      "to": "src/game/scenes/scene_02_exit_impl.cpp"
+    },
+    {
+      "function": "func_001bdc34",
+      "from": "src/wave18/func_001bdc34.cpp",
+      "to": "src/game/scenes/scene_17_exit_impl.cpp"
+    },
+    {
+      "function": "func_001be128",
+      "from": "src/wave18/func_001be128.cpp",
+      "to": "src/game/scenes/scene_17_dtor.cpp"
+    },
+    {
+      "function": "func_001be180",
+      "from": "src/game/user/user_setup_exit.c",
+      "to": "src/game/scenes/scene_03_exit_impl.cpp"
+    },
+    {
+      "function": "func_001db610",
+      "from": "src/wave16/func_001db610.cpp",
+      "to": "src/engine/scene/scene_11_exit.cpp"
+    },
+    {
+      "function": "func_001db624",
+      "from": "src/wave16/func_001db624.cpp",
+      "to": "src/engine/scene/scene_00_exit.cpp"
+    },
+    {
+      "function": "func_001db638",
+      "from": "src/wave16/func_001db638.cpp",
+      "to": "src/engine/scene/scene_14_exit.cpp"
+    },
+    {
+      "function": "func_001db64c",
+      "from": "src/wave16/func_001db64c.cpp",
+      "to": "src/engine/scene/scene_11_enter.cpp"
+    },
+    {
+      "function": "func_001db660",
+      "from": "src/wave16/func_001db660.cpp",
+      "to": "src/engine/scene/scene_00_enter.cpp"
+    },
+    {
+      "function": "func_001db674",
+      "from": "src/wave16/func_001db674.cpp",
+      "to": "src/engine/scene/scene_14_enter.cpp"
+    },
+    {
+      "function": "func_001db688",
+      "from": "src/wave16/func_001db688.cpp",
+      "to": "src/engine/scene/scene_18_exit.cpp"
+    },
+    {
+      "function": "func_001db69c",
+      "from": "src/wave16/func_001db69c.cpp",
+      "to": "src/engine/scene/scene_19_exit.cpp"
+    },
+    {
+      "function": "func_001db6b0",
+      "from": "src/wave16/func_001db6b0.cpp",
+      "to": "src/engine/scene/scene_20_exit.cpp"
+    },
+    {
+      "function": "func_001db6c4",
+      "from": "src/wave16/func_001db6c4.cpp",
+      "to": "src/engine/scene/scene_01_exit.cpp"
+    },
+    {
+      "function": "func_001db6d8",
+      "from": "src/wave16/func_001db6d8.cpp",
+      "to": "src/engine/scene/scene_05_exit.cpp"
+    },
+    {
+      "function": "func_001db6ec",
+      "from": "src/wave16/func_001db6ec.cpp",
+      "to": "src/engine/scene/scene_13_exit.cpp"
+    },
+    {
+      "function": "func_001db700",
+      "from": "src/wave16/func_001db700.cpp",
+      "to": "src/engine/scene/scene_18_enter.cpp"
+    },
+    {
+      "function": "func_001db714",
+      "from": "src/wave16/func_001db714.cpp",
+      "to": "src/engine/scene/scene_19_enter.cpp"
+    },
+    {
+      "function": "func_001db728",
+      "from": "src/wave16/func_001db728.cpp",
+      "to": "src/engine/scene/scene_20_enter.cpp"
+    },
+    {
+      "function": "func_001db73c",
+      "from": "src/wave16/func_001db73c.cpp",
+      "to": "src/engine/scene/scene_01_enter.cpp"
+    },
+    {
+      "function": "func_001db750",
+      "from": "src/wave16/func_001db750.cpp",
+      "to": "src/engine/scene/scene_12_exit.cpp"
+    },
+    {
+      "function": "func_001db764",
+      "from": "src/wave16/func_001db764.cpp",
+      "to": "src/engine/scene/scene_07_exit.cpp"
+    },
+    {
+      "function": "func_001db778",
+      "from": "src/wave16/func_001db778.cpp",
+      "to": "src/engine/scene/scene_09_exit.cpp"
+    },
+    {
+      "function": "func_001db78c",
+      "from": "src/wave16/func_001db78c.cpp",
+      "to": "src/engine/scene/scene_08_exit.cpp"
+    },
+    {
+      "function": "func_001db7a0",
+      "from": "src/wave16/func_001db7a0.cpp",
+      "to": "src/engine/scene/scene_10_exit.cpp"
+    },
+    {
+      "function": "func_001db7b4",
+      "from": "src/wave16/func_001db7b4.cpp",
+      "to": "src/engine/scene/scene_05_enter.cpp"
+    },
+    {
+      "function": "func_001db7c8",
+      "from": "src/wave16/func_001db7c8.cpp",
+      "to": "src/engine/scene/scene_13_enter.cpp"
+    },
+    {
+      "function": "func_001db7dc",
+      "from": "src/wave16/func_001db7dc.cpp",
+      "to": "src/engine/scene/scene_04_exit.cpp"
+    },
+    {
+      "function": "func_001db7f0",
+      "from": "src/wave16/func_001db7f0.cpp",
+      "to": "src/engine/scene/scene_12_enter.cpp"
+    },
+    {
+      "function": "func_001db804",
+      "from": "src/wave16/func_001db804.cpp",
+      "to": "src/engine/scene/scene_07_enter.cpp"
+    },
+    {
+      "function": "func_001db818",
+      "from": "src/wave16/func_001db818.cpp",
+      "to": "src/engine/scene/scene_09_enter.cpp"
+    },
+    {
+      "function": "func_001db82c",
+      "from": "src/wave16/func_001db82c.cpp",
+      "to": "src/engine/scene/scene_08_enter.cpp"
+    },
+    {
+      "function": "func_001db840",
+      "from": "src/wave16/func_001db840.cpp",
+      "to": "src/engine/scene/scene_10_enter.cpp"
+    },
+    {
+      "function": "func_001db854",
+      "from": "src/wave16/func_001db854.cpp",
+      "to": "src/engine/scene/scene_04_enter.cpp"
+    },
+    {
+      "function": "func_001db868",
+      "from": "src/wave16/func_001db868.cpp",
+      "to": "src/engine/scene/scene_06_exit.cpp"
+    },
+    {
+      "function": "func_001db87c",
+      "from": "src/wave16/func_001db87c.cpp",
+      "to": "src/engine/scene/scene_15_exit.cpp"
+    },
+    {
+      "function": "func_001db890",
+      "from": "src/wave16/func_001db890.cpp",
+      "to": "src/engine/scene/scene_06_enter.cpp"
+    },
+    {
+      "function": "func_001db8a4",
+      "from": "src/wave16/func_001db8a4.cpp",
+      "to": "src/engine/scene/scene_02_exit.cpp"
+    },
+    {
+      "function": "func_001db8b8",
+      "from": "src/wave16/func_001db8b8.cpp",
+      "to": "src/engine/scene/scene_16_exit.cpp"
+    },
+    {
+      "function": "func_001db8cc",
+      "from": "src/wave16/func_001db8cc.cpp",
+      "to": "src/engine/scene/scene_15_enter.cpp"
+    },
+    {
+      "function": "func_001db8e0",
+      "from": "src/wave16/func_001db8e0.cpp",
+      "to": "src/engine/scene/scene_17_exit.cpp"
+    },
+    {
+      "function": "func_001db8f4",
+      "from": "src/wave16/func_001db8f4.cpp",
+      "to": "src/engine/scene/scene_02_enter.cpp"
+    },
+    {
+      "function": "func_001db908",
+      "from": "src/wave16/func_001db908.cpp",
+      "to": "src/engine/scene/scene_03_exit.cpp"
+    },
+    {
+      "function": "func_001db91c",
+      "from": "src/wave16/func_001db91c.cpp",
+      "to": "src/engine/scene/scene_16_enter.cpp"
+    },
+    {
+      "function": "func_001db930",
+      "from": "src/wave16/func_001db930.cpp",
+      "to": "src/engine/scene/scene_17_enter.cpp"
+    },
+    {
+      "function": "func_001db944",
+      "from": "src/wave16/func_001db944.cpp",
+      "to": "src/engine/scene/scene_03_enter.cpp"
+    },
+    {
+      "function": "func_001e7108",
+      "from": "src/wave17/func_001e7108.c",
+      "to": "src/wave17/func_001e7108.cpp"
+    },
+    {
+      "function": "func_001e7470",
+      "from": "src/wave17/func_001e7470.cpp",
+      "to": "src/game/scenes/scene_18_dtor.cpp"
+    },
+    {
+      "function": "func_001e7c70",
+      "from": "src/wave17/func_001e7c70.cpp",
+      "to": "src/game/scenes/scene_19_dtor.cpp"
+    },
+    {
+      "function": "func_001e7fdc",
+      "from": "src/wave17/func_001e7fdc.cpp",
+      "to": "src/game/scenes/scene_20_dtor.cpp"
+    },
+    {
+      "function": "func_001e81fc",
+      "from": "src/large/func_001e81fc.cpp",
+      "to": "src/game/scenes/scene_01_enter_impl.cpp"
+    },
+    {
+      "function": "func_001e8934",
+      "from": "src/checkpoint10/func_001e8934.cpp",
+      "to": "src/game/common/list_controller_select.cpp"
+    },
+    {
+      "function": "func_001ec14c",
+      "from": "src/wave17/func_001ec14c.cpp",
+      "to": "src/game/scenes/scene_05_dtor.cpp"
+    },
+    {
+      "function": "func_001ed820",
+      "from": "src/wave18/func_001ed820.cpp",
+      "to": "src/game/scenes/scene_13_exit_impl.cpp"
+    },
+    {
+      "function": "func_001ef7b4",
+      "from": "src/wave18/func_001ef7b4.cpp",
+      "to": "src/game/scenes/scene_13_dtor.cpp"
+    },
+    {
+      "function": "func_001f4fb0",
+      "from": "src/wave10/func_001f4fb0.cpp",
+      "to": "src/game/question/descriptors_handwriting_text_styles.cpp"
+    },
+    {
+      "function": "func_001f7d7c",
+      "from": "src/solo/func_001f7d7c.cpp",
+      "to": "src/game/common/descriptors_buttons.cpp"
+    },
+    {
+      "function": "func_00202ca8",
+      "from": "src/solo/func_00202ca8.cpp",
+      "to": "src/game/common/descriptors_numeric_digits.cpp"
+    },
+    {
+      "function": "func_00203a68",
+      "from": "src/models/func_00203a68/func_00203a68.cpp",
+      "to": "src/game/question/descriptors_question_prompts.cpp"
+    },
+    {
+      "function": "func_00204454",
+      "from": "src/solo/func_00204454.cpp",
+      "to": "src/game/record/descriptors_text_styles.cpp"
+    },
+    {
+      "function": "func_00205380",
+      "from": "src/large/func_00205380.cpp",
+      "to": "src/game/common/descriptors_top_bg.cpp"
+    },
+    {
+      "function": "func_002059b8",
+      "from": "src/wave10/func_002059b8.cpp",
+      "to": "src/game/question/descriptors_choice_text_styles.cpp"
+    },
+    {
+      "function": "func_00205aa8",
+      "from": "src/solo/func_00205aa8.cpp",
+      "to": "src/game/exam/descriptors_text_styles.cpp"
+    },
+    {
+      "function": "func_002062b4",
+      "from": "src/wave10/func_002062b4.cpp",
+      "to": "src/game/training/descriptors_text_styles.cpp"
+    },
+    {
+      "function": "func_002066ac",
+      "from": "src/wave10/func_002066ac.cpp",
+      "to": "src/game/mykanken/descriptors_text_styles.cpp"
+    },
+    {
+      "function": "func_00206848",
+      "from": "src/wave10/func_00206848.cpp",
+      "to": "src/game/ability/descriptors_text_styles.cpp"
+    },
+    {
+      "function": "func_00206afc",
+      "from": "src/large/func_00206afc.cpp",
+      "to": "src/game/common/descriptors_bottom_bg.cpp"
+    },
+    {
+      "function": "func_00207274",
+      "from": "src/wave10/func_00207274.cpp",
+      "to": "src/game/common/descriptors_mascot.cpp"
+    },
+    {
+      "function": "func_002073fc",
+      "from": "src/solo/func_002073fc.cpp",
+      "to": "src/game/common/descriptors_objects.cpp"
+    },
+    {
+      "function": "func_002095c0",
+      "from": "src/large/func_002095c0.cpp",
+      "to": "src/game/record/descriptors_radar_labels.cpp"
+    },
+    {
+      "function": "func_00209bcc",
+      "from": "src/wave10/func_00209bcc.cpp",
+      "to": "src/game/record/descriptors_mountain_progress.cpp"
+    },
+    {
+      "function": "func_00209ec8",
+      "from": "src/solo/func_00209ec8.cpp",
+      "to": "src/game/common/descriptors_layouts.cpp"
+    },
+    {
+      "function": "func_0020e038",
+      "from": "src/wave10/func_0020e038.cpp",
+      "to": "src/game/dictionary/descriptors_dictionary_frames.cpp"
+    },
+    {
+      "function": "func_0020e3b0",
+      "from": "src/wave10/func_0020e3b0.cpp",
+      "to": "src/game/question/descriptors_scrollbar.cpp"
+    },
+    {
+      "function": "func_0020e460",
+      "from": "src/solo/func_0020e460.cpp",
+      "to": "src/game/common/descriptors_windows.cpp"
+    },
+    {
+      "function": "func_0020f858",
+      "from": "src/checkpoint10/func_0020f858.cpp",
+      "to": "src/game/question/descriptors_answer_dialog.cpp"
+    },
+    {
+      "function": "func_0020fa08",
+      "from": "src/large/func_0020fa08.cpp",
+      "to": "src/game/question/descriptors_answer_frames.cpp"
+    },
+    {
+      "function": "func_00210084",
+      "from": "src/wave10/func_00210084.cpp",
+      "to": "src/game/common/descriptors_scroll_cursors.cpp"
+    },
+    {
+      "function": "func_002102b4",
+      "from": "src/large/func_002102b4.cpp",
+      "to": "src/game/common/descriptors_headers.cpp"
+    },
+    {
+      "function": "func_00210620",
+      "from": "src/wave10/func_00210620.cpp",
+      "to": "src/game/title/descriptors_top_logo.cpp"
+    },
+    {
+      "function": "func_00210964",
+      "from": "src/solo/func_00210964.cpp",
+      "to": "src/game/question/descriptors_question_ui.cpp"
+    },
+    {
+      "function": "func_002122f4",
+      "from": "src/wave10/func_002122f4.cpp",
+      "to": "src/game/title/descriptors_bottom_logo.cpp"
+    },
+    {
+      "function": "func_00212434",
+      "from": "src/wave10/func_00212434.cpp",
+      "to": "src/game/dictionary/descriptors_kanji_text_styles.cpp"
+    },
+    {
+      "function": "func_00212598",
+      "from": "src/wave10/func_00212598.cpp",
+      "to": "src/game/dictionary/descriptors_idiom_text_styles.cpp"
+    },
+    {
+      "function": "func_002126f0",
+      "from": "src/wave10/func_002126f0.cpp",
+      "to": "src/game/exam/descriptors_result_icons.cpp"
+    },
+    {
+      "function": "func_00212874",
+      "from": "src/wave10/func_00212874.cpp",
+      "to": "src/game/record/descriptors_graph_history.cpp"
+    },
+    {
+      "function": "func_002129e4",
+      "from": "src/wave10/func_002129e4.cpp",
+      "to": "src/game/extra/descriptors_credits_label.cpp"
+    },
+    {
+      "function": "func_00212b60",
+      "from": "src/large/func_00212b60.cpp",
+      "to": "src/game/menu/descriptors_calendar_months.cpp"
+    },
+    {
+      "function": "func_00213140",
+      "from": "src/wave10/func_00213140.cpp",
+      "to": "src/game/exam/descriptors_new_badge.cpp"
+    },
+    {
+      "function": "func_002131b4",
+      "from": "src/large/func_002131b4.cpp",
+      "to": "src/game/ability/descriptors_diagnostic_icons.cpp"
+    },
+    {
+      "function": "func_00213798",
+      "from": "src/wave10/func_00213798.cpp",
+      "to": "src/game/menu/descriptors_calendar_days.cpp"
+    },
+    {
+      "function": "func_00213d3c",
+      "from": "src/wave10/func_00213d3c.cpp",
+      "to": "src/game/menu/descriptors_top_labels.cpp"
+    },
+    {
+      "function": "func_00214468",
+      "from": "src/wave10/func_00214468.cpp",
+      "to": "src/game/user/descriptors_select_top.cpp"
+    },
+    {
+      "function": "func_002145f4",
+      "from": "src/wave10/func_002145f4.cpp",
+      "to": "src/game/user/descriptors_select_bottom.cpp"
+    },
+    {
+      "function": "func_00214794",
+      "from": "src/large/func_00214794.cpp",
+      "to": "src/game/user/descriptors_setup_top.cpp"
+    },
+    {
+      "function": "func_0021521c",
+      "from": "src/wave10/func_0021521c.cpp",
+      "to": "src/game/user/descriptors_grade_badges.cpp"
+    },
+    {
+      "function": "func_002153f4",
+      "from": "src/large/func_002153f4.cpp",
+      "to": "src/game/user/descriptors_setup_bottom.cpp"
+    }
+  ]
+}

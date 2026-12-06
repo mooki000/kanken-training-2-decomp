@@ -3,10 +3,14 @@
 
 /* Paged item lists. Child layout is shared with the typed glyph initializer. */
 #include "game/text.h"
-struct W11SingleState;
+struct RecordSet;
 
 struct ItemPage {
+#ifdef __cplusplus
+    virtual ~ItemPage();
+#else
     unsigned char reserved00[4];
+#endif
     short group;
     signed char kind;
     signed char configured;
@@ -33,7 +37,7 @@ struct ItemPageSet {
     struct ItemPage **pages;                /* 0x14 */
     /* [INFERENCE] The original configuration call follows this same +0x18
      * content binding; this is a partial receiver view, not a complete class. */
-    struct W11SingleState *content;
+    struct RecordSet *content;
 };
 
 #ifdef __cplusplus
@@ -46,15 +50,19 @@ extern void func_001719f4(struct ItemPageSet *set, unsigned char kind, int forma
                         int category, int index, int enabled);
 extern void func_0015f724(struct ItemPage *page, int index, int column, int value);
 extern void func_0015f840(struct ItemPage *page, int index, unsigned char flags);
+extern void func_00172f50(struct ItemPageSet *list);
+extern void func_001e5dac(struct ItemPageSet *set, int index);
 /* [INFERENCE] Source-defined signed getter removed by R1; original identity
  * and historical call graph are not recovered. It earns no separate credit. */
 extern signed char item_page_kind(const struct ItemPage *page);
 extern int func_00173078(const struct ItemPageSet *set, int kind);
+/* [INFERENCE] Candidate-only 8-byte page/item accessors inlined and removed by armlink. */
+extern int tier4_page_count(const struct ItemPage *page);
+extern int tier4_item_identifier(const struct MenuItem *item);
+extern int tier4_item_hint_id(const struct MenuItem *item);
+extern void tier4_pageset_set_content(struct ItemPageSet *set, struct RecordSet *content);
 #ifdef __cplusplus
 }
 #endif
-
-
-
 
 #endif

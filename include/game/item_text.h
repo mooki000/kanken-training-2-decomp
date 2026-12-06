@@ -9,7 +9,7 @@ struct ItemPageSet;
 struct MenuItem;
 struct SoundArchiveReader;
 struct SoundRecord;
-struct W12cAlternateTextState;
+struct QuestionHandwritingScene;
 struct W12cGlyphMetrics;
 struct W12cPrimaryTextState;
 struct W12cRegionData;
@@ -113,7 +113,7 @@ extern const struct W12cSoundOption *func_001f22e0(const struct W12cSoundDetail 
 extern bool func_001f23b8(const struct BankInstrumentInfo *info);
 extern unsigned func_001f2354(const struct BankInstrumentInfo *info);
 extern unsigned func_001f2334(const struct BankInstrumentInfo *info);
-extern unsigned short *func_00168e80(struct W12cAlternateTextState *state);
+extern unsigned short *func_00168e80(struct QuestionHandwritingScene *state);
 extern unsigned short *func_001790a8(struct W12cPrimaryTextState *state);
 extern void func_001db138(struct W12cGlyphMetrics *metrics);
 extern int func_001dc574(int group, int index, int value);

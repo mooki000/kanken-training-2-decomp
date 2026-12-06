@@ -1,11 +1,12 @@
 #include "game/screen.h"
 
-
 static __forceinline void set_handle_active(struct W8DisplayHandle *handle, int active)
 {
-    struct DisplayObject *object = handle->object;
-    if (object == 0)
+    struct ResourceEvent *event = handle->object;
+    struct DisplayObject *object;
+    if (event == 0)
         return;
+    object = &event->base;
     switch (func_0017a9a0(object, 0)) {
     case 3:
         func_00195a08(object, 0, active);
