@@ -886,9 +886,9 @@ class ObjectFile:
                                         continue
                                     if other_s["sh_link"] in member_set:
                                         ext_ref.add(other_s["sh_link"])
-                                    is_nonalloc_rel = (other_s["sh_type"] == "SHT_REL"
-                                                       and not (other_s["sh_flags"] & SH_FLAGS.SHF_ALLOC))
-                                    if not is_nonalloc_rel:
+                                    is_unflagged_rel = (other_s["sh_type"] == "SHT_REL"
+                                                        and other_s["sh_flags"] == 0)
+                                    if not is_unflagged_rel:
                                         if ((other_s["sh_flags"] & SH_FLAGS.SHF_INFO_LINK
                                              or other_s["sh_type"] in ("SHT_REL", "SHT_RELA"))
                                                 and other_s["sh_info"] in member_set):

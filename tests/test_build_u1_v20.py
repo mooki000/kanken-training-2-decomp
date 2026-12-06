@@ -33,6 +33,7 @@ def _make_nonalloc_comdat_elf(path: Path, sym_name: str, *,
                               ext_shlink_to_nonalloc: bool = False,
                               ext_infolink_to_nonalloc: bool = False,
                               ext_alloc_rel_to_nonalloc: bool = False,
+                              ext_infolink_rel_to_nonalloc: bool = False,
                               sec_name: bytes = b".debug_frame",
                               sec_flags: int = 0x200,
                               sec_shaddr: int = 0,
@@ -75,6 +76,8 @@ def _make_nonalloc_comdat_elf(path: Path, sym_name: str, *,
         shnames.append(b".rel.text")
     if ext_alloc_rel_to_nonalloc:
         shnames.append(b".rel.debug_alloc")
+    if ext_infolink_rel_to_nonalloc:
+        shnames.append(b".rel.debug_infolink")
 
     shstrtab = bytearray()
     shname_off = {}
@@ -149,6 +152,8 @@ def _make_nonalloc_comdat_elf(path: Path, sym_name: str, *,
         sections_payload.append((b".rel.text", 9, 0, 0, symtab_shndx, 1, 4, 8, rel_text))
     if ext_alloc_rel_to_nonalloc:
         sections_payload.append((b".rel.debug_alloc", 9, 0x2, 0, symtab_shndx, nonalloc_shndx, 4, 8, b""))
+    if ext_infolink_rel_to_nonalloc:
+        sections_payload.append((b".rel.debug_infolink", 9, 0x40, 0, symtab_shndx, nonalloc_shndx, 4, 8, b""))
 
     offset = 52
     shdrs = []
@@ -303,9 +308,9 @@ class NonallocatedComdatSignaturesV20Test(unittest.TestCase):
         diff_group = inplace.ObjectFile(Path("d.o"), data=_make_nonalloc_comdat_elf(Path("d.o"), sig, group_sig="grp_B"), input_kind="object")
 
         nested_valid = inplace.ObjectFile.combine([inplace.ObjectFile.combine([valid_a]), valid_b])
-        # Pin pre-v19 verbatim nested shndx (claude-v20-r3 N01): no double UNALLOCATED_ prefix!
+        # Pin exact pre-v19 verbatim nested shndx strings (codex-v20-r4 F02 / claude-v20-r3 N01)
         nested_shndxes = [s.shndx for s in nested_valid.symbols if s.name == sig]
-        self.assertTrue(all(isinstance(x, str) and x.count("UNALLOCATED_") == 1 for x in nested_shndxes), nested_shndxes)
+        self.assertEqual(nested_shndxes, ["UNALLOCATED_0_3", "UNALLOCATED_1_3"])
 
         resolved = nested_valid.resolve_definitions(nonallocated_comdat_signatures=True)
         self.assertEqual(len(resolved.definition_namespace[sig]), 2)
@@ -344,6 +349,7 @@ class NonallocatedComdatSignaturesV20Test(unittest.TestCase):
             ("ext_shlink_to_member", dict(group_sig=grp, ext_shlink_to_nonalloc=True)),
             ("ext_infolink_to_member", dict(group_sig=grp, ext_infolink_to_nonalloc=True)),
             ("ext_alloc_rel_to_member", dict(group_sig=grp, ext_alloc_rel_to_nonalloc=True)),
+            ("ext_infolink_rel_to_member", dict(group_sig=grp, ext_infolink_rel_to_nonalloc=True)),
         )
         for label, kw in (
             ("size", dict(group_sig=grp, sym_size=4)),
@@ -487,7 +493,7 @@ class NonallocatedComdatSignaturesV20Test(unittest.TestCase):
             objs = []
             for src, prof in carriers:
                 out = Path(td) / (src.stem + ".o")
-                build.toolchain.compile_source(profiles[prof], src, out)
+                build.toolchain.compile_source(profiles[prof], src, out, cache=False)
                 objs.append(inplace.ObjectFile(out, input_kind="object"))
             for perm in itertools.permutations(objs):
                 combined = inplace.ObjectFile.combine(list(perm))

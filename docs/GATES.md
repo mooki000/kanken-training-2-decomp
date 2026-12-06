@@ -15,13 +15,13 @@ Revisions:
   `sh_addralign`, `sh_entsize == 4`, `sh_link == .symtab`, non-empty signature,
   `group_index < member` for every member, member `sh_addr == 0` and zero or power-of-two
   `sh_addralign`, and no outside-group section-header reference (`sh_link`, `SHF_INFO_LINK`
-  `sh_info`, or allocated `SHT_REL`/`SHT_RELA` `sh_info`) targeting the member — with matching
-  `(group_signature, section_name, sh_type, sh_flags)` (such as ARMCC 4.1 and ARMCC 5.04 DWARF
-  `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` symbols defined in non-allocated
+  `sh_info`, flagged `SHT_REL` `sh_info`, or `SHT_RELA` `sh_info`) targeting the member — with
+  matching `(group_signature, section_name, sh_type, sh_flags)` (such as ARMCC 4.1 and ARMCC
+  5.04 DWARF `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` symbols defined in non-allocated
   `.debug_frame` members of the `__ARM_common_memcpy4_5` COMDAT group across multiple
   translation units, regardless of compiler profile), and zero `group_declaration_issues` exist
-  across the combined build. Non-allocated `SHT_REL` sections outside `SHT_GROUP` whose
-  `sh_info` targets a group member (as ARMCC 4.1 and 5.04 emit for `.rel.debug_frame` and
+  across the combined build. Unflagged (`sh_flags == 0`) `SHT_REL` sections outside `SHT_GROUP`
+  whose `sh_info` targets a group member (as ARMCC 4.1 and 5.04 emit for `.rel.debug_frame` and
   `.rel.ARM.exidx`) are explicitly tolerated as unallocated debug/companion relocation tables;
   this rule enforces the enumerated invariants above rather than complete generic ELF gABI
   §3.9 validation. Per-symbol non-allocated COMDAT provenance (`symbol_nonalloc_comdat`) is
@@ -496,9 +496,10 @@ issue-free `GRP_COMDAT` (`flags == 1`) `SHT_GROUP` satisfying all checked v1.22 
 invariants (`sh_size % 4 == 0`, `sh_flags == 0`, `sh_addr == 0`, zero or power-of-two
 `sh_addralign`, `sh_entsize == 4`, `sh_link == .symtab`, non-empty signature,
 `group_index < member` for all members, member `sh_addr == 0` and zero or power-of-two
-`sh_addralign`, and no outside-group `sh_link`, `SHF_INFO_LINK` `sh_info`, or allocated
-`SHT_REL`/`SHT_RELA` `sh_info` targeting the member; ARMCC's non-allocated `.rel.debug_frame`
-`SHT_REL` `sh_info` is explicitly tolerated) with identical `(group_signature, section_name,
+`sh_addralign`, and no outside-group `sh_link`, `SHF_INFO_LINK` `sh_info`, flagged `SHT_REL`
+`sh_info`, or `SHT_RELA` `sh_info` targeting the member; unflagged (`sh_flags == 0`) `SHT_REL`
+`sh_info` such as ARMCC 4.1/5.04's `.rel.debug_frame` and `.rel.ARM.exidx` is explicitly
+tolerated) with identical `(group_signature, section_name,
 sh_type, sh_flags)` across a combined build with zero `group_declaration_issues`, and with no
 allocated relocation targeting any non-allocated group member symbol (e.g. ARMCC 4.1/5.04 DWARF
 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` group-member symbols). All earlier models
@@ -795,13 +796,15 @@ Records: `accept/<cp>/` (exclusive-create JSON; FAIL kept), `docs/progress-histo
   full suite, close every active checkpoint under its frozen evidence, and record v1.22 on top
   of frozen v1.20 between checkpoints before the first prepare selecting v20. Verify every
   non-allocated COMDAT duplicate satisfies the exact enumerated v1.22 predicate (zero
-  `group_declaration_issues`, `SHT_GROUP` `sh_size % 4 == 0`, `sh_flags == 0`, `sh_addr == 0`,
-  zero or power-of-two `sh_addralign`, `group_index < member` for all members, member
-  `sh_addr == 0` and zero or power-of-two `sh_addralign`, no outside-group `sh_link`,
-  `SHF_INFO_LINK`, or allocated `SHT_REL`/`SHT_RELA` `sh_info` reference to the member,
-  identical `(group_signature, section_name, sh_type, sh_flags)`, `STT_OBJECT`, zero
-  value/size, identical binding/visibility, no allocated relocation targeting any non-allocated
-  group member) and that retired `v19` remains unselectable.
+  `group_declaration_issues`, `SHT_GROUP` `flags == 1`, `sh_size % 4 == 0`, `sh_flags == 0`,
+  `sh_addr == 0`, zero or power-of-two `sh_addralign`, `sh_entsize == 4`, `sh_link == .symtab`,
+  non-empty signature, `group_index < member` for all members, member `sh_addr == 0` and zero
+  or power-of-two `sh_addralign`, no outside-group `sh_link`, `SHF_INFO_LINK` `sh_info`,
+  flagged `SHT_REL` `sh_info`, or `SHT_RELA` `sh_info` targeting the member [unflagged
+  `sh_flags == 0` `SHT_REL` `sh_info` tolerated], identical `(group_signature, section_name,
+  sh_type, sh_flags)`, `STT_OBJECT`, zero value/size, identical binding/visibility, no
+  allocated relocation targeting any non-allocated group member) and that retired `v19`
+  remains unselectable.
 - Inspect every original SHT_GROUP declaration and ownership witness, including empty,
   zero-sized and filtered/nonallocated cases. Establish each affected copy/member's own
   removal proof and complete metadata/target agreement; signatures, outer unit labels

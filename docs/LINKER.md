@@ -87,7 +87,7 @@ The older v3 review fixes below preceded its adoption. V4 never changes v3's fro
 | `armlink5-inline-branchnop-v17` | selectable historical implementation/draft; **never adopted**, review FAIL | global copy vetoes/full receipt scope; empty declarations disappear and early historical receipts are rejected |
 | `armlink5-inline-branchnop-v18` | frozen opt-in, adopted gates v1.20; implementation PASS | complete raw group/ownership census, own-original witness and per-unit composition proofs, modern positive full receipts and era-scoped historical verification |
 | `armlink5-inline-branchnop-v19` (`1cecd2e13`) | **retired**, never adopted | nested `ObjectFile.combine()` collided `UNALLOCATED_` keys and reused declined 2026-10-25 Thumb `v19` label; sealed FAIL in `scratch/review/linker-v19/{claude,codex}/SEAL.json` |
-| `armlink5-inline-branchnop-v20` | opt-in, gates v1.22 proposal (pending independent review) | v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols defined in non-allocated members of checked `GRP_COMDAT` groups (`sh_size % 4 == 0`, `sh_flags == 0`, `sh_addr == 0`, power-of-two `sh_addralign`, group header preceding all members, member `sh_addr == 0` and power-of-two `sh_addralign`, no outside `sh_link`/`SHF_INFO_LINK`/allocated-`SHT_REL` `sh_info`, same `(group_signature, section_name, sh_type, sh_flags)`, e.g. ARMCC 4.1/5.04 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` inside COMDAT group `__ARM_common_memcpy4_5`), tracked by per-symbol object identity; allocated relocations targeting any non-allocated group member refuse |
+| `armlink5-inline-branchnop-v20` | opt-in, gates v1.22 proposal (pending independent review) | v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols defined in non-allocated members of checked `GRP_COMDAT` groups (`sh_size % 4 == 0`, `sh_flags == 0`, `sh_addr == 0`, zero or power-of-two `sh_addralign`, `sh_entsize == 4`, `sh_link == .symtab`, non-empty signature, group header preceding all members, member `sh_addr == 0` and zero or power-of-two `sh_addralign`, no outside `sh_link`/`SHF_INFO_LINK`/flagged-`SHT_REL`/`SHT_RELA` `sh_info`, unflagged `SHT_REL` `sh_info` tolerated, same `(group_signature, section_name, sh_type, sh_flags)`, e.g. ARMCC 4.1/5.04 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` inside COMDAT group `__ARM_common_memcpy4_5`), tracked by per-symbol object identity; allocated relocations targeting any non-allocated group member refuse |
 
 ## Function-entry alias identity (introduced in v6, inherited by v8/v18/v20)
 
@@ -98,7 +98,7 @@ size on only one sibling. That size can exclude a trailing literal pool. The ABI
 the names alone **never** prove that two implementations are identical.
 
 Explicit **`armlink5-inline-branchnop-v6`** (and its adopted/proposed successors `v8`, `v18`,
-and `v20`) enables this identity extension. V6 composes the independently reviewed v4 baseline
+and `v20`, plus recorded historical drafts `v9`–`v17`) enables this identity extension. V6 composes the independently reviewed v4 baseline
 with the alias rules and bound-placement correction below, adopted under gates v1.18. V4's approved
 source series is `21c2bd4` + `e72fb34` + `5187259` (sealed review:
 `scratch/review/r1-jumptables-r3/REVIEW.md`, PASS_WITH_QUALIFICATIONS).
@@ -126,7 +126,7 @@ proof above; mismatched pool bytes remain MISMATCH and a short section remains E
 
 The default v2 model still refuses an entirely unbound destructor. V6 does not invent
 an original image address: an entirely unbound helper must satisfy every R1 requirement.
-V6 (and successors `v8`, `v18`, `v20`) evaluates R1's full-section-entry check using the proven identical aliases above;
+V6 (and successors `v8`, `v18`, `v20`, plus recorded historical drafts `v9`–`v17`) evaluates R1's full-section-entry check using the proven identical aliases above;
 the original-address exclusion, code/ABI, call-site and all-reference checks remain mandatory.
 An allocated `.ARM.exidx` relocation to the helper is still a live reference and prevents
 removal. Global data or untyped definitions are not function aliases and prevent v6 removal.
@@ -1072,13 +1072,13 @@ every v18 R1, L1, and U1 rule verbatim):
   checked header/reference invariants: `sh_size % 4 == 0`, `sh_flags == 0`, `sh_addr == 0`,
   zero or power-of-two `sh_addralign`, `sh_entsize == 4`, `sh_link == .symtab`, non-empty
   signature, `group_index < member` for every member, member `sh_addr == 0` and zero or
-  power-of-two `sh_addralign`, and no outside-group `sh_link`, `SHF_INFO_LINK` `sh_info`, or
-  allocated `SHT_REL`/`SHT_RELA` `sh_info` targeting the member. Non-allocated `SHT_REL`
-  sections outside `SHT_GROUP` whose `sh_info` points at a group member (such as ARMCC 4.1 and
-  5.04 `.rel.debug_frame` and `.rel.ARM.exidx`) are explicitly tolerated because real ARMCC
-  omits `.rel.*` from `SHT_GROUP`; v20 enforces the enumerated checks above rather than generic
-  full ELF gABI §3.9 validation. All non-allocated members of any `SHT_GROUP` are also recorded
-  in `symbol_nonalloc_group`.
+  power-of-two `sh_addralign`, and no outside-group `sh_link`, `SHF_INFO_LINK` `sh_info`,
+  flagged `SHT_REL` `sh_info`, or `SHT_RELA` `sh_info` targeting the member. Unflagged
+  (`sh_flags == 0`) `SHT_REL` sections outside `SHT_GROUP` whose `sh_info` points at a group
+  member (such as ARMCC 4.1 and 5.04 `.rel.debug_frame` and `.rel.ARM.exidx`) are explicitly
+  tolerated because real ARMCC omits `.rel.*` from `SHT_GROUP`; v20 enforces the enumerated
+  checks above rather than generic full ELF gABI §3.9 validation. All non-allocated members of
+  any `SHT_GROUP` are also recorded in `symbol_nonalloc_group`.
 - `ObjectFile.combine()` leaves `sym.shndx` remapping bit-for-bit identical to pre-v19 (zero
   behavioral or diagnostic change to frozen `strict-v1`..`v18`) while carrying
   `symbol_nonalloc_comdat` and `symbol_nonalloc_group` directly by `Symbol` object identity
@@ -1218,7 +1218,8 @@ any catalogued function and not general dead-code removal:
    successors fail closed; r0 may be a result, and I1 requires no inputs. The post-site clobber
    check remains mandatory for entry-argument forwarding. This bounds ABI consistency in the
    decoded CFG, not historical helper identity, argument meanings or original source provenance.
-   V3 keeps its frozen CFG behavior. Explicitly selected v4 (and its successors v6, v8, v18, v20)
+   V3 keeps its frozen CFG behavior. Explicitly selected v4 (and its successors v6, v8, v18, v20,
+   plus recorded historical drafts v9–v17)
    enables the bounded-switch policy described below; v4's range/return refinements are not applied to v3.
 5. After inlining, **every** reference to the section in every supplied allocated section must
    be gone, even in an otherwise unplaced section. A function pointer, `B` tail call,
@@ -1473,7 +1474,7 @@ The rewrite retains `target: null`. Results are under
 
 The `r1-jumptables` extension resolves two bounded ARM compiler switch idioms inside R1's
 **original-code CFG** under explicitly selected **`armlink5-inline-branchnop-v4`** (and its
-successors **`v6`**, **`v8`**, **`v18`**, **`v20`**).
+successors **`v6`**, **`v8`**, **`v18`**, **`v20`**, plus recorded historical drafts **`v9`–`v17`**).
 Frozen strict/v2/v3 policies retain their exact prior behavior, including v3's original caller
 decoding and return classification. It does not add a helper shape, a rewriting rule or relaxed
 byte comparison. Every R1 retention, retained-callee equality, reference-elimination,
