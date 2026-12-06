@@ -5599,6 +5599,26 @@
    "address": 2049212,
    "kind": "function",
    "evidence": "[INFERENCE] Exact ARMCC C++ mangled symbol for nw::snd::internal::BankFile::InfoBlockBody::GetInstrument(int) const emitted by src/nw4c/snd/snd_bank_file_get_instrument.cpp; matches include/nw/snd/snd_BankFile.h:40 and byte-exact MATCH at 0x001f44bc (68 B) under middleware profile."
+  },
+  "_ZN2nw3snd8FxReverb19s_DefaultFilterSizeE": {
+   "address": 4928180,
+   "kind": "data",
+   "evidence": "[INFERENCE] Static default filter-size table referenced by nw::snd::FxReverb::FxReverb() at 0x004b32b4."
+  },
+  "_ZN2nw3snd8FxReverbC1Ev": {
+   "address": 1910672,
+   "kind": "function",
+   "evidence": "[INFERENCE] Complete constructor nw::snd::FxReverb::FxReverb() emitted by src/nw4c/snd/snd_FxReverb_ctor.cpp; byte-exact MATCH at 0x001d2790 (356 B) under middleware profile."
+  },
+  "_ZN2nw3snd8FxReverbC2Ev": {
+   "address": 1910672,
+   "kind": "function",
+   "evidence": "[INFERENCE] Base-subobject constructor alias nw::snd::FxReverb::FxReverb() emitted at the same section entry 0x001d2790 by src/nw4c/snd/snd_FxReverb_ctor.cpp."
+  },
+  "_ZTVN2nw3snd8FxReverbE": {
+   "address": 2246004,
+   "kind": "data",
+   "evidence": "[INFERENCE] External vtable reference stored by nw::snd::FxReverb::FxReverb() at 0x00224574 (not emitted by the constructor TU)."
   }
  }
 }

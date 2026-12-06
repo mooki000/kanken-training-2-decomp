@@ -1,7 +1,6 @@
 #include "game/functions.h"
 #include "game/notification.h"
 
-extern void func_00190e44(struct NotificationPayload *payload);
 
 void func_00181e44(void)
 {

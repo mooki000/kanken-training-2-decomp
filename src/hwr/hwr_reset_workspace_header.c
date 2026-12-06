@@ -3,9 +3,9 @@
 
 void func_0015cab4(void)
 {
-    data_0024385c->header.field00 = 0;
-    data_0024385c->header.field02 = 0;
-    data_0024385c->header.field08 = 0;
-    data_0024385c->header.field04 = 0;
-    data_0024385c->header.field06 = 0;
+    data_0024385c->stroke_count = 0;
+    data_0024385c->node_count = 0;
+    data_0024385c->field08 = 0;
+    data_0024385c->field04 = 0;
+    data_0024385c->field06 = 0;
 }

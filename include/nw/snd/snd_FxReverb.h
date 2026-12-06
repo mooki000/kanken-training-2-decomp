@@ -48,16 +48,19 @@ public:
         f32 m_EarlyGain;
         f32 m_FusedGain;
         bool m_UseHpfDamping;
+        bool m_IsEnableSurround;
 
         Param(): 
             m_EarlyReflectionTime(60),
             m_FusedTime(4000),
             m_PreDelayTime(100),
+            m_Coloration(0.5f),
             m_Damping(0.4f),
             m_pFilterSize(&s_DefaultFilterSize),
             m_EarlyGain(0.6f),
             m_FusedGain(0.4f),
-            m_UseHpfDamping(false)
+            m_UseHpfDamping(false),
+            m_IsEnableSurround(false)
         {
         }
     };

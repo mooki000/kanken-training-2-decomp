@@ -129,6 +129,7 @@ extern void func_0019f450(float rate);
 extern void func_00145690(void);
 extern void func_00145658(unsigned status);
 extern void func_001415b0(void);
+extern void func_0010e888(void);
 #ifdef __cplusplus
 }
 #endif

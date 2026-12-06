@@ -60,6 +60,7 @@ extern int func_001415e8(void);
 extern int func_00141c70(void);
 extern int func_001900a8(void);
 extern int func_00110a70(void);
+extern int func_00141c74(void);
 #ifdef __cplusplus
 }
 #endif

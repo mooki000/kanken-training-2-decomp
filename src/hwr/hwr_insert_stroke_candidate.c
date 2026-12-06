@@ -1,4 +1,4 @@
-#include "game/hwr_candidates.h"
+#include "game/hwr_runtime.h"
 
 void func_00157500(int source_index, unsigned int first, unsigned int cost)
 {
@@ -28,7 +28,7 @@ insert:
     {
         unsigned short duplicate;
         unsigned short move;
-        struct W11IndexRecord *record;
+        unsigned short i;
         for (duplicate = position; count > duplicate; ++duplicate) {
             if (items[duplicate].first_stroke == first)
                 break;
@@ -42,13 +42,9 @@ insert:
         }
         for (move = 31; move > position; --move)
             items[move] = items[move - 1];
-        count = bss_004e3004.count;
-        if (count != 0) {
-            for (record = bss_004e2e8a; count != 0; --count) {
-                if (record->position >= position)
-                    ++record->position;
-                ++record;
-            }
+        for (i = 0; i < bss_004e1e04.secondary_list.count; ++i) {
+            if (bss_004e1e04.secondary_records[i].position >= position)
+                ++bss_004e1e04.secondary_records[i].position;
         }
     }
     goto store;

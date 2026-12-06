@@ -4,6 +4,7 @@
 struct ServiceConfigurationWords;
 
 #include "ctr/svc.h"
+#include "game/result.h"
 #include "game/service_state.h"
 struct ServiceObject { unsigned handle; };
 struct ServiceResetState { unsigned generation; };
@@ -63,6 +64,18 @@ extern int func_00142718(const void *text, unsigned size);
 extern "C" {
 #endif
 extern CtrResult func_0012f170(struct ServiceConfigurationWords *out);
+struct MountEntryRecord {
+    unsigned short field00;
+    unsigned short field02;
+    unsigned short field04;
+    unsigned short expected;
+};
+extern struct Result func_00138d7c(const struct ServiceResetState *object, unsigned *entry_count);
+extern struct Result func_00138db4(const struct ServiceResetState *object,
+                                   struct MountEntryRecord *out,
+                                   unsigned index, unsigned count);
+extern struct Result func_0012d7cc(const struct ServiceResetState *object,
+                                   unsigned index, unsigned short expected);
 #ifdef __cplusplus
 }
 #endif

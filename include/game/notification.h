@@ -35,6 +35,14 @@ struct NotificationHistoryEntry {
     unsigned char kind, category, reserved03;
     short x, y;
 };
+/* [INFERENCE] 16-byte per-grade summary slot reset by func_00190e44. */
+struct NotificationGradeSummary {
+    short primary;
+    unsigned char reserved02[6];
+    short secondary;
+    unsigned char reserved0a[6];
+};
+
 struct NotificationHistoryTrack {
     int current;
     struct NotificationHistoryEntry entries[10];
@@ -52,7 +60,7 @@ struct NotificationFields {
     unsigned char saved_flag;
     unsigned char reserved49[0x258f];
     struct W10HistoryGrade history[12];
-    unsigned char reserved61d8[0xc0];
+    struct NotificationGradeSummary grade_summaries[12];
     struct NotificationDayEntry days[180];
     unsigned char result_flags[12][0x640];
     struct NotificationHistoryTrack tracks[12];

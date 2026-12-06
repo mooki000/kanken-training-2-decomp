@@ -58,6 +58,7 @@ extern int func_0014cc1c(struct ServiceCoordinator *coordinator, int channel,
     int mode, unsigned char option);
 extern int func_0014ce8c(struct ServiceCoordinator *coordinator, int channel,
     short b0, short b1, short b2, short a1, short a2);
+extern unsigned func_00183034(void *buffer, unsigned size);
 #ifdef __cplusplus
 }
 #endif

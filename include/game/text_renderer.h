@@ -18,7 +18,11 @@ struct SurfaceSize {
     bool operator!=(const SurfaceSize &other) const { return !(*this == other); }
 };
 struct SurfaceTextState {
-    unsigned char reserved00[0xd8];
+    unsigned char reserved00[0x34];
+    float rotation[3];
+    unsigned char reserved40[0x77];
+    unsigned char flags;
+    unsigned char reservedb8[0x20];
     nw::ut::Color8 colors[2];
     unsigned char reservede0[4];
     SurfaceSize size;

@@ -1,4 +1,4 @@
-extern unsigned short data_0024389e;
+#include "game/hwr_runtime.h"
 extern unsigned short bss_004e051c[];
 
 unsigned char func_001599ac(unsigned short character)

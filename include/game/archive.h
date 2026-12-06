@@ -307,6 +307,8 @@ struct SoundPlayerResult {
 
 
 struct ArchiveFileLocation;
+struct ArchiveStreamSoundInfo;
+struct W12cSoundOptionResult;
 struct SoundArchiveAddonVTable {
     unsigned char reserved00[0x18];
     bool (*read_sound)(struct SoundArchiveAddon *, unsigned, struct SoundBasicInfo *);
@@ -319,7 +321,8 @@ struct SoundArchiveAddonVTable {
     bool (*read_player)(struct SoundArchiveAddon *, struct SoundPlayerResult *);
     unsigned char reserved38[4];
     bool (*read_sequence)(struct SoundArchiveAddon *, unsigned, struct SoundType1Info *);
-    unsigned char reserved40[8];
+    unsigned (*read_stream)(struct SoundArchiveAddon *, unsigned, struct ArchiveStreamSoundInfo *);
+    unsigned (*read_extension)(struct SoundArchiveAddon *, unsigned, struct W12cSoundOptionResult *);
     bool (*read_wave_sound)(struct SoundArchiveAddon *, unsigned, struct SoundType3Info *);
 };
 struct SoundArchiveAddon {
@@ -548,6 +551,19 @@ extern const struct SoundPlayerInfo *func_0014c2a4(const struct SoundArchiveInfo
 }
 #endif
 
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern unsigned func_001f2bac(const struct SoundArchiveReader *reader, unsigned sound_id,
+                              struct ArchiveStreamSoundInfo *output);
+extern unsigned func_001f1750(const struct SoundArchive *archive, unsigned sound_id,
+                              struct ArchiveStreamSoundInfo *output);
+extern unsigned func_001f17a8(const struct SoundArchive *archive, unsigned sound_id,
+                              struct W12cSoundOptionResult *output);
+#ifdef __cplusplus
+}
+#endif
 
 #ifdef __cplusplus
 /* [INFERENCE] Native identities and roles; layouts follow matching consumers. */

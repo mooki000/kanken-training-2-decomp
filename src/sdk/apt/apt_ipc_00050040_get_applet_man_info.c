@@ -1,3 +1,4 @@
+#include "game/applet.h"
 #include "ctr/ipc.h"
 
 struct ServiceStatusCommand {

@@ -46,4 +46,15 @@ bool func_0010c06c(void);
 unsigned func_00192a7c(void);
 #endif
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern int data_00243770;
+extern CtrHandle data_002438a4;
+extern const unsigned data_00220b5c[2];
+extern struct Result func_0012e7f8(unsigned *handle, const char *name);
+#ifdef __cplusplus
+}
+#endif
+
 #endif

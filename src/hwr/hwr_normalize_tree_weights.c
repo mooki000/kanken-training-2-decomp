@@ -1,14 +1,15 @@
 #include "game/hwr_runtime.h"
+
 void func_0015c8cc(void)
 {
-    struct HwrTree *state = &data_0024385c->tree;
+    struct HwrWorkspace *state = data_0024385c;
     unsigned int maximum = 0;
     unsigned short index;
     for (index = 0; index != 0xffff; index = state->nodes[index].next) {
         if (state->nodes[index].weight > maximum)
             maximum = state->nodes[index].weight;
-        if ((state->nodes[index].previous == 0xffff ||
-             !state->nodes[state->nodes[index].previous].active) &&
+        if ((state->nodes[index].prev == 0xffff ||
+             !state->nodes[state->nodes[index].prev].active) &&
             (state->nodes[index].next == 0xffff ||
              !state->nodes[state->nodes[index].next].active)) {
             if (state->nodes[index].weight < 3)

@@ -16,7 +16,6 @@ extern void func_001073c0(int index, unsigned short priority);
 extern void func_00107f0c(void);
 
 
-extern void func_0010e888(void);
 
 void func_00106190(void)
 {

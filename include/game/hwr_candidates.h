@@ -26,8 +26,6 @@ struct W11IndexRecord {
 extern "C" {
 #endif
 extern struct W11CandidateList bss_004dffd0;
-extern struct W11CandidateList bss_004e3004;
-extern struct W11IndexRecord bss_004e2e8a[];
 void func_00157500(int source_index, unsigned first, unsigned cost);
 #ifdef __cplusplus
 }

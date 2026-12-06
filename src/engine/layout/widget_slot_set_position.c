@@ -1,4 +1,4 @@
-#include "game/screen.h"
+#include "game/widget_slots.h"
 
 void func_0016c020(struct WidgetSlot **slots, int index, float x, float y)
 {

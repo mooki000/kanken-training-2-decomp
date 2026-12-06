@@ -5,7 +5,6 @@
  * active at +8 counts outstanding work. No separate activity object is used. */
 
 
-extern int func_001900ac(void);
 
 /* Qualification: every svc 0x0a in the image (0x104c04, 0x110f5c, 0x1811e0,
  * 0x18120c) is followed by exactly two NOP hint words before the loop's back

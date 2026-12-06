@@ -9,8 +9,8 @@ static void penalize_group_duplicate(struct RecognitionList *list,
                                      unsigned short other,
                                      unsigned short threshold)
 {
-    if (list->entries[current].candidate->next ==
-        list->entries[other].candidate->next) {
+    if (list->entries[current].candidate->owner ==
+        list->entries[other].candidate->owner) {
         if (list->entries[current].score > list->entries[other].score)
             list->entries[current].score = threshold;
         else
@@ -44,8 +44,7 @@ void func_0015b950(unsigned short stroke, int mode)
     unsigned short i, j;
     unsigned short threshold;
     struct RecognitionList *candidates;
-    const struct HwrStrokeLengths *input = &data_0024385c->lengths;
-    const unsigned short *length = input->lengths;
+    const unsigned short *length = data_0024385c->stroke_lengths;
     /* ORIGINAL BUG: a zero stroke number wraps the one-based index. */
     for (i = 0; i <= index; ++i)
         offset = (unsigned short)(offset + *length++);

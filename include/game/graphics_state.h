@@ -92,6 +92,8 @@ extern void func_001228bc(void);
 extern int func_001229bc(void);
 extern int func_001229b8(void);
 extern void func_0012f84c(struct GraphicsContext *context);
+extern void func_001375bc(const void *source, void *destination, unsigned size,
+                          unsigned flags, int validate_source);
 #ifdef __cplusplus
 }
 #endif

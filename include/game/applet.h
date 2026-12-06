@@ -65,6 +65,12 @@ extern void func_0012fe8c(void);
 extern void func_001923d4(unsigned char mode);
 extern void func_00195e64(bool notify);
 extern void func_0019ec64(void);
+extern CtrResult func_00123538(unsigned char selector, unsigned char *enabled,
+                               unsigned int *first, unsigned int *second,
+                               unsigned int *third);
+extern void func_00115354(unsigned char selector, unsigned char *enabled,
+                          unsigned int *first, unsigned int *second,
+                          unsigned int *third);
 #ifdef __cplusplus
 }
 #endif

@@ -256,7 +256,8 @@ struct WorkQueue {
     int enabled;
     int current;
     int active;
-    unsigned char reserved0c[0x1018];
+    int stop;                               /* [INFERENCE] nonzero ends ArchiveQueue_ThreadMain */
+    unsigned char reserved10[0x1014];
     int writeIndex;                         /* signed modulo-256 producer arithmetic */
     unsigned readIndex;
 #ifndef __cplusplus
@@ -339,6 +340,7 @@ typedef void (*StartupConstructor)(void);
 extern StartupConstructor startup_constructors_begin[];
 extern StartupConstructor startup_constructors_end[];
 extern void func_0010163c(void);
+extern int func_001900ac(void);
 #ifdef __cplusplus
 }
 #endif

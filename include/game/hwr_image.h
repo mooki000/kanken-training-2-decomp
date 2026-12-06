@@ -24,6 +24,7 @@ extern int func_0014c360(unsigned short width, unsigned short height,
                          unsigned limit_a, unsigned limit_b,
                          struct HwrImageSource source);
 extern void func_0014f7ec(void);
+extern void func_0014a9dc(unsigned flags);
 #ifdef __cplusplus
 }
 #endif

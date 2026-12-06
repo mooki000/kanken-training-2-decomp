@@ -17,7 +17,6 @@ union SavedNotificationInitializationView {
 };
 
 extern void func_0019cecc(void *destination, unsigned int size);
-extern void func_00190e44(struct NotificationPayload *payload);
 extern unsigned char data_0023ee90;
 
 void func_0010e818(void)

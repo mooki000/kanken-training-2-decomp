@@ -50,9 +50,8 @@ public:
 
         int playerPriority;
         int volume;
-        PanMode panMode;
-        PanCurve panCurve;
-
+        u8 panMode;
+        u8 panCurve;
         bool isFrontBypass;
     };
 
@@ -103,10 +102,31 @@ public:
 
     static const u32 STRM_TRACK_NUM = internal::STRM_TRACK_NUM;
 
+    struct StreamSoundTrackInfo
+    {
+        u8 volume;
+        u8 pan;
+        u8 span;
+        u8 flags;
+        u8 mainSend;
+        u8 fxSend[AUX_BUS_NUM];
+        u8 lpfFreq;
+        u8 biquadType;
+        u8 biquadValue;
+        u8 channelCount;
+        u8 globalChannelIndex[WAVE_CHANNEL_MAX];
+    };
+
     struct StreamSoundInfo
     {
         u16 allocTrackCount;
         u16 allocChannelCount;
+        StreamSoundTrackInfo trackInfo[4];
+        f32 pitch;
+        u8 mainSend;
+        u8 fxSend[AUX_BUS_NUM];
+        u8 streamType;
+        u32 prefetchFileId;
 
         StreamSoundInfo(): 
             allocTrackCount(0),
@@ -242,6 +262,7 @@ public:
     const char* GetItemLabel(ItemId id) const;
     ItemId GetItemId(const char* pLabel) const;
     FileId GetItemFileId(ItemId id) const;
+    FileId GetItemPrefetchFileId(ItemId id) const;
 
     static ItemId GetSoundIdFromIndex(u32 index)
     {

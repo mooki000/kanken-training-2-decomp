@@ -1,4 +1,4 @@
-#include "game/screen.h"
+#include "game/widget_slots.h"
 
 static __forceinline void set_slot_active(struct WidgetSlot *slot, int active)
 {

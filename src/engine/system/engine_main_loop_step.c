@@ -1,4 +1,4 @@
-extern int func_00141c74(void);
+#include "game/scheduler.h"
 
 int func_001415e8(void)
 {
