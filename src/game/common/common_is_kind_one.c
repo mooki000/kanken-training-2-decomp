@@ -1,7 +1,7 @@
-#include "game/selection.h"
+#include "game/sequence.h"
 #include <stdbool.h>
 
-bool func_00172f28(const struct RecordSet *records)
+bool func_00172f28(const unsigned int *kind)
 {
-    return records->state == 1;
+    return *kind == 1;
 }

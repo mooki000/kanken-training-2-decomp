@@ -1,8 +1,6 @@
 #ifndef GAME_PACKED_RECORDS_H
 #define GAME_PACKED_RECORDS_H
 
-#include <stdbool.h>
-
 struct PackedRecord {
     int text_offset;
     unsigned reserved04[2];
@@ -12,20 +10,13 @@ struct PackedRecord {
     signed char flag;
 };
 struct PackedRecordSet {
-    unsigned char reserved00[8];
-    int state;
+    unsigned char reserved00[0x0c];
     struct PackedRecord *records;
     int count;
 };
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct PackedRecordSet *func_001dce40(void);
-extern int func_0017731c(struct PackedRecordSet *state);
-extern void func_001774e0(struct PackedRecordSet *state, int value);
-extern int func_0017749c(struct PackedRecordSet *state, int character);
-extern void func_001dcf4c(struct PackedRecordSet *list);
-extern bool func_001dcebc(const struct PackedRecordSet *state);
 extern int func_00169878(struct PackedRecordSet *list, int value);
 extern int func_00169874(struct PackedRecordSet *list, int value);
 extern const unsigned short *func_001dcecc(struct PackedRecordSet *list, int value);

@@ -3,7 +3,9 @@
 #include "game/runtime.h"
 #include "game/screen.h"
 
-static void reset_text_slot(struct W8DisplayHandle *slot)
+
+
+static void reset_text_slot(struct W24TextSlot *slot)
 {
     if (slot != 0) {
         func_0019df08(slot->text, sizeof(slot->text));
@@ -19,7 +21,7 @@ static void reset_text_slot(struct W8DisplayHandle *slot)
     }
 }
 
-void func_001eaed8(struct StyleOwner *screen)
+void func_001eaed8(struct W24TextScreen *screen)
 {
     int i;
     for (i = 0; i < 32; ++i) {

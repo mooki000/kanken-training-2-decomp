@@ -1,4 +1,3 @@
-#include "game/scene_classes.h"
 #include "game/functions.h"
 #include "game/playback_screen.h"
 #include "game/scene_lifecycle.h"
@@ -7,18 +6,18 @@
 
 
 
-static void set_mode(struct AbilityIntroScene *screen, int mode)
+static void set_mode(struct W23FlowScreen *screen, int mode)
 {
     screen->modes[screen->stack_index] = mode;
 }
 
-static void change_mode(struct AbilityIntroScene *screen, int mode)
+static void change_mode(struct W23FlowScreen *screen, int mode)
 {
     screen->previous_modes[screen->stack_index] = screen->modes[screen->stack_index];
     set_mode(screen, mode);
 }
 
-void func_001abf24(struct AbilityIntroScene *screen)
+void func_001abf24(struct W23FlowScreen *screen)
 {
     switch (screen->modes[screen->stack_index]) {
     case 21:

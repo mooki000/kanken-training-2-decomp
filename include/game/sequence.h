@@ -134,6 +134,7 @@ extern void func_00141594(const unsigned int *handle, unsigned int *out);
 extern void func_00144960(void *const *value, void **out);
 extern void *func_0014d288(void *storage);
 extern void func_0014f7d8(const unsigned int *value, unsigned int *out);
+extern bool func_00172f28(const unsigned int *kind);
 extern void func_0017e2bc(struct AnimationTrack *track);
 extern void func_0017e2d8(struct AnimationTrack *track, const unsigned char *begin, unsigned size);
 extern void func_001d4cb8(struct AnimationTrack *track);

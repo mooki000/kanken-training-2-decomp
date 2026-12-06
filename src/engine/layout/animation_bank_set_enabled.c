@@ -1,9 +1,9 @@
-#include "game/w11_control.h"
+#include "game/widget_animation.h"
 
-void func_00177adc(struct W11jItemController *bank, int index, int enabled)
+void func_00177adc(struct AnimationBank *bank, int index, int enabled)
 {
-    struct W11jListRecord *track = &bank->records[index];
-    if (track->object != 0) {
+    struct WidgetAnimationTrack *track = &bank->tracks[index];
+    if (track->present != 0) {
         if (enabled == 0)
             track->flags |= 1;
         else

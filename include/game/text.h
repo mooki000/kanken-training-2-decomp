@@ -8,9 +8,7 @@ struct TextTable {
     unsigned reserved00[4];
     unsigned char reserved10;
     signed char kind;
-    unsigned char reserved12[6];
-    int hint_id;                            /* +0x18 */
-    unsigned reserved1c;
+    unsigned char reserved12[0x0e];
     int action_first;
     int action_second;
     signed char count;

@@ -1,6 +1,6 @@
 #include "game/transition_controller.h"
 
-void func_00172c04(struct PairCollection *controller, int mode)
+void func_00172c04(struct TransitionController *controller, int mode)
 {
     controller->paused = 0;
     controller->mode = mode;

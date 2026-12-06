@@ -1,5 +1,5 @@
 #include "game/transition.h"
-struct MenuTransitionState *set_completion(struct MenuTransitionState *state, int completion)
+struct TransitionCompletion *set_completion(struct TransitionCompletion *state,int completion)
 {
     state->completion=completion;
     return state;

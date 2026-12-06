@@ -1,7 +1,6 @@
-#include "game/scene_classes.h"
 #include "game/selection_components.h"
 
-void func_001ab65c(struct AbilityIntroScene *state)
+void func_001ab65c(struct W23FlowScreen *state)
 {
     switch (state->stack_index) {
     case 0:

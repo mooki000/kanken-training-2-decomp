@@ -1,15 +1,16 @@
 #include "game/functions.h"
-#include "game/training_screen.h"
 #include "game/selection.h"
 #include "game/animation.h"
 #include "game/notification.h"
 
+extern void func_0017433c(int index, int ticks);
+extern int func_0017abf8(int index, int resource);
 
 
 
-void func_001dd6c8(struct QuestionHandwritingScene *screen)
+void func_001dd6c8(struct W6SelectionScreen *screen)
 {
-    int value = func_00178f84(screen->base.controls, 4);
+    int value = func_00178f84(screen->list, 4);
     if (value != -1) {
         int selection;
         switch (value) {
@@ -29,7 +30,7 @@ void func_001dd6c8(struct QuestionHandwritingScene *screen)
             }
         }
     } else {
-        value = func_00178f84(screen->base.controls, 5);
+        value = func_00178f84(screen->list, 5);
         if (value != -1) {
             switch (value) {
             case 0: func_0016fca0(0); break;
@@ -37,14 +38,14 @@ void func_001dd6c8(struct QuestionHandwritingScene *screen)
             case 2: func_0016fca0(2); break;
             }
         } else {
-            value = func_00178f84(screen->base.controls, 6);
+            value = func_00178f84(screen->list, 6);
             if (value != -1) {
                 switch (value) {
                 case 0: func_0016fa38(0); break;
                 case 1: func_0016fa38(1); break;
                 }
             } else {
-                value = func_00178f84(screen->base.controls, 7);
+                value = func_00178f84(screen->list, 7);
                 if (value != -1) {
                     switch (value) {
                     case 0: func_0016fa18(0); break;

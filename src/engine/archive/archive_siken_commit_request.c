@@ -1,8 +1,6 @@
-#include "game/selection.h"
 #include "game/command_state.h"
-
-void func_00172f38(struct RecordSet *state)
+void func_00172f38(struct W11SingleState *state)
 {
     func_00186598();
-    state->state = 1;
+    state->status = 1;
 }

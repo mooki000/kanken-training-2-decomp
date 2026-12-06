@@ -1,7 +1,6 @@
-#include "game/selection_components.h"
 #include "game/screen.h"
 
-void func_001adabc(struct W19SelectionPanel *state)
+void func_001adabc(struct WidgetActionState *state)
 {
     state->active = 0;
 }

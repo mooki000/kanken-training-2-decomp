@@ -6,19 +6,43 @@
 #include "game/deferred_callback.h"
 #include "game/selection.h"
 #include "game/screen_operations.h"
-#include "game/scene_classes.h"
+
+#ifdef __cplusplus
+struct L035DrawingScreen {
+    const void *vtable;
+    unsigned char reserved04[0x10];
+    W10DrawingInput *input;
+    unsigned char reserved18[0x34];
+    W6ListController *list;
+    unsigned char reserved50[0x2c];
+    CharacterPanel *panel;
+    unsigned char reserved80[0x10];
+    int mode;
+    unsigned char reserved94[4];
+    int states[3];
+    int counter;
+    unsigned char reserveda8[8];
+    int selected;
+    int count;
+    unsigned char reservedb8[0x3f4];
+    int phase;
+    unsigned short recognized;
+
+    void set_state(int state)
+    {
+        states[mode] = state;
+        counter = 0;
+    }
+};
+extern "C" {
+void func_001bd68c(L035DrawingScreen *screen);
+extern const MemberCallback data_00218498;
+}
+#endif
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_001bd68c(struct IdiomDictionaryScene *screen);
-void func_001bbdd4(struct IdiomDictionaryScene *screen);
-void func_001bc2a0(struct IdiomDictionaryScene *screen);
-void func_001bbfc4(struct IdiomDictionaryScene *screen);
-void func_0016dae8(struct IdiomDictionaryScene *screen, int mode, int reset);
-void func_0016c60c(struct IdiomDictionaryScene *screen, int mode);
-void func_0016c9f0(struct IdiomDictionaryScene *screen);
-void func_0016cb00(struct IdiomDictionaryScene *screen);
 /* [INFERENCE] Candidate-only drawing-state accessor; historical identity unknown. */
 int r41262_drawing_state(const struct W10DrawingInput *input);
 #ifdef __cplusplus

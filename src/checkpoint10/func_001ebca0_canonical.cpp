@@ -1,4 +1,3 @@
-#include "game/resource_runtime.h"
 #include "game/screen.h"
 #include "game/material.h"
 #include "game/matrix.h"
@@ -8,7 +7,7 @@ static inline void set_size(BoundDisplayObject *object, UpdateVec2 size)
     func_00181734(object, size.x, size.y);
 }
 /* [INFERENCE] The unused first argument is the owning update context. */
-extern "C" void func_001ebca0(ScreenResourceManager *owner, PendingDisplayUpdate *update)
+void func_001ebca0(void *owner, PendingDisplayUpdate *update)
 {
     if (update->dirty) {
         if (update->dirty & 0x100)

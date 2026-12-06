@@ -1,9 +1,11 @@
-#include "game/scene_classes.h"
 #include "game/selection.h"
 
-void TrainingScene::onUpdate()
+
+
+extern "C" void func_001a73e8(W6SelectionScreen *screen)
 {
-    onSubUpdate();
-    func_00171a98(this, 1);
-    onFinish();
+    SelectionInterface *interface = reinterpret_cast<SelectionInterface *>(screen);
+    interface->vtable->begin(screen);
+    func_00171a98(screen, 1);
+    interface->vtable->end(screen);
 }

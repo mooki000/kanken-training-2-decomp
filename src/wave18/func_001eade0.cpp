@@ -13,7 +13,6 @@ StyleOwner *func_001eade0(void)
         /* [INFERENCE] Typed source-only no-op registration; original call
          * identity is erased. It neither stores nor invokes this callback. */
         register_style_owner_cleanup(owner, func_001eb0d0, func_00100000);
-        /* [INFERENCE] callee identity: inlined by armlink */
         func_00215ec4(&data_0023ecdc);
     }
     return &bss_00245364;

@@ -1,15 +1,10 @@
 #ifndef GAME_RESOURCE_RUNTIME_H
 #define GAME_RESOURCE_RUNTIME_H
-
-#include "game/deferred_callback.h"
 #include "game/runtime.h"
 #include "game/screen.h"
-#include "game/selection.h"
-#include "game/w11_control.h"
-#include "game/transition_controller.h"
-#include "game/packed_records.h"
-#include "game/messages.h"
 
+/* [INFERENCE] Resource-event names; array stride and active/owned-pointer fields
+ * are established by cleanup and registry consumers, not zero stores alone. */
 struct ResourceNode;
 struct ResourceEventPool {
     unsigned reserved00[3];
@@ -30,8 +25,9 @@ struct ResourceControlState {
 };
 
 struct AssetSlot { struct ResourceEvent *asset; };
-struct TransformTarget;
-
+/* Scene callable contracts stay in c009-r5's prepared scene interfaces.
+ * The deferred NEW scene family does not complete or replace that model. */
+struct W17SceneVTable;
 struct DisplayResource4c {
     struct ResourceEvent *object;
     unsigned char reserved04[0x48];
@@ -42,80 +38,141 @@ struct DisplayResource50 {
     void *allocation;
     unsigned char reserved34[0x1c];
 };
-struct PendingDisplayUpdate;
-
-struct RecordSet;
-struct W11jItemController;
-struct W11jVisualOwner;
-struct W6ListController;
-struct StyleOwner;
-struct Screen;
-struct W6Selector;
-struct W6HandlePanel10;
-struct ScalarCollection;
-struct R41169OptionalPanel;
-struct AnimationState;
-struct W11jWidgetGroup;
-struct MessageLayout;
-struct CharacterPanel;
-struct SoundResourceCache;
-struct W19SelectionPanel;
-struct PairCollection;
-
-/* [INFERENCE] Common 0x90-byte abstract scene base class (vtable 0x002238cc,
- * ctor 0x00174484, dtor 0x00174480, cleanup 0x00176e24, onFinish 0x001eb7a4).
- * Inherited by all 21 static scene singletons (bss_0028d9a4..bss_0028ff10). */
-#ifdef __cplusplus
-struct ScreenResourceManager : CallbackTarget {
-    ScreenResourceManager(int first_count, int second_count, int third_count);
-    virtual ~ScreenResourceManager();
-    virtual void onFinish();
-#else
-struct ScreenResourceManager {
-    const void *vtable;
-#endif
-    unsigned reserved04;                           /* +0x04 */
-    struct DisplayResource4c *first;               /* +0x08 */
-    struct DisplayResource50 *second;              /* +0x0c */
-    struct PendingDisplayUpdate *third;               /* +0x10 */
-    struct W10DrawingInput *controller;            /* +0x14 */
-    int state18;                                   /* +0x18 */
-    int state1c;                                   /* +0x1c */
-    int first_count;                               /* +0x20 */
-    int second_count;                              /* +0x24 */
-    int third_count;                               /* +0x28 */
-    unsigned state2c;                              /* +0x2c */
-    unsigned char flag30;                          /* +0x30 */
-    unsigned char reserved31[3];                   /* +0x31 */
-    int index;                                     /* +0x34 */
-    struct PackedRecordSet *secondary;             /* +0x38 (func_001dce40) */
-    struct W11TextResource *primary;               /* +0x3c (func_001dca5c) */
-    struct RecordSet *records;                     /* +0x40 (func_001e3380, component00) */
-    struct W11jItemController *items;              /* +0x44 (func_001b3344, component01) */
-    struct W11jVisualOwner *numbers;               /* +0x48 (func_001ea020, component02) */
-    struct W6ListController *controls;             /* +0x4c (func_001e8a38, component03) */
-    struct StyleOwner *display;                    /* +0x50 (func_001eade0, component04) */
-    struct Screen *buttons;                        /* +0x54 (func_0015eae0, component05) */
-    struct W6Selector *selector;                   /* +0x58 (func_001af370, component06) */
-    struct W6HandlePanel10 *handle_panel;          /* +0x5c (func_001acf28, component07) */
-    struct Screen *navigation;                     /* +0x60 (func_001671d4, component08) */
-    struct ScalarCollection *scalar;               /* +0x64 (func_001b695c, component09) */
-    struct R41169OptionalPanel *optional_panel;    /* +0x68 (func_001b44fc, component10) */
-    struct AnimationState *animation;              /* +0x6c (func_00167284, component11) */
-    struct Screen *progress;            /* +0x70 (func_001aea80, component12) */
-    struct W11jWidgetGroup *subpanel;              /* +0x74 (func_001acc88, component13) */
-    struct MessageLayout *message;                 /* +0x78 (func_001ad2e0, component14) */
-    struct CharacterPanel *characters;             /* +0x7c (func_001b50bc, component15) */
-    struct SoundResourceCache *handwriting;      /* +0x80 (func_001b48c8, component16) */
-    struct Screen *indicators;                     /* +0x84 (func_001b7360, component17) */
-    struct W19SelectionPanel *statistics;          /* +0x88 (func_001ada1c, component18) */
-    struct PairCollection *transition;             /* +0x8c (func_001b6400, component19) */
+struct DisplayResource6c {
+    struct ResourceEvent *object;
+    unsigned char reserved04[0x64];
+    int texture_slot;
+};
+struct W17SecondaryState {
+    unsigned reserved00[2];
+    unsigned value;
+    unsigned active;
+};
+struct W17PrimaryState {
+    unsigned reserved00[3];
+    unsigned value;
+    unsigned active;
+};
+/* This cleanup owns resource events; compatible slot offsets alone do not
+ * establish identity with the generic display-handle class. */
+struct W24TextSlot {
+    struct ResourceEvent *object;
+    struct WidgetPosition position;
+    struct WidgetPosition scale;
+    unsigned char color[4];
+    unsigned short text[64];
+};
+struct W24TextScreen {
+    unsigned char reserved00[0x1300];
+    struct W24TextSlot *slots[32];
 };
 
-#ifdef __cplusplus
-typedef char assert_screen_resource_manager_size[sizeof(struct ScreenResourceManager) == 0x90 ? 1 : -1];
-#endif
-
+struct ScreenResourceManager {
+    const struct W17SceneVTable *vtable;
+    unsigned reserved04;
+    struct DisplayResource4c *first;
+    struct DisplayResource50 *second;
+    struct DisplayResource6c *third;
+    struct W10DrawingInput *controller;
+    unsigned char reserved18[8];
+    int first_count, second_count, third_count;
+    unsigned char reserved2c[8];
+    int index;
+    struct W17SecondaryState *secondary;
+    struct W17PrimaryState *primary;
+    struct W17SelectionOwner *component00;
+    struct Component001b3434 *component01;
+    struct Component001ea87c *component02;
+    struct Component001e9cdc *component03;
+    struct W24TextScreen *component04;
+    struct Component00168454 *component05;
+    struct Component001af424 *component06;
+    struct Component001acff0 *component07;
+    struct Component001682e8 *component08;
+    struct Component001b6a0c *component09;
+    struct Component001b45ac *component10;
+    struct Component001b41b8 *component11;
+    struct Component001aeb30 *component12;
+    struct Component001acd38 *component13;
+    struct Component001ad708 *component14;
+    struct Component001b5e44 *component15;
+    struct Component001b494c *component16;
+    struct Component001b7604 *component17;
+    struct Component001ae140 *component18;
+    struct Component001b64b0 *component19;
+};
+/* [INFERENCE] Only the naturally used extension after the cleanup prefix is
+ * named; constructor/complete historical class identity remains unrecovered. */
+struct TrainingMenuScene {
+    struct ScreenResourceManager base;
+    unsigned char reserved90[0x20];
+    int selection;
+    unsigned char reservedb4[0x20];
+    int overlay_active;
+    unsigned char reservedd8[0x2b0];
+    void *transient;
+};
+struct MenuRowManager;
+struct PagedMenuSceneA {
+    struct ScreenResourceManager base;
+    unsigned char reserved90[0x3e4];
+    struct MenuRowManager *rows;
+};
+struct PagedMenuSceneB {
+    struct ScreenResourceManager base;
+    unsigned char reserved90[0x440];
+    struct MenuRowManager *rows;
+};
+/* Both natural cleanup entries pass this receiver to resource cleanup and
+ * preserve the same base index; no independent menu-prefix identity is used. */
+struct W24BMenuState {
+    struct ScreenResourceManager base;
+    unsigned char reserved90[0x50];
+    struct WidgetSlot **selection_slots;
+    struct WidgetSlot **footer_slots;
+};
+struct EffectsMenuScene {
+    struct ScreenResourceManager base;
+    unsigned char reserved90[0xf0];
+    struct ResourceEvent *display;
+    unsigned char reserved184[0x20];
+    struct MotionState motion;
+};
+/* [INFERENCE] Cleanup-only extensions of the same resource-manager protocol.
+ * Complete native constructor/lifecycle identities remain unrecovered. */
+struct GridCleanupScreen {
+    struct ScreenResourceManager base;
+    unsigned char reserved90[0x14];
+    struct DisplayHandle **six_handles;
+    struct DisplayHandle **four_handles;
+};
+struct MotionCleanupScreen {
+    struct ScreenResourceManager base;
+    unsigned char reserved90[0x10];
+    struct DisplayHandle **six_handles;
+    struct DisplayHandle **four_handles;
+    struct MotionState motion;
+};
+struct GeometryAssetSlot;
+struct ReviewScreenState {
+    struct ScreenResourceManager resources;
+    unsigned char reserved90[0x14];
+    int index;
+    unsigned char reserveda8[0x10];
+    int option;
+    unsigned char reservedbc[0x38];
+    struct ResourceEvent *first_asset;
+    unsigned char reservedf8[0xc0];
+    struct ResourceEvent *second_asset;
+    unsigned char reserved1bc[0x20];
+    struct MotionState motion;
+    struct AssetSlot **slots19;
+    struct AssetSlot **slots18;
+    unsigned char reserved218[0x1c];
+    struct AssetSlot **slots3;
+    struct AssetSlot **slots5;
+    struct GeometryAssetSlot **geometry;
+};
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -125,78 +182,73 @@ extern void func_0019d3b4(struct ResourceEvent *event);
 extern void func_00183208(struct ResourceEvent *event);
 extern void func_0018663c(struct ResourceEvent *event);
 extern void func_00176e24(struct ScreenResourceManager *manager);
-extern void func_001dd638(struct ScreenResourceManager *screen);
-extern void func_001eaed8(struct StyleOwner *screen);
-extern void func_001e3548(struct RecordSet *component);
-extern void func_00168454(struct Screen *component);
-extern void func_001682e8(struct Screen *component);
-extern void func_001c3c50(struct TransformTarget **slots);
-extern void func_001c3218(struct AssetSlot **slots);
-extern void func_001c3670(struct AssetSlot **slots);
-extern void func_0016bda4(struct TransformTarget *const *geometry, int index, int level,
-                          const unsigned short *name, float x, float y);
+extern void func_001eaed8(struct W24TextScreen *screen);
+extern void func_001e3548(struct W17SelectionOwner *component);
+extern void func_00179a48(struct TrainingMenuScene *scene, int active);
+extern void func_00161650(struct TrainingMenuScene *scene);
+extern void func_001a7444(struct ScreenResourceManager *scene);
+extern void func_001ab540(struct ScreenResourceManager *scene);
+extern void func_001b6db4(struct ScreenResourceManager *scene);
+extern void func_001b72b8(struct ScreenResourceManager *scene);
+extern void func_001a407c(struct ScreenResourceManager *scene);
+extern void func_001a81e4(struct ScreenResourceManager *scene);
+extern void func_001e7134(struct ScreenResourceManager *scene);
+extern void func_001e7cb8(struct ScreenResourceManager *scene);
+extern void func_001ebe20(struct ScreenResourceManager *scene);
+extern void func_00168454(struct Component00168454 *component);
+extern void func_001682e8(struct Component001682e8 *component);
+extern void func_001e381c(struct GridCleanupScreen *screen);
+extern void func_001e3ec8(struct GridCleanupScreen *screen);
+extern void func_001e8024(struct MotionCleanupScreen *screen);
+extern void func_001e8738(struct MotionCleanupScreen *screen);
+extern const struct W17SceneVTable data_002237b4, data_00223890;
+extern int func_0017731c(struct W17SecondaryState *state);
+extern int func_00177160(struct W17PrimaryState *state);
+/* [INFERENCE] Unlocated opaque endpoints: their receivers follow retained
+ * natural cleanup callers; complete owners and result contracts stay qualified. */
+extern void func_0016d394(struct MenuRowManager *rows);
+extern void func_001c3c50(struct GeometryAssetSlot **slots);
+extern void func_001b8ba0(struct PagedMenuSceneA *scene);
+extern void func_001ba1f8(struct PagedMenuSceneA *scene);
+extern void func_001bc538(struct PagedMenuSceneB *scene);
+extern void func_001bd968(struct PagedMenuSceneB *scene);
+extern void func_001bb8e4(struct ReviewScreenState *scene);
+extern void func_001c0d54(struct ReviewScreenState *scene);
+extern void func_001e440c(struct EffectsMenuScene *scene);
+extern void func_001a2a18(struct W24BMenuState *scene);
+extern void func_001a0200(struct W24BMenuState *scene);
 extern void func_001c0f5c(struct WidgetSlot **slots);
 extern void func_001c1cfc(struct WidgetSlot **slots);
-
-/* Base component singleton getters called by ScreenResourceManager::ScreenResourceManager (0x00174484). */
-extern struct RecordSet *func_001e3380(void);
-extern struct W11jItemController *func_001b3344(void);
-extern struct W11jVisualOwner *func_001ea020(void);
-extern struct W6ListController *func_001e8a38(void);
-extern struct Screen *func_0015eae0(void);
-extern struct W6Selector *func_001af370(void);
-extern struct W6HandlePanel10 *func_001acf28(void);
-extern struct Screen *func_001671d4(void);
-extern struct R41169OptionalPanel *func_001b44fc(void);
-extern struct Screen *func_001aea80(void);
-extern struct W11jWidgetGroup *func_001acc88(void);
-extern struct MessageLayout *func_001ad2e0(void);
-extern struct CharacterPanel *func_001b50bc(void);
-extern struct SoundResourceCache *func_001b48c8(void);
-extern struct Screen *func_001b7360(void);
-extern struct W19SelectionPanel *func_001ada1c(void);
-
-/* Base component teardown helpers called by func_00176e24. */
-extern void func_001b3434(struct W11jItemController *component);
-extern void func_001ea87c(struct W11jVisualOwner *component);
-extern void func_001e9cdc(struct W6ListController *component);
-extern void func_001af424(struct W6Selector *component);
-extern void func_001acff0(struct W6HandlePanel10 *component);
-extern void func_001b6a0c(struct ScalarCollection *component);
-extern void func_001b45ac(struct R41169OptionalPanel *component);
-extern void func_001b41b8(struct AnimationState *component);
-extern void func_001aeb30(struct Screen *component);
-extern void func_001acd38(struct W11jWidgetGroup *component);
-extern void func_001ad708(struct MessageLayout *component);
-extern void func_001b5e44(struct CharacterPanel *component);
-extern void func_001b494c(struct SoundResourceCache *component);
-extern void func_001b7604(struct Screen *component);
-extern void func_001ae140(struct W19SelectionPanel *component);
-extern void func_001b64b0(struct PairCollection *component);
-
-/* Base component update helpers called by ScreenResourceManager::onFinish (0x001eb7a4). */
-extern void func_001e358c(struct RecordSet *component);
-extern void func_001b3564(struct W11jItemController *component);
-extern int func_001eaaac(struct W11jVisualOwner *component);
-extern void func_001e9e7c(struct W6ListController *component);
-extern int func_001eaf70(struct StyleOwner *component);
-extern int func_0015eb90(struct Screen *component);
-extern int func_001ad134(struct W6HandlePanel10 *component);
-extern int func_001acc1c(struct Screen *component);
-extern int func_001b6b88(struct ScalarCollection *component);
-extern int func_001b4718(struct R41169OptionalPanel *component);
-extern void func_001b4310(struct AnimationState *component);
-extern int func_001af244(struct Screen *component);
-extern int func_001acebc(struct W11jWidgetGroup *component);
-extern void func_001ad7a0(struct MessageLayout *component);
-extern void func_001b6098(struct CharacterPanel *component);
-extern void func_001b4d58(struct SoundResourceCache *component);
-extern int func_001b7c88(struct Screen *component);
-extern void func_001adff8(struct W19SelectionPanel *component);
-extern int func_001b6604(struct PairCollection *component);
-extern void func_001ebb14(struct ScreenResourceManager *scene, struct DisplayResource4c *entry);
-extern void func_001eb95c(struct ScreenResourceManager *scene, struct DisplayResource50 *entry);
-extern void func_001ebca0(struct ScreenResourceManager *scene, struct PendingDisplayUpdate *entry);
+extern void func_001e567c(struct EffectsMenuScene *scene);
+extern const struct W17SceneVTable data_0022368c, data_002236b8;
+extern const struct W17SceneVTable data_002236f4, data_0022374c, data_002237e0;
+/* [INFERENCE] Constructor entry spelling and complete native class identities.
+ * The full-word signed counts and unchanged normal-return receiver are backed
+ * by the natural constructor, signed cleanup consumers and bounded AAPCS proof. */
+extern struct ScreenResourceManager *func_00174484(struct ScreenResourceManager *object,
+    int first_count, int second_count, int third_count);
+extern struct ScreenResourceManager *func_00162f78(struct ScreenResourceManager *object);
+extern struct ScreenResourceManager *func_001a29f4(struct ScreenResourceManager *object);
+extern struct ScreenResourceManager *func_001a7420(struct ScreenResourceManager *object);
+extern struct ScreenResourceManager *func_001ab51c(struct ScreenResourceManager *object);
+extern struct ScreenResourceManager *func_001acb90(struct ScreenResourceManager *object);
+extern struct ScreenResourceManager *func_001b325c(struct ScreenResourceManager *object);
+extern struct ScreenResourceManager *func_001b7294(struct ScreenResourceManager *object);
+extern struct ScreenResourceManager *func_001ba1d4(struct ScreenResourceManager *object);
+extern struct ScreenResourceManager *func_001bb8c0(struct ScreenResourceManager *object);
+extern struct ScreenResourceManager *func_001bd944(struct ScreenResourceManager *object);
+extern struct ScreenResourceManager *func_001be104(struct ScreenResourceManager *object);
+extern struct ScreenResourceManager *func_001c0d30(struct ScreenResourceManager *object);
+extern struct ScreenResourceManager *func_001e3270(struct ScreenResourceManager *object);
+extern struct ScreenResourceManager *func_001e3ea4(struct ScreenResourceManager *object);
+extern struct ScreenResourceManager *func_001e5658(struct ScreenResourceManager *object);
+extern struct ScreenResourceManager *func_001e744c(struct ScreenResourceManager *object);
+extern struct ScreenResourceManager *func_001e7c4c(struct ScreenResourceManager *object);
+extern struct ScreenResourceManager *func_001e7fb8(struct ScreenResourceManager *object);
+extern struct ScreenResourceManager *func_001e8714(struct ScreenResourceManager *object);
+extern struct ScreenResourceManager *func_001ec128(struct ScreenResourceManager *object);
+extern struct ScreenResourceManager *func_001ef790(struct ScreenResourceManager *object);
+extern const struct W17SceneVTable data_00223518, data_00223544, data_00223788;
 #ifdef __cplusplus
 }
 #endif

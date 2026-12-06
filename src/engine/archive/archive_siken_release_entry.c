@@ -1,12 +1,20 @@
 #include "game/functions.h"
 #include "game/selection.h"
 
-void func_00172e60(struct RecordSet *state)
+struct W17SelectionResource {
+    unsigned int reserved00;
+    int selection;
+    unsigned int count;
+};
+
+
+
+void func_00172e60(struct W17SelectionResource *state)
 {
-    if (state->resource_index != -1) {
-        struct MetadataEntry entry = data_0023fce4[state->resource_index];
+    if (state->selection != -1) {
+        struct MetadataEntry entry = data_0023fce4[state->selection];
         func_0019d95c(entry.resource, entry.index, 0);
     }
-    state->resource_index = -1;
-    state->records = 0;
+    state->selection = -1;
+    state->count = 0;
 }

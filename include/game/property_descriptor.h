@@ -5,26 +5,19 @@
 #include "game/screen.h"
 #include "game/runtime.h"
 
-#ifdef __cplusplus
-struct FloatPropertyDescriptor : NameTable {
-#else
 struct FloatPropertyDescriptor {
     struct NameTable base;
-#endif
     float x;
     float y;
     float z;
-#ifdef __cplusplus
-    virtual ~FloatPropertyDescriptor();     /* uncompiled key fn -> zero _ZTV emitted */
-    FloatPropertyDescriptor(int category, int identifier, const char *name,
-                            float x, float y, float z, int count, ...); /* 0x00164ddc */
-#endif
 };
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
+extern const struct NameTableVTable data_00223664;
+extern const struct NameTableVTable data_00223678;
 extern struct NameTable *bss_002466f8[6];
 extern struct NameTable *bss_00290d28[5];
 extern struct NameTable *bss_00290e60[4];
@@ -42,7 +35,16 @@ extern struct NameTable *bss_00290e2c[10];
 extern struct NameTable *bss_002910b4[20];
 extern struct NameTable *bss_0029101c[19];
 
+extern struct NameTable *func_0016e06c(struct NameTable *object);
+extern void func_0015f5a4(struct NameTable *object, int category, int identifier,
+                          const char *name);
+extern struct NameTable *func_00164d5c(struct NameTable *object, int category,
+                                      int identifier, const char *name,
+                                      int count, ...);
 extern void func_001b7d50(struct NameTable *object, int count, va_list arguments);
+extern struct FloatPropertyDescriptor *func_00164ddc(
+    struct FloatPropertyDescriptor *object, int category, int identifier,
+    const char *name, float x, float y, float z, int count, ...);
 extern void func_00207274(void);
 extern void func_0020e3b0(void);
 extern void func_002122f4(void);

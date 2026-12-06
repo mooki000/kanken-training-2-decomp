@@ -1,5 +1,6 @@
 #include "game/screen.h"
 
+
 void func_00179160(struct W8DisplaySet *set, int index, float x, float y)
 {
     struct W8DisplayHandle *handle = set->handles[index];
@@ -8,7 +9,7 @@ void func_00179160(struct W8DisplaySet *set, int index, float x, float y)
         return;
     handle->scale.x = x;
     handle->scale.y = y;
-    object = &handle->object->base;
+    object = handle->object;
     /* ORIGINAL BUG: a non-null handle is assumed to contain a non-null object. */
     object->scale[0] = x;
     object->scale[1] = y;

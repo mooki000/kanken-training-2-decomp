@@ -2,7 +2,6 @@
 #define GAME_TEXT_RESOURCES_H
 
 #include "game/runtime.h"
-#include "game/item_pages.h"
 
 #ifdef __cplusplus
 /* [INFERENCE] Only the destructor slot used by resource teardown is recovered. */
@@ -60,6 +59,7 @@ void func_0015f5e4(struct W22TextResources *resources);
 void func_0015f890(struct W22TextResources *resources);
 /* [INFERENCE] Armlink-inlined empty base-destruction identity remains unknown. */
 struct W22TextResources *completeTextResourceDestruction(struct W22TextResources *resources);
+void func_00172f50(struct OwnedElementListW22E *list);
 #ifdef __cplusplus
 }
 #endif
