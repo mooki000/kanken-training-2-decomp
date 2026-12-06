@@ -1,9 +1,9 @@
 #include "game/functions.h"
 #include "game/screen.h"
 
-void func_0015ea60(struct FlagDisplayObject *object, int index, int operation)
+void func_0015ea60(struct BoundDisplayObject *object, int index, int operation)
 {
-    struct DisplayFlagSlot *slot = object->slots[index];
+    struct DisplayBinding *slot = object->bindings[index];
     switch (operation) {
     case 0:
         slot->flags &= ~1u;

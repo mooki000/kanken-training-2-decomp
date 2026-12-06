@@ -107,7 +107,8 @@ struct DisplayBindingTarget {
     float value;
 };
 struct DisplayBinding {
-    unsigned char reserved00[8];
+    unsigned int reserved00;
+    unsigned int flags;
     float value;
     unsigned char reserved0c[8];
     int mode;
@@ -237,18 +238,6 @@ struct DisplayVertexPane {
 
     unsigned char reserved140[0x10];
     struct DisplayVertexArray vertices;
-};
-
-struct DisplayFlagSlot {
-    unsigned int reserved00;
-    unsigned int flags;
-};
-
-struct FlagDisplayObject {
-    struct DisplayObject base;
-#ifndef __cplusplus
-    struct DisplayFlagSlot *slots[];
-#endif
 };
 
 struct DisplayHandle {

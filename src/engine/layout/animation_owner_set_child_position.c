@@ -7,8 +7,8 @@ void func_00171db8(struct W6ListController *owner, int index, int child_index, f
         struct W6ListItem *child = group->items[child_index];
         if (child) {
             struct BoundDisplayObject *object;
-            child->x = x;
-            child->y = y;
+            child->current_position.x = x;
+            child->current_position.y = y;
             /* ORIGINAL BUG: child->object is dereferenced without a null check. */
             object = &child->object->bound;
             object->base.position[0] = x;

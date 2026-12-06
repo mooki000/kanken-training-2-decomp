@@ -71,6 +71,10 @@ struct InputServiceConfiguration {
 
 struct InputRectangle {
     float x, y, width, height;
+#ifdef __cplusplus
+    ~InputRectangle();
+    static void operator delete(void *allocation);
+#endif
 };
 
 struct InputPoint {

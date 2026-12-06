@@ -1,0 +1,1080 @@
+{
+  "schema_version": 1,
+  "note": "c027-atomic-scene-v20: Atomic combined pkg3a (W6ListController/ChoiceCollection/CharacterPanel, +2/+372 B) + pkg4_atomic_scene_hierarchy_v20 (CallbackTarget->ScreenResourceManager->Scene00..20, v6->v20 U1 21/21 dtors, 63 moves, +16/+3,260 B) + canonical ItemPage/ItemPageVTable/MenuItem unification (retiring W22TextResourcesVTable conflict) + F03 null-display-object ORIGINAL BUG comments + THIRD_PARTY.md fix.",
+  "units": [
+    {
+      "source": "src/game/common/list_apply_name_table.c",
+      "profile": "game",
+      "functions": [
+        "func_001e89e8"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "pkg3a unified W6ListController/W6ListGroup/W6ListItem (+2 new fns / +372 B), +0x84 ChoiceCollection & +0x7c CharacterPanel unification; no CallbackTarget/scene-dispatch changes"
+    },
+    {
+      "source": "src/game/common/list_set_visible.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00179600"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "pkg3a unified W6ListController/W6ListGroup/W6ListItem (+2 new fns / +372 B), +0x84 ChoiceCollection & +0x7c CharacterPanel unification; no CallbackTarget/scene-dispatch changes"
+    },
+    {
+      "source": "src/engine/scene/helpers/release_deferred_lists.c",
+      "profile": "game",
+      "functions": [],
+      "author": "pkg34-atomic-v20",
+      "reason": "Concrete typed R1 helpers release_deferred_list20/16 replacing void* func_00174480 (claude F05)"
+    },
+    {
+      "source": "src/engine/scene/helpers/release_prompt_table.c",
+      "profile": "game",
+      "functions": [],
+      "author": "pkg34-atomic-v20",
+      "reason": "Concrete typed R1 helper release_prompt_table(L041PromptTable *) replacing void* func_00174480 (claude F05)"
+    },
+    {
+      "source": "src/engine/scene/scene_00_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db660"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_00_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db624"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_01_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db73c"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_01_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db6c4"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_02_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db8f4"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_02_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db8a4"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_03_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db944"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_03_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db908"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_04_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db854"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_04_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db7dc"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_05_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db7b4"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_05_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db6d8"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_06_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db890"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_06_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db868"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_07_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db804"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_07_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db764"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_08_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db82c"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_08_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db78c"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_09_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db818"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_09_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db778"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_10_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db840"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_10_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db7a0"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_11_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db64c"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_11_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db610"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_12_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db7f0"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_12_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db750"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_13_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db7c8"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_13_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db6ec"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_14_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db674"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_14_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db638"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_15_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db8cc"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_15_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db87c"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_16_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db91c"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_16_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db8b8"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_17_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db930"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_17_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db8e0"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_18_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db700"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_18_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db688"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_19_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db714"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_19_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db69c"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_20_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db728"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_20_exit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001db6b0"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/scene/scene_base_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00174484"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/engine/scene/scene_base_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00174480"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Reconcile 0x00174480 as native C++ ScreenResourceManager::~ScreenResourceManager() (D1/D2, U1 D0 removed; claude F05)"
+    },
+    {
+      "source": "src/engine/scene/scene_base_on_finish.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001eb7a4"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/engine/scene/scene_singletons.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00203810"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_00_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e3ec8"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_01_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e8738"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_01_enter_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e81fc"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/game/scenes/scene_02_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bb8e4"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_02_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ba280"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/game/scenes/scene_03_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c0d54"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_03_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001be180"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/game/scenes/scene_04_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b3280"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/game/scenes/scene_04_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b08cc"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/game/scenes/scene_05_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ec14c"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/game/scenes/scene_06_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b72b8"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_07_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a2a18"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_08_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ab540"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_09_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a7444"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_10_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001acbb4"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/game/scenes/scene_10_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001abfec"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/game/scenes/scene_10_sub_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ab65c"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Convert AbilityIntroScene slot[6] (0x001ab65c) from free C function to native AbilityIntroScene::onSubUpdate() (claude F03)"
+    },
+    {
+      "source": "src/game/scenes/scene_11_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e3294"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_11_sub_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001debb4"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Convert QuestionHandwritingScene slot[6] (0x001debb4) from free C function to native QuestionHandwritingScene::onSubUpdate() (claude F03)"
+    },
+    {
+      "source": "src/game/scenes/scene_12_sub_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0015f8bc"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Convert QuestionChoiceScene slot[6] (0x0015f8bc) from AnimationScene* free function to native QuestionChoiceScene::onSubUpdate() (claude F02/F03, codex F01)"
+    },
+    {
+      "source": "src/game/scenes/scene_13_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ef7b4"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/game/scenes/scene_13_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ed820"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/game/scenes/scene_13_sub_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ec194"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Convert RecordScene slot[6] (0x001ec194) from ModeDispatchObject* free function to native RecordScene::onSubUpdate() (claude F02/F03, codex F01)"
+    },
+    {
+      "source": "src/game/scenes/scene_14_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e567c"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_15_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ba1f8"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_16_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bd968"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_17_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001be128"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/game/scenes/scene_17_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bdc34"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/game/scenes/scene_17_sub_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bd9f0"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Convert AbilityDetourScene slot[6] (0x001bd9f0) from free C function to native AbilityDetourScene::onSubUpdate() (claude F03)"
+    },
+    {
+      "source": "src/game/scenes/scene_18_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7470"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/game/scenes/scene_19_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7c70"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/game/scenes/scene_19_sub_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e74b8"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Convert DevStub19Scene slot[6] (0x001e74b8) from free C function to native DevStub19Scene::onSubUpdate() (claude F03)"
+    },
+    {
+      "source": "src/game/scenes/scene_20_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7fdc"
+      ],
+      "author": "pkg34-atomic-v20",
+      "reason": "Part B native C++ scene hierarchy unit"
+    },
+    {
+      "source": "src/engine/layout/layout_resource_runtime_001e8810.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e8810"
+      ],
+      "author": "c027-atomic-scene-v20-r4",
+      "reason": "Native C++ W6ListItem destructor teardown replacing C offsetof pointer subtraction (moves layout_resource_runtime_001e8810.c -> .cpp)"
+    }
+  ],
+  "moves": [
+    {
+      "function": "func_0015f8bc",
+      "from": "src/game/question/question_choice_subdispatch.c",
+      "to": "src/game/scenes/scene_12_sub_update.cpp"
+    },
+    {
+      "function": "func_00174480",
+      "from": "src/wave2/func_00174480.c",
+      "to": "src/engine/scene/scene_base_dtor.cpp"
+    },
+    {
+      "function": "func_001ab65c",
+      "from": "src/wave16/func_001ab65c.c",
+      "to": "src/game/scenes/scene_10_sub_update.cpp"
+    },
+    {
+      "function": "func_001abfec",
+      "from": "src/wave18/func_001abfec.cpp",
+      "to": "src/game/scenes/scene_10_exit_impl.cpp"
+    },
+    {
+      "function": "func_001acbb4",
+      "from": "src/wave18/func_001acbb4.cpp",
+      "to": "src/game/scenes/scene_10_dtor.cpp"
+    },
+    {
+      "function": "func_001b08cc",
+      "from": "src/wave17/func_001b08cc.cpp",
+      "to": "src/game/scenes/scene_04_exit_impl.cpp"
+    },
+    {
+      "function": "func_001b3280",
+      "from": "src/wave17/func_001b3280.cpp",
+      "to": "src/game/scenes/scene_04_dtor.cpp"
+    },
+    {
+      "function": "func_001ba280",
+      "from": "src/game/user/user_select_exit.c",
+      "to": "src/game/scenes/scene_02_exit_impl.cpp"
+    },
+    {
+      "function": "func_001bd9f0",
+      "from": "src/wave16/func_001bd9f0.c",
+      "to": "src/game/scenes/scene_17_sub_update.cpp"
+    },
+    {
+      "function": "func_001bdc34",
+      "from": "src/wave18/func_001bdc34.cpp",
+      "to": "src/game/scenes/scene_17_exit_impl.cpp"
+    },
+    {
+      "function": "func_001be128",
+      "from": "src/wave18/func_001be128.cpp",
+      "to": "src/game/scenes/scene_17_dtor.cpp"
+    },
+    {
+      "function": "func_001be180",
+      "from": "src/game/user/user_setup_exit.c",
+      "to": "src/game/scenes/scene_03_exit_impl.cpp"
+    },
+    {
+      "function": "func_001db610",
+      "from": "src/wave16/func_001db610.cpp",
+      "to": "src/engine/scene/scene_11_exit.cpp"
+    },
+    {
+      "function": "func_001db624",
+      "from": "src/wave16/func_001db624.cpp",
+      "to": "src/engine/scene/scene_00_exit.cpp"
+    },
+    {
+      "function": "func_001db638",
+      "from": "src/wave16/func_001db638.cpp",
+      "to": "src/engine/scene/scene_14_exit.cpp"
+    },
+    {
+      "function": "func_001db64c",
+      "from": "src/wave16/func_001db64c.cpp",
+      "to": "src/engine/scene/scene_11_enter.cpp"
+    },
+    {
+      "function": "func_001db660",
+      "from": "src/wave16/func_001db660.cpp",
+      "to": "src/engine/scene/scene_00_enter.cpp"
+    },
+    {
+      "function": "func_001db674",
+      "from": "src/wave16/func_001db674.cpp",
+      "to": "src/engine/scene/scene_14_enter.cpp"
+    },
+    {
+      "function": "func_001db688",
+      "from": "src/wave16/func_001db688.cpp",
+      "to": "src/engine/scene/scene_18_exit.cpp"
+    },
+    {
+      "function": "func_001db69c",
+      "from": "src/wave16/func_001db69c.cpp",
+      "to": "src/engine/scene/scene_19_exit.cpp"
+    },
+    {
+      "function": "func_001db6b0",
+      "from": "src/wave16/func_001db6b0.cpp",
+      "to": "src/engine/scene/scene_20_exit.cpp"
+    },
+    {
+      "function": "func_001db6c4",
+      "from": "src/wave16/func_001db6c4.cpp",
+      "to": "src/engine/scene/scene_01_exit.cpp"
+    },
+    {
+      "function": "func_001db6d8",
+      "from": "src/wave16/func_001db6d8.cpp",
+      "to": "src/engine/scene/scene_05_exit.cpp"
+    },
+    {
+      "function": "func_001db6ec",
+      "from": "src/wave16/func_001db6ec.cpp",
+      "to": "src/engine/scene/scene_13_exit.cpp"
+    },
+    {
+      "function": "func_001db700",
+      "from": "src/wave16/func_001db700.cpp",
+      "to": "src/engine/scene/scene_18_enter.cpp"
+    },
+    {
+      "function": "func_001db714",
+      "from": "src/wave16/func_001db714.cpp",
+      "to": "src/engine/scene/scene_19_enter.cpp"
+    },
+    {
+      "function": "func_001db728",
+      "from": "src/wave16/func_001db728.cpp",
+      "to": "src/engine/scene/scene_20_enter.cpp"
+    },
+    {
+      "function": "func_001db73c",
+      "from": "src/wave16/func_001db73c.cpp",
+      "to": "src/engine/scene/scene_01_enter.cpp"
+    },
+    {
+      "function": "func_001db750",
+      "from": "src/wave16/func_001db750.cpp",
+      "to": "src/engine/scene/scene_12_exit.cpp"
+    },
+    {
+      "function": "func_001db764",
+      "from": "src/wave16/func_001db764.cpp",
+      "to": "src/engine/scene/scene_07_exit.cpp"
+    },
+    {
+      "function": "func_001db778",
+      "from": "src/wave16/func_001db778.cpp",
+      "to": "src/engine/scene/scene_09_exit.cpp"
+    },
+    {
+      "function": "func_001db78c",
+      "from": "src/wave16/func_001db78c.cpp",
+      "to": "src/engine/scene/scene_08_exit.cpp"
+    },
+    {
+      "function": "func_001db7a0",
+      "from": "src/wave16/func_001db7a0.cpp",
+      "to": "src/engine/scene/scene_10_exit.cpp"
+    },
+    {
+      "function": "func_001db7b4",
+      "from": "src/wave16/func_001db7b4.cpp",
+      "to": "src/engine/scene/scene_05_enter.cpp"
+    },
+    {
+      "function": "func_001db7c8",
+      "from": "src/wave16/func_001db7c8.cpp",
+      "to": "src/engine/scene/scene_13_enter.cpp"
+    },
+    {
+      "function": "func_001db7dc",
+      "from": "src/wave16/func_001db7dc.cpp",
+      "to": "src/engine/scene/scene_04_exit.cpp"
+    },
+    {
+      "function": "func_001db7f0",
+      "from": "src/wave16/func_001db7f0.cpp",
+      "to": "src/engine/scene/scene_12_enter.cpp"
+    },
+    {
+      "function": "func_001db804",
+      "from": "src/wave16/func_001db804.cpp",
+      "to": "src/engine/scene/scene_07_enter.cpp"
+    },
+    {
+      "function": "func_001db818",
+      "from": "src/wave16/func_001db818.cpp",
+      "to": "src/engine/scene/scene_09_enter.cpp"
+    },
+    {
+      "function": "func_001db82c",
+      "from": "src/wave16/func_001db82c.cpp",
+      "to": "src/engine/scene/scene_08_enter.cpp"
+    },
+    {
+      "function": "func_001db840",
+      "from": "src/wave16/func_001db840.cpp",
+      "to": "src/engine/scene/scene_10_enter.cpp"
+    },
+    {
+      "function": "func_001db854",
+      "from": "src/wave16/func_001db854.cpp",
+      "to": "src/engine/scene/scene_04_enter.cpp"
+    },
+    {
+      "function": "func_001db868",
+      "from": "src/wave16/func_001db868.cpp",
+      "to": "src/engine/scene/scene_06_exit.cpp"
+    },
+    {
+      "function": "func_001db87c",
+      "from": "src/wave16/func_001db87c.cpp",
+      "to": "src/engine/scene/scene_15_exit.cpp"
+    },
+    {
+      "function": "func_001db890",
+      "from": "src/wave16/func_001db890.cpp",
+      "to": "src/engine/scene/scene_06_enter.cpp"
+    },
+    {
+      "function": "func_001db8a4",
+      "from": "src/wave16/func_001db8a4.cpp",
+      "to": "src/engine/scene/scene_02_exit.cpp"
+    },
+    {
+      "function": "func_001db8b8",
+      "from": "src/wave16/func_001db8b8.cpp",
+      "to": "src/engine/scene/scene_16_exit.cpp"
+    },
+    {
+      "function": "func_001db8cc",
+      "from": "src/wave16/func_001db8cc.cpp",
+      "to": "src/engine/scene/scene_15_enter.cpp"
+    },
+    {
+      "function": "func_001db8e0",
+      "from": "src/wave16/func_001db8e0.cpp",
+      "to": "src/engine/scene/scene_17_exit.cpp"
+    },
+    {
+      "function": "func_001db8f4",
+      "from": "src/wave16/func_001db8f4.cpp",
+      "to": "src/engine/scene/scene_02_enter.cpp"
+    },
+    {
+      "function": "func_001db908",
+      "from": "src/wave16/func_001db908.cpp",
+      "to": "src/engine/scene/scene_03_exit.cpp"
+    },
+    {
+      "function": "func_001db91c",
+      "from": "src/wave16/func_001db91c.cpp",
+      "to": "src/engine/scene/scene_16_enter.cpp"
+    },
+    {
+      "function": "func_001db930",
+      "from": "src/wave16/func_001db930.cpp",
+      "to": "src/engine/scene/scene_17_enter.cpp"
+    },
+    {
+      "function": "func_001db944",
+      "from": "src/wave16/func_001db944.cpp",
+      "to": "src/engine/scene/scene_03_enter.cpp"
+    },
+    {
+      "function": "func_001e7470",
+      "from": "src/wave17/func_001e7470.cpp",
+      "to": "src/game/scenes/scene_18_dtor.cpp"
+    },
+    {
+      "function": "func_001e74b8",
+      "from": "src/wave19/func_001e74b8.c",
+      "to": "src/game/scenes/scene_19_sub_update.cpp"
+    },
+    {
+      "function": "func_001e7c70",
+      "from": "src/wave17/func_001e7c70.cpp",
+      "to": "src/game/scenes/scene_19_dtor.cpp"
+    },
+    {
+      "function": "func_001e7fdc",
+      "from": "src/wave17/func_001e7fdc.cpp",
+      "to": "src/game/scenes/scene_20_dtor.cpp"
+    },
+    {
+      "function": "func_001e81fc",
+      "from": "src/large/func_001e81fc.cpp",
+      "to": "src/game/scenes/scene_01_enter_impl.cpp"
+    },
+    {
+      "function": "func_001ec14c",
+      "from": "src/wave17/func_001ec14c.cpp",
+      "to": "src/game/scenes/scene_05_dtor.cpp"
+    },
+    {
+      "function": "func_001ec194",
+      "from": "src/wave16/func_001ec194.cpp",
+      "to": "src/game/scenes/scene_13_sub_update.cpp"
+    },
+    {
+      "function": "func_001ed820",
+      "from": "src/wave18/func_001ed820.cpp",
+      "to": "src/game/scenes/scene_13_exit_impl.cpp"
+    },
+    {
+      "function": "func_001ef7b4",
+      "from": "src/wave18/func_001ef7b4.cpp",
+      "to": "src/game/scenes/scene_13_dtor.cpp"
+    },
+    {
+      "function": "func_001e8810",
+      "from": "src/engine/layout/layout_resource_runtime_001e8810.c",
+      "to": "src/engine/layout/layout_resource_runtime_001e8810.cpp"
+    }
+  ]
+}

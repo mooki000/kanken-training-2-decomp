@@ -5,12 +5,14 @@
 
 void func_001af154(struct Screen *screen, int current, int total)
 {
+    /* ORIGINAL BUG: screen->slots[3] is dereferenced by widget_display before
+     * any null check on the slot pointer itself. */
     struct DisplayObject *object = widget_display(screen->slots[3]);
     if (object && total != 0) {
         int percentage = (int)((float)current / (float)total * 100.0f);
         func_0017a968(object, bss_0024716c[10], 0, 0);
         func_0015eac8(object, 0, (float)percentage);
-        func_0015ea60((struct FlagDisplayObject *)object, 0, 0);
+        func_0015ea60((struct BoundDisplayObject *)object, 0, 0);
         object->position[0] = 1.0f;
         object->position[1] = 21.0f;
         switch (func_0017a9a0(object, 0)) {

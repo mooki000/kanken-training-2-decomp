@@ -12,6 +12,8 @@ int func_00178e9c(struct QuestionChoiceScene *state, int step, int select_item)
     state->page += step;
     if (select_item) {
         page = func_0017a4e8(data_0023ecf4, state->page);
+        /* ORIGINAL BUG: page returned by func_0017a4e8 is not null-checked
+         * before dereferencing page->count on the step < 0 branch. */
         if (step < 0)
             state->item = page->count - 1;
         else

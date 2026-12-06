@@ -15,6 +15,8 @@ void func_0016c9f0(struct IdiomDictionaryScene *screen)
     i = 0;
     for (row = 0; row < 5; ++row) {
         index = i + base;
+        /* ORIGINAL BUG: negative page yields negative index, which passes both
+         * signed upper-bound checks and reads screen->indices[index] out of bounds. */
         if (index < screen->item_count && index < 495)
             func_001eafa0(screen->base.display, i, func_00170c00(screen->base.primary, screen->indices[index]));
         else

@@ -7,6 +7,14 @@
 #include "game/runtime.h"
 #include "game/screen.h"
 
+struct W6ListVec2 {
+    float x;
+    float y;
+#ifdef __cplusplus
+    ~W6ListVec2();
+#endif
+};
+
 /* Unified component03 (bss_002444c0, getter func_001e8a38, ctor func_001e8b10)
  * item: sizeof == 0x30 (operator new(0x30) in func_001748ec).
  * Merges W6ListItem, AnimationChild, InputItem, and W22UiItem with zero overlap. */
@@ -23,10 +31,13 @@ struct W6ListItem {
     short value;                        /* +0x12 */
     unsigned parameter;                 /* +0x14 */
     float float_value;                  /* +0x18 */
-    struct WidgetPosition base_position;/* +0x1c */
-    float x;                            /* +0x24 */
-    float y;                            /* +0x28 */
+    struct W6ListVec2 base_position;    /* +0x1c..+0x23 */
+    struct W6ListVec2 current_position; /* +0x24..+0x2b */
     struct InputRectangle *hit_bounds;  /* +0x2c */
+#ifdef __cplusplus
+    ~W6ListItem();
+    static void operator delete(void *allocation);
+#endif
 };
 
 /* Unified component03 group: sizeof == 0xb8 (operator new(0xb8) in func_001e8b10).

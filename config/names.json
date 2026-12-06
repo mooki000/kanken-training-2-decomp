@@ -2853,6 +2853,10 @@
       "address": 1510816,
       "evidence": "[INFERENCE] Native C++ name; Own emitted definition is rederived at its bound catalogue identity for c009. ARMCC base-object constructor alias for the two-float member initializer."
     },
+    "_ZN10W6ListVec2D1Ev": {
+      "address": 1636336,
+      "evidence": "[INFERENCE] Empty non-virtual C++ member destructor stub folded onto func_0018f7f0 (return this / BX LR), directly witnessed by native C++ delete in src/engine/layout/layout_resource_runtime_001e8810.cpp (func_001e8810 MATCH)."
+    },
     "_ZN11EventPart28D1Ev": {
       "address": 2029700,
       "evidence": "c008: src/retries/func_001ef818.cpp whole-function MATCH emits an external _ZN11EventPart28D1Ev reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
@@ -3244,6 +3248,10 @@
     "_ZN14DevStub20SceneD2Ev": {
       "address": 1998812,
       "evidence": "[INFERENCE] Wave B: Scene 20 (DevStub20Scene) D2 dtor (vtable slot[0])"
+    },
+    "_ZN14InputRectangleD1Ev": {
+      "address": 1636336,
+      "evidence": "[INFERENCE] Empty non-virtual C++ destructor stub folded onto func_0018f7f0 (return this / BX LR), directly witnessed by native C++ delete hit_bounds in src/engine/layout/layout_resource_runtime_001e8810.cpp (func_001e8810 MATCH)."
     },
     "_ZN14LayoutAuxEntryC1Ev": {
       "address": 1205028,

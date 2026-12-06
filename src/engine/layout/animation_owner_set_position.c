@@ -9,8 +9,8 @@ void func_00179030(const struct W6ListController *owner, int index,
     if (group != 0) {
         const struct W6ListItem *child = group->items[child_index];
         if (child != 0) {
-            memcpy(width, &child->x, sizeof *width);
-            memcpy(height, &child->y, sizeof *height);
+            memcpy(width, &child->current_position.x, sizeof *width);
+            memcpy(height, &child->current_position.y, sizeof *height);
         }
     }
 }
