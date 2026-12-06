@@ -6,6 +6,10 @@ void func_00169018(struct L041InitializeScreen *state, int enabled)
 {
     if (state->scroll_shown) {
         if (enabled) {
+            /* ORIGINAL BUG: func_0017a4e8 may return NULL for an empty or
+             * unallocated page set (and dereferences data_0023ecf4 without a
+             * null check), yet page is passed directly to func_0017a49c which
+             * dereferences page unconditionally before any check. */
             struct ItemPage *page = func_0017a4e8(data_0023ecf4, state->page);
             struct MenuItem *item = func_0017a49c(page, state->item, 0);
             /* [INFERENCE] Reuse the existing typed signed-byte accessor.
