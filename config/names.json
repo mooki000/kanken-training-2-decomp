@@ -5655,6 +5655,176 @@
     "vtable_scene_20": {
       "address": 2242660,
       "evidence": "[INFERENCE] Virtual method table in .rodata installed on Scene 20 singleton g_scene_20 (bss_0028ff10) by its constructor in func_00203810."
+    },
+    "_ZN2nw2ut17IsValidBinaryFileEPKNS0_16BinaryFileHeaderEjjt": {
+      "address": 1577888,
+      "kind": "function",
+      "evidence": "[INFERENCE] F03: 0x001813a0 is nw::ut::IsValidBinaryFile(const BinaryFileHeader*, u32, u32, u16)."
+    },
+    "_ZN2nw3gfx12MeshRenderer10RenderMeshENS0_3res7ResMeshEPNS0_5ModelE": {
+      "address": 1138524,
+      "kind": "function",
+      "evidence": "[INFERENCE] 0x00115f5c: c016 F01 restored native MeshRenderer::RenderMesh."
+    },
+    "_ZN2nw3gfx12MeshRenderer16SetMatrixPaletteEPNS0_13SkeletalModelENS0_3res15ResPrimitiveSetEi": {
+      "address": 1246120,
+      "kind": "function",
+      "evidence": "[INFERENCE] 0x001303a8: c016 F01 restored native MeshRenderer::SetMatrixPalette."
+    },
+    "_ZN2nw3gfx12MeshRenderer19RenderParticleShapeEPNS0_5ModelENS0_3res16ResParticleShapeEi": {
+      "address": 1194832,
+      "kind": "function",
+      "evidence": "[INFERENCE] 0x00123b50: c016 F01 restored MeshRenderer::RenderParticleShape called by RenderMesh."
+    },
+    "_ZN2nw3gfx12MeshRenderer23RenderSeparateDataShapeEPNS0_5ModelENS0_3res20ResSeparateDataShapeEi": {
+      "address": 1195632,
+      "kind": "function",
+      "evidence": "[INFERENCE] 0x00123e70: c016 F01 restored MeshRenderer::RenderSeparateDataShape called by RenderMesh."
+    },
+    "_ZN2nw3gfx13RenderContext15RenderPrimitiveENS0_3res12ResPrimitiveE": {
+      "address": 1246920,
+      "kind": "function",
+      "evidence": "[INFERENCE] 0x001306c8: c016 F01 restored native RenderContext::RenderPrimitive."
+    },
+    "_ZN2nw3gfx13RenderContext22SetModelMatrixForModelEPNS0_5ModelE": {
+      "address": 1247160,
+      "kind": "function",
+      "evidence": "[INFERENCE] 0x001307b8: c016 F01 restored native RenderContext::SetModelMatrixForModel."
+    },
+    "_ZN2nw3gfx13RenderContext23ActivateParticleContextEv": {
+      "address": 1196072,
+      "kind": "function",
+      "evidence": "[INFERENCE] 0x00124028: c016 F01 restored RenderContext::ActivateParticleContext called by RenderMesh."
+    },
+    "_ZN2nw3gfx13RenderContext23ActivateVertexAttributeENS0_3res7ResMeshE": {
+      "address": 1196232,
+      "kind": "function",
+      "evidence": "[INFERENCE] 0x001240c8: c016 F01 restored native RenderContext::ActivateVertexAttribute."
+    },
+    "_ZN2nw3gfx13RenderContext30SetModelMatrixForSkeletalModelEPNS0_13SkeletalModelE": {
+      "address": 1247392,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::gfx::RenderContext::SetModelMatrixForSkeletalModel(SkeletalModel*); byte-exact match under game profile."
+    },
+    "_ZN2nw3gfx8internal18NWCopyMtx34ReverseEPfPKf": {
+      "address": 1630540,
+      "kind": "function",
+      "evidence": "[INFERENCE] 0x0018e14c: c016 F01 restored NWCopyMtx34Reverse called by SetMatrixPalette."
+    },
+    "_ZN2nw3gfx8internal20ClearVertexAttributeEv": {
+      "address": 1249028,
+      "kind": "function",
+      "evidence": "[INFERENCE] 0x00130f04: native ClearVertexAttribute provider and callee of ActivateVertexAttribute."
+    },
+    "_ZN2nw3gfx8internal21NWCopyMtx34WithHeaderEPfPKfj": {
+      "address": 1630596,
+      "kind": "function",
+      "evidence": "[INFERENCE] 0x0018e184: c016 F01 restored NWCopyMtx34WithHeader called by SetMatrixPalette and SetModelMatrixForModel."
+    },
+    "_ZN2nw3lyt14GroupContainer11AppendGroupEPNS0_5GroupE": {
+      "address": 1884628,
+      "kind": "function",
+      "evidence": "[INFERENCE] Phase 2 C07/nw_lyt held: 0x001cc1d4 is nw::lyt::GroupContainer::AppendGroup(Group*)."
+    },
+    "_ZN2nw3lyt18AnimTransformBasicC1Ev": {
+      "address": 1887820,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::lyt::AnimTransformBasic::AnimTransformBasic() C1 constructor (called by Layout::CreateAnimTransform)."
+    },
+    "_ZN2nw3lyt4Pane11AnimateSelfEj": {
+      "address": 1889156,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::lyt::Pane::AnimateSelf(u32); byte-exact match under game profile."
+    },
+    "_ZN2nw3lyt4Pane11AppendChildEPS1_": {
+      "address": 1581820,
+      "kind": "function",
+      "evidence": "[INFERENCE] F06b: 0x001822fc is nw::lyt::Pane::AppendChild(Pane*)."
+    },
+    "_ZN2nw3lyt6Layout19CreateAnimTransformERKNS0_12AnimResourceEPNS0_16ResourceAccessorE": {
+      "address": 1894644,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::lyt::Layout::CreateAnimTransform(const AnimResource&, ResourceAccessor*); byte-exact match under game profile."
+    },
+    "_ZN2nw3lyt6Layout19CreateAnimTransformEv": {
+      "address": 1894720,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::lyt::Layout::CreateAnimTransform(); byte-exact match under game profile."
+    },
+    "_ZN2nw3lyt6Layout19DeleteAnimTransformEPNS0_13AnimTransformE": {
+      "address": 1894808,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::lyt::Layout::DeleteAnimTransform(AnimTransform*); byte-exact match under game profile."
+    },
+    "_ZN2nw3lyt6Layout5BuildEPKvPNS0_16ResourceAccessorE": {
+      "address": 1894888,
+      "kind": "function",
+      "evidence": "[INFERENCE] Phase 2 C07/nw_lyt held: 0x001ce9e8 is nw::lyt::Layout::Build(const void*, ResourceAccessor*)."
+    },
+    "_ZN2nw3lyt8Material15GetBlendModePtrEv": {
+      "address": 1364460,
+      "kind": "function",
+      "evidence": "[INFERENCE] F04b/held: 0x0014d1ec is nw::lyt::Material::GetBlendModePtr()."
+    },
+    "_ZN2nw3lyt8Material18SetAnimationEnableEPNS0_13AnimTransformEb": {
+      "address": 1899956,
+      "kind": "function",
+      "evidence": "[INFERENCE] Phase 2 C07/nw_lyt held: 0x001cfdb4 is Material::SetAnimationEnable(AnimTransform*, bool) (vtable 0x00224480+0x20)."
+    },
+    "_ZN2nw3lyt8Material7AnimateEv": {
+      "address": 1899992,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::lyt::Material::Animate(); byte-exact match under game profile."
+    },
+    "_ZN2nw3snd8internal18BufferedFileStreamC1EPNS_2io10FileStreamE": {
+      "address": 1916696,
+      "kind": "function",
+      "evidence": "[INFERENCE] Complete-object C1 alias of existing _ZN2nw3snd8internal18BufferedFileStreamC2EPNS_2io10FileStreamE at 0x001d3f18."
+    },
+    "_ZN2nw4font10CharWriter10PrintGlyphEfRKNS0_5GlyphE": {
+      "address": 1941004,
+      "kind": "function",
+      "evidence": "[INFERENCE] Phase 2 C06/nw_font held: 0x001d9e0c is CharWriter::PrintGlyph(f32, const Glyph&)."
+    },
+    "_ZN2nw4font10CharWriter5PrintEt": {
+      "address": 1942428,
+      "kind": "function",
+      "evidence": "[INFERENCE] Phase 2 C06/nw_font held: 0x001da39c is CharWriter::Print(CharCode)."
+    },
+    "_ZN2nw4font5GlyphC1Ev": {
+      "address": 1945912,
+      "kind": "function",
+      "evidence": "[INFERENCE] Phase 2 C06/nw_font held: 0x001db138 is Glyph::Glyph()."
+    },
+    "_ZNK2nw4font10CharWriter13GetFontAscentEv": {
+      "address": 2050336,
+      "kind": "function",
+      "evidence": "[INFERENCE] Phase 2 C06/nw_font held: 0x001f4920 calls Font vtable slot +0x10 (GetAscent) * m_Scale.y = CharWriter::GetFontAscent() const."
+    },
+    "_ZNK2nw4font11ResFontBase12GetCharWidthEt": {
+      "address": 2050452,
+      "kind": "function",
+      "evidence": "[INFERENCE] Phase 2 C06/nw_font held: 0x001f4994 is ResFontBase::GetCharWidth(CharCode) const."
+    },
+    "_ZNK2nw4font11ResFontBase14FindGlyphIndexEt": {
+      "address": 2050604,
+      "kind": "function",
+      "evidence": "[INFERENCE] Phase 2 C06/nw_font held: 0x001f4a2c is ResFontBase::FindGlyphIndex(CharCode) const."
+    },
+    "_ZNK2nw4font11ResFontBase17GetGlyphFromIndexEPNS0_5GlyphEt": {
+      "address": 2050960,
+      "kind": "function",
+      "evidence": "[INFERENCE] Phase 2 C06/nw_font held: 0x001f4b90 is ResFontBase::GetGlyphFromIndex(Glyph*, GlyphIndex) const."
+    },
+    "_ZNK2nw4font11ResFontBase8GetGlyphEPNS0_5GlyphEt": {
+      "address": 2050904,
+      "kind": "function",
+      "evidence": "[INFERENCE] Phase 2 C06/nw_font held: 0x001f4b58 is ResFontBase::GetGlyph(Glyph*, CharCode) const."
+    },
+    "_ZTVN2nw3snd8internal18BufferedFileStreamE": {
+      "address": 2246420,
+      "kind": "data",
+      "evidence": "[INFERENCE] Itanium vtable base (data_0022471c - 8) for nw::snd::internal::BufferedFileStream."
     }
   }
 }
