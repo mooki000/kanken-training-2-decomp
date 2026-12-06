@@ -2,6 +2,17 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-06 — Phase 1+2 `r008` descriptors + `func_001f59b8` `c020-parta-r008-f1f59b8-r2` accepted (seq 20)
+
+**Accepted:** **2,883 / 4,545 functions (`63.43%`) / 338,704 / 1,120,082 B (`30.24%`)** through seq 20 (`c020-parta-r008-f1f59b8-r2`, `+2` brand-new functions / `+9,196 B` = `+0.82%` + `47` moves rehoming `116.9 KB`, byte-identical `code.bin` and ExeFS `.code`, `armlink5-inline-branchnop-v6` + `anonymous-string-records-v1`, Gates v1.22).
+- **What landed:** **2** newly matched C++ units (`func_001f59b8` `9,156 B` `src/game/dialog_descriptor_tables_init.cpp` + `func_00164b7c` `40 B` `src/engine/layout/resource_descriptor_default_ctor.cpp`), **47** moves (`42` `r008` game descriptor TUs `116,916 B` into `src/game/*/descriptors_*.cpp`, `4` `.c -> .cpp` native constructor/allocator conversions, `1` semantic rehome `src/game/common/list_controller_select.cpp`), **7** revised existing units, **6** revised headers (`item_pages.h`, `property_descriptor.h`, `resource_descriptors.h`, `runtime.h`, `screen.h`, `text_choices.h`), and `-2/+11` net `+9` `[INFERENCE]` entries in `config/names.json` (`1,244` total).
+- **Readability metrics (`tools/readability_report.py`):**
+  - Rehomed into `src/{sdk,nw4c,hwr,engine,game}/`: **1,829 / 2,806 units (65.18%)** (`1,896` functions / **`260,444 B`**, up from `134,152 B`).
+  - Descriptive filenames: **1,902 / 2,806 units (67.78%)**.
+  - Semantic names (creditable): **919 / 4,545 (20.22%)** (`738 / 2,883` matched = `25.60%`; `15/199` non-C; `168` data/BSS; `config/names.json` = `1,244` entries).
+- **Reviews & known issues:** Both independent cross-family reviewers passed with `0` blockers and `0` majors (`claude-c020-r2` `PASS_WITH_QUALIFICATIONS`, `codex-c020-r2` `PASS_WITH_QUALIFICATIONS` with `0` blockers / `0` majors / `0` minors). Known issues published in `docs/known-issues-c020-parta-r008-f1f59b8-r2.md`.
+- **Next:** Land `pkg2`–`pkg5` (`c021`–`c024`, `+97` fns / `+28,544 B` + `63` moves + `21/21` U1 destructors under `v20 + L1` → `32.79%`), followed by zero-header harvest packages (`pkg1_pure_c_big` + `pkg3_clean_cpp` `+7,160 B` → `33.43%`) and Wave-2 harvest packages (`+30+ KB`).
+
 ## 2026-12-06 — Phase 2 core unlock `c019-unlock-excluded-core-r6` accepted (seq 19)
 
 **Accepted:** **2,881 / 4,545 functions (`63.39%`) / 329,508 / 1,120,082 B (`29.42%`)** through seq 19 (`c019-unlock-excluded-core-r6`, `+25` brand-new functions / `+14,092 B` = `+1.26%`, byte-identical `code.bin` and ExeFS `.code`, `armlink5-inline-branchnop-v6` + `anonymous-string-records-v1`, Gates v1.22).

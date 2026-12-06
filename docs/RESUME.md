@@ -2,6 +2,23 @@
 
 Current entry on top.
 
+## 2026-12-06 — Seq 20 (`c020-parta-r008-f1f59b8-r2`) finalized & pushed (`30.24%`!!); 6 active workers
+
+**Pushed `main`:** seq 20 `c020-parta-r008-f1f59b8-r2`. Accepted **2,883 / 4,545 functions (`63.43%`)**, **338,704 / 1,120,082 B (`30.24%`)** (`+2` fns / `+9,196 B` + `47` moves `116.9 KB` rehomed); **65.18%** of units in subsystem folders (`1,829 / 2,806`, `260,444 B`!), **67.78%** descriptive filenames, **20.22%** semantically named. Double cross-family PASS (`claude-c020-r2` `PASS_WITH_QUALIFICATIONS`, `codex-c020-r2` `PASS_WITH_QUALIFICATIONS` with 0 blockers/majors/minors).
+
+**Concurrency cap:** strictly **6** concurrent subagents total (user directive, zero nested subagents/workflows).
+**Active workers (`6/6`):** `D22` (`fresh-leaf-and-big-nw4c`), `D23` (`hwr-big-finisher`, ~30 KB pure-C PUX HWR 2.0.1), `D24` (`fresh-1300-3900-sweep`, 49.1 KB fresh big pool), `D25` (`big-scenes-finisher-r2`, 27.3 KB exact-size giant scenes), `D26` (`fresh-448-1339-sweep`, 56 KB untouched medium pool), `Integrator 8` (`harvest-packager-c021`, Wave-2 zero-header + minimal-additive-header packager).
+
+**Ready verified checkpoint queue on disk (stacked directly onto Seq 20 `c020-parta-r008-f1f59b8-r2`):**
+- **Seq 21–24 (`scratch/workers/r003-r4-codex-sized/`, 4 remaining sequential Codex-sized packages `<= 117` review-required fns, `+97` fns / `+28,544 B` + `63` moves → `32.79%`):**
+  1. `pkg2_bound_display_and_contracts` (`v6 + L1`, `112` review-required)
+  2. `pkg3_list_controller_and_dispatch` (`v6 + L1`, `+2` fns / `+372 B`, `42` `wave16` moves, `115` review-required)
+  3. `pkg4_scene_hierarchy_v20` (`v6 -> v20 + L1`, `+16` fns / `+3,260 B`, `21` moves, `21/21` U1 destructors, `117` review-required)
+  4. `pkg5_scene_controllers_new` (`v20 + L1`, `+79` fns / `+24,912 B`, `0` header edits, `79` review-required → **`32.79%`**)
+- **Seq 25–26 (`scratch/workers/harvest-packager-c020/`, zero-header, `0` R1 callers, `+37` fns / `+7,160 B` → `33.43%`):**
+  - `pkg1_pure_c_big` (`+26` pure-C fns / `+5,180 B`) + `pkg3_clean_cpp` (`+11` C++ fns / `+1,980 B`)
+- **Seq 27+:** `Integrator 8` Wave-2 packages + `r005-nw4c-gpu-heap` + live `D22`/`D23`/`D24`/`D25`/`D26` outputs.
+
 ## 2026-12-06 — Seq 19 (`c019-unlock-excluded-core-r6`) finalized & pushed (`29.42%`); 6 active workers
 
 **Pushed `main`:** seq 19 `c019-unlock-excluded-core-r6`. Accepted **2,881 / 4,545 functions (`63.39%`)**, **329,508 / 1,120,082 B (`29.42%`)** (`+25` fns / `+14,092 B` = `+1.26%`); **63.62%** of units in subsystem folders (`1,784 / 2,804`), **66.23%** descriptive filenames, **20.15%** semantically named. Double cross-family PASS (`claude-c019-r6` `PASS_WITH_QUALIFICATIONS`, `codex-c019-r6` `PASS_WITH_QUALIFICATIONS` with 0 blockers/majors/minors).
