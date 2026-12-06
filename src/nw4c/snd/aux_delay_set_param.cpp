@@ -30,6 +30,10 @@ extern "C" int func_00151b90(AuxEffectState *state, const DelayParams *param)
     unsigned channels = param->quad ? 4u : 2u;
     if (size < channels * frames * 640u)
         return 0;
+    /* ORIGINAL BUG: unused command fields (including command.value, reserved04,
+     * and data) are left uninitialized on the stack; func_0014ded8 reads
+     * update->value unconditionally to update the global latch snapshot even
+     * when command.flags == 4. */
     ShortInputUpdate command;
     command.parameters[0] = (unsigned short)frames;
     command.mode = (unsigned short)channels;
