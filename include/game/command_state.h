@@ -1,9 +1,7 @@
 #ifndef GAME_COMMAND_STATE_H
 #define GAME_COMMAND_STATE_H
 
-#include <stddef.h>
 #include "game/property_descriptor.h"
-#include "game/runtime.h"
 
 /* [INFERENCE] Command/parameter roles; the fields and constructor stores are
  * evidenced. Distinct object identities are not equated just for sharing offsets. */
@@ -29,7 +27,6 @@ extern void func_0017a938(const struct NameTable *const *table, int count,
                           unsigned option);
 extern void func_001670ec(int operation, const struct NameTable *const *table,
                           int count, int selection, int transition, unsigned option);
-extern void *func_0019d788(unsigned size);
 #ifdef __cplusplus
 }
 #endif
@@ -37,14 +34,10 @@ extern void *func_0019d788(unsigned size);
 struct W11BaseCommand {
     W11BaseCommand();
     virtual ~W11BaseCommand();
-    /* [INFERENCE] Non-throwing allocation/placement wrappers matching global operator new (0x0019d788)
-     * without conflicting with ARMCC <new>'s throwing ::operator new declaration. */
-    static __forceinline void *operator new(size_t size) throw() { return func_0019d788(size); }
-    static __forceinline void *operator new(size_t, void *p) throw() { return p; }
 };
 struct W11PositionCommand : W11BaseCommand {
     W11PositionCommand();
-    W11PositionCommand(unsigned short resource, unsigned short kind, float x, float y, float z, unsigned option = 0);
+    W11PositionCommand(int resource, int kind, unsigned option, float x, float y, float z);
     virtual ~W11PositionCommand();
     short resource;
     short kind;

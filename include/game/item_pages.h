@@ -56,10 +56,6 @@ extern void func_001e5dac(struct ItemPageSet *set, int index);
  * and historical call graph are not recovered. It earns no separate credit. */
 extern signed char item_page_kind(const struct ItemPage *page);
 extern int func_00173078(const struct ItemPageSet *set, int kind);
-/* [INFERENCE] Candidate-only 8-byte page/item accessors inlined and removed by armlink. */
-extern int tier4_page_count(const struct ItemPage *page);
-extern int tier4_item_hint_id(const struct MenuItem *item);
-extern void tier4_pageset_set_content(struct ItemPageSet *set, struct RecordSet *content);
 #ifdef __cplusplus
 }
 #endif

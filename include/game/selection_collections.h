@@ -86,7 +86,6 @@ extern void func_00183208(struct ResourceEvent *event);
 extern struct PairCollection *func_001b6400(void);
 extern struct ScalarCollection *func_001b695c(void);
 extern void func_0016de90(struct ScalarCollection *collection, int index);
-void func_0016de90(struct ScalarCollection *collection, int index);
 #endif
 
 #endif

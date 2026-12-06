@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "note": "pkg2_bound_display_and_contracts: Non-scene, non-W6ListController contract unifications (BoundDisplayObject prefix inside ResourceEvent, StyleOwner -> W8DisplaySet, ScalarCollection func_0016de90, wchar_t*, archive/messages/packed_records/W11jItemController/Component ticks, destroy_text_writer_copy R1 helper) on top of pkg1 under v6+L1.",
+  "units": [
+    {
+      "source": "src/engine/scene/helpers/destroy_text_writer_copy.c",
+      "profile": "game",
+      "functions": [],
+      "author": "r003-r3-partB-remediation",
+      "reason": "Concrete typed R1 helper destroy_text_writer_copy(TextWriterState *) replacing void* func_00174480 (claude F05)"
+    }
+  ],
+  "moves": []
+}

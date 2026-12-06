@@ -28,7 +28,7 @@ struct DisplayUpdateEntry50 {
     unsigned char reserved04[0x4c];
 };
 /* The third update vector has the exact 0x6c stride and fields consumed by
- * func_001ebca0; its first argument is retained as opaque update context. */
+ * func_001ebca0; its first argument is typed as struct ScreenResourceManager *. */
 struct DisplayUpdateManager {
     unsigned reserved00[2];
     struct DisplayUpdateEntry4c *entries4c;

@@ -4,7 +4,7 @@
  * neither helper identity nor original spelling is recovered. */
 int r41279_item_identifier(const struct MenuItem *item)
 {
-    return (int)item->text.reserved00[3];
+    return (int)item->text.identifier;
 }
 
 int r41279_item_category(const struct MenuItem *item)

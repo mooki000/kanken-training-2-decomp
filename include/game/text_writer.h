@@ -6,6 +6,7 @@
 #ifdef __cplusplus
 #include <preinclude.h>
 #include <nw/font/font_WideTextWriter.h>
+#endif
 
 /* [INFERENCE] Descriptive types and callback roles follow the matching consumers. */
 struct TextWriterState;
@@ -26,7 +27,9 @@ struct TextBounds {
     float left, top, right, bottom;
 };
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 extern void func_00192720(void *destination, const void *source, unsigned size);
 extern unsigned func_00186afc(struct TextWriterState *writer, struct TextBounds *bounds,
                           const unsigned short **cursor, int length);
@@ -34,6 +37,7 @@ extern unsigned func_00186afc(struct TextWriterState *writer, struct TextBounds 
 extern void destroy_text_writer_copy(struct TextWriterState *writer);
 extern unsigned func_0016471c(struct TextWriterState *writer, struct TextBounds *bounds,
                           const unsigned short **cursor, int length);
+#ifdef __cplusplus
 }
 #endif
 
