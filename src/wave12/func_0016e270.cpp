@@ -13,7 +13,7 @@ extern "C" PromptManager *func_0016e270(void)
         PromptManager *manager = &data_0023effc;
         if (manager->handles[0] == 0) {
             PromptObjects *objects = static_cast<PromptObjects *>(
-                func_0019ffa4(sizeof(PromptObjects), data_002232d5));
+                ::operator new(sizeof(PromptObjects), data_002232d5));
             if (objects != 0) {
                 objects->objects[0] = 0;
                 objects->objects[1] = 0;

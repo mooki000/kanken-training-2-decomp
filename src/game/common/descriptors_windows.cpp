@@ -1,6 +1,7 @@
 #include "game/resource_descriptors.h"
 #include "game/runtime.h"
 #include <stddef.h>
+#include <new>
 
 /* [INFERENCE] Class and member names describe the recovered layouts; the
  * original declarations and their semantic names have not been recovered. */
@@ -14,14 +15,10 @@ void func_0020e460(void)
         3, 10, 9, -1, -1, -1, 55.0f, 55.0f, 55.0f, 0.0f, 0.0f, 0.0f);
     {
         LayoutDescriptor *layout = static_cast<LayoutDescriptor *>(
-            func_0019ffa4(sizeof(LayoutDescriptor), data_002232d5));
+            ::operator new(sizeof(LayoutDescriptor), data_002232d5));
         if (layout != 0)
-        {
-            float trailing_offset = 0.0f;
-            float compact_offset = 23.0f;
-            layout = func_00164b14(layout, 4, 11, 9, 9, 9, -1,
-                24.0f, 24.0f, 65.0f, compact_offset, -19.0f, trailing_offset);
-        }
+            layout = new (layout) LayoutDescriptor(4, 11, 9, 9, 9, -1,
+                24.0f, 24.0f, 65.0f, 23.0f, -19.0f, 0.0f);
         bss_00246748[1] = layout;
     }
     bss_00246748[2] = new (data_002232d5) LayoutDescriptor(

@@ -5,19 +5,28 @@
 #include "game/screen.h"
 #include "game/runtime.h"
 
+#ifdef __cplusplus
+struct FloatPropertyDescriptor : NameTable {
+#else
 struct FloatPropertyDescriptor {
     struct NameTable base;
+#endif
     float x;
     float y;
     float z;
+#ifdef __cplusplus
+    virtual ~FloatPropertyDescriptor();     /* uncompiled key fn -> zero _ZTV emitted */
+    /* ORIGINAL BUG: default constructor leaves z uninitialized (sentinel entries bss_0024410c[39], bss_002441ac[39]). */
+    FloatPropertyDescriptor() : NameTable(), x(0.0f), y(0.0f) {}
+    FloatPropertyDescriptor(int category, int identifier, const char *name,
+                            float x, float y, float z, int count, ...); /* 0x00164ddc */
+#endif
 };
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-extern const struct NameTableVTable data_00223664;
-extern const struct NameTableVTable data_00223678;
 extern struct NameTable *bss_002466f8[6];
 extern struct NameTable *bss_00290d28[5];
 extern struct NameTable *bss_00290e60[4];
@@ -35,16 +44,7 @@ extern struct NameTable *bss_00290e2c[10];
 extern struct NameTable *bss_002910b4[20];
 extern struct NameTable *bss_0029101c[19];
 
-extern struct NameTable *func_0016e06c(struct NameTable *object);
-extern void func_0015f5a4(struct NameTable *object, int category, int identifier,
-                          const char *name);
-extern struct NameTable *func_00164d5c(struct NameTable *object, int category,
-                                      int identifier, const char *name,
-                                      int count, ...);
 extern void func_001b7d50(struct NameTable *object, int count, va_list arguments);
-extern struct FloatPropertyDescriptor *func_00164ddc(
-    struct FloatPropertyDescriptor *object, int category, int identifier,
-    const char *name, float x, float y, float z, int count, ...);
 extern void func_00207274(void);
 extern void func_0020e3b0(void);
 extern void func_002122f4(void);
@@ -70,6 +70,33 @@ extern void func_0021521c(void);
 extern "C" {
 extern struct NameTable *bss_0024445c[25];
 extern void func_00205380(void);
+}
+#endif
+
+
+/* [INFERENCE] Dialog/button sound trigger descriptor (0x24 B); sole constructor at 0x00164e44. */
+struct SoundTriggerDescriptor {
+    int count;
+    int mode;
+    int identifier;
+    int kinds[3];
+    int sounds[3];
+#ifdef __cplusplus
+    SoundTriggerDescriptor(int mode, int identifier,
+                           int kind0, int sound0,
+                           int kind1, int sound1,
+                           int kind2, int sound2); /* 0x00164e44 */
+#endif
+};
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern struct SoundTriggerDescriptor *bss_002440b0[23];
+extern struct FloatPropertyDescriptor *bss_0024410c[40];
+extern struct FloatPropertyDescriptor *bss_002441ac[40];
+extern void func_001f59b8(void);
+#ifdef __cplusplus
 }
 #endif
 

@@ -321,6 +321,29 @@ struct WidgetPosition {
     float y;
 };
 /* Named entries selected by index; `kind` 1 means `names` is valid. */
+#ifdef __cplusplus
+/* [INFERENCE] Shared polymorphic descriptor hierarchy evidenced by ROM vtables
+ * 0x002234f4 (ResourceDescriptor), 0x00223664 (NameTable), 0x00223678 (FloatPropertyDescriptor),
+ * each with VFE-null slots 0..1 and slot[2] = 0x0015f5a4 (set_identity). */
+struct ResourceDescriptor {
+protected:
+    struct RawInit {};
+    ResourceDescriptor(RawInit) : kind(0) {}
+public:
+    int kind;                               /* 0x04 */
+    int category;                           /* 0x08 */
+    int identifier;                         /* 0x0c */
+    const char *name;                       /* 0x10 */
+
+    virtual ~ResourceDescriptor();          /* slots 0..1 (VFE_NULL, uncompiled key fn) */
+    virtual void set_identity(int category, int identifier, const char *name); /* slot 2 = 0x0015f5a4 */
+
+    ResourceDescriptor();                   /* 0x00164b7c */
+    ResourceDescriptor(int category, int identifier, const char *name); /* 0x00164ba4 */
+};
+
+struct NameTable : ResourceDescriptor {
+#else
 struct NameTableVTable;
 struct NameTable {
     const struct NameTableVTable *vtable;
@@ -328,11 +351,13 @@ struct NameTable {
     int category;                           /* 0x08 */
     int identifier;                         /* 0x0c */
     const char *name;                       /* 0x10 */
+#endif
     int count;                              /* 0x14 */
     const char **names;                     /* 0x18 */
 #ifdef __cplusplus
-    NameTable();
-    NameTable(int category, int identifier, const char *name, int count, ...);
+    virtual ~NameTable();                   /* uncompiled key fn -> zero _ZTV emitted */
+    NameTable();                            /* 0x0016e06c */
+    NameTable(int category, int identifier, const char *name, int count, ...); /* 0x00164d5c */
 #endif
 };
 

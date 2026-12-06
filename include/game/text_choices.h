@@ -11,10 +11,6 @@ struct TextChoices {
     unsigned short *entries[12];
 #ifdef __cplusplus
     TextChoices(int count, ...) throw();
-    static __forceinline void *operator new(size_t size, const void *tag) throw()
-    {
-        return func_0019ffa4(size, tag);
-    }
 #endif
 };
 #ifdef __cplusplus
