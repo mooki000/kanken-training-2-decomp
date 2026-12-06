@@ -62,34 +62,6 @@ struct W11jItemController {
 };
 
 
-struct W11AnimatedScreenA;
-struct W11AnimatedScreenB;
-struct W11AnimatedScreenAVTable {
-    unsigned char reserved00[0x18];
-    void (*begin_frame)(struct W11AnimatedScreenA *);
-    unsigned char reserved1c[4];
-    void (*end_frame)(struct W11AnimatedScreenA *);
-};
-struct W11AnimatedScreenBVTable {
-    unsigned char reserved00[0x18];
-    void (*begin_frame)(struct W11AnimatedScreenB *);
-    unsigned char reserved1c[4];
-    void (*end_frame)(struct W11AnimatedScreenB *);
-};
-struct W11AnimatedScreenA {
-    const struct W11AnimatedScreenAVTable *vtable;
-    unsigned char reserved04[0x68];
-    const struct AnimationState *animation;
-    unsigned char reserved70[0x404];
-    struct W11ControlScreen *controls;
-};
-struct W11AnimatedScreenB {
-    const struct W11AnimatedScreenBVTable *vtable;
-    unsigned char reserved04[0x68];
-    const struct AnimationState *animation;
-    unsigned char reserved70[0x460];
-    struct W11ControlScreen *controls;
-};
 
 #ifdef __cplusplus
 extern "C" {

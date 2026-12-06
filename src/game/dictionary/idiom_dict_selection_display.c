@@ -2,39 +2,17 @@
 #include "game/messages.h"
 #include "game/w11_control.h"
 #include "game/screen.h"
+#include "game/drawing_screen.h"
 
-struct W11TextResource;
-struct MessageLayout;
-
-struct SelectionController {
-    unsigned char reserved00[0x3c];
-    const struct W11TextResource *archive;
-    unsigned char reserved40[0x2c];
-    struct AnimationState *animation;
-    unsigned char reserved70[8];
-    struct MessageLayout *text;
-    unsigned char reserved7c[0x48];
-    int count;
-    int selected;
-    short entries[514];
-    struct W11ControlScreen *indicators;
-};
-
-
-
-
-extern void func_0017a258(struct AnimationState *state, float content, float viewport);
-
-
-void func_0016cb00(struct SelectionController *controller)
+void func_0016cb00(struct IdiomDictionaryScene *controller)
 {
-    if (!controller->count)
+    if (!controller->item_count)
         return;
-    if (controller->selected < controller->count) {
+    if (controller->item_index < controller->item_count) {
         float height;
-        func_00177198(controller->text, controller->archive, controller->entries[controller->selected]);
-        height = func_0017a424(controller->text);
-        func_0017a258(controller->animation, height, 260.0f);
-        func_0016d554(controller->indicators, func_0017a210(controller->animation));
+        func_00177198(controller->base.message, controller->base.primary, controller->indices[controller->item_index]);
+        height = func_0017a424(controller->base.message);
+        func_0017a258(controller->base.animation, height, 260.0f);
+        func_0016d554(controller->rows, func_0017a210(controller->base.animation));
     }
 }

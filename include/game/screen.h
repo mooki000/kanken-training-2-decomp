@@ -176,7 +176,6 @@ struct MenuOptionGroup {
     struct DisplayHandle *handles[6];
 };
 struct Screen;
-struct ScreenInitializationState;
 struct W8DisplaySet;
 struct DisplayQueueFlags {
     unsigned char reserved00[2];
@@ -408,8 +407,8 @@ extern struct ResourceRegistrationState bss_0049cbd0;
 extern struct DisplayQueueFlags data_0023ee9c;
 extern struct DisplayQueueCounter bss_00495c70;
 extern void func_0010a814(void);
-extern void func_0017a9b4(struct Screen *screen, int value);
-extern void func_0017a71c(struct Screen *screen, int index, int enabled);
+extern void func_0017a9b4(struct WidgetController *screen, int value);
+extern void func_0017a71c(struct WidgetController *screen, int index, int enabled);
 extern void func_001b54ec(struct WidgetController *controller, int enabled);
 extern void func_001b54e8(struct WidgetController *controller, int enabled);
 extern void func_001b5a28(struct WidgetController *controller, int enabled);
@@ -418,7 +417,7 @@ extern void func_0015e3f4(struct DisplaySurface *surface, unsigned char red,
 extern int func_0019efd0(void);
 extern void func_001b6c90(struct MenuOptionGroup *options);
 extern void func_001b7e9c(struct MenuOptionGroup *options);
-extern void func_00176b24(struct Screen *selection);
+extern void func_00176b24(struct WidgetController *selection);
 extern void func_0017697c(struct Screen *selection);
 extern void func_0015eac8(struct DisplayObject *object, int index, float value);
 extern void func_001701b4(struct WidgetController *controller, int index, int enabled);
@@ -435,7 +434,6 @@ extern void func_00175ab8(struct W8DisplaySet *screen, int index,
                          int red, int green, int blue, int alpha);
 extern void func_00166eac(struct W8DisplaySet *screen, int index, float x, float y);
 extern void func_00175848(void);
-extern void func_001e807c(struct ScreenInitializationState *state);
 extern void func_001adabc(struct W19SelectionPanel *state);
 extern void func_00196230(int screen, int index);
 extern void func_00196144(int screen, int index);
@@ -470,7 +468,6 @@ extern void func_001816c0(struct BoundDisplayObject *object, float x, float y, f
 extern void func_00179964(struct WidgetController *screen);
 extern void func_00179398(struct WidgetController *screen, int index, int enabled);
 extern void func_00168f10(struct WidgetController *screen, int enabled);
-extern void func_001b7424(struct Screen *screen, int selected);
 extern void func_0014d000(struct BoundDisplayObject *object, const struct DisplayTexCoords *coordinates);
 extern void func_00181620(struct BoundDisplayObject *object, unsigned char red,
                           unsigned char green, unsigned char blue, unsigned char alpha);
@@ -494,13 +491,11 @@ extern void func_00181700(struct BoundDisplayObject *object, float x, float y, f
 extern void func_00181734(struct BoundDisplayObject *object, float width, float height);
 extern void func_001826fc(struct DisplayObject *object, int active);
 extern void func_00195a08(struct DisplayObject *object, int index, int active);
-extern void func_0016e1d0(struct Screen *screen, int index, int enabled);
 extern unsigned char func_0017a9a0(const struct DisplayObject *object, int index);
 extern void func_0017a968(struct DisplayObject *object, const struct NameTable *table, int index, int mode);
-extern void func_001b7c9c(struct Screen *screen, int index, int value, const struct NameTable *const *labels);
-extern void func_0017a9ac(struct Screen *screen);
+extern void func_0017a9ac(struct WidgetController *screen);
 extern void func_00170e50(struct Screen *screen, int index);
-extern void func_0017a6f4(struct Screen *screen, int index);
+extern void func_0017a6f4(struct WidgetController *screen, int index);
 extern void func_001795cc(struct Screen *screen, int first, int second);
 extern void func_0017a0e0(struct W8DisplaySet *set, int index, int active);
 extern void func_001816e0(struct BoundDisplayObject *object, float x, float y);

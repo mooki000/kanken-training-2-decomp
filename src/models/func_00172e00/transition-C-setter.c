@@ -1,6 +1,6 @@
 #include "game/transition.h"
-struct TransitionCompletion *set_completion(struct TransitionCompletion *state,int completion)
+struct ExamScene *set_completion(struct ExamScene *state, int completion)
 {
-    state->completion=completion;
+    state->base.index = completion;
     return state;
 }

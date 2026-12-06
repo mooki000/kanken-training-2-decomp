@@ -1,6 +1,6 @@
-#include "game/text_resources.h"
+#include "game/item_pages.h"
 /* [INFERENCE] armlink-inlined empty base destruction removed by --remove; identity inferred. */
-struct W22TextResources *completeTextResourceDestruction(struct W22TextResources *resources)
+struct ItemPage *completeTextResourceDestruction(struct ItemPage *page)
 {
-    return resources;
+    return page;
 }

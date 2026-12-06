@@ -16,7 +16,7 @@ including GLES2 declarations and GLES/GL legacy constants attested in
 `src/nw4c/LICENSE-KHRONOS.txt`. Lowercase `include/gles2/` headers are
 project-owned include adapters, not an OpenGL implementation.
 
-The unaccepted model-qualified `src/models/func_0013f06c/func_0013f06c_unbound.cpp`
+The accepted model-qualified `src/models/func_0013f06c/func_0013f06c_unbound.cpp`
 adapts `ut_FrameHeap.cpp` from the same pinned NintendoWare4Ctr commit and license.
 It selects `FrameHeap::FreeByState` and externalizes two release-mode hooks; their
 erased historical identities are explicitly inferred. Its per-file notice is retained,

@@ -4,16 +4,14 @@
 #include "game/animation.h"
 #include "game/deferred_callback.h"
 #include "game/category_progress.h"
+#include "game/scene_classes.h"
 
 #ifdef __cplusplus
-/* [INFERENCE] Descriptive types and callback roles follow the matching consumers. */
-
 extern "C" {
-extern const MemberCallback data_00218868;
 extern void func_0017433c(int channel, int duration);
 extern void func_00181b68(int index, int first, int second);
 extern void func_00172d48(int index);
-void func_00166700(CategoryScreen *state, int mode);
+void func_00166700(RecordScene *state, int mode);
 }
 #endif
 
@@ -32,28 +30,15 @@ struct TransitionScene {
     struct ScreenAnimation animations[];
 #endif
 };
-/* [INFERENCE] Settings receiver from its natural caller, not ScreenTransition. */
-struct SettingsScreen {
-    unsigned char reserved00[0x34];
-    int next_state;
-    unsigned char reserved38[0x14];
-    struct W6ListController *controls;
-    unsigned char reserved50[0x40];
-    int state;
-    unsigned char reserved94[8];
-    int pending_state;
-    int previous_state;
-    int transition;
-};
 #ifdef __cplusplus
 extern "C" {
 #endif
 extern void func_0016f39c(struct TransitionScene *scene, int index);
 extern void func_0016f3a0(struct TransitionScene *scene, int index);
 extern void func_0016f534(struct BoundDisplayObject *object, int index, float duration);
-extern void func_0016fc1c(struct SettingsScreen *screen, int state, int flags, int transition);
-extern void func_0016fa58(struct SettingsScreen *screen, int enabled);
-extern void func_001b06a4(struct SettingsScreen *screen);
+extern void func_0016fc1c(struct MainMenuScene *screen, int state, int flags, int transition);
+extern void func_0016fa58(struct MainMenuScene *screen, int enabled);
+extern void func_001b06a4(struct MainMenuScene *screen);
 #ifdef __cplusplus
 }
 #endif

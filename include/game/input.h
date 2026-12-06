@@ -7,6 +7,8 @@
 #include "game/input_memory.h"
 
 struct InputController;
+struct W6ListItem;
+struct W6ListController;
 
 struct InputCalibration {
     short minimum[3], maximum[3];
@@ -92,50 +94,9 @@ struct InputSnapshot {
     struct InputRectangle rectangle;
     unsigned int state;
 };
-/* [INFERENCE] UI updater item is distinct from InputItem. Its containing
- * display/table/input roles are qualified; no same-offset alias is asserted. */
-struct W22UiItem {
-    struct DisplayObject *object;
-    const struct NameTable *table;
-    unsigned short reserved08;
-    short identifier;
-    unsigned short flags;
-    signed char behavior, countdown, initial, current;
-    short state;
-    unsigned parameter;
-    float value;
-    struct InputRectangle bounds;
-    struct InputRectangle *hit_bounds;
-};
 
 struct InputMode {
     unsigned int value;
-};
-
-struct InputItem {
-    unsigned char reserved00[0x0c];
-    unsigned short flags;
-    unsigned char reserved0e;
-    unsigned char state;
-    unsigned char reserved10[2];
-    unsigned short counter;
-};
-
-struct InputGroup {
-    unsigned int flags;
-    int count;
-    struct InputItem **items;
-    struct InputSnapshot input;
-    unsigned char reserved44[0x3c];
-    unsigned int enabled;
-    struct InputMode mode;
-};
-
-struct InputOwner {
-    unsigned char reserved00[0x20];
-#ifndef __cplusplus
-    struct InputGroup *groups[];
-#endif
 };
 
 struct TouchDeviceState {
@@ -193,7 +154,7 @@ extern struct TouchDeviceState bss_004972d8;
 extern void func_00170418(struct PointerState *input);
 extern int func_0016ec14(const struct InputMode *mode);
 extern int func_001703c4(const struct InputRectangle *rectangle, float x, float y);
-extern int func_001e9af8(struct W22UiItem *item, const struct InputSnapshot *input);
+extern int func_001e9af8(struct W6ListItem *item, const struct PointerState *pointer);
 extern int func_0016f08c(struct TouchMotion *touch);
 #ifdef __cplusplus
 }

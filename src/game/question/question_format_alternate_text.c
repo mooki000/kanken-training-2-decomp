@@ -1,16 +1,13 @@
 #include "game/item_text.h"
 #include "game/item_pages.h"
 #include "game/text.h"
+#include "game/scene_classes.h"
 
-
-
-
-
-unsigned short *func_00168e80(struct W12cAlternateTextState *state)
+unsigned short *func_00168e80(struct QuestionHandwritingScene *state)
 {
     struct ItemPageSet *set = data_0023ecf4;
-    struct ItemPage *page = func_0017a4e8(set, state->page_index);
-    const struct MenuItem *item = func_0017a49c(page, state->item_index, 0);
+    struct ItemPage *page = func_0017a4e8(set, state->page);
+    const struct MenuItem *item = func_0017a49c(page, state->item, 0);
     int count = func_001eb688(item);
     int index;
     /* ORIGINAL BUG: page, item, and individual text pointers are not null-checked. */

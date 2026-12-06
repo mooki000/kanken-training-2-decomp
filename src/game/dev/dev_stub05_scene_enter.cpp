@@ -2,6 +2,7 @@
 #include "game/deferred_callback.h"
 #include "game/playback_screen.h"
 #include "game/runtime.h"
+#include "game/scene_classes.h"
 #include "game/screen.h"
 #include "game/selection.h"
 
@@ -11,21 +12,17 @@ struct ParamInit : ParameterValue {
 };
 } // namespace
 
-extern "C" {
-extern const MemberCallback data_002186f8;
-}
-
-extern "C" void func_001ebf18(TransitionScreenW19G *state)
+void DevStub05Scene::onEnter()
 {
     func_0019eb48();
     /* ORIGINAL BUG: failed allocations from operator new are forwarded as null
      * pointers inside values[] to func_00175654 / func_001754d0 without returning early. */
-    if (state->buttons) {
+    if (buttons) {
         ParameterValue *values[2];
         values[0] = new (data_002232d5) ParamInit(0);
         ParameterValue *v = static_cast<ParameterValue *>(::operator new(sizeof(ParameterValue), data_002232d5));
         values[1] = v ? func_001757d0(v) : 0;
-        func_00175654(state->buttons, values);
+        func_00175654(buttons, values);
         for (int i = 0; i < 2; ++i) {
             if (values[i]) {
                 /* [INFERENCE] callee identity: inlined to mov r0, r0 by armlink; trivial parameter destructor. */
@@ -34,14 +31,14 @@ extern "C" void func_001ebf18(TransitionScreenW19G *state)
             }
         }
     }
-    if (state->selector) {
+    if (navigation) {
         ParameterValue *values[3];
         values[0] = new (data_002232d5) ParamInit(0);
         ParameterValue *v = new (data_002232d5) ParamInit(1);
         values[1] = v;
         v = static_cast<ParameterValue *>(::operator new(sizeof(ParameterValue), data_002232d5));
         values[2] = v ? func_00175648(v) : 0;
-        func_001754d0(state->selector, values);
+        func_001754d0(navigation, values);
         for (int i = 0; i < 3; ++i) {
             if (values[i]) {
                 /* [INFERENCE] callee identity: inlined to mov r0, r0 by armlink; trivial parameter destructor. */
@@ -51,5 +48,5 @@ extern "C" void func_001ebf18(TransitionScreenW19G *state)
         }
     }
     func_00186598();
-    func_00177b10(state, data_002186f8);
+    func_00177b10(this, data_002186f8);
 }

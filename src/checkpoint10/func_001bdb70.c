@@ -1,3 +1,4 @@
+#include "game/scene_classes.h"
 #include "game/functions.h"
 #include "game/playback_screen.h"
 #include "game/scene_lifecycle.h"
@@ -7,12 +8,12 @@
 
 
 
-static __forceinline void set_mode(struct W6SelectionReset *screen, int mode)
+static __forceinline void set_mode(struct AbilityDetourScene *screen, int mode)
 {
     screen->modes[screen->stack_index] = mode;
 }
 
-void func_001bdb70(struct W6SelectionReset *screen)
+void func_001bdb70(struct AbilityDetourScene *screen)
 {
     switch (screen->modes[screen->stack_index]) {
     case 3:

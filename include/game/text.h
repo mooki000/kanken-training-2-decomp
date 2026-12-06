@@ -25,14 +25,32 @@ struct W8TextTable {
 };
 
 struct MenuItem {
+#ifdef __cplusplus
+    /* [INFERENCE] Only the deleting-destructor slot at +0x00 is invoked from C++
+     * (func_0015f5e4); the remaining 0x234 bytes match the C TextTable/MenuItem
+     * layout identically (sizeof == 0x238 in both C and C++). */
+    virtual ~MenuItem();
+    unsigned reserved04[2];
+    unsigned identifier;                    /* +0x0c */
+    unsigned char reserved10;
+    signed char kind;
+    unsigned char reserved12[6];
+    int hint_id;                            /* +0x18 */
+    unsigned reserved1c;
+    int action_first;
+    int action_second;
+    signed char count;
+    unsigned char reserved29[3];
+#else
     struct TextTable text;
+#endif
     unsigned char reserved2c[0xdc];
     struct TextTable alternate_text;
     unsigned char reserved134[0x80];
     signed char link_count;
     unsigned char reserved1b5[3];
     const unsigned short *link;
-    unsigned char reserved1bc[0x7c];          /* allocation extent: 0x238 */
+    unsigned char reserved1bc[0x7c];        /* allocation extent: 0x238 */
 };
 
 static __inline const unsigned short *const *text_table_entries(const struct TextTable *table)

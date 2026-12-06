@@ -14,9 +14,9 @@ static inline void set_active(struct WidgetSlot *slot, int active)
     }
 }
 
-static inline void set_entry_active(struct Screen *screen, int value, int index)
+static inline void set_entry_active(struct WidgetController *screen, int value, int index)
 {
-    struct WidgetSlot *slot = screen->slots[index];
+    struct WidgetSlot *slot = widget_slots(screen)[index];
     if (slot != 0) {
         set_active(slot, value);
         if (slot->object != 0) {
@@ -28,7 +28,7 @@ static inline void set_entry_active(struct Screen *screen, int value, int index)
     }
 }
 
-void func_0017a9b4(struct Screen *screen, int value)
+void func_0017a9b4(struct WidgetController *screen, int value)
 {
     int index = 0;
     while (1) {

@@ -4,55 +4,24 @@
 #include "game/text.h"
 #include "game/notification.h"
 #include "game/character_panel.h"
+#include "game/scene_classes.h"
 #include "game/screen_operations.h"
 /* [INFERENCE] The item identifier/category accessors may have been armlink-inlined
  * and removed; these supplied operations do not establish historical identities. */
 
-/* [INFERENCE] Field roles below extend the established menu-scene prefix. */
-struct W10ExerciseState {
-    unsigned char reserved00[0x14];
-    struct W10DrawingInput *input;
-    unsigned char reserved18[0x34];
-    struct W6ListController *list;
-    unsigned char reserved50[0x2c];
-    struct CharacterPanel *widgets;
-    unsigned char reserved80[0x10];
-    int action_index;
-    unsigned int reserved94;
-    int actions[8];
-    int busy;
-    unsigned char reservedbc[8];
-    int mode;
-    unsigned int reservedc8;
-    int item;
-    unsigned int reservedd0;
-    int page;
-    int selected;
-    unsigned int reserveddc;
-    int bound;
-    unsigned char reservede4[0xd8];
-    unsigned char suppress_results;
-    unsigned char reserved1bd[5];
-    unsigned short answer;
-    unsigned char reserved1c4[0x20c];
-    int phase;
-};
-
-
-
-static struct ItemPage *current_page(const struct W10ExerciseState *state)
+static struct ItemPage *current_page(const struct QuestionHandwritingScene *state)
 {
     struct ItemPageSet *set = data_0023ecf4;
     int page = state->page;
     return func_0017a4e8(set, page);
 }
 
-static struct MenuItem *current_item(const struct W10ExerciseState *state)
+static struct MenuItem *current_item(const struct QuestionHandwritingScene *state)
 {
     return func_0017a49c(current_page(state), state->item, 0);
 }
 
-void func_001ddde4(struct W10ExerciseState *state, int result)
+void func_001ddde4(struct QuestionHandwritingScene *state, int result)
 {
     struct ItemPage *page;
     struct MenuItem *item;
@@ -95,7 +64,7 @@ void func_001ddde4(struct W10ExerciseState *state, int result)
 copy_values:
     if (!state->suppress_results) {
         for (index = 0; index < 7; ++index) {
-            value = func_0016e03c(state->widgets, index);
+            value = func_0016e03c(state->base.characters, index);
             if (value == 0)
                 break;
             func_0015f724(page, state->item, index, value);

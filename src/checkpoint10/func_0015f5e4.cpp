@@ -1,36 +1,37 @@
-#include "game/text_resources.h"
+#include "game/item_pages.h"
+#include "game/runtime.h"
 
-void func_0015f5e4(W22TextResources *resources)
+void func_0015f5e4(ItemPage *page)
 {
     int i;
     /* ORIGINAL BUG: a nonpositive count discards any remaining allocations without releasing them. */
-    if (resources->count > 0) {
-        if (resources->objects) {
-            for (i = 0; i < resources->count; ++i)
-                if (resources->objects[i]) {
-                    delete resources->objects[i];
-                    resources->objects[i] = 0;
+    if (page->count > 0) {
+        if (page->objects) {
+            for (i = 0; i < page->count; ++i)
+                if (page->objects[i]) {
+                    delete page->objects[i];
+                    page->objects[i] = 0;
                 }
-            func_0019e08c(resources->objects);
+            func_0019e08c(page->objects);
         }
-        if (resources->buffers) {
-            for (i = 0; i < resources->count; ++i)
-                if (resources->buffers[i]) {
-                    func_0019e08c(resources->buffers[i]);
-                    resources->buffers[i] = 0;
+        if (page->values) {
+            for (i = 0; i < page->count; ++i)
+                if (page->values[i]) {
+                    func_0019e08c(page->values[i]);
+                    page->values[i] = 0;
                 }
-            func_0019e08c(resources->buffers);
+            func_0019e08c(page->values);
         }
-        if (resources->extra)
-            func_0019e08c(resources->extra);
+        if (page->flags)
+            func_0019e08c(page->flags);
     }
-    resources->identifier = -1;
-    resources->kind = -1;
-    resources->mode = -1;
-    resources->state = -1;
-    resources->count = 0;
-    resources->objects = 0;
-    resources->allocated = 0;
-    resources->buffers = 0;
-    resources->extra = 0;
+    page->group = -1;
+    page->kind = -1;
+    page->configured = -1;
+    page->cached_kind = -1;
+    page->count = 0;
+    page->objects = 0;
+    page->limit = 0;
+    page->values = 0;
+    page->flags = 0;
 }

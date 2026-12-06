@@ -4,13 +4,24 @@
 /* Paged item lists. Child layout is shared with the typed glyph initializer. */
 #include "game/text.h"
 struct RecordSet;
+struct ItemPage;
+
+/* Explicit callable dispatch table for ItemPage at data_00223508
+ * (docs/rulings/2026-10-25-explicit-dispatch-tables.md).
+ * The address point has a null/VFE cell followed by func_0015f890.
+ * [INFERENCE] Its 8-byte extent ends at the adjacent table's 8-byte ABI header
+ * (data_00223518 - 8). Native C++ virtual ~ItemPage() cannot reproduce the
+ * 44-byte func_0015f890 under ARMCC 5.04 because no second virtual function
+ * exists in the 8-byte table to serve as an undefined key function: defining
+ * ~ItemPage() unconditionally emits forbidden _ZTV/_ZTI/_ZTS definitions and
+ * splits into a 36-byte D0 + 32-byte D1 pair instead of the 44-byte target. */
+struct ItemPageVTable {
+    unsigned null_entry;
+    void (*destroy)(struct ItemPage *page);
+};
 
 struct ItemPage {
-#ifdef __cplusplus
-    virtual ~ItemPage();
-#else
-    unsigned char reserved00[4];
-#endif
+    const struct ItemPageVTable *vtable;
     short group;
     signed char kind;
     signed char configured;
@@ -56,6 +67,11 @@ extern void func_001e5dac(struct ItemPageSet *set, int index);
  * and historical call graph are not recovered. It earns no separate credit. */
 extern signed char item_page_kind(const struct ItemPage *page);
 extern int func_00173078(const struct ItemPageSet *set, int kind);
+extern const struct ItemPageVTable data_00223508;
+extern void func_0015f5e4(struct ItemPage *page);
+extern void func_0015f890(struct ItemPage *page);
+/* [INFERENCE] Armlink-inlined empty base-destruction identity remains unknown. */
+extern struct ItemPage *completeTextResourceDestruction(struct ItemPage *page);
 #ifdef __cplusplus
 }
 #endif

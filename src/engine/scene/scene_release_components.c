@@ -2,35 +2,34 @@
 #include "game/text_writer.h"
 #include "game/screen.h"
 #include "game/runtime.h"
-
 #include "game/resource_runtime.h"
 
 void func_00176e24(struct ScreenResourceManager *manager)
 {
     int i;
     /* [INFERENCE] callee identity: inlined by armlink. */
-    if (manager->secondary) func_00174480(manager->secondary);
-    if (manager->primary) func_00174480(manager->primary);
-    if (manager->component00) func_001e3548(manager->component00);
-    if (manager->component01) func_001b3434(manager->component01);
-    if (manager->component02) func_001ea87c(manager->component02);
-    if (manager->component03) func_001e9cdc(manager->component03);
-    if (manager->component04) func_001eaed8(manager->component04);
-    if (manager->component05) func_00168454(manager->component05);
-    if (manager->component06) func_001af424(manager->component06);
-    if (manager->component07) func_001acff0(manager->component07);
-    if (manager->component08) func_001682e8(manager->component08);
-    if (manager->component09) func_001b6a0c(manager->component09);
-    if (manager->component10) func_001b45ac(manager->component10);
-    if (manager->component11) func_001b41b8(manager->component11);
-    if (manager->component12) func_001aeb30(manager->component12);
-    if (manager->component13) func_001acd38(manager->component13);
-    if (manager->component14) func_001ad708(manager->component14);
-    if (manager->component15) func_001b5e44(manager->component15);
-    if (manager->component16) func_001b494c(manager->component16);
-    if (manager->component17) func_001b7604(manager->component17);
-    if (manager->component18) func_001ae140(manager->component18);
-    if (manager->component19) func_001b64b0(manager->component19);
+    if (manager->secondary) release_deferred_list20(manager->secondary);
+    if (manager->primary) release_deferred_list16(manager->primary);
+    if (manager->records) func_001e3548(manager->records);
+    if (manager->items) func_001b3434(manager->items);
+    if (manager->numbers) func_001ea87c(manager->numbers);
+    if (manager->controls) func_001e9cdc(manager->controls);
+    if (manager->display) func_001eaed8(manager->display);
+    if (manager->buttons) func_00168454(manager->buttons);
+    if (manager->selector) func_001af424(manager->selector);
+    if (manager->handle_panel) func_001acff0(manager->handle_panel);
+    if (manager->navigation) func_001682e8(manager->navigation);
+    if (manager->scalar) func_001b6a0c(manager->scalar);
+    if (manager->optional_panel) func_001b45ac(manager->optional_panel);
+    if (manager->animation) func_001b41b8(manager->animation);
+    if (manager->progress) func_001aeb30(manager->progress);
+    if (manager->subpanel) func_001acd38(manager->subpanel);
+    if (manager->message) func_001ad708(manager->message);
+    if (manager->characters) func_001b5e44(manager->characters);
+    if (manager->handwriting) func_001b494c(manager->handwriting);
+    if (manager->indicators) func_001b7604(manager->indicators);
+    if (manager->statistics) func_001ae140(manager->statistics);
+    if (manager->transition) func_001b64b0(manager->transition);
     if (manager->first_count > 0 && manager->first) {
         for (i = 0; i < manager->first_count; ++i) {
             if (manager->first[i].object) {

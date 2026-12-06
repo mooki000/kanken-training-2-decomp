@@ -21,9 +21,9 @@ static bool set_slot_active(WidgetSlot *slot, int enabled)
     return true;
 }
 
-extern "C" void func_0017a71c(Screen *screen, int index, int enabled)
+extern "C" void func_0017a71c(WidgetController *screen, int index, int enabled)
 {
-    WidgetSlot *slot = screen->slots[index];
+    WidgetSlot *slot = widget_slots(screen)[index];
     if (slot == 0)
         return;
     if (!set_slot_active(slot, enabled))

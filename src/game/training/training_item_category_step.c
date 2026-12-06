@@ -6,17 +6,16 @@
 #include "game/text.h"
 #include "game/training_screen.h"
 
-extern void func_001ddfb4(struct L041InitializeScreen *screen, int mode);
-extern void func_001686dc(struct L041InitializeScreen *screen, int mode);
+extern void func_001ddfb4(struct QuestionHandwritingScene *screen, int mode);
 
-static float get_seconds(const struct L041InitializeScreen *screen) { return screen->elapsed * 0.001f; }
-static void set_state(struct L041InitializeScreen *screen, int state)
+static float get_seconds(const struct QuestionHandwritingScene *screen) { return screen->elapsed * 0.001f; }
+static void set_state(struct QuestionHandwritingScene *screen, int state)
 {
     screen->states[screen->current] = state;
     screen->phase = 0;
 }
 
-static void switch_layer(struct L041InitializeScreen *screen, int layer, int state)
+static void switch_layer(struct QuestionHandwritingScene *screen, int layer, int state)
 {
     int prev = screen->current;
     screen->current = layer;
@@ -25,7 +24,7 @@ static void switch_layer(struct L041InitializeScreen *screen, int layer, int sta
     screen->phase = 0;
 }
 
-void func_001dfcb0(struct L041InitializeScreen *screen)
+void func_001dfcb0(struct QuestionHandwritingScene *screen)
 {
     switch (screen->states[screen->current]) {
     case 1:

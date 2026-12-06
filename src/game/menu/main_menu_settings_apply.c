@@ -6,16 +6,11 @@
 extern int func_0017abf8(int channel, int sound);
 extern void func_0017433c(int channel, int duration);
 
-
-
-
-
-
-void func_001b06a4(struct SettingsScreen *screen)
+void func_001b06a4(struct MainMenuScene *screen)
 {
     int index;
     for (index = 5; index < 16; ++index) {
-        int value = func_00178f84(screen->controls, index);
+        int value = func_00178f84(screen->base.controls, index);
         if (value != -1) {
             switch (index) {
             case 5:
@@ -40,7 +35,7 @@ void func_001b06a4(struct SettingsScreen *screen)
                 func_0016fca0(value);
                 return;
             case 8:
-                screen->next_state = 14;
+                screen->base.index = 14;
                 func_0016fc1c(screen, 12, 1, 1);
                 return;
             case 9:
@@ -64,12 +59,12 @@ void func_001b06a4(struct SettingsScreen *screen)
             case 15:
                 switch (value) {
                 case 0:
-                    screen->next_state = 6;
+                    screen->base.index = 6;
                     func_0016fc1c(screen, 12, 1, 1);
                     break;
                 case 1:
                     func_00172d48(-1);
-                    screen->next_state = 4;
+                    screen->base.index = 4;
                     func_0016fc1c(screen, 12, 1, 1);
                     break;
                 }

@@ -2,9 +2,7 @@
 #include "game/screen_transition.h"
 #include "game/selection.h"
 
-
-
-void func_0016fc1c(struct SettingsScreen *screen, int state, int flags, int transition)
+void func_0016fc1c(struct MainMenuScene *screen, int state, int flags, int transition)
 {
     int sound = -1;
     switch (transition) {
@@ -14,17 +12,17 @@ void func_0016fc1c(struct SettingsScreen *screen, int state, int flags, int tran
     }
     if (flags & 1) {
         if (sound == -1) {
-            screen->previous_state = screen->state;
+            screen->previous = screen->state;
             screen->state = state;
         } else {
             screen->state = 10;
-            screen->pending_state = state;
+            screen->mode = state;
         }
-        screen->transition = transition;
+        screen->active = transition;
         return;
     }
     if (sound != -1)
         func_00181b68(sound, flags, 1);
-    screen->previous_state = screen->state;
+    screen->previous = screen->state;
     screen->state = state;
 }

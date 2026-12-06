@@ -6,7 +6,7 @@ extern "C" void func_00172f50(ItemPageSet *list)
     if (list->count > 0 && list->pages != 0) {
         for (int i = 0; i < list->count; ++i) {
             if (list->pages[i] != 0) {
-                delete list->pages[i];
+                list->pages[i]->vtable->destroy(list->pages[i]);
                 list->pages[i] = 0;
             }
         }

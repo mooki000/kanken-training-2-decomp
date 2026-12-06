@@ -2,15 +2,15 @@
 
 #include "game/animation.h"
 
-void func_00179030(const struct AnimationOwner *owner, int index,
+void func_00179030(const struct W6ListController *owner, int index,
                    int child_index, float *width, float *height)
 {
-    const struct Animation *animation = owner->animations[index];
-    if (animation != 0) {
-        const struct AnimationChild *child = animation->children[child_index];
+    const struct W6ListGroup *group = owner->lists[index];
+    if (group != 0) {
+        const struct W6ListItem *child = group->items[child_index];
         if (child != 0) {
-            memcpy(width, &child->width, sizeof *width);
-            memcpy(height, &child->height, sizeof *height);
+            memcpy(width, &child->x, sizeof *width);
+            memcpy(height, &child->y, sizeof *height);
         }
     }
 }

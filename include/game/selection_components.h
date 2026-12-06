@@ -1,6 +1,7 @@
 #ifndef GAME_SELECTION_COMPONENTS_H
 #define GAME_SELECTION_COMPONENTS_H
 #include <stddef.h>
+
 #include "game/screen.h"
 #include "game/input.h"
 #include "game/resource_tables.h"
@@ -8,6 +9,9 @@
 struct W11TextResource;
 struct PackedRecordSet;
 struct W11jItemController;
+struct W6ListController;
+struct AbilityIntroScene;
+struct TransformTarget;
 
 /* Published component at ScreenResourceManager +0x88. The tail wrapper also
  * supplies its reached count even though the input updater ignores that word. */
@@ -20,20 +24,11 @@ struct W19SelectionPanel {
     int enabled;
     int active;
 };
-struct W23FlowScreen {
-    unsigned char reserved00[0x90];
-    int stack_index;
-    int modes[2];
-    int previous_modes[2];
-    unsigned char reserveda4[8];
-    int mode;
-};
 struct DeferredResourceEntry16 {
     unsigned key;
     unsigned fields[3];
 };
-struct Component001e9e7c;
-struct TransformTarget;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -46,17 +41,19 @@ extern int func_0016d160(struct TransformTarget *target);
 extern void func_0016d1b0(struct TransformTarget *target);
 extern void func_001adff8(struct W19SelectionPanel *panel);
 extern void func_001ae00c(struct W19SelectionPanel *panel, int count);
-extern void func_001abf24(struct W23FlowScreen *screen);
-extern void func_001acb38(struct W23FlowScreen *screen);
-extern void func_001ab680(struct W23FlowScreen *screen);
-extern void func_001737c0(struct W23FlowScreen *screen, int enabled);
+extern void func_001ab590(struct AbilityIntroScene *scene, int target);
+extern void func_001abf24(struct AbilityIntroScene *screen);
+extern void func_001acb38(struct AbilityIntroScene *screen);
+extern void func_001ab680(struct AbilityIntroScene *screen);
+extern void func_001737c0(struct AbilityIntroScene *screen, int enabled);
 extern void func_001dcdd0(struct W11TextResource *list);
 extern void func_001dcf4c(struct PackedRecordSet *list);
 extern void func_001b3564(struct W11jItemController *controller);
 extern void func_001b38c4(struct W11jItemController *controller, int index);
-extern void func_001e9e7c(struct Component001e9e7c *collection);
-extern void func_001e8c74(struct Component001e9e7c *collection, int index);
+extern void func_001e9e7c(struct W6ListController *collection);
+extern void func_001e8c74(struct W6ListController *collection, int index);
 #ifdef __cplusplus
 }
 #endif
+
 #endif
