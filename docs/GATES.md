@@ -503,7 +503,9 @@ tolerated) with identical `(group_signature, section_name,
 sh_type, sh_flags)` across a combined build with zero `group_declaration_issues`, and with no
 allocated relocation targeting any non-allocated group member symbol (e.g. ARMCC 4.1/5.04 DWARF
 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` group-member symbols). All earlier models
-(`strict-v1`..`v18`) continue to refuse these duplicates unchanged.
+(`strict-v1`..`v18`) retain their exact frozen behavior unchanged: `v14`..`v18` (which enable
+`complete_symbol_resolution`) continue to refuse these non-allocated duplicates, while
+`strict-v1`..`v13` retain their pre-v14 allocated-global resolution behavior.
 
 ### R1 — candidate-only inlined and removed callee
 
@@ -796,15 +798,16 @@ Records: `accept/<cp>/` (exclusive-create JSON; FAIL kept), `docs/progress-histo
   full suite, close every active checkpoint under its frozen evidence, and record v1.22 on top
   of frozen v1.20 between checkpoints before the first prepare selecting v20. Verify every
   non-allocated COMDAT duplicate satisfies the exact enumerated v1.22 predicate (zero
-  `group_declaration_issues`, `SHT_GROUP` `flags == 1`, `sh_size % 4 == 0`, `sh_flags == 0`,
-  `sh_addr == 0`, zero or power-of-two `sh_addralign`, `sh_entsize == 4`, `sh_link == .symtab`,
-  non-empty signature, `group_index < member` for all members, member `sh_addr == 0` and zero
-  or power-of-two `sh_addralign`, no outside-group `sh_link`, `SHF_INFO_LINK` `sh_info`,
-  flagged `SHT_REL` `sh_info`, or `SHT_RELA` `sh_info` targeting the member [unflagged
-  `sh_flags == 0` `SHT_REL` `sh_info` tolerated], identical `(group_signature, section_name,
-  sh_type, sh_flags)`, `STT_OBJECT`, zero value/size, identical binding/visibility, no
-  allocated relocation targeting any non-allocated group member) and that retired `v19`
-  remains unselectable.
+  `group_declaration_issues`, an issue-free `SHT_GROUP` declaration [empty per-group `issues`
+  list, `flags == 1`, `len(words) >= 2`, `sh_entsize == 4`, `sh_link == .symtab`, non-empty
+  signature, valid unique `SHF_GROUP` non-`SHT_GROUP` members], `sh_size % 4 == 0`,
+  `sh_flags == 0`, `sh_addr == 0`, zero or power-of-two `sh_addralign`, `group_index < member`
+  for all members, member `sh_addr == 0` and zero or power-of-two `sh_addralign`, no
+  outside-group `sh_link`, `SHF_INFO_LINK` `sh_info`, flagged `SHT_REL` `sh_info`, or
+  `SHT_RELA` `sh_info` targeting the member [unflagged `sh_flags == 0` `SHT_REL` `sh_info`
+  tolerated], identical `(group_signature, section_name, sh_type, sh_flags)`, `STT_OBJECT`,
+  zero value/size, identical binding/visibility, no allocated relocation targeting any
+  non-allocated group member) and that retired `v19` remains unselectable.
 - Inspect every original SHT_GROUP declaration and ownership witness, including empty,
   zero-sized and filtered/nonallocated cases. Establish each affected copy/member's own
   removal proof and complete metadata/target agreement; signatures, outer unit labels

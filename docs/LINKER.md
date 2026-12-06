@@ -89,7 +89,7 @@ The older v3 review fixes below preceded its adoption. V4 never changes v3's fro
 | `armlink5-inline-branchnop-v19` (`1cecd2e13`) | **retired**, never adopted | nested `ObjectFile.combine()` collided `UNALLOCATED_` keys and reused declined 2026-10-25 Thumb `v19` label; sealed FAIL in `scratch/review/linker-v19/{claude,codex}/SEAL.json` |
 | `armlink5-inline-branchnop-v20` | opt-in, gates v1.22 proposal (pending independent review) | v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols defined in non-allocated members of checked `GRP_COMDAT` groups (`sh_size % 4 == 0`, `sh_flags == 0`, `sh_addr == 0`, zero or power-of-two `sh_addralign`, `sh_entsize == 4`, `sh_link == .symtab`, non-empty signature, group header preceding all members, member `sh_addr == 0` and zero or power-of-two `sh_addralign`, no outside `sh_link`/`SHF_INFO_LINK`/flagged-`SHT_REL`/`SHT_RELA` `sh_info`, unflagged `SHT_REL` `sh_info` tolerated, same `(group_signature, section_name, sh_type, sh_flags)`, e.g. ARMCC 4.1/5.04 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` inside COMDAT group `__ARM_common_memcpy4_5`), tracked by per-symbol object identity; allocated relocations targeting any non-allocated group member refuse |
 
-## Function-entry alias identity (introduced in v6, inherited by v8/v18/v20)
+## Function-entry alias identity (introduced in v6, inherited by v8–v20)
 
 ARMCC 5.04, under the frozen `game` profile, emits native C1/C2 constructors and both
 virtual and non-virtual D1/D2 destructors as same-entry `STT_FUNC` symbols, with a nonzero
@@ -1470,7 +1470,7 @@ MATCH 240/240 bytes**, one `inline_insn` at **+0x7c**, and the 8-byte `w16_set_s
 The rewrite retains `target: null`. Results are under
 `scratch/integrator/linker-v3-f08/w16d/func_001456e4/`; this opt-in match is not accepted credit.
 
-## Jump tables in the call-context CFG (introduced in v4, inherited by v6/v8/v18/v20)
+## Jump tables in the call-context CFG (introduced in v4, inherited by v6–v20)
 
 The `r1-jumptables` extension resolves two bounded ARM compiler switch idioms inside R1's
 **original-code CFG** under explicitly selected **`armlink5-inline-branchnop-v4`** (and its
