@@ -2,6 +2,17 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-06 — Phase 2 core unlock `c019-unlock-excluded-core-r6` accepted (seq 19)
+
+**Accepted:** **2,881 / 4,545 functions (`63.39%`) / 329,508 / 1,120,082 B (`29.42%`)** through seq 19 (`c019-unlock-excluded-core-r6`, `+25` brand-new functions / `+14,092 B` = `+1.26%`, byte-identical `code.bin` and ExeFS `.code`, `armlink5-inline-branchnop-v6` + `anonymous-string-records-v1`, Gates v1.22).
+- **What landed:** **25** brand-new Phase 2 units (**20 pure-C** `13,036 B`, incl. `6,720 B` `func_0010e888` and `9` unified PUX HWR 2.0.1 units `4,068 B`; **5 C++** `1,056 B`, incl. `nw::snd::FxReverb::FxReverb()` `0x001d2790`), **1** zero-credit companion helper (`src/models/func_001e6df8/item_page_limit.c`), **33** updated existing callers/HWR/R1 units (`30` C, `3` C++), **19** orthogonal headers (`17` modified + `2` new: `sound_base_state.h`, `widget_slots.h`; retiring overlapping HWR globals `bss_004e1dfc`/`bss_004e2e8a`/`bss_004e3004`, retiring `W8EntryList`/`SelectionAction` onto canonical `ItemPageSet`, naming `NotificationGradeSummary`, and typing `GraphicsTransferCommand.final` union + `CfgServiceDescriptor`), **4** added `FxReverb` `[INFERENCE]` names in `config/names.json`, and **4** discharged held-contract residue entries (`func_00141c74`, `func_001f1750`, `func_001f17a8`, `func_0015e5d4`).
+- **Readability metrics (`tools/readability_report.py`):**
+  - Rehomed into `src/{sdk,nw4c,hwr,engine,game}/`: **1,784 / 2,804 units (63.62%)** (`1,851` functions / `134,152 B`).
+  - Descriptive filenames: **1,857 / 2,804 units (66.23%)**.
+  - Semantic names (creditable): **916 / 4,545 (20.15%)** (`735 / 2,881` matched = `25.51%`; `15/199` non-C; `165` data/BSS; `config/names.json` = `1,235` entries).
+- **Reviews & known issues:** Both independent cross-family reviewers passed with `0` blockers and `0` majors (`claude-c019-r6` `PASS_WITH_QUALIFICATIONS`, `codex-c019-r6` `PASS_WITH_QUALIFICATIONS` with `0` blockers / `0` majors / `0` minors). Known issues published in `docs/known-issues-c019-unlock-excluded-core-r6.md`.
+- **Next:** Land Codex-sized `r003` scene/descriptor sequence (`pkg1_partA_plus_f1f59b8` `+9,196 B` + `47` moves → `30.24%`; `pkg2`–`pkg5` `+28,544 B` + `63` moves + `21/21` U1 destructors under `v20 + L1` → `32.79%`), followed by zero-header harvest packages (`pkg1_pure_c_big` + `pkg3_clean_cpp` `+7,160 B` + Wave-2 `+30+ KB`).
+
 ## 2026-12-06 — Phase 2 zero-header harvest `c018-zero-header-mega-harvest-r8` accepted (seq 18)
 
 **Accepted:** **2,856 / 4,545 functions (`62.84%`) / 315,416 / 1,120,082 B (`28.16%`)** through seq 18 (`c018-zero-header-mega-harvest-r8`, `+24` brand-new functions / `+4,680 B`, byte-identical `code.bin` and ExeFS `.code`, `armlink5-inline-branchnop-v6` + `anonymous-string-records-v1`, Gates v1.22).
