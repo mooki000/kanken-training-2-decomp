@@ -14,6 +14,7 @@ static void add_page(struct ItemPageSet *set, int index, int member, int count, 
     if (page == 0)
         return;
     func_001677a4(page, index, member, count);
+    /* [INFERENCE] armlink-inlined ItemPage::limit setter removed by --remove. */
     set_item_page_limit(page, limit);
 }
 

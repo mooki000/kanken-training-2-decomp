@@ -17,6 +17,6 @@ void func_001375bc(const void *source, void *destination, unsigned size,
     command.parameters[0] = (unsigned)destination;
     command.parameters[1] = (unsigned)source;
     command.parameters[2] = size;
-    *(unsigned *)&command.final = flags;
+    command.final.flags = flags;
     func_00182bb0(&func_001861c4()->commands, &command);
 }

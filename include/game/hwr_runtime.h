@@ -129,16 +129,15 @@ struct HwrGridLut {
 
 /* [INFERENCE] Unified contiguous PUX HWR scratch BSS block (0x004e1e04..0x004e3196).
  * Bounds cache (528 * 8 = 0x1080 B) and grid LUT (0x300 B) share the phase-reused
- * prefix at +0x0000; secondary candidate records (+0x1086), secondary list (+0x1200,
- * formerly bss_004e3004), and alignment scratch (+0x120c) follow contiguously. */
+ * prefix at +0x0000; 32 twelve-byte secondary candidate records (+0x1080..+0x1200,
+ * position halfword at +0x06 of each record), secondary list (+0x1200, formerly
+ * bss_004e3004), and alignment scratch (+0x120c) follow contiguously. */
 struct HwrScratchBuffer {
     union {
         struct HwrCachedBounds bounds_cache[528];
         struct HwrGridLut grid_lut;
     } scratch;
-    unsigned char reserved1080[6];
-    struct W11IndexRecord secondary_records[31];
-    unsigned char reserved11fa[6];
+    struct W11IndexRecord secondary_records[32];
     struct W11CandidateList secondary_list;
     unsigned short align[195];
 };

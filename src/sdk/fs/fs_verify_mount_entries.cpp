@@ -9,6 +9,9 @@ extern "C" Result func_0012d7cc(const struct ServiceResetState *object, unsigned
     case 0: break;
     default: return result;
     }
+    /* Note: the original loop queries `index` unchanged on each of the `count`
+     * iterations (preserving the exact binary behavior; whether repeated queries
+     * or an index bug was intended is unrecovered). */
     for (unsigned i = 0; i < count; ++i) {
         MountEntryRecord entry;
         Result r = func_00138db4(object, &entry, index, 1u);

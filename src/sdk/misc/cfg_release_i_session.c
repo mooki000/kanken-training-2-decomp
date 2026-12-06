@@ -11,7 +11,7 @@ static __forceinline void release_service(int *references)
     if (*references == 0) {
         int failure = (int)((unsigned)func_0012e7b4(&data_002438a4) & 0x80000000u);
         if (failure >= 0) {
-            unsigned value = data_00220b5c[0];
+            CtrHandle value = data_00220b5c.default_handle;
             data_00243054 = value;
             data_002438a8.handle = value;
         }

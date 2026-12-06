@@ -32,6 +32,9 @@ void func_00115354(unsigned char selector, unsigned char *enabled,
     if (result_failed((unsigned)result))
         func_00192afc(result, (const void *)address);
     func_0019ec88();
+    /* ORIGINAL BUG: if func_00123538 returns a negative transport error whose
+     * result level allows func_00192afc to return without halting, the four
+     * uninitialized stack locals below are still copied to non-null outputs. */
     if (out_enabled != 0) *out_enabled = local_enabled;
     if (out_first != 0) *out_first = local_first;
     if (out_second != 0) *out_second = local_second;

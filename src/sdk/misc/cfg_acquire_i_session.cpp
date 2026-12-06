@@ -23,7 +23,7 @@ extern "C" Result func_001216b8(void)
 {
     CfgInitIScope scope(func_0018f734());
     if (*scope.references == 0) {
-        Result result = func_0012e7f8(&data_002438a4, (const char *)data_00220b5c[1]);
+        Result result = func_0012e7f8(&data_002438a4, data_00220b5c.name);
         if ((int)(result.value & 0x80000000u) >= 0) {
             CtrHandle handle = data_002438a4;
             data_002438a8.handle = handle;

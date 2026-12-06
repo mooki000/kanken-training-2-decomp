@@ -5,13 +5,6 @@
 
 #include "game/item_pages.h"
 
-
-struct W8EntryList {
-    unsigned char reserved00[0x10];
-    int count;
-    struct ItemPage **entries;
-};
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -20,7 +13,7 @@ extern struct ItemPage *func_0015f84c(struct ItemPage *entry);
 /* [INFERENCE] Candidate-only field accessors; historical identities unknown. */
 int w19_item_category(const struct ItemPage *entry);
 unsigned w19_item_value(const struct ItemPage *entry);
-extern int func_001e5d38(const struct W8EntryList *list, int category);
+extern int func_001e5d38(const struct ItemPageSet *set, int category);
 extern void func_00167860(struct ItemPageSet *set, int count);
 extern void func_001676bc(struct ItemPageSet *set, struct ItemPage *page,
                           int index, int extra, int kind, int mode);

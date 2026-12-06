@@ -17,8 +17,8 @@ void func_001376fc(void *start0, unsigned value0, void *end0,
     command.parameters[3] = (unsigned)start1;
     command.parameters[4] = (unsigned)end1;
     command.parameters[5] = value1;
-    command.final.first = (unsigned short)width0;
-    command.final.second = (unsigned short)width1;
+    command.final.parts.first = (unsigned short)width0;
+    command.final.parts.second = (unsigned short)width1;
     func_00182bb0(&func_001861c4()->commands, &command);
 }
 

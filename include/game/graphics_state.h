@@ -22,7 +22,10 @@ struct GraphicsRelayRing {
 struct GraphicsTransferCommand {
     struct { unsigned char opcode, reserved01, reserved02, channel; } header;
     unsigned parameters[6];
-    struct { unsigned short first, second; } final;
+    union {
+        struct { unsigned short first, second; } parts;
+        unsigned flags;
+    } final;
 };
 struct GraphicsCommandTemplate {
     unsigned char channel;

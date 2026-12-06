@@ -18,8 +18,9 @@ struct W11CandidateList {
     unsigned short worst_index;
 };
 struct W11IndexRecord {
+    unsigned char reserved00[6];
     unsigned short position;
-    unsigned char reserved02[10];
+    unsigned char reserved08[4];
 };
 
 #ifdef __cplusplus
