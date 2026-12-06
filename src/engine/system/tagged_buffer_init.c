@@ -9,6 +9,8 @@ struct RuntimeRecord44 {
 
 void func_00135f1c(int count)
 {
+    /* ORIGINAL BUG: func_0019d798 (heap-1 expandable-heap allocation) may return NULL on
+     * allocation failure, and the loop below writes records[i].active without checking NULL. */
     struct RuntimeRecord44 *records = func_0019d798(1, 4, count * sizeof(*records));
     int i;
     bss_0049cbc0.allocation.buffer = records;
