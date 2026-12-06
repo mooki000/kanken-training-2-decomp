@@ -22,12 +22,13 @@ in `scratch/review/linker-v18/codex/`, and **frozen v1.20** (admitting `armlink5
 was adopted in `docs/STATUS.md` (2026-10-23). The `v19` label is retired and never adopted
 (covering both the declined 2026-10-25 Thumb weak-call proposal and commit `1cecd2e13`'s failed
 `armlink5-inline-branchnop-v19`, sealed FAIL in `scratch/review/linker-v19/{claude,codex}/SEAL.json`).
-This revision proposes **v1.22** in `docs/GATES.md` admitting **`armlink5-inline-branchnop-v20`**
+**Frozen v1.22** (adopted 2026-12-05 on top of frozen v1.20 in `docs/STATUS.md`; sealed
+independent cross-family reviews at `51a18362a`: `scratch/review/linker-v20-r6/claude/SEAL.json`
+**PASS** and `scratch/review/linker-v20-r6/codex/SEAL.json` **PASS_WITH_QUALIFICATIONS**; Main
+full suite 1,214 tests / 0 failed modules) admits **`armlink5-inline-branchnop-v20`**
 (v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols in
 checked non-allocated `GRP_COMDAT` member sections, carried by per-symbol object identity
-without altering frozen models). V1.22 activates
-only after independent cross-family approval and Main's integrated full suite; defaults remain
-`v2`/`none`, and aggregation never authorizes U1.
+without altering frozen models). Defaults remain `v2`/`none`, and aggregation never authorizes U1.
 Original model: ArmlinkInline, 2026-10-16; removed-callee extension: LinkerRemovedCallee, 2026-10-17.
 
 The public toolchain has armcc but no armlink, so the original link step cannot be rerun. The
@@ -87,7 +88,7 @@ The older v3 review fixes below preceded its adoption. V4 never changes v3's fro
 | `armlink5-inline-branchnop-v17` | selectable historical implementation/draft; **never adopted**, review FAIL | global copy vetoes/full receipt scope; empty declarations disappear and early historical receipts are rejected |
 | `armlink5-inline-branchnop-v18` | frozen opt-in, adopted gates v1.20; implementation PASS | complete raw group/ownership census, own-original witness and per-unit composition proofs, modern positive full receipts and era-scoped historical verification |
 | `armlink5-inline-branchnop-v19` (`1cecd2e13`) | **retired**, never adopted | nested `ObjectFile.combine()` collided `UNALLOCATED_` keys and reused declined 2026-10-25 Thumb `v19` label; sealed FAIL in `scratch/review/linker-v19/{claude,codex}/SEAL.json` |
-| `armlink5-inline-branchnop-v20` | opt-in, gates v1.22 proposal (pending independent review) | v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols defined in non-allocated members of checked `GRP_COMDAT` groups (`sh_size % 4 == 0`, `sh_flags == 0`, `sh_addr == 0`, zero or power-of-two `sh_addralign`, `sh_entsize == 4`, `sh_link == .symtab`, non-empty signature, group header preceding all members, member `sh_addr == 0` and zero or power-of-two `sh_addralign`, no outside `sh_link`/`SHF_INFO_LINK`/flagged-`SHT_REL`/`SHT_RELA` `sh_info`, unflagged `SHT_REL` `sh_info` tolerated, same `(group_signature, section_name, sh_type, sh_flags)`, e.g. ARMCC 4.1/5.04 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` inside COMDAT group `__ARM_common_memcpy4_5`), tracked by per-symbol object identity; allocated relocations targeting any non-allocated group member refuse |
+| `armlink5-inline-branchnop-v20` | frozen opt-in, adopted gates v1.22 (`51a18362a`) | v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols defined in non-allocated members of checked `GRP_COMDAT` groups (`sh_size % 4 == 0`, `sh_flags == 0`, `sh_addr == 0`, zero or power-of-two `sh_addralign`, `sh_entsize == 4`, `sh_link == .symtab`, non-empty signature, group header preceding all members, member `sh_addr == 0` and zero or power-of-two `sh_addralign`, no outside `sh_link`/`SHF_INFO_LINK`/flagged-`SHT_REL`/`SHT_RELA` `sh_info`, unflagged `SHT_REL` `sh_info` tolerated, same `(group_signature, section_name, sh_type, sh_flags)`, e.g. ARMCC 4.1/5.04 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` inside COMDAT group `__ARM_common_memcpy4_5`), tracked by per-symbol object identity; allocated relocations targeting any non-allocated group member refuse |
 
 ## Function-entry alias identity (introduced in v6, inherited by v8–v20)
 
@@ -1046,7 +1047,7 @@ suite, and recorded v1.20 on top of v1.19 between checkpoints (`docs/STATUS.md`)
 v1.20 text hashes and claim-to-code/test map remain in
 `scratch/integrator/linker-unref/GATES-v1.20-TEXT-r2.json`.
 
-## Non-allocated COMDAT member signature deduplication (v20; gates v1.22 proposal)
+## Non-allocated COMDAT member signature deduplication (v20; adopted gates v1.22)
 
 When whole-repository `tools/build.py` combines accepted objects under `armlink5-inline-branchnop-v18`,
 `ObjectFile.resolve_definitions()` fails on identical non-allocated DWARF group-member symbols

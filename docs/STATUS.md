@@ -2,6 +2,16 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-05 — Gates v1.22 adopted (`armlink5-inline-branchnop-v20`, between seq 17 and seq 18)
+
+**Adopted:** Gates **v1.22** on top of frozen v1.20, admitting opt-in **`armlink5-inline-branchnop-v20`** between finalized seq 17 (`r002-rehome-c-clean-r4`, `9db0a283f`) and seq 18 (no active in-flight checkpoint changed; historical selections/receipts preserved; `armlink5-inline-branchnop-v19` retired and never adopted; defaults remain `v2`/`none`).
+- **Why needed:** Whole-repository `tools/build.py` under `v18` failed on identical unreferenced zero-size DWARF group-member symbols (`__ARM_grp_.debug_frame$__ARM_common_memcpy4_5`, `STB_GLOBAL STT_OBJECT STV_HIDDEN`) emitted by ARMCC 4.1 and ARMCC 5.04 in non-allocated `.debug_frame` members of the `__ARM_common_memcpy4_5` `GRP_COMDAT` group across `src/checkpoint11/func_001c7fa0.cpp` (`game`), `src/nw4c/snd_WaveSoundFileReader.cpp` (`middleware`), and `src/retries/func_001f2700.c` (`sdk`).
+- **Seals & verification at `51a18362a`:**
+  - `claude-v20-r6` (`anthropic`): **PASS** (`scratch/review/linker-v20-r6/claude/SEAL.json`, 0 blockers / 0 majors / 0 minors).
+  - `codex-v20-r6` (`openai`): **PASS_WITH_QUALIFICATIONS** (`scratch/review/linker-v20-r6/codex/SEAL.json`, 0 blockers / 0 majors / 1 minor qualification: read the checklist predicate under the normative G4 named global/weak duplicate scope).
+  - Main's integrated full suite on `51a18362a`: **`1,214 tests, 1 skipped, 0 failed modules`** (`tools/test_suite.py`), including fresh uncached ARMCC 4.1 + 5.04 carrier regression and ELF-normalized `build.py` e2e checks.
+- **Next:** Stage, prepare, review, finalize, and push Seq 18 (`r003-wave-a-and-r008-r2`, `+101` fns / `+31,404 B`), Seq 19 (`c019-zero-header-mega-harvest`, `+33` fns / `+6,096 B`), Seq 20 (`c020-unlock-excluded-overlay`, `+31` fns / `+15,540 B`), and Seq 21 (`r005-nw4c-gpu-heap`, `+41` fns / `+7,328 B`).
+
 ## 2026-12-05 — Readability mega-rehome `r002-rehome-c-clean-r4` accepted (seq 17)
 
 **Accepted:** 2,832 functions / 310,736 B (seq 17: `r002-rehome-c-clean-r4`, pure readability mega-rehome, byte-identical `code.bin` and ExeFS `.code`). Denominator **v16** (history v13): 4,545 creditable functions / 1,120,082 B (`27.74%`).

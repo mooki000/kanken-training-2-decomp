@@ -1,7 +1,10 @@
-# Gate design — v1.22 proposal (on top of frozen v1.20)
+# Gate design — frozen v1.22 (2026-12-05)
 
 Revisions:
-- **v1.22** (2026-12-05, proposed; pending independent cross-family approval and adoption):
+- **v1.22** (2026-12-05, adopted on top of frozen v1.20; sealed cross-family approvals at
+  `51a18362a`: `scratch/review/linker-v20-r6/claude/SEAL.json` **PASS** and
+  `scratch/review/linker-v20-r6/codex/SEAL.json` **PASS_WITH_QUALIFICATIONS**, Main full suite
+  1,214 tests / 0 failed modules):
   adds the explicitly selected immutable model `armlink5-inline-branchnop-v20` (v19 / v1.21
   were retired/declined: the 2026-10-25 Thumb weak-call proposal was declined and commit
   `1cecd2e13`'s `v19` failed independent review on nested-combine key collisions in
