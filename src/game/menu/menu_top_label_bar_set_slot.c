@@ -31,7 +31,9 @@ set_type_five:
 
 void func_001c2f10(struct TopLabelBar *bar, int index, int active)
 {
-    /* ORIGINAL BUG: index is not bounds-checked against bar->slots[11] or bss_00290dd8[index]. */
+    /* ORIGINAL BUG: index is not bounds-checked against bar->slots[11] or bss_00290dd8[index],
+     * and table = bss_00290dd8[index] is dereferenced (table->count) without a null check
+     * ([INFERENCE] gameplay reachability of out-of-range index or null descriptor is unproved). */
     struct TopLabelSlot *slot = bar->slots[index];
     const struct NameTable *table;
     struct BoundDisplayObject *object;

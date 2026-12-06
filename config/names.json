@@ -5721,11 +5721,6 @@
       "kind": "function",
       "evidence": "[INFERENCE] nw::lyt::Layout::CreateAnimTransform(); byte-exact match under game profile."
     },
-    "_ZN2nw3lyt8Material7AnimateEv": {
-      "address": 1899992,
-      "kind": "function",
-      "evidence": "[INFERENCE] nw::lyt::Material::Animate(); byte-exact match under game profile."
-    },
     "_ZNK2nw4font11ResFontBase12GetCharWidthEt": {
       "address": 2050452,
       "kind": "function",
