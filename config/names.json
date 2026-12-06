@@ -5656,11 +5656,6 @@
       "address": 2242660,
       "evidence": "[INFERENCE] Virtual method table in .rodata installed on Scene 20 singleton g_scene_20 (bss_0028ff10) by its constructor in func_00203810."
     },
-    "_ZN2nw2ut17IsValidBinaryFileEPKNS0_16BinaryFileHeaderEjjt": {
-      "address": 1577888,
-      "kind": "function",
-      "evidence": "[INFERENCE] F03: 0x001813a0 is nw::ut::IsValidBinaryFile(const BinaryFileHeader*, u32, u32, u16)."
-    },
     "_ZN2nw3gfx12MeshRenderer10RenderMeshENS0_3res7ResMeshEPNS0_5ModelE": {
       "address": 1138524,
       "kind": "function",
@@ -5680,11 +5675,6 @@
       "address": 1195632,
       "kind": "function",
       "evidence": "[INFERENCE] 0x00123e70: c016 F01 restored MeshRenderer::RenderSeparateDataShape called by RenderMesh."
-    },
-    "_ZN2nw3gfx13RenderContext15RenderPrimitiveENS0_3res12ResPrimitiveE": {
-      "address": 1246920,
-      "kind": "function",
-      "evidence": "[INFERENCE] 0x001306c8: c016 F01 restored native RenderContext::RenderPrimitive."
     },
     "_ZN2nw3gfx13RenderContext22SetModelMatrixForModelEPNS0_5ModelE": {
       "address": 1247160,
@@ -5721,21 +5711,6 @@
       "kind": "function",
       "evidence": "[INFERENCE] 0x0018e184: c016 F01 restored NWCopyMtx34WithHeader called by SetMatrixPalette and SetModelMatrixForModel."
     },
-    "_ZN2nw3lyt14GroupContainer11AppendGroupEPNS0_5GroupE": {
-      "address": 1884628,
-      "kind": "function",
-      "evidence": "[INFERENCE] Phase 2 C07/nw_lyt held: 0x001cc1d4 is nw::lyt::GroupContainer::AppendGroup(Group*)."
-    },
-    "_ZN2nw3lyt4Pane11AnimateSelfEj": {
-      "address": 1889156,
-      "kind": "function",
-      "evidence": "[INFERENCE] nw::lyt::Pane::AnimateSelf(u32); byte-exact match under game profile."
-    },
-    "_ZN2nw3lyt4Pane11AppendChildEPS1_": {
-      "address": 1581820,
-      "kind": "function",
-      "evidence": "[INFERENCE] F06b: 0x001822fc is nw::lyt::Pane::AppendChild(Pane*)."
-    },
     "_ZN2nw3lyt6Layout19CreateAnimTransformERKNS0_12AnimResourceEPNS0_16ResourceAccessorE": {
       "address": 1894644,
       "kind": "function",
@@ -5746,45 +5721,10 @@
       "kind": "function",
       "evidence": "[INFERENCE] nw::lyt::Layout::CreateAnimTransform(); byte-exact match under game profile."
     },
-    "_ZN2nw3lyt6Layout5BuildEPKvPNS0_16ResourceAccessorE": {
-      "address": 1894888,
-      "kind": "function",
-      "evidence": "[INFERENCE] Phase 2 C07/nw_lyt held: 0x001ce9e8 is nw::lyt::Layout::Build(const void*, ResourceAccessor*)."
-    },
-    "_ZN2nw3lyt8Material15GetBlendModePtrEv": {
-      "address": 1364460,
-      "kind": "function",
-      "evidence": "[INFERENCE] F04b/held: 0x0014d1ec is nw::lyt::Material::GetBlendModePtr()."
-    },
-    "_ZN2nw3lyt8Material18SetAnimationEnableEPNS0_13AnimTransformEb": {
-      "address": 1899956,
-      "kind": "function",
-      "evidence": "[INFERENCE] Phase 2 C07/nw_lyt held: 0x001cfdb4 is Material::SetAnimationEnable(AnimTransform*, bool) (vtable 0x00224480+0x20)."
-    },
     "_ZN2nw3lyt8Material7AnimateEv": {
       "address": 1899992,
       "kind": "function",
       "evidence": "[INFERENCE] nw::lyt::Material::Animate(); byte-exact match under game profile."
-    },
-    "_ZN2nw4font10CharWriter10PrintGlyphEfRKNS0_5GlyphE": {
-      "address": 1941004,
-      "kind": "function",
-      "evidence": "[INFERENCE] Phase 2 C06/nw_font held: 0x001d9e0c is CharWriter::PrintGlyph(f32, const Glyph&)."
-    },
-    "_ZN2nw4font10CharWriter5PrintEt": {
-      "address": 1942428,
-      "kind": "function",
-      "evidence": "[INFERENCE] Phase 2 C06/nw_font held: 0x001da39c is CharWriter::Print(CharCode)."
-    },
-    "_ZN2nw4font5GlyphC1Ev": {
-      "address": 1945912,
-      "kind": "function",
-      "evidence": "[INFERENCE] Phase 2 C06/nw_font held: 0x001db138 is Glyph::Glyph()."
-    },
-    "_ZNK2nw4font10CharWriter13GetFontAscentEv": {
-      "address": 2050336,
-      "kind": "function",
-      "evidence": "[INFERENCE] Phase 2 C06/nw_font held: 0x001f4920 calls Font vtable slot +0x10 (GetAscent) * m_Scale.y = CharWriter::GetFontAscent() const."
     },
     "_ZNK2nw4font11ResFontBase12GetCharWidthEt": {
       "address": 2050452,
