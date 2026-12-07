@@ -796,11 +796,6 @@
       "kind": "function",
       "evidence": "[INFERENCE] Checks data_00242afc.session and forwards to DSP:SetSemaphoreMask (func_00148118) (src/sdk/snd/dsp_set_semaphore_mask.cpp)."
     },
-    "CTR_ERR_Session_StaticInit": {
-      "address": 2054252,
-      "kind": "function",
-      "evidence": "[INFERENCE] Initializes ERR session mutex/critical section and registers static teardown (src/sdk/misc/err_session_init.cpp)."
-    },
     "CTR_ERR_ThrowFatalErr": {
       "address": 1693380,
       "kind": "function",
@@ -835,16 +830,6 @@
       "address": 1597988,
       "kind": "function",
       "evidence": "[INFERENCE] nn::fnd::HeapBase::FindContainHeap walking IntrusiveList."
-    },
-    "CTR_FS_FileHandle_SetPriority": {
-      "address": 1854192,
-      "kind": "function",
-      "evidence": "[INFERENCE] Returns 0xe0e046bc on null FileHandleObject, otherwise forwards set_priority(priority) (src/sdk/fs/fs_file_handle_set_priority.cpp)."
-    },
-    "CTR_FS_File_TryWrite": {
-      "address": 1854092,
-      "kind": "function",
-      "evidence": "[INFERENCE] Calls func_001211b8(0) and dispatches Resource::write when outputs and buffer are non-null (src/sdk/fs/fs_file_try_write.cpp)."
     },
     "CTR_FS_GetUserSession": {
       "address": 1649276,
@@ -964,7 +949,7 @@
     "CTR_NIM_AocGetBalance": {
       "address": 1187456,
       "kind": "function",
-      "evidence": "[INFERENCE] Checks NIM init via func_00186538 and calls NIM_GetBalance IPC stub func_0012f170 (src/sdk/misc/nim_aoc_get_balance.cpp)."
+      "evidence": "[INFERENCE] Checks AC connectivity via func_00186538 (CTR_AC_IsConnected), returning Result(0xc8a0d018u) if disconnected, and otherwise calls NIM:GetBalance IPC stub func_0012f170 (src/sdk/misc/nim_aoc_get_balance.cpp)."
     },
     "CTR_NIM_AocInitialize": {
       "address": 1095864,
@@ -1424,11 +1409,6 @@
       "address": 1700036,
       "kind": "function",
       "evidence": "[INFERENCE] Swaps/transfers next ready buffer on g_drawing_system (0x2d3dd0)."
-    },
-    "DualHandleState_Destroy": {
-      "address": 1857744,
-      "kind": "function",
-      "evidence": "[INFERENCE] Sets DualHandleState::state = -1 and destroys both ScopedKernelHandle members via svcCloseHandle (src/sdk/os/dual_handle_state_dtor.cpp)."
     },
     "ERR_Throw": {
       "address": 1240148,
@@ -2413,11 +2393,6 @@
       "kind": "unmatched_function",
       "evidence": "[INFERENCE] Executes kind-1 save-file write work item on mounted 'data:' archive; sole caller SaveFsWorker_ThreadMain (0x10af8c)."
     },
-    "SaveStream_SeekAndWrite": {
-      "address": 1638196,
-      "kind": "function",
-      "evidence": "[INFERENCE] Seeks PositionedOutputStream to position + buffer_offset and writes buffer slice (src/engine/archive/save_stream_seek_and_write.cpp)."
-    },
     "SceneBase_InitComponents": {
       "address": 1524868,
       "kind": "unmatched_function",
@@ -2659,16 +2634,6 @@
       "address": 2155308,
       "kind": "function",
       "evidence": "[INFERENCE] Placement-constructs initial error Result(0xe7e3ffffu) in bss_0049f000.result at startup (src/sdk/misc/service_runtime_error_state_init.cpp)."
-    },
-    "ServiceWorkers_Destroy": {
-      "address": 1344260,
-      "kind": "function",
-      "evidence": "[INFERENCE] Destroys both auxiliary and main ThreadHandle members on ServiceWorkers via join and svcCloseHandle (src/sdk/os/service_workers_dtor.cpp)."
-    },
-    "ShaderConfig_Destroy": {
-      "address": 1144452,
-      "kind": "function",
-      "evidence": "[INFERENCE] Disables 4 vertex attributes, deletes texture and GLES2 shader program when ShaderConfiguration is initialized (src/engine/graphics/gfx_shader_config_dtor.cpp)."
     },
     "ShaderRegistry_Init": {
       "address": 1073164,
@@ -2998,7 +2963,7 @@
     "UserSetup_ApplyActionState": {
       "address": 1491192,
       "kind": "function",
-      "evidence": "[INFERENCE] Applies ScreenAction enable/disable list to ScreenActionOwner handles via func_001c3988 (src/game/user/user_setup_action_state.cpp)."
+      "evidence": "[INFERENCE] Loops over ScreenAction entries until sentinel -1, passing each action index and position to func_0016c358 and special-casing index 15 through func_001c3988 based on (owner->flags & 1) (src/game/user/user_setup_action_state.cpp)."
     },
     "Utf16_FindChar": {
       "address": 1432924,
