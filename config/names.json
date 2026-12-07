@@ -736,11 +736,6 @@
       "kind": "function",
       "evidence": "[INFERENCE] Locks APT handle, calls func_0010d418 to register screen capture permission flag, and unlocks (src/sdk/apt/apt_init_screen_capture_permission.cpp)."
     },
-    "CTR_APT_PrepareToStartLibraryApplet": {
-      "address": 1639504,
-      "kind": "function",
-      "evidence": "[INFERENCE] Prepares library applet launch and stores optional reply/parameter outputs (src/sdk/apt/apt_prepare_library_applet.cpp)."
-    },
     "CTR_CFG_Finalize": {
       "address": 1185720,
       "kind": "function",
@@ -874,7 +869,7 @@
     "CTR_FS_MountContext_StaticInit": {
       "address": 2179384,
       "kind": "function",
-      "evidence": "[INFERENCE] Placement-constructs ServiceContext at data_002430e0 and registers destructor at startup (src/sdk/fs/fs_mount_context_init.cpp)."
+      "evidence": "[INFERENCE] Placement-constructs static ServiceContext at data_002430e0 and constructs 64 StaticServiceEntry elements in bss_004b45d0 via array-construction helper func_001911c4 (src/sdk/fs/fs_mount_context_init.cpp)."
     },
     "CTR_FS_MountLookupEntry": {
       "address": 1636932,
@@ -894,7 +889,7 @@
     "CTR_FS_PathIterator_Next": {
       "address": 1856340,
       "kind": "function",
-      "evidence": "[INFERENCE] Advances UTF-16 PathIterator to the next '/'-delimited component, returning 0xe0e046c8 if >= 256 chars (src/sdk/fs/fs_path_iterator_next.cpp)."
+      "evidence": "[INFERENCE] Advances PathIterator over '/'-delimited UTF-16 path components, returning 0xe0e046c8 only when a slash-terminated component has length >= 256 (src/sdk/fs/fs_path_iterator_next.cpp)."
     },
     "CTR_FS_RomFs_FindDirectory": {
       "address": 1459268,
@@ -1638,7 +1633,7 @@
     "FormattedText_GetCapacity": {
       "address": 2037216,
       "kind": "function",
-      "evidence": "[INFERENCE] Returns (text->buffer_bytes >> 1) - 1 UTF-16 character capacity (or 0 if empty) (src/engine/layout/formatted_text_get_length.cpp)."
+      "evidence": "[INFERENCE] Returns UTF-16 character capacity ((buffer_bytes >> 1) - 1, or 0 when empty) of FormattedText (src/engine/layout/formatted_text_get_capacity.cpp)."
     },
     "GSPGPU_AcquireRight": {
       "address": 1243756,
@@ -2011,7 +2006,7 @@
     "LayoutAlignment_SetVertical": {
       "address": 1435696,
       "kind": "function",
-      "evidence": "[INFERENCE] Updates vertical text alignment component and dirty bit on W19AlignmentState (src/engine/layout/layout_alignment_vertical.cpp)."
+      "evidence": "[INFERENCE] Sets vertical text alignment and base position on DisplayPaneLink::pane (nw::lyt::TextBox *) (src/engine/layout/layout_alignment_vertical.cpp)."
     },
     "Layout_TextFlowAdvanceX": {
       "address": 1766812,
@@ -2763,7 +2758,7 @@
     "TextResources_Release": {
       "address": 1439204,
       "kind": "function",
-      "evidence": "[INFERENCE] Releases W22TextResources object array and owned allocations (src/engine/layout/text_resources_release.cpp)."
+      "evidence": "[INFERENCE] Releases allocated objects, values, and flags arrays on ItemPage when count > 0 and resets all page fields (src/engine/layout/text_resources_release.cpp)."
     },
     "TextTable_GetEntry": {
       "address": 1544672,
@@ -6318,11 +6313,6 @@
       "kind": "function",
       "evidence": "[INFERENCE] CTR-SDK nn::font::CharWriter::PrintGlyph (calls Glyph ctor 0x12f4e4 and Font::GetGlyph)."
     },
-    "nn_font_DispStringBuffer_Init": {
-      "address": 1098996,
-      "kind": "function",
-      "evidence": "[INFERENCE] Initializes SizedBuffer with requested capacity if non-null (src/sdk/font/nnfont_disp_string_buffer_init.cpp)."
-    },
     "nn_font_Glyph_ctor": {
       "address": 1242340,
       "kind": "function",
@@ -6657,21 +6647,6 @@
       "kind": "function",
       "evidence": "[INFERENCE] Forwards ArchiveIndex::table item file-id lookup; called directly by nw::snd::SoundArchive::GetItemFileId (0x0018d514) (src/nw4c/snd/snd_SoundArchiveFileReader_GetItemFileId.c)."
     },
-    "nw_snd_SoundArchiveFileReader_GetPlayerCount": {
-      "address": 1352576,
-      "kind": "function",
-      "evidence": "[INFERENCE] Returns player count from SoundArchiveReader::info via func_0014c2b0 (src/nw4c/snd/snd_archive_file_reader_counts.cpp)."
-    },
-    "nw_snd_SoundArchiveFileReader_ReadFileInfo": {
-      "address": 1352596,
-      "kind": "function",
-      "evidence": "[INFERENCE] Reads SoundFileResult count and size from SoundArchiveReader::info (src/nw4c/snd/snd_archive_file_reader_counts.cpp)."
-    },
-    "nw_snd_SoundArchiveFileReader_ReadPlayerInfo": {
-      "address": 1352644,
-      "kind": "function",
-      "evidence": "[INFERENCE] Populates SoundPlayerResult counts (sound, sequence, stream, bank, wave) from SoundArchiveReader (src/nw4c/snd/snd_archive_file_reader_counts.cpp)."
-    },
     "nw_snd_SoundArchiveHeader_Parse": {
       "address": 1339476,
       "kind": "function",
@@ -6686,11 +6661,6 @@
       "address": 1251624,
       "kind": "function",
       "evidence": "[INFERENCE] Looks up SoundRecord via func_0018341c and returns sound type via func_001833ec (src/nw4c/snd/snd_SoundArchiveReader_GetSoundType.c)."
-    },
-    "nw_snd_SoundArchiveReader_ReadStreamSoundInfo": {
-      "address": 2043452,
-      "kind": "function",
-      "evidence": "[INFERENCE] Reads BCSAR type-2 stream sound option fields from SoundArchiveReader across format versions >= 0x02030100 (src/nw4c/snd/snd_SoundArchiveReader_ReadStreamSoundInfo.c)."
     },
     "nw_snd_SoundArchive_ReadSoundInfo": {
       "address": 1595612,
@@ -6742,10 +6712,10 @@
       "kind": "function",
       "evidence": "[INFERENCE] Walks SoundTrack::children toggling enabled state and notifying func_0016a27c (src/nw4c/snd/snd_track_set_children_enabled.cpp)."
     },
-    "nw_snd_Util_CalcDecibelRatio": {
+    "nw_snd_Util_CalcLpfFreq": {
       "address": 1375764,
       "kind": "function",
-      "evidence": "[INFERENCE] NW4C snd_Util table-based scale/decibel lookup helper (float -> unsigned) (src/nw4c/snd/snd_Util_ScaleLookup.cpp)."
+      "evidence": "[INFERENCE] Clamps normalized cutoff input to [0.0, 1.0] and returns frequency 80..16000 Hz from lookup table data_0021dfcc (src/nw4c/snd/snd_Util_ScaleLookup.cpp)."
     },
     "nw_snd_Util_CalcPitchRatio": {
       "address": 1375916,
@@ -6776,11 +6746,6 @@
       "address": 1376444,
       "kind": "function",
       "evidence": "[INFERENCE] Clamps biquad factor to [0.0f, 1.0f] with nw::ut::Clamp, updates type/factor, and sets dirty |= 0x20 (src/nw4c/snd/snd_Voice_SetBiquadFilter.cpp)."
-    },
-    "nw_snd_Voice_Update": {
-      "address": 1372436,
-      "kind": "function",
-      "evidence": "[INFERENCE] Updates NW4C audio voice DSP parameters (adapted from snd_Voice.cpp) (src/nw4c/snd/snd_Voice_Update.cpp)."
     },
     "nw_snd_WaveFileReader_Init": {
       "address": 1916024,
