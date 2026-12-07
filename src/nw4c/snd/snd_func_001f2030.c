@@ -1,4 +1,8 @@
 #include "game/archive_resource.h"
+struct ArchiveStreamInfo {
+    unsigned file_id;
+};
+
 const struct ArchiveStreamInfo *func_001f2030(const struct SoundArchiveInfo *info,
                                             unsigned resource_id)
 {

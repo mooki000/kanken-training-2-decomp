@@ -188,12 +188,12 @@ void AbilityIntroScene::onEnter()
         ArrayOwner *first = owner;
         if (owner) {
             W11PositionCommand *r2 = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand)));
-            W11PositionCommand *c2;
+            W11BaseCommand *c2;
             if (r2) c2 = new (r2) W11PositionCommand(113, 2, 0.0f, -37.0f, 2.0f, 0x01000016u); else c2 = 0;
             W11PositionCommand *r1 = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand)));
-            W11PositionCommand *c1 = r1 ? new (r1) W11PositionCommand(12, 1, 120.0f, -98.0f, 2.0f, 0x01000016u) : r1;
+            W11BaseCommand *c1 = r1 ? new (r1) W11PositionCommand(12, 1, 120.0f, -98.0f, 2.0f, 0x01000016u) : r1;
             W11PositionCommand *r0 = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand)));
-            W11PositionCommand *c0 = r0 ? new (r0) W11PositionCommand(3, 0, 120.0f, -98.0f, 2.0f, 0x01000017u) : 0;
+            W11BaseCommand *c0 = r0 ? new (r0) W11PositionCommand(3, 0, 120.0f, -98.0f, 2.0f, 0x01000017u) : 0;
             first = func_00174cc8(owner, 0, 3, c0, c1, c2);
         }
         values[0] = first;

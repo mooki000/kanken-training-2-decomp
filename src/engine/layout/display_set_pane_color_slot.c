@@ -5,10 +5,9 @@
 void func_0015e9dc(struct BoundDisplayObject *object, int index,
                    unsigned char alpha)
 {
-    struct ColoredDisplayBinding *binding =
-        (struct ColoredDisplayBinding *)object->bindings[index];
+    struct DisplayBinding *binding = object->bindings[index];
     struct DisplayPane *pane;
     binding->alpha = alpha;
-    pane = binding->holder->pane;
+    pane = binding->action.holder->pane;
     func_0017aa90(pane, binding->red, binding->green, binding->blue, alpha);
 }

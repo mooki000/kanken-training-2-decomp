@@ -2,7 +2,8 @@
  * Adapted from ctrdecomp/NintendoWare4Ctr sources/libraries/gfx/res/gfx_ResTextureMapper.cpp
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
- * Modified 2026-12-06: isolated ResTextureMapper::Setup (func_001c8a40) with target texture
+ * Modified 2026-12-07: isolated upstream static ResPixelBasedTextureMapper_Setup helper
+ * (func_001c8a40; [INFERENCE] target method identity) with target texture
  * subtype dispatch via game/texture_mapper.h.
  * GNU GPL version 3; see src/nw4c/LICENSE.txt and THIRD_PARTY.md.
  */

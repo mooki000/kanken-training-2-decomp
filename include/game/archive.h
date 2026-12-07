@@ -600,12 +600,13 @@ struct ResourceData {
 extern "C" {
 #endif
 extern unsigned func_001440ec(const struct ArchiveFile *file);
-extern int func_001839cc(void *loader, unsigned int file_id,
-                         void *buffer, unsigned int size, int offset, unsigned int block_size);
 extern bool func_001f2894(const struct ResourceBlock *block, const struct ArchiveFile *file);
 extern int func_001f28cc(const struct ResourceBlock *block, struct ResourceData *output);
 #ifdef __cplusplus
 }
+namespace nw { namespace snd { namespace internal { class SoundArchiveLoader; } } }
+extern "C" int func_001839cc(nw::snd::internal::SoundArchiveLoader *loader, unsigned int file_id,
+                             void *buffer, unsigned int size, int offset, unsigned int block_size);
 #endif
 
 #endif

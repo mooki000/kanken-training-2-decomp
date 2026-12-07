@@ -69,8 +69,8 @@ void func_00141ab0(void)
                         /* ORIGINAL BUG: obj->bound.bindings[0] is dereferenced without a null check. */
                         struct DisplayBinding *track = obj->bound.bindings[track_index];
 
-                        if ((track->flags & 1) && track->callback)
-                            track->callback(obj, track_index);
+                        if ((track->flags & 1) && track->action.callback)
+                            track->action.callback(obj, track_index);
                     }
                     break;
                 case 2:

@@ -57,27 +57,27 @@ void UserSelectScene::onEnter()
         ArrayOwner *values[6];
         ArrayOwner *owner = static_cast<ArrayOwner *>(::operator new(sizeof(ArrayOwner), data_002232d5));
         values[0] = owner ? func_00174cc8(owner, 3, 1,
-            new W11PositionCommand(11, 1, 105.0f, -98.0f, 2.0f, 0x01000016u)) : 0;
+            static_cast<W11BaseCommand *>(new W11PositionCommand(11, 1, 105.0f, -98.0f, 2.0f, 0x01000016u))) : 0;
 
         owner = static_cast<ArrayOwner *>(::operator new(sizeof(ArrayOwner), data_002232d5));
         values[1] = owner ? func_00174cc8(owner, 4, 1,
-            new W11PositionCommand(3, 1, 105.0f, -98.0f, 1.55f, 0x01000017u)) : 0;
+            static_cast<W11BaseCommand *>(new W11PositionCommand(3, 1, 105.0f, -98.0f, 1.55f, 0x01000017u))) : 0;
 
         owner = static_cast<ArrayOwner *>(::operator new(sizeof(ArrayOwner), data_002232d5));
         {
             ArrayOwner *entry = owner;
             if (owner) {
                 W11PositionCommand *p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand)));
-                W11PositionCommand *c4;
+                W11BaseCommand *c4;
                 if (p) c4 = new (p) W11PositionCommand(44, 4, 0.0f, -193.0f, 0.6f, 0); else c4 = 0;
                 p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand)));
-                W11PositionCommand *c3 = p ? new (p) W11PositionCommand(44, 3, 0.0f, -123.0f, 0.6f, 0) : p;
+                W11BaseCommand *c3 = p ? new (p) W11PositionCommand(44, 3, 0.0f, -123.0f, 0.6f, 0) : p;
                 p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand)));
-                W11PositionCommand *c2 = p ? new (p) W11PositionCommand(44, 2, 0.0f, -53.0f, 0.6f, 0) : p;
+                W11BaseCommand *c2 = p ? new (p) W11PositionCommand(44, 2, 0.0f, -53.0f, 0.6f, 0) : p;
                 p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand)));
-                W11PositionCommand *c1 = p ? new (p) W11PositionCommand(44, 1, 0.0f, 17.0f, 0.6f, 0) : p;
+                W11BaseCommand *c1 = p ? new (p) W11PositionCommand(44, 1, 0.0f, 17.0f, 0.6f, 0) : p;
                 p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand)));
-                W11PositionCommand *c0 = p ? new (p) W11PositionCommand(44, 0, 0.0f, 87.0f, 0.6f, 0) : p;
+                W11BaseCommand *c0 = p ? new (p) W11PositionCommand(44, 0, 0.0f, 87.0f, 0.6f, 0) : p;
                 entry = func_00174cc8(owner, 5, 5, c0, c1, c2, c3, c4);
             }
             values[2] = entry;
@@ -85,11 +85,11 @@ void UserSelectScene::onEnter()
 
         owner = static_cast<ArrayOwner *>(::operator new(sizeof(ArrayOwner), data_002232d5));
         values[3] = owner ? func_00174cc8(owner, 0, 1,
-            new W11PositionCommand(37, 1, 0.0f, 113.0f, 0.8f, 0)) : 0;
+            static_cast<W11BaseCommand *>(new W11PositionCommand(37, 1, 0.0f, 113.0f, 0.8f, 0))) : 0;
 
         owner = static_cast<ArrayOwner *>(::operator new(sizeof(ArrayOwner), data_002232d5));
         values[4] = owner ? func_00174cc8(owner, 1, 1,
-            new W11PositionCommand(38, 1, 0.0f, -64.0f, 0.8f, 0)) : 0;
+            static_cast<W11BaseCommand *>(new W11PositionCommand(38, 1, 0.0f, -64.0f, 0.8f, 0))) : 0;
 
         owner = static_cast<ArrayOwner *>(::operator new(sizeof(ArrayOwner), data_002232d5));
         values[5] = owner ? func_00174cb0(owner) : 0;

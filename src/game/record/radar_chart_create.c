@@ -27,7 +27,7 @@ static void set_chart_color(const struct RadarWidget *widget,
         chart->colors[i].red = r;
         chart->colors[i].green = g;
         chart->colors[i].blue = b;
-        chart->colors[i].alpha.word = chart->alpha.word;
+        chart->colors[i].alpha = chart->alpha;
     }
 }
 

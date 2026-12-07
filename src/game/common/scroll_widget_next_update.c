@@ -16,7 +16,9 @@ static __inline void set_anim(struct AnimationState *state, int anim)
     for (i = 0; i <= 1; ++i) {
         if (!state->slots[i])
             break;
-        func_0017a968(&state->slots[i]->asset->bound.base, data_0023ecc4[0], anim, 0);
+        /* C99 6.7.2.1p13 null-preserving first-member conversions (ResourceEvent -> BoundDisplayObject -> DisplayObject). */
+        func_0017a968((struct DisplayObject *)(struct BoundDisplayObject *)state->slots[i]->asset,
+                      data_0023ecc4[0], anim, 0);
     }
 }
 

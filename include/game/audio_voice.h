@@ -388,7 +388,12 @@ extern "C" {
  * including the identity and uncached random cases. The trailing storage is
  * retained from the initializer's observed 0x200-byte clear. */
 struct GraphicsConverters {
-    float (*entries[128])(float phase);
+    float (*wrap)(float phase);
+    float (*curve)(float phase);
+    float (*identity)(float phase);
+    float (*step)(float phase);
+    float (*random)(float phase);
+    unsigned char reserved14[0x1ec];
 };
 extern struct GraphicsConverters bss_004b8440;
 extern void *func_00156dac(void *storage);

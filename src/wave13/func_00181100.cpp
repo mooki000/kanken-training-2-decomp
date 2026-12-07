@@ -6,9 +6,8 @@
 
 extern "C" void func_00181100(BoundDisplayObject *object, int resource, int replace)
 {
-    TextureDisplayBinding *binding =
-        reinterpret_cast<TextureDisplayBinding *>(object->bindings[0]);
-    binding->resource = resource;
+    DisplayBinding *binding = object->bindings[0];
+    binding->texture_resource = resource;
     if (resource != -1) {
         func_0014c5c4(binding->pane, binding->material, resource, replace);
         return;

@@ -2,7 +2,6 @@
 #define GAME_MATERIAL_H
 
 struct BoundDisplayObject;
-struct ColoredDisplayBinding;
 struct DisplayPaneHolder;
 struct DisplayPane;
 struct Material;
@@ -12,7 +11,6 @@ struct MaterialWord;
 struct PaneColor;
 struct ResourceArray;
 struct ResourceDimensions;
-struct TextureDisplayBinding;
 
 #include "game/runtime.h"
 #include "game/screen.h"
@@ -39,13 +37,6 @@ struct Material {
 struct DisplayPaneHolder {
     unsigned char reserved00[0x10];
     struct DisplayPane *pane;
-};
-
-struct ColoredDisplayBinding {
-    unsigned char reserved00[0x10];
-    unsigned char alpha, red, green, blue;
-    unsigned char reserved14[8];
-    struct DisplayPaneHolder *holder;
 };
 
 struct ResourceArray {
@@ -78,15 +69,6 @@ struct PaneColor {
 struct MaterialVTable {
     void (*destroy)(struct Material *);
     void (*destroy_delete)(struct Material *);
-};
-
-struct TextureDisplayBinding {
-    unsigned char reserved00[0x28];
-    int mode;
-    int resource;
-    unsigned char reserved30[4];
-    struct DisplayPane *pane;
-    struct Material **material;
 };
 
 /* [INFERENCE] Fixed render-mode command descriptor, copied as 78 words. */

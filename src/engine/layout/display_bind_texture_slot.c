@@ -5,7 +5,6 @@
 
 void func_00180404(struct BoundDisplayObject *object, int index)
 {
-    struct TextureDisplayBinding *binding =
-        (struct TextureDisplayBinding *)object->bindings[index];
-    binding->mode = 3;
+    struct DisplayBinding *binding = object->bindings[index];
+    binding->payload.texture_mode = 3;
 }

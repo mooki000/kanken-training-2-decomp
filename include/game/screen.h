@@ -8,6 +8,7 @@ struct Material;
 struct W19SelectionPanel;
 struct ScreenResourceManager;
 struct AnimationHeader;
+struct DisplayPaneHolder;
 struct RadarChart;
 struct ProgressPanel;
 
@@ -99,26 +100,34 @@ struct DisplayBindingTarget {
     float value;
 };
 /* [INFERENCE] Unified per-slot binding record (shared across layout, animation,
- * text surface, and custom radar draw objects; payload member selected by
- * DisplayObject::types[0]: 4=chart, 5=surface, 6=link). */
+ * color/texture, text surface, and custom radar draw objects; unifies former
+ * ColoredDisplayBinding and TextureDisplayBinding views from material.h).
+ * Payload member selected by DisplayObject::types[0]: 4=chart, 5=surface, 6=link,
+ * texture-mode bindings use texture_mode/texture_resource/material. */
 struct DisplayBinding {
     unsigned reserved00;
     unsigned flags;
     float value;
     float speed;
-    unsigned reserved10;
-    int mode;
-    float duration;
-    void (*callback)(struct ResourceEvent *object, int index);
-    struct DisplayBindingTarget *target;
-    unsigned reserved24;
+    unsigned char alpha, red, green, blue;  /* +0x10..+0x13 */
+    int mode;                               /* +0x14 */
+    float duration;                         /* +0x18 */
+    union {
+        void (*callback)(struct ResourceEvent *object, int index);
+        struct DisplayPaneHolder *holder;
+    } action;                               /* +0x1c */
+    struct DisplayBindingTarget *target;    /* +0x20 */
+    unsigned reserved24;                    /* +0x24 */
     union {
         struct DisplayPaneLink *link;
         struct DisplaySurface *surface;
         struct RadarChart *chart;
-    } payload;
-    unsigned char reserved2c[8];
-    struct DisplayPane *pane;
+        int texture_mode;
+    } payload;                              /* +0x28 */
+    int texture_resource;                   /* +0x2c */
+    unsigned reserved30;                    /* +0x30 */
+    struct DisplayPane *pane;               /* +0x34 */
+    struct Material **material;             /* +0x38 */
 };
 
 /* Evidenced by func_00135268 (0xcc pool stride), func_0018663c (init), and

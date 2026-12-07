@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "note": "Combined Deliverable B r3 (pkg_deliv_b_1..6 minus 3 deferred units): +48 credited functions, +1 single-symbol R1 helper, native SoundArchiveLoader::LoadWaveArchiveTable, typed ResourceDescriptor/NameTable interfaces, zero UB.",
+  "note": "Combined Deliverable B r4 (pkg_deliv_b_1..6 minus 6 deferred NW4C/descriptor-array units): +45 credited functions, +1 single-symbol R1 helper, native SoundArchiveLoader::LoadWaveArchiveTable, unified DisplayBinding (retiring ColoredDisplayBinding/TextureDisplayBinding), typed descriptors, zero radar punning.",
   "units": [
     {
       "source": "src/game/common/scroll_widget_drag_update.c",
@@ -226,15 +226,6 @@
       "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
     },
     {
-      "source": "src/nw4c/snd/snd_archive_reader_read_wave_archive_info.cpp",
-      "profile": "middleware",
-      "functions": [
-        "func_001f2b04"
-      ],
-      "author": "integrator13-deliv-b-rebased-v20",
-      "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
-    },
-    {
       "source": "src/nw4c/snd/snd_sound_archive_loader_load_wave_archive_table.cpp",
       "profile": "middleware",
       "functions": [
@@ -374,24 +365,6 @@
       "profile": "middleware",
       "functions": [
         "func_00140ecc"
-      ],
-      "author": "integrator13-deliv-b-rebased-v20",
-      "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
-    },
-    {
-      "source": "src/nw4c/snd/snd_lfo_get_value.c",
-      "profile": "middleware",
-      "functions": [
-        "func_0017e6c8"
-      ],
-      "author": "integrator13-deliv-b-rebased-v20",
-      "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
-    },
-    {
-      "source": "src/nw4c/snd/snd_stream_manager_flush.c",
-      "profile": "middleware",
-      "functions": [
-        "func_001912b0"
       ],
       "author": "integrator13-deliv-b-rebased-v20",
       "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
