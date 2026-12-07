@@ -51,26 +51,8 @@ struct DisplayData {
 #endif
 };
 
-/* Both packed-alignment operations share this evidenced byte prefix. */
-struct PackedTextState {
-    unsigned char reserved00[0xb6];
-    unsigned char alignment;
-};
-struct WidgetBinding {
-    unsigned char reserved00[0x28];
-    struct AlignmentHandle *alignment;
-    unsigned char reserved2c[8];
-    struct PackedTextState *text;
-};
-
-struct TrainingWidget {
-    struct DisplayObject base;
-#ifndef __cplusplus
-    struct WidgetBinding *bindings[];
-#endif
-};
-
-
+/* Canonical DisplayPane (+0xb6 text_alignment, +0xfc alignment, +0xfe dirty,
+ * +0x13c material; unifies former PackedTextState and W19AlignmentState views). */
 struct DisplayPane {
     const void *vtable;
     unsigned char reserved04[0x24];
@@ -80,11 +62,17 @@ struct DisplayPane {
     float size[2];
     unsigned char reserved50[0x64];
     unsigned char alpha;                    /* 0xb4 */
-    unsigned char reservedb5[2];
-    unsigned char flags;
-    /* Material-bearing pane extent, evidenced by the direct material clients. */
-    unsigned char reservedb8[0x84];
-    struct Material *material;
+    unsigned char reservedb5;               /* 0xb5 */
+    unsigned char text_alignment;           /* 0xb6 */
+    unsigned char flags;                    /* 0xb7 */
+    /* Alignment/dirty fields (+0xfc..+0xfe) and material (+0x13c), evidenced by
+     * direct pane/alignment/material clients with zero field overlap. */
+    unsigned char reservedb8[0x44];         /* 0xb8..0xfb */
+    unsigned char alignment;                /* 0xfc */
+    unsigned char reservedfd;               /* 0xfd */
+    unsigned char dirty;                    /* 0xfe */
+    unsigned char reservedff[0x3d];         /* 0xff..0x13b */
+    struct Material *material;              /* 0x13c */
 };
 
 struct DisplayPaneLink {

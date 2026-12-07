@@ -72,6 +72,10 @@ struct InputServiceConfiguration {
 struct InputRectangle {
     float x, y, width, height;
 #ifdef __cplusplus
+    /* [INFERENCE] callee identity: inlined by armlink; bound to 0x0018f7f0
+     * (empty BX LR) in config/names.json to model the erased destructor NOP at
+     * func_001e8810+0x74. Historical destructor identity and call provenance
+     * are not independently recoverable from the erased NOP bytes. */
     ~InputRectangle();
     static void operator delete(void *allocation);
 #endif

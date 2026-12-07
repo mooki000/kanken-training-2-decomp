@@ -1,7 +1,7 @@
 #include "game/screen.h"
-extern void func_0015e78c(struct AlignmentHandle *alignment, unsigned value);
+#include "game/input_device.h"
 
-void func_0015e780(struct TrainingWidget *widget, unsigned value)
+void func_0015e780(struct BoundDisplayObject *widget, unsigned value)
 {
-    func_0015e78c(widget->bindings[0]->alignment, value);
+    func_0015e78c(widget->bindings[0]->link, value);
 }

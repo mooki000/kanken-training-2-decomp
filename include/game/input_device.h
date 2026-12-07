@@ -1,7 +1,7 @@
 #ifndef GAME_INPUT_DEVICE_H
 #define GAME_INPUT_DEVICE_H
 
-struct AlignmentHandle;
+struct DisplayPaneLink;
 struct DirtyValueObject;
 struct DisplayBufferState;
 struct InputBufferState;
@@ -93,20 +93,7 @@ struct DirtyValueObject {
     unsigned char reserved14[0x58];
     unsigned short dirty;
 };
-/* [INFERENCE] Alignment handle/state prefix from the two widget tail callers;
- * this is not an alias of the independently owned PackedTextState record. */
-struct W19AlignmentState {
-    unsigned char reserved00[0xb6];
-    unsigned char text_alignment;
-    unsigned char reservedb7[0x45];
-    unsigned char alignment;
-    unsigned char reservedfd;
-    unsigned char dirty;
-};
-struct AlignmentHandle {
-    unsigned reserved00[2];
-    struct W19AlignmentState *state;
-};
+/* Alignment helpers use canonical DisplayPaneLink / DisplayPane from game/screen.h. */
 
 
 
@@ -131,8 +118,8 @@ extern void *func_001342f4(void *storage);
 extern void *func_00144970(void *storage);
 extern void *func_0014ee44(void *storage);
 extern void func_00152624(struct DirtyValueObject *object, const struct PackedPosition *value);
-extern void func_0015e78c(struct AlignmentHandle *alignment, unsigned value);
-extern void func_0015e830(struct AlignmentHandle *alignment, unsigned value);
+extern void func_0015e78c(struct DisplayPaneLink *alignment, unsigned value);
+extern void func_0015e830(struct DisplayPaneLink *alignment, unsigned value);
 #ifdef __cplusplus
 }
 #endif

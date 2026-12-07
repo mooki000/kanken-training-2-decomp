@@ -6,10 +6,3 @@ int w19_item_category(const struct ItemPage *entry)
 {
     return entry->kind;
 }
-
-/* [INFERENCE] armlink-inlined item value accessor removed by --remove;
- * identity inferred from the word read of the item value. */
-unsigned w19_item_value(const struct ItemPage *entry)
-{
-    return entry->count;
-}

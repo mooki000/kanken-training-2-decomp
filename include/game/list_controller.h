@@ -11,6 +11,10 @@ struct W6ListVec2 {
     float x;
     float y;
 #ifdef __cplusplus
+    /* [INFERENCE] callee identity: inlined by armlink; bound to 0x0018f7f0
+     * (empty BX LR) in config/names.json to model erased member-destructor NOPs
+     * at func_001e8810+0xc8 and +0xd4. Historical destructor identity and call
+     * provenance are not independently recoverable from the erased NOP bytes. */
     ~W6ListVec2();
 #endif
 };

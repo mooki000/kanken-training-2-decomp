@@ -23,29 +23,24 @@ erased historical identities are explicitly inferred. Its per-file notice is ret
 and the upstream license remains in `src/nw4c/LICENSE.txt`. The hooks and model selection
 grant no library/helper credit.
 
-The unaccepted c010 candidate
-`src/checkpoint10/collect-r2/func_001cff58.cpp` adapts the same pinned
-`lyt_Animation.cpp` lookup algorithm. Its sole native definition and the existing
-native animation-list contract are shared by the pane/material lookup and unbind
-consumers; target owner prefixes remain separate from native pane/material classes.
-The same-address name proof, bounded destination receipts and limitations are in
-`scratch/integrator/c010/NATIVE-LINKS-CONTRACT-r1.json`; neither this cutover nor its
-private matches grants accepted credit.
+The candidate `src/checkpoint10/collect-r2/func_001cff58.cpp` (accepted in finalized
+ledger through Seq 24) adapts the same pinned `lyt_Animation.cpp` lookup algorithm.
+Its sole native definition and the existing native animation-list contract are shared
+by the pane/material lookup and unbind consumers; target owner prefixes remain
+separate from native pane/material classes.
 
-The unaccepted c010 native re-entry
-`src/checkpoint10/native/pane_uniform_commands.cpp` adapts the same pinned
+The native re-entry `src/checkpoint10/native/pane_uniform_commands.cpp` (accepted
+for `func_00117ea8` in finalized ledger through Seq 24) adapts the same pinned
 `lyt_Pane.cpp` traversal using the actual native `Pane` child list, without a
 derived-owner cast. Original vtable anchors establish the target-version
 byte-cursor `MakeUniformDataSelf` slot; `Pane`, `Picture`, `TextBox` and `Window`
 declarations retain its native const receiver and share the recovered cursor,
-draw-info and renderer contract. Public `Draw`/`DrawSelf` remain unchanged.
-`scratch/integrator/c010/DEFERRAL-REENTRY-native-r1.json` binds the source,
-header changes, original ownership facts and bounded witnesses; no accepted
-credit or complete identity for the target root prefix follows from this re-entry.
+draw-info and renderer contract. Public `Draw`/`DrawSelf` remain unchanged;
+complete historical identity for the target root prefix remains unproved.
 
-The unaccepted c012-r4 source delta reuses the existing canonical CSPT
-`PrefetchFileHeader` lookup interface through
-`src/checkpoint12/intake-r22/final_func_00153ebc/`. The same pinned public
+The accepted `src/checkpoint12/intake-r22/final_func_00153ebc/func_00153ebc.cpp`
+unit (finalized through Seq 24) reuses the existing canonical CSPT
+`PrefetchFileHeader` lookup interface. The same pinned public
 declaration/helper provenance and license remain applicable. Larger native
 layout, sound-manager, stream and TextBox proposals that do not close their
 actual owner/provider families are quarantined under

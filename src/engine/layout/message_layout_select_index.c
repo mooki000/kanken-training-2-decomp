@@ -1,6 +1,6 @@
 #include "game/messages.h"
 
-extern int func_00170c20(struct TrainingWidget *widget, int mode,
+extern int func_00170c20(struct BoundDisplayObject *widget, int mode,
                          const unsigned short *text, unsigned short *output, int reset);
 
 static void set_alignment(struct DisplayObject *object, signed char horizontal,
@@ -15,8 +15,8 @@ static void set_alignment(struct DisplayObject *object, signed char horizontal,
             func_00180358(object, horizontal, vertical);
             break;
         case 5:
-            func_0015e780((struct TrainingWidget *)object, (unsigned char)(horizontal + 1));
-            func_0015e824((struct TrainingWidget *)object, (unsigned char)(vertical + 1));
+            func_0015e780((struct BoundDisplayObject *)object, (unsigned char)(horizontal + 1));
+            func_0015e824((struct BoundDisplayObject *)object, (unsigned char)(vertical + 1));
             break;
         }
     }
@@ -48,7 +48,7 @@ void func_001ad5a8(struct MessageLayout *layout, int index)
     if (entry == 0 || entry->object == 0)
         return;
     {
-        int length = func_00170c20((struct TrainingWidget *)entry->object, 1,
+        int length = func_00170c20((struct BoundDisplayObject *)entry->object, 1,
                                    layout->text, entry->output, 1);
         entry->width = (entry->spacing + 4.0f) * length;
     }

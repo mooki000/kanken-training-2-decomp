@@ -2855,7 +2855,7 @@
     },
     "_ZN10W6ListVec2D1Ev": {
       "address": 1636336,
-      "evidence": "[INFERENCE] Empty non-virtual C++ member destructor stub folded onto func_0018f7f0 (return this / BX LR), directly witnessed by native C++ delete in src/engine/layout/layout_resource_runtime_001e8810.cpp (func_001e8810 MATCH)."
+      "evidence": "[INFERENCE] Candidate-model binding to existing 4-byte BX LR function func_0018f7f0 to represent erased member-destructor inline_nop sites at func_001e8810+0xc8/+0xd4; original NOP bytes do not independently establish historical C++ destructor identity."
     },
     "_ZN11EventPart28D1Ev": {
       "address": 2029700,
@@ -3251,7 +3251,7 @@
     },
     "_ZN14InputRectangleD1Ev": {
       "address": 1636336,
-      "evidence": "[INFERENCE] Empty non-virtual C++ destructor stub folded onto func_0018f7f0 (return this / BX LR), directly witnessed by native C++ delete hit_bounds in src/engine/layout/layout_resource_runtime_001e8810.cpp (func_001e8810 MATCH)."
+      "evidence": "[INFERENCE] Candidate-model binding to existing 4-byte BX LR function func_0018f7f0 to represent the erased destructor inline_nop site at func_001e8810+0x74; original NOP bytes do not independently establish historical C++ destructor identity."
     },
     "_ZN14LayoutAuxEntryC1Ev": {
       "address": 1205028,

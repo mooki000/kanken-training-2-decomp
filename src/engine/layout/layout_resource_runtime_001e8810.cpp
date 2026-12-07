@@ -14,6 +14,12 @@ inline void W6ListItem::operator delete(void *allocation)
     func_001852f4(allocation);
 }
 
+/* [INFERENCE] callee identity: inlined by armlink. The `delete hit_bounds`
+ * statement (+0x74) and the implicit member-destructor teardown of
+ * `current_position` (+0xc8) and `base_position` (+0xd4) emit three calls
+ * bound to 0x0018f7f0 (empty BX LR) that armlink5-inline-branchnop-v20 rewrites
+ * via inline_nop. Original erased bytes (NOPs) do not independently prove those
+ * historical C++ destructor identities or calls. */
 inline W6ListItem::~W6ListItem()
 {
     if (object != 0)

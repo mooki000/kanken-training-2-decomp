@@ -1,6 +1,7 @@
+#include "game/screen.h"
 #include "game/input_device.h"
 
-static bool update_dirty(W19AlignmentState *state, bool changed)
+static bool update_dirty(DisplayPane *state, bool changed)
 {
     state->dirty |= changed ? 1 : 0;
     return changed;
@@ -16,12 +17,12 @@ static unsigned replace_position(const unsigned char &position, unsigned value, 
     return axis == 0 ? (position / 3) * 3 + value : position % 3 + value * 3;
 }
 
-void func_0015e830(AlignmentHandle *alignment, unsigned value)
+void func_0015e830(DisplayPaneLink *alignment, unsigned value)
 {
-    W19AlignmentState *state = alignment->state;
+    DisplayPane *state = alignment->pane;
     if (update_dirty(state, position_component(state->alignment, 1) != value))
         state->alignment = replace_position(state->alignment, value, 1);
-    state = alignment->state;
+    state = alignment->pane;
     unsigned char text = state->text_alignment;
     unsigned char low = text & 0x0f;
     unsigned high = text & 0xf0;
