@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "Accepted ledger as of checkpoint c031-wave4-hwr-misc-r3.",
+ "note": "Accepted ledger as of checkpoint c035-stockpile-wave1-r2.",
  "units": [
   {
    "source": "src/pilot/pilot_b.c",
@@ -11930,14 +11930,6 @@
    "author": "w24a"
   },
   {
-   "source": "src/game/common/visual_owner_set_active.c",
-   "profile": "game",
-   "functions": [
-    "func_00166f20"
-   ],
-   "author": "r4040"
-  },
-  {
    "source": "src/game/common/visual_owner_set_active_thunk.c",
    "profile": "game",
    "functions": [
@@ -23237,15 +23229,6 @@
    "reason": "Part B native C++ scene hierarchy unit"
   },
   {
-   "source": "src/engine/layout/layout_resource_runtime_001e8810.cpp",
-   "profile": "game",
-   "functions": [
-    "func_001e8810"
-   ],
-   "author": "c027-atomic-scene-v20-r4",
-   "reason": "Native C++ W6ListItem destructor teardown replacing C offsetof pointer subtraction (moves layout_resource_runtime_001e8810.c -> .cpp)"
-  },
-  {
    "source": "src/game/scenes/scene_17_ability_detour_step.c",
    "profile": "game",
    "functions": [
@@ -24587,6 +24570,335 @@
    ],
    "author": "wave4-d32",
    "reason": "OS device memory & heap setup (D32 pure C, promoted func_0010be94)"
+  },
+  {
+   "source": "src/nw4c/lyt/lyt_ResourceAccessor_ctor.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00143318"
+   ],
+   "author": "PackNw4c",
+   "reason": "Native nw::lyt::ResourceAccessor::ResourceAccessor() base constructor (C2) storing the external _ZTVN2nw3lyt16ResourceAccessorE address point; replaces the scratch C vtable-word stand-in (native rewrite of the fresh-leaf-and-big-nw4c scratch claim)"
+  },
+  {
+   "source": "src/nw4c/lyt/lyt_Layout_CreateAnimTransform_res.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001ce8f4"
+   ],
+   "author": "PackNw4c",
+   "reason": "Native nw::lyt::Layout::CreateAnimTransform(const AnimResource&, ResourceAccessor*) Layout vtable provider (native rewrite of the fresh-64-116-sweep scratch claim)"
+  },
+  {
+   "source": "src/nw4c/lyt/lyt_TextureContainer_FindTextureByName.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001cc444"
+   ],
+   "author": "PackNw4c",
+   "reason": "Native nw::lyt::TextureContainer::FindTextureByName over the canonical TextureRefLink list; replaces the scratch unit-local TextureInfo/TextureContainer stand-ins (native rewrite of the nm-engine-game scratch claim)"
+  },
+  {
+   "source": "src/nw4c/lyt/lyt_ArcResourceAccessor_GetTexture.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001cceb8"
+   ],
+   "author": "PackNw4c",
+   "reason": "Native nw::lyt::ArcResourceAccessor::GetTexture; replaces the scratch TextureInfo20/explicit-vtable stand-ins (codex-c022 F02) (native rewrite of the fresh-64-116-sweep scratch claim)"
+  },
+  {
+   "source": "src/nw4c/lyt/lyt_Material_GetTevStageAry.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f1610"
+   ],
+   "author": "PackNw4c",
+   "reason": "Native nw::lyt::Material::GetTevStageAry() const offset chain; replaces the scratch EncodedLayout C view and its __schedule_barrier steering (native rewrite of the nm-engine-game scratch claim)"
+  },
+  {
+   "source": "src/nw4c/gfx/gfx_ResTextureMapper_SetupTexture.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001c7760"
+   ],
+   "author": "PackNw4c",
+   "reason": "Upstream ResTextureMapper SetupTexture helper as the address-named func_001c7760 declared in game/texture_mapper.h (callee of accepted func_001c8a40); calls the native ResTexture::Setup member ([INFERENCE] names binding at 0x001c74e8, claude-c033-a F04 / claude-c033-b F03) (native rewrite of the fresh-168-252-sweep scratch claim)"
+  },
+  {
+   "source": "src/nw4c/gfx/gfx_FragmentLight_Initialize.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001c5e4c"
+   ],
+   "author": "PackNw4c",
+   "reason": "Native nw::gfx::FragmentLight::Initialize FragmentLight vtable provider; replaces the scratch void*/local-GfxResult stand-in (native rewrite of the fresh-64-116-sweep scratch claim)"
+  },
+  {
+   "source": "src/nw4c/gfx/gfx_Camera_Initialize.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001c93c8"
+   ],
+   "author": "PackNw4c",
+   "reason": "Native nw::gfx::Camera::Initialize Camera vtable provider; replaces the scratch void*/local-GfxResult stand-in (native rewrite of the fresh-64-116-sweep scratch claim)"
+  },
+  {
+   "source": "src/game/menu/menu_calendar_slot_show_pos.c",
+   "profile": "game",
+   "functions": [
+    "func_0016fcdc"
+   ],
+   "author": "wave4-d34 / c034 packager",
+   "reason": "MainMenuScene calendar-slot show/position over its real DisplayHandle collection (codex-c031-r2-a F03)"
+  },
+  {
+   "source": "src/game/user/user_select_top_slot_show_pos.c",
+   "profile": "game",
+   "functions": [
+    "func_001c32f4"
+   ],
+   "author": "wave4-d34 / c034 packager",
+   "reason": "UserSelectScene top-slot show/position over its real AssetSlot collection (codex-c031-r2-a F02)"
+  },
+  {
+   "source": "src/engine/archive/ecd_copy_buffer.c",
+   "profile": "game",
+   "functions": [
+    "func_00111114"
+   ],
+   "author": "wave4-d32",
+   "reason": "Synchronous ECD-aware copy; two-input Ecd_Decompress contract evidenced by the provider body (codex-c031-r2-b F01)"
+  },
+  {
+   "source": "src/engine/archive/ecd_copy_worker_start.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00104e9c"
+   ],
+   "author": "wave4-d32 / c034 packager",
+   "reason": "ECD copy worker start through the typed ThreadStartOps contract"
+  },
+  {
+   "source": "src/engine/audio/audio_manager_start_loader_thread.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00103674"
+   ],
+   "author": "wave4-d32 / c034 packager",
+   "reason": "Audio loader-thread start through the typed ThreadStartOps contract"
+  },
+  {
+   "source": "src/sdk/apt/apt_static_init.c",
+   "profile": "sdk",
+   "functions": [
+    "func_00214d18"
+   ],
+   "author": "c029 deliv-b / c034 packager",
+   "reason": "APT static initializer registering exit destructors through the accepted func_00164ebc contract and one typed erased registration (codex-c029-r9-a/b F01-F02)"
+  },
+  {
+   "source": "src/models/object_registration/waitable_handle.c",
+   "profile": "sdk",
+   "functions": [],
+   "author": "c034 packager",
+   "reason": "Uncredited source-only typed registration helper removed by the linker model (R1)"
+  },
+  {
+   "source": "src/sdk/apt/apt_capture_and_transfer_display.c",
+   "profile": "game",
+   "functions": [
+    "func_00142a58"
+   ],
+   "author": "fresh-256-332-wave3",
+   "reason": "APT display capture and framebuffer transfer (D30; MappedMemoryBlock map/unmap prototypes promoted to memory_arena.h); shared-memory block handle typed CtrHandle (claude-c035-a F01 / claude-c035-b F01)"
+  },
+  {
+   "source": "src/engine/layout/motion_state_evaluate.c",
+   "profile": "game",
+   "functions": [
+    "func_0016e874"
+   ],
+   "author": "fresh-128-255-wave2",
+   "reason": "Motion key-curve evaluation (zero-header)"
+  },
+  {
+   "source": "src/game/common/visual_owner_activation.c",
+   "profile": "game",
+   "functions": [
+    "func_00166f20",
+    "func_00173fb4"
+   ],
+   "author": "nm17-64-sweep",
+   "reason": "Numeric visual owner deactivate-all (func_00173fb4 inlines func_00166f20, so it joins that unit's translation unit)"
+  },
+  {
+   "source": "src/engine/layout/item_controller_set_record_visibility.c",
+   "profile": "game",
+   "functions": [
+    "func_001779ec"
+   ],
+   "author": "nm17-64-sweep",
+   "reason": "Item-controller record flag toggling, typed on W11jItemController/W11jListRecord"
+  },
+  {
+   "source": "src/game/dictionary/idiom_dict_search_and_refresh.c",
+   "profile": "game",
+   "functions": [
+    "func_001bbc50"
+   ],
+   "author": "nm17-64-sweep",
+   "reason": "Idiom dictionary search and list refresh on IdiomDictionaryScene (query buffer unified at +0x4b0)"
+  },
+  {
+   "source": "src/game/common/character_panel_position_slot.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001b5cc0"
+   ],
+   "author": "fresh-120-399-game-nw4c",
+   "reason": "Character panel slot positioning (D41 zero-header)"
+  },
+  {
+   "source": "src/game/common/visual_owner_draw_single_digit.c",
+   "profile": "game",
+   "functions": [
+    "func_001ea0cc"
+   ],
+   "author": "nm-engine-game",
+   "reason": "Numeric visual owner single-digit draw (zero-header)"
+  },
+  {
+   "source": "src/nw4c/ut/ut_float_color_to_pica_u32.cpp",
+   "profile": "game",
+   "functions": [
+    "func_0019576c"
+   ],
+   "author": "fresh-120-399-game-nw4c",
+   "reason": "Out-of-line nw::ut::FloatColor::ToPicaU32() body (upstream ut_Color.h, GPL notice; claude-c035-a F03 / claude-c035-b F07)"
+  },
+  {
+   "source": "src/game/menu/menu_calendar_view_get_instance.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001c21c8"
+   ],
+   "author": "fresh-untouched-0-448",
+   "reason": "Main-menu calendar view singleton on W6DisplayCollection (guarded static init, tagged operator new)"
+  },
+  {
+   "source": "src/models/object_registration/display_collection.c",
+   "profile": "game",
+   "functions": [],
+   "author": "c035 packager",
+   "reason": "Uncredited source-only typed registration helper keeping func_001c2c44's W6DisplayCollection destructor type, removed by the linker model (R1; claude-c035-a F06 / claude-c035-b F04)"
+  },
+  {
+   "source": "src/engine/layout/display_create_textured_quad.c",
+   "profile": "game",
+   "functions": [
+    "func_00170a20"
+   ],
+   "author": "fresh-midband-game-nw4c-65",
+   "reason": "Textured-quad display object factory (D38 quick win)"
+  },
+  {
+   "source": "src/game/training/question_handwriting_input_step.c",
+   "profile": "game",
+   "functions": [
+    "func_001e30a0"
+   ],
+   "author": "fresh-midband-game-nw4c-65",
+   "reason": "Question-handwriting answer input step on QuestionHandwritingScene (D38 quick win; names char_limit/drawing_state)"
+  },
+  {
+   "source": "src/game/question/question_choice_step.c",
+   "profile": "game",
+   "functions": [
+    "func_00161240"
+   ],
+   "author": "fresh-1024-3500-game-nw4c",
+   "reason": "Question-choice scene main step on QuestionChoiceScene (D37 quick win; names states/phase/audio_id)"
+  },
+  {
+   "source": "src/game/dictionary/kanji_dict_detail_step.c",
+   "profile": "game",
+   "functions": [
+    "func_001b8424"
+   ],
+   "author": "fresh-1024-3500-game-nw4c",
+   "reason": "Kanji-dictionary detail step on KanjiDictionaryScene (D37 quick win; names entries[450])"
+  },
+  {
+   "source": "src/game/scenes/scene_07_sub_update.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001632ac"
+   ],
+   "author": "nm-engine-game",
+   "reason": "Native ExamScene::onSubUpdate (vtable slot[6]) dispatching on depth, credited as the member like the other scenes' onSubUpdate providers (claude-c035-b F02; names selected at +0xb0)"
+  },
+  {
+   "source": "src/game/menu/main_menu_calendar_prepare.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001c2a34"
+   ],
+   "author": "nm17-64-sweep",
+   "reason": "Main-menu calendar view cell creation on W6DisplayCollection"
+  },
+  {
+   "source": "src/models/func_00171208/scene_index_setter.c",
+   "profile": "game",
+   "functions": [],
+   "author": "c032-stockpile-game",
+   "reason": "R1 candidate-only next-scene index setter removed by armlink at func_00171208/func_00171994"
+  },
+  {
+   "source": "src/game/menu/my_kanken_fade_out_start.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00171208"
+   ],
+   "author": "nm-engine-game",
+   "reason": "MyKanken scene fade-out start (sibling of func_00172e00)"
+  },
+  {
+   "source": "src/game/training/training_fade_out_start.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00171994"
+   ],
+   "author": "nm-engine-game",
+   "reason": "Training scene fade-out start (sibling of func_00172e00)"
+  },
+  {
+   "source": "src/engine/layout/list_controller_release.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001e8810",
+    "func_001e958c"
+   ],
+   "author": "nm-engine-game",
+   "reason": "W6ListController release-all joins the func_001e8810 translation unit (moved from layout_resource_runtime_001e8810.cpp; inlines it)"
+  },
+  {
+   "source": "src/engine/layout/list_controller_destroy.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001e9f70"
+   ],
+   "author": "nm-engine-game",
+   "reason": "W6ListController teardown (group member destructors bound to func_001ef884)"
+  },
+  {
+   "source": "src/engine/layout/visual_owner_align_items.c",
+   "profile": "game",
+   "functions": [
+    "func_001ea6d8"
+   ],
+   "author": "nm65-256-batch2",
+   "reason": "Numeric visual-owner row alignment on W11jVisualOwner/W11jVisualNode (names kinds/offset/flags)"
   }
  ]
 }
