@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "Accepted ledger as of checkpoint c028-pkg5-scene-controllers-r5.",
+ "note": "Accepted ledger as of checkpoint c029-deliv-b-v20-r15.",
  "units": [
   {
    "source": "src/pilot/pilot_b.c",
@@ -770,14 +770,6 @@
    "author": "w6b"
   },
   {
-   "source": "src/wave6/func_001467e4.c",
-   "profile": "game",
-   "functions": [
-    "func_001467e4"
-   ],
-   "author": "w6b"
-  },
-  {
    "source": "src/wave6/func_0015e948.c",
    "profile": "game",
    "functions": [
@@ -1170,14 +1162,6 @@
    "author": "L001"
   },
   {
-   "source": "src/wave8/func_00125a5c.c",
-   "profile": "game",
-   "functions": [
-    "func_00125a5c"
-   ],
-   "author": "w8b"
-  },
-  {
    "source": "src/wave8/func_00164d5c.cpp",
    "profile": "game",
    "functions": [
@@ -1248,14 +1232,6 @@
     "func_00180234"
    ],
    "author": "w8c"
-  },
-  {
-   "source": "src/wave8/func_001834a4.c",
-   "profile": "game",
-   "functions": [
-    "func_001834a4"
-   ],
-   "author": "w8j"
   },
   {
    "source": "src/wave8/func_00183724.c",
@@ -3097,22 +3073,6 @@
     "func_001cd2f0"
    ],
    "author": "w13b"
-  },
-  {
-   "source": "src/wave13/func_0014aaf4.c",
-   "profile": "game",
-   "functions": [
-    "func_0014aaf4"
-   ],
-   "author": "w13c"
-  },
-  {
-   "source": "src/wave13/func_0014ab30.c",
-   "profile": "game",
-   "functions": [
-    "func_0014ab30"
-   ],
-   "author": "w13c"
   },
   {
    "source": "src/wave13/func_0017fda4.cpp",
@@ -5154,14 +5114,6 @@
    "profile": "game",
    "functions": [
     "func_0014b7a0"
-   ],
-   "author": "c009-wave20"
-  },
-  {
-   "source": "src/wave20/func_0014d02c.c",
-   "profile": "middleware",
-   "functions": [
-    "func_0014d02c"
    ],
    "author": "c009-wave20"
   },
@@ -9249,30 +9201,6 @@
    "author": "w11h"
   },
   {
-   "source": "src/engine/layout/display_pane_link_set_active.c",
-   "profile": "game",
-   "functions": [
-    "func_0015e954"
-   ],
-   "author": "w13h"
-  },
-  {
-   "source": "src/engine/layout/display_pane_link_set_position.c",
-   "profile": "game",
-   "functions": [
-    "func_0015e698"
-   ],
-   "author": "c009-wave17"
-  },
-  {
-   "source": "src/engine/layout/display_pane_link_set_scale.c",
-   "profile": "game",
-   "functions": [
-    "func_0015e480"
-   ],
-   "author": "c009-wave17"
-  },
-  {
    "source": "src/engine/layout/display_queue_counter_disable.c",
    "profile": "game",
    "functions": [
@@ -9647,14 +9575,6 @@
     "func_0014d22c"
    ],
    "author": "c009-wave16"
-  },
-  {
-   "source": "src/engine/layout/layout_func_0014d254.c",
-   "profile": "game",
-   "functions": [
-    "func_0014d254"
-   ],
-   "author": "w13c"
   },
   {
    "source": "src/engine/layout/layout_func_001c228c.c",
@@ -14230,14 +14150,6 @@
    "author": "w8b"
   },
   {
-   "source": "src/nw4c/snd/snd_func_00131504.c",
-   "profile": "game",
-   "functions": [
-    "func_00131504"
-   ],
-   "author": "w8j"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_00131920.c",
    "profile": "game",
    "functions": [
@@ -15310,14 +15222,6 @@
     "func_00183f18"
    ],
    "author": "w11d"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001855d8.c",
-   "profile": "game",
-   "functions": [
-    "func_001855d8"
-   ],
-   "author": "w8b"
   },
   {
    "source": "src/nw4c/snd/snd_func_00185a6c.c",
@@ -24178,6 +24082,462 @@
    ],
    "author": "c028-pkg5-scene-controllers",
    "reason": "Aligned func_001794e8 onto CharacterPanel*, converted to C, and moved from sdk onto game profile (matches 0xd4/0xd4 under game)"
+  },
+  {
+   "source": "src/game/common/scroll_widget_drag_update.c",
+   "profile": "game",
+   "functions": [
+    "func_001b3d48"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/game/common/scroll_widget_next_update.c",
+   "profile": "game",
+   "functions": [
+    "func_001b3f04"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/game/common/scroll_widget_prev_update.c",
+   "profile": "game",
+   "functions": [
+    "func_001b405c"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/game/extra/name_edit_input_update.c",
+   "profile": "game",
+   "functions": [
+    "func_001e52a8"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/game/menu/settings_screen_refresh_controls.c",
+   "profile": "game",
+   "functions": [
+    "func_0016fa58"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/game/question/handwriting_build_hint_boxes.c",
+   "profile": "game",
+   "functions": [
+    "func_00168f40"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/game/question/question_carousel_tick.c",
+   "profile": "game",
+   "functions": [
+    "func_001b4d58"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/game/record/category_progress_bars_update.c",
+   "profile": "game",
+   "functions": [
+    "func_001c134c"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/game/record/radar_widget_init_buffers.c",
+   "profile": "game",
+   "functions": [
+    "func_001e5a20"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/game/record/record_category_loader_step.c",
+   "profile": "game",
+   "functions": [
+    "func_001ed464"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/game/record/record_category_overlay_update.c",
+   "profile": "game",
+   "functions": [
+    "func_001ed698"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/game/record/record_category_scene_update.c",
+   "profile": "game",
+   "functions": [
+    "func_001ec890"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/game/record/record_mountain_release.c",
+   "profile": "game",
+   "functions": [
+    "func_001aeb30"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/game/record/record_mountain_slot_create.c",
+   "profile": "game",
+   "functions": [
+    "func_001702fc"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/game/record/record_statistics_panel_prepare.c",
+   "profile": "game",
+   "functions": [
+    "func_001ae2e4"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/game/scenes/scene_02_enter.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001ba5b8"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/game/scenes/scene_03_init.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001be248"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/game/scenes/scene_10_enter.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001ac200"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/game/scenes/scene_19_enter.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001e7748"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/game/user/user_grade_badge_set.c",
+   "profile": "game",
+   "functions": [
+    "func_001c3ac0"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/game/user/user_setup_name_input_update.c",
+   "profile": "game",
+   "functions": [
+    "func_001c09e8"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/nw4c/gfx/gfx_ResTextureMapper_Setup.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001c8a40"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/nw4c/snd/snd_StreamSoundFileLoader_LoadFileHeader.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001d4554"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/sdk/misc/cfg_acquire_s_session.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00121610"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
+  },
+  {
+   "source": "src/engine/archive/archive_load_ecd_dictionary_image.c",
+   "profile": "game",
+   "functions": [
+    "func_001775e0"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
+  },
+  {
+   "source": "src/engine/archive/archive_load_ecd_font_image.c",
+   "profile": "game",
+   "functions": [
+    "func_00176c6c"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
+  },
+  {
+   "source": "src/engine/audio/audio_manager_fade_channel.c",
+   "profile": "game",
+   "functions": [
+    "func_0017433c"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
+  },
+  {
+   "source": "src/engine/audio/audio_manager_start_slot.c",
+   "profile": "game",
+   "functions": [
+    "func_0015e320"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
+  },
+  {
+   "source": "src/engine/audio/audio_manager_update.c",
+   "profile": "game",
+   "functions": [
+    "func_00103424"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
+  },
+  {
+   "source": "src/engine/layout/display_create_colored_quad.c",
+   "profile": "game",
+   "functions": [
+    "func_0016eea4"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
+  },
+  {
+   "source": "src/engine/layout/display_layer_clear_group.c",
+   "profile": "game",
+   "functions": [
+    "func_00186884"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
+  },
+  {
+   "source": "src/engine/scene/scene_component_001b41b8_release.c",
+   "profile": "game",
+   "functions": [
+    "func_001b41b8"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
+  },
+  {
+   "source": "src/engine/scene/scene_component_001b64b0_release.c",
+   "profile": "game",
+   "functions": [
+    "func_001b64b0"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
+  },
+  {
+   "source": "src/engine/scene/scroll_bar_set_offset.c",
+   "profile": "game",
+   "functions": [
+    "func_0016f288"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
+  },
+  {
+   "source": "src/hwr/hwr_rebuild_segment_chain.c",
+   "profile": "middleware",
+   "functions": [
+    "func_0017ade4"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
+  },
+  {
+   "source": "src/hwr/hwr_recompute_active_segments.c",
+   "profile": "middleware",
+   "functions": [
+    "func_0017af20"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
+  },
+  {
+   "source": "src/sdk/gx/gsp_ipc_00020084_write_hw_regs_with_mask.c",
+   "profile": "sdk",
+   "functions": [
+    "func_0012fad8"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
+  },
+  {
+   "source": "src/sdk/gx/gx_ctr_add_display_transfer_command.c",
+   "profile": "game",
+   "functions": [
+    "func_00137adc"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
+  },
+  {
+   "source": "src/sdk/gx/gx_gl_buffer_data.c",
+   "profile": "middleware",
+   "functions": [
+    "func_0018d8e4"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
+  },
+  {
+   "source": "src/sdk/misc/cam_suspend_for_sleep.c",
+   "profile": "sdk",
+   "functions": [
+    "func_0018ef04"
+   ],
+   "author": "integrator13-deliv-b-rebased-v20",
+   "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
+  },
+  {
+   "source": "src/engine/layout/display_pane_link_set_active.cpp",
+   "profile": "game",
+   "functions": [
+    "func_0015e954"
+   ],
+   "author": "w13h"
+  },
+  {
+   "source": "src/engine/layout/display_pane_link_set_position.cpp",
+   "profile": "game",
+   "functions": [
+    "func_0015e698"
+   ],
+   "author": "c009-wave17"
+  },
+  {
+   "source": "src/engine/layout/display_pane_link_set_scale.cpp",
+   "profile": "game",
+   "functions": [
+    "func_0015e480"
+   ],
+   "author": "c009-wave17"
+  },
+  {
+   "source": "src/wave20/func_0014d02c.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014d02c"
+   ],
+   "author": "c009-wave20"
+  },
+  {
+   "source": "src/engine/layout/layout_func_0014d254.cpp",
+   "profile": "game",
+   "functions": [
+    "func_0014d254"
+   ],
+   "author": "w13c"
+  },
+  {
+   "source": "src/wave13/func_0014aaf4.cpp",
+   "profile": "game",
+   "functions": [
+    "func_0014aaf4"
+   ],
+   "author": "w13c"
+  },
+  {
+   "source": "src/wave13/func_0014ab30.cpp",
+   "profile": "game",
+   "functions": [
+    "func_0014ab30"
+   ],
+   "author": "w13c"
+  },
+  {
+   "source": "src/wave8/func_00125a5c.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00125a5c"
+   ],
+   "author": "w8b"
+  },
+  {
+   "source": "src/nw4c/snd/snd_func_00131504.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00131504"
+   ],
+   "author": "w8j"
+  },
+  {
+   "source": "src/nw4c/snd/snd_func_001855d8.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001855d8"
+   ],
+   "author": "w8b"
+  },
+  {
+   "source": "src/wave6/func_001467e4.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001467e4"
+   ],
+   "author": "w6b"
+  },
+  {
+   "source": "src/wave8/func_001834a4.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001834a4"
+   ],
+   "author": "w8j"
   }
  ]
 }
