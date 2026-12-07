@@ -345,15 +345,6 @@
       "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
     },
     {
-      "source": "src/sdk/apt/apt_static_init.c",
-      "profile": "sdk",
-      "functions": [
-        "func_00214d18"
-      ],
-      "author": "integrator13-deliv-b-rebased-v20",
-      "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
-    },
-    {
       "source": "src/sdk/gx/gsp_ipc_00020084_write_hw_regs_with_mask.c",
       "profile": "sdk",
       "functions": [
