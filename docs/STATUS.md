@@ -2,6 +2,14 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-07 — native sound providers `c037-snd-native-providers-r2` accepted (seq 31 — 3,144 functions / 417.3 KB live)
+
+**Accepted:** **3,144 / 4,545 functions (`69.17%`) / 417,256 / 1,120,082 B (`37.25%`)** through seq 31 (`c037-snd-native-providers-r2`, `+2` brand-new functions / `+448 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).
+- **What landed:** 16 accepted C views of `nw::snd` and `nn::os` providers are now native C++ at subsystem paths (13 derived from the pinned NintendoWare4Ctr sources with dated retail differences, the rest written for the project), retiring 15 C files and three C struct views. This unlocks native sound matches: `ExternalSoundPlayer::GetLowestPrioritySound` and `SoundArchiveLoader::LoadIndividualWave` (released from a held contract).
+- **Reviews & known issues:** the first round (`c037-snd-native-providers`) failed one review for citing an upstream file that does not exist; r2 cites only the header declaration. `claude-c037r2-a` and `claude-c037r2-b` both `PASS_WITH_QUALIFICATIONS`, 0 blockers/majors; their minor documentation findings are answered in the "Post-review corrections" section of `docs/known-issues-c037-snd-native-providers-r2.md`.
+- **Readability:** rehomed `2,163 / 3,078` units (`70.27%`), descriptive filenames `72.71%`, semantic names `1,001 / 4,545` (`22.02%`).
+- **Next:** `c038-wave3-authors` (fresh matches incl. `UserSetupScene::onEnter`, save-worker name corrections, seq 29 minor fixes), then a wave of small near-miss matches and a names checkpoint fed by the port's findings.
+
 ## 2026-12-07 — wave 2 authors `c036-wave2-authors` accepted (seq 30 — 3,142 functions / 416.8 KB live)
 
 **Accepted:** **3,142 / 4,545 functions (`69.13%`) / 416,808 / 1,120,082 B (`37.21%`)** through seq 30 (`c036-wave2-authors`, `+8` brand-new functions / `+4,404 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).

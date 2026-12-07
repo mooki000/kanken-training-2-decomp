@@ -548,3 +548,22 @@ changes; every changed file is a notice, a comment or this document, and every u
 | claude-c037-b F06 | note | Names section states that caller lists are exhaustive only where they say "sole caller", with the missing callers of `GetFileBlockOffset` and `FlushDataCache`. |
 | claude-c037-b F07 | note | The retail unavailable-reader behaviour of `LoadIndividualWave` is recorded (no `ORIGINAL BUG:` needed). |
 | claude-c037-b F08 (`memcpy`) | note | The `LoadIndividualWave` evidence now cites `bl 0x001a000c` as the routine named both `__aeabi_memcpy4` and `__aeabi_memcpy` (the name `std::memcpy` references). |
+
+## Post-review corrections
+
+Minor documentation findings from the accepted reviews (`claude-c037r2-a`, `claude-c037r2-b`). Sources are
+unchanged here; the one source comment is corrected in the next checkpoint that revises the unit.
+
+- **`SoundArchiveFileReader` members (claude-c037r2-a F01):** the statement above and in the notice of
+  `src/nw4c/snd_SoundArchiveFileReader__GetItemFileId.cpp` that the pinned commit "defines no
+  `SoundArchiveFileReader` member" is wrong. The upstream header defines the destructor and six getters
+  inline in the class. What holds is that the pinned commit has no out-of-class definition of any
+  member, and none of `GetItemFileId` anywhere. The source notice is reworded in `c038-wave3-authors`.
+- **Inherited C-view table (claude-c037r2-a F02):** the `struct SoundArchive` row also covers ten accepted
+  C++ users that spell the type without `struct` (among them `func_001d4124`, `func_00185b44`,
+  `func_001858dc`), and `func_001d4124` also belongs in the `SoundLoaderState` row through
+  `CachedSoundLoaderState`.
+- **Inherited qualification (claude-c037r2-b F11):** the reopened R1 row `func_001a40bc` keeps its
+  output-shaping `static inline init_phases` helper (written in place it gives MISMATCH 0x304/0x2fc).
+- **Candidate file (claude-c037r2-b):** the Moved functions section names
+  `config/candidates/c037-snd-native-providers.json`; the r2 file's `moves[]` are identical.

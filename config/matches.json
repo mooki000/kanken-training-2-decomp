@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "Accepted ledger as of checkpoint c036-wave2-authors.",
+ "note": "Accepted ledger as of checkpoint c037-snd-native-providers-r2.",
  "units": [
   {
    "source": "src/pilot/pilot_b.c",
@@ -706,14 +706,6 @@
    "author": "Wave4Author2"
   },
   {
-   "source": "src/wave4/func_0018d514.c",
-   "profile": "game",
-   "functions": [
-    "func_0018d514"
-   ],
-   "author": "Wave4Author3"
-  },
-  {
    "source": "src/wave5/func_0019d6c4.c",
    "profile": "game",
    "functions": [
@@ -856,14 +848,6 @@
     "func_00130f34"
    ],
    "author": "w7f"
-  },
-  {
-   "source": "src/wave7/func_00140a08.c",
-   "profile": "game",
-   "functions": [
-    "func_00140a08"
-   ],
-   "author": "w7a"
   },
   {
    "source": "src/wave7/func_00144088.cpp",
@@ -5549,14 +5533,6 @@
    "profile": "game",
    "functions": [
     "func_001db5cc"
-   ],
-   "author": "r4062"
-  },
-  {
-   "source": "src/checkpoint10/wave_native_table.cpp",
-   "profile": "sdk",
-   "functions": [
-    "func_00140dd4"
    ],
    "author": "r4062"
   },
@@ -11033,7 +11009,6 @@
     "func_0010e664",
     "func_001149a8",
     "func_00136930",
-    "func_00140dac",
     "func_001179b4",
     "func_001263b8",
     "func_00122350"
@@ -14201,14 +14176,6 @@
    "author": "w8j"
   },
   {
-   "source": "src/nw4c/snd/snd_func_001391d8.c",
-   "profile": "game",
-   "functions": [
-    "func_001391d8"
-   ],
-   "author": "Wave4Author3"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_00139214.c",
    "profile": "game",
    "functions": [
@@ -14385,22 +14352,6 @@
    "author": "w7b"
   },
   {
-   "source": "src/nw4c/snd/snd_func_001440b8.c",
-   "profile": "sdk",
-   "functions": [
-    "func_001440b8"
-   ],
-   "author": "r303"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001440ec.c",
-   "profile": "game",
-   "functions": [
-    "func_001440ec"
-   ],
-   "author": "Wave4Author3"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_00144114.c",
    "profile": "game",
    "functions": [
@@ -14520,14 +14471,6 @@
    ],
    "author": "nm110",
    "reason": "Replace ManagerCallbackView with the real ObjectManager callback/context members and preserve the exact ServiceWorker void(void *) provider interface."
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0014a2f0.c",
-   "profile": "game",
-   "functions": [
-    "func_0014a2f0"
-   ],
-   "author": "Wave4Author3"
   },
   {
    "source": "src/nw4c/snd/snd_func_0014a35c.c",
@@ -15171,30 +15114,6 @@
    "author": "w13d"
   },
   {
-   "source": "src/nw4c/snd/snd_func_00183bc8.c",
-   "profile": "game",
-   "functions": [
-    "func_00183bc8"
-   ],
-   "author": "w8i"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00183bfc.c",
-   "profile": "game",
-   "functions": [
-    "func_00183bfc"
-   ],
-   "author": "r41247"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00183c54.c",
-   "profile": "game",
-   "functions": [
-    "func_00183c54"
-   ],
-   "author": "Wave4Author3"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_00183f08.c",
    "profile": "game",
    "functions": [
@@ -15369,14 +15288,6 @@
     "func_001d3d30"
    ],
    "author": "w13e"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001d4410.c",
-   "profile": "game",
-   "functions": [
-    "func_001d4410"
-   ],
-   "author": "w6f"
   },
   {
    "source": "src/nw4c/snd/snd_func_001d4850.c",
@@ -19525,22 +19436,6 @@
    "author": "w13g"
   },
   {
-   "source": "src/sdk/os/os_get_device_memory_address.c",
-   "profile": "game",
-   "functions": [
-    "func_0019d058"
-   ],
-   "author": "Wave4Author3"
-  },
-  {
-   "source": "src/sdk/os/os_get_device_memory_size.c",
-   "profile": "game",
-   "functions": [
-    "func_0019d048"
-   ],
-   "author": "Wave4Author3"
-  },
-  {
    "source": "src/sdk/os/os_get_extra_memory_base.c",
    "profile": "game",
    "functions": [
@@ -19725,14 +19620,6 @@
    "author": "r310"
   },
   {
-   "source": "src/sdk/os/os_translate_device_memory_addr.c",
-   "profile": "game",
-   "functions": [
-    "func_00182b5c"
-   ],
-   "author": "Wave4Author3"
-  },
-  {
    "source": "src/sdk/os/os_translate_extra_memory_addr.c",
    "profile": "game",
    "functions": [
@@ -19763,14 +19650,6 @@
     "func_0012192c"
    ],
    "author": "x03"
-  },
-  {
-   "source": "src/sdk/snd/dsp_flush_data_cache_thunk.c",
-   "profile": "game",
-   "functions": [
-    "func_00183030"
-   ],
-   "author": "Wave4Author0"
   },
   {
    "source": "src/sdk/snd/dsp_ipc_00010040_recv_data.c",
@@ -24978,6 +24857,168 @@
    ],
    "author": "claude-small-fresh",
    "reason": "AM IPC command 0x1007 ([INFERENCE] ListDLCTicketInfos) twin of accepted func_0012d550; contract of the accepted caller func_0011f6c8"
+  },
+  {
+   "source": "src/nw4c/snd_ExternalSoundPlayer__detail_CanPlaySound.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001d4410"
+   ],
+   "author": "claude-snd",
+   "reason": "Native nw::snd::internal::ExternalSoundPlayer::detail_CanPlaySound (upstream body) replacing the accepted C view over struct SoundSelectionList; calls GetLowestPrioritySound natively"
+  },
+  {
+   "source": "src/nw4c/snd_ExternalSoundPlayer__GetLowestPrioritySound.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001d4464"
+   ],
+   "author": "claude-snd",
+   "reason": "NEW: native ExternalSoundPlayer::GetLowestPrioritySound (upstream body, while-loop spelling); sole caller detail_CanPlaySound"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveLoader__LoadIndividualWave.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00183d3c"
+   ],
+   "author": "claude-snd",
+   "reason": "NEW: native SoundArchiveLoader::LoadIndividualWave (upstream body; retail GetFileAddressImpl lookup and NULL-allocation test); held-contract residue c012 hold 23 discharged by the native providers of this checkpoint"
+  },
+  {
+   "source": "src/nw4c/snd_WaveArchiveFile__FileHeader_GetFileBlockOffset.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00183c54"
+   ],
+   "author": "claude-snd",
+   "reason": "Native WaveArchiveFile::FileHeader::GetFileBlockOffset replacing the accepted C view over struct ArchiveFile"
+  },
+  {
+   "source": "src/nw4c/snd_WaveArchiveFile__FileHeader_GetFileBlock.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001440b8"
+   ],
+   "author": "claude-snd",
+   "reason": "Native WaveArchiveFile::FileHeader::GetFileBlock replacing the accepted C view over struct ArchiveFile"
+  },
+  {
+   "source": "src/nw4c/snd_WaveArchiveFile__FileHeader_GetInfoBlockOffset.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001440ec"
+   ],
+   "author": "PackSnd",
+   "reason": "Native WaveArchiveFile::FileHeader::GetInfoBlockOffset replacing the accepted C view over struct ArchiveFile, so no WaveArchiveFile member keeps a C view"
+  },
+  {
+   "source": "src/nw4c/snd_WaveArchiveFile__FileHeader_GetInfoBlock.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014a2f0"
+   ],
+   "author": "PackSnd",
+   "reason": "Native WaveArchiveFile::FileHeader::GetInfoBlock replacing the accepted C view over struct ArchiveFile, so no WaveArchiveFile member keeps a C view"
+  },
+  {
+   "source": "src/nw4c/snd_WaveArchiveFileReader__GetWaveFile.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00183bfc"
+   ],
+   "author": "claude-snd",
+   "reason": "Native WaveArchiveFileReader::GetWaveFile replacing the accepted C view over struct ArchiveReader"
+  },
+  {
+   "source": "src/nw4c/snd_WaveArchiveFileReader__SetWaveFile.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00183bc8"
+   ],
+   "author": "claude-snd",
+   "reason": "Native WaveArchiveFileReader::SetWaveFile replacing the accepted C view over struct ArchiveReader"
+  },
+  {
+   "source": "src/nw4c/snd_WaveArchiveFileReader__GetWaveFileOffsetFromFileHead.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00140dd4"
+   ],
+   "author": "claude-snd",
+   "reason": "Native WaveArchiveFileReader::GetWaveFileOffsetFromFileHead replacing the accepted C++ unit over the C view struct ArchiveReader"
+  },
+  {
+   "source": "src/nw4c/snd_WaveArchiveFileReader__GetWaveFileSize.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00140dac"
+   ],
+   "author": "claude-snd",
+   "reason": "Native WaveArchiveFileReader::GetWaveFileSize moved out of the mixed C unit sys_pilot_a_mixed_helpers.c (unit-local S140dac view)"
+  },
+  {
+   "source": "src/nw4c/snd_WaveArchiveFileReader__HasIndividualLoadTable.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001391d8"
+   ],
+   "author": "claude-snd",
+   "reason": "Native WaveArchiveFileReader::HasIndividualLoadTable and the SIGNATURE_WARC_TABLE definition replacing the accepted C view over struct ArchiveReader"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__GetItemFileId.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0018d514"
+   ],
+   "author": "claude-snd",
+   "reason": "Native SoundArchive::GetItemFileId (name already bound by accepted LoadWaveArchiveImpl) replacing the accepted C view over struct ArchiveHandle"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__GetItemFileId.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00140a08"
+   ],
+   "author": "claude-snd",
+   "reason": "Native SoundArchiveFileReader::GetItemFileId replacing the accepted C view over struct ArchiveIndex; project-authored definition of the member declared in upstream include/nw/snd/snd_SoundArchiveFileReader.h (no upstream definition at the pinned commit); forwards to the accepted native InfoBlockBody::GetItemFileId"
+  },
+  {
+   "source": "src/sdk/os/os_get_device_memory_size.cpp",
+   "profile": "game",
+   "functions": [
+    "func_0019d048"
+   ],
+   "author": "claude-snd",
+   "reason": "nn::os::GetDeviceMemorySize under its native identity (retires the C name CTR_OS_GetDeviceMemorySize)"
+  },
+  {
+   "source": "src/sdk/os/os_get_device_memory_address.cpp",
+   "profile": "game",
+   "functions": [
+    "func_0019d058"
+   ],
+   "author": "claude-snd",
+   "reason": "nn::os::GetDeviceMemoryAddress under its native identity (retires the C name CTR_OS_GetDeviceMemoryAddress)"
+  },
+  {
+   "source": "src/sdk/snd/dsp_flush_data_cache_thunk.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00183030"
+   ],
+   "author": "claude-snd",
+   "reason": "nn::snd::CTR::FlushDataCache under its native identity (nn/snd.h declaration), forwarding to the accepted DSP flush func_00183034"
+  },
+  {
+   "source": "src/sdk/os/os_translate_device_memory_addr.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00182b5c"
+   ],
+   "author": "claude-snd",
+   "reason": "Accepted caller of nn::os::GetDeviceMemoryAddress/Size rewritten in C++ to call the native names; same body and extern \"C\" prototype"
   }
  ]
 }
