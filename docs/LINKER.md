@@ -95,7 +95,7 @@ The older v3 review fixes below preceded its adoption. V4 never changes v3's fro
 | `armlink5-inline-branchnop-v18` | frozen opt-in, adopted gates v1.20; implementation PASS | complete raw group/ownership census, own-original witness and per-unit composition proofs, modern positive full receipts and era-scoped historical verification |
 | `armlink5-inline-branchnop-v19` (`1cecd2e13`) | **retired**, never adopted | nested `ObjectFile.combine()` collided `UNALLOCATED_` keys and reused declined 2026-10-25 Thumb `v19` label; sealed FAIL in `scratch/review/linker-v19/{claude,codex}/SEAL.json` |
 | `armlink5-inline-branchnop-v20` | frozen opt-in, adopted gates v1.22 (`51a18362a`) | v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols defined in non-allocated members of checked `GRP_COMDAT` groups (`sh_size % 4 == 0`, `sh_flags == 0`, `sh_addr == 0`, zero or power-of-two `sh_addralign`, `sh_entsize == 4`, `sh_link == .symtab`, non-empty signature, group header preceding all members, member `sh_addr == 0` and zero or power-of-two `sh_addralign`, no outside `sh_link`/`SHF_INFO_LINK`/flagged-`SHT_REL`/`SHT_RELA` `sh_info`, unflagged `SHT_REL` `sh_info` tolerated, same `(group_signature, section_name, sh_type, sh_flags)`, e.g. ARMCC 4.1/5.04 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` inside COMDAT group `__ARM_common_memcpy4_5`), tracked by per-symbol object identity; allocated relocations targeting any non-allocated group member refuse |
-| `armlink5-inline-branchnop-v21` | **draft**, selectable but must not be selected before v1.23 adoption (not enforced by tooling); proposed gates v1.23 **pending, not adopted** | v20 verbatim plus T1 (an unconditional `BX r0`–`BX r12` whose every incoming path restores SP, r4–r11, s16–s31 and the entry return address in lr or the target register, and whose target is not PC-derived on any path, is a tail exit, not a successor edge) and T2 (`SXTB`/`SXTH`/`UXTB`/`UXTH` modeled effects; an unrotated same-register extension of a switch index only within its identity range); see "Frame-proven indirect exits and extended switch indexes (v21)" |
+| `armlink5-inline-branchnop-v21` | frozen opt-in, adopted gates v1.23 (2026-12-07; sealed `2fc99f3cb`, replayed as `f41e3bfb7`) | v20 verbatim plus T1 (an unconditional `BX r0`–`BX r12` whose every incoming path restores SP, r4–r11, s16–s31 and the entry return address in lr or the target register, and whose target is not PC-derived on any path, is a tail exit, not a successor edge) and T2 (`SXTB`/`SXTH`/`UXTB`/`UXTH` modeled effects; an unrotated same-register extension of a switch index only within its identity range); see "Frame-proven indirect exits and extended switch indexes (v21)" |
 
 ## Function-entry alias identity (introduced in v6, inherited by v8–v20)
 
@@ -1206,10 +1206,13 @@ runs every other selectable model on the public T1 and T2 consumer fixtures).
   (`ldr r1, [pc, r0, lsl #2]; bx r1`, a table in the caller's own code); `ldr rN, [pc, #±imm]`
   whose word is not in the supplied pool; a PC-derived value spilled to the stack (or moved
   through VFP or LDM) and reloaded; and a table of code addresses loaded through another base.
-  None occurs in the current catalogue (claude-v21-b r2 re-review, `pc_loads.py`): there is no
-  register-offset PC load into a general register, every immediate PC literal lies in its
-  owner's pool, and no proven exit's target comes from a PC-based load. `BX r4`–`BX r11`
-  holding the caller's own entry value, with lr intact, is accepted: it leaves with a restored
+  The first two shapes do not occur in the current catalogue (claude-v21-b r2 re-review,
+  `pc_loads.py`): there is no register-offset PC load into a general register and every
+  immediate PC literal lies in its owner's pool. The last two were not measured: of the 140
+  proven exits, 111 load their target through another base (vtable-style tables) and 20 are
+  defined across blocks (claude-v21-b r3 re-review), so reviewers check them per caller.
+  `BX r4`–`BX r11` holding the caller's own entry value, with lr intact, is accepted: it
+  leaves with a restored
   frame but transfers to a caller-supplied value, not a compiler tail call. T1 does not check
   the tail exit's implicit argument reads (r0–r3 at the BX). As for ordinary calls, reviewers
   retain the existing "implicit arguments at later calls or tail exits" obligation for every
@@ -1229,9 +1232,8 @@ runs every other selectable model on the public T1 and T2 consumer fixtures).
 - **Identity.** As for every R1 helper, neither rule recovers the original helper, its source
   or its semantics. `[INFERENCE]` notes and QUALIFIED provenance remain mandatory; this is an
   emulated in-place link, not an execution of armlink.
-- **Selection.** `tools/accept.py` accepts any registered model name. Nothing in the tooling
-  stops a prepare from selecting v21 before v1.23 is adopted; only the recorded adoption
-  sequence does. Until then, v21 must not be selected for any checkpoint.
+- **Selection.** `tools/accept.py` accepts any registered model name. v1.23 was adopted on
+  2026-12-07; a prepare recorded before that adoption commit must not select v21.
 
 ### Evidence
 

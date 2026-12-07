@@ -1,9 +1,14 @@
-# Gate design — frozen v1.22 (2026-12-05)
+# Gate design — frozen v1.23 (2026-12-07)
 
 Revisions:
-- **v1.23** (**PENDING — proposed 2026-12-07, revised r2, NOT ADOPTED**; requires the V21
-  adoption sequencing below; until then frozen v1.22 governs and no checkpoint may select v21,
-  which the tooling does not enforce): adds the explicitly selected immutable model
+- **v1.23** (2026-12-07, adopted on top of frozen v1.22 between seq 28 and the next finalized
+  checkpoint; implementation `2fc99f3cb`, replayed on `main` as `f2b15bccd`..`f41e3bfb7` with
+  identical tool, test and doc content; sealed independent approvals of `2fc99f3cb`:
+  `scratch/review/linker-v21/claude-v21-a/SEAL-r3.json` **PASS** and
+  `scratch/review/linker-v21/claude-v21-b/SEAL-r3.json` **PASS** (r1/r2 seals retained);
+  both reviewers are Anthropic-family under `docs/rulings/2026-12-07-claude-opus-subagents.md`,
+  so this approval is single-family under the conditional cross-family clause; Main full suite
+  recorded in the adoption commit): adds the explicitly selected immutable model
   `armlink5-inline-branchnop-v21`, identical to adopted `armlink5-inline-branchnop-v20`
   (inheriting all adopted R1, L1, U1 and COMDAT rules and obligations verbatim) except for two
   fail-closed refinements of R1's original-code call-ABI CFG: **T1**, an unconditional `BX rN`
@@ -395,7 +400,7 @@ This text and its implementation review perform no adoption and grant no checkpo
 function, helper, metadata, data or denominator credit. Private MATCHes, bounded comparisons,
 focused tests and author audits cannot substitute for the recorded activation sequence.
 
-### V21 adoption sequencing (pending v1.23)
+### V21 adoption sequencing (adopted v1.23, 2026-12-07)
 
 Adopt v1.23 as a distinct recorded revision on top of frozen v1.22, preserving all earlier
 accepted provisions and historical selections/receipts. Activation requires the reviewed v21
@@ -598,7 +603,7 @@ the distinct `armlink5-inline-branchnop-v20` identifier, inheriting all adopted
 corrected-v4/v6/v8/v18 R1, alias, retention, comparison, own-unwind and review obligations
 without reinterpreting any earlier model or resurrecting retired `v19`.
 
-Pending v1.23 (not adopted): after its separate independent cross-family approval and adoption
+v1.23 (adopted 2026-12-07): after its separate independent approval and adoption
 sequence, R1 also admits the distinct `armlink5-inline-branchnop-v21` identifier, inheriting all
 adopted corrected-v4/v6/v8/v18/v20 R1, alias, retention, comparison, own-unwind and review
 obligations, plus only the T1/T2 call-context refinements in condition 4.
@@ -717,7 +722,7 @@ A credited caller may use R1 only when all the following conditions hold:
    permitted. This is bounded control-flow recovery, not evidence of a
    historical helper identity or an execution of armlink.
 
-   Pending v1.23 (not adopted), only explicitly selected v21 additionally applies:
+   v1.23 (adopted 2026-12-07): only explicitly selected v21 additionally applies:
 
    **T1 — frame-proven indirect exit.** An unconditional A1 `BX rN` with N in r0–r12, otherwise
    unknown flow, is a tail exit with no successor edge only when a forward must-analysis from
@@ -753,7 +758,7 @@ A credited caller may use R1 only when all the following conditions hold:
    No current catalogue table has an index extension in its guard window.
 
    T1/T2 do not prove: the BX target or that it lies outside the caller (an in-function
-   address reaching rN otherwise is not detected: a register-offset PC load such as
+   address reaching rN otherwise is not detected, for example: a register-offset PC load such as
    `ldr r1, [pc, r0, lsl #2]; bx r1`, a PC literal whose word is outside the supplied pool, a
    PC-derived value spilled to the stack, or moved through VFP or LDM, and reloaded, or a code
    address loaded through another base; and `BX r4`–`BX r11` holding the caller's entry value
@@ -902,8 +907,8 @@ Records: `accept/<cp>/` (exclusive-create JSON; FAIL kept), `docs/progress-histo
   tolerated], identical `(group_signature, section_name, sh_type, sh_flags)`, `STT_OBJECT`,
   zero value/size, identical binding/visibility, no allocated relocation targeting any
   non-allocated group member) and that retired `v19` remains unselectable.
-- For v21 (pending v1.23, not adopted), follow the V21 adoption sequencing above before any
-  prepare selects it, and reject any prepare that selected it earlier. For every affected R1
+- For v21 (v1.23, adopted 2026-12-07), reject any prepare recorded before the adoption commit
+  that selected it. For every affected R1
   caller, inspect each proven `BX rN` exit: re-derive the restored SP depth, r4–r11/s16–s31 and
   return-address location on every incoming path from the original catalogue ranges; confirm
   the exit is a tail call or return of this function rather than an intra-function transfer
