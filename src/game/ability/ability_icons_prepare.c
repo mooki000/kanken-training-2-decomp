@@ -1,3 +1,4 @@
+#include "game/display_groups.h"
 #include "game/property_descriptor.h"
 #include "game/screen.h"
 
@@ -29,7 +30,7 @@ static void initialize_ability_icon_displays(struct DisplayHandle *const *handle
     }
 }
 
-void func_001c2020(struct DisplayHandle *const *handles)
+void func_001c2020(struct W18DisplayCollection *collection)
 {
-    initialize_ability_icon_displays(handles);
+    initialize_ability_icon_displays(collection->handles);
 }

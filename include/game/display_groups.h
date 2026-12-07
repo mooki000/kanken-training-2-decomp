@@ -22,8 +22,14 @@ struct W17Panel43f0;
 
 /* [INFERENCE] Descriptive types and callback roles follow the matching consumers. */
 struct W6DisplayCollection {
-    unsigned char reserved00[0x18];
-    struct ResourceEvent **objects[1];
+    unsigned char reserved00[0x0c];
+    int year;                               /* +0x0c */
+    int month;                              /* +0x10 */
+    int day;                                /* +0x14 */
+    struct ResourceEvent **objects[1];      /* +0x18 */
+};
+struct W18DisplayCollection {
+    struct DisplayHandle *handles[10];
 };
 
 #ifdef __cplusplus
@@ -40,21 +46,20 @@ struct W17WideCollection {
     W17WideHandle *handles[11];
     W17WideHandle *at(int index) { return handles[index]; }
 };
-struct W18DisplayCollection {
-    DisplayHandle *handles[10];
-};
 struct W18WideDisplayCollection {
     DisplayHandle *handles[27];
 };
 
+#endif
+
+#ifdef __cplusplus
 extern "C" {
-
-
-
-
-
-
-
+#endif
+extern void func_001c2280(struct W6DisplayCollection *view, int year, int month, int day);
+extern void func_001c20d0(struct W18DisplayCollection *collection);
+extern void func_001c2020(struct W18DisplayCollection *collection);
+extern void func_00170fc4(struct W18DisplayCollection *objects, int index, int value);
+#ifdef __cplusplus
 }
 #endif
 
