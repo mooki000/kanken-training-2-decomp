@@ -91,7 +91,9 @@ def census(catalogue_path: Path, authors: Path, model: str = inplace.DEFAULT_LIN
             if not arguments or read - ARGUMENTS - {arm.ARM_REG_CPSR} or written - SCRATCH:
                 continue
             if inplace.arm_call_abi_context(instructions, address, arguments, insn.cc, words=words,
-                                           bounded_switches=linker.model.bounded_switches) == "consistent":
+                                           bounded_switches=linker.model.bounded_switches,
+                                           indirect_tail_calls=linker.model.indirect_tail_calls,
+                                           switch_index_extensions=linker.model.switch_index_extensions) == "consistent":
                 sites.append(address)
         if sites:
             by_function[fn["address"]] = sites

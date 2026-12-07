@@ -29,6 +29,11 @@ full suite 1,214 tests / 0 failed modules) admits **`armlink5-inline-branchnop-v
 (v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols in
 checked non-allocated `GRP_COMDAT` member sections, carried by per-symbol object identity
 without altering frozen models). Defaults remain `v2`/`none`, and aggregation never authorizes U1.
+The **draft `armlink5-inline-branchnop-v21`** (v20 plus exactly rules T1 and T2 below: frame-proven
+indirect `BX rN` exits and modeled `SXTB`/`SXTH`/`UXTB`/`UXTH` switch-index effects in R1's
+original-code CFG) is selectable for author-loop measurement only. Its proposed gates **v1.23
+are pending, not adopted**: no checkpoint may select v21 until the v1.23 adoption sequence in
+`docs/GATES.md` completes.
 Original model: ArmlinkInline, 2026-10-16; removed-callee extension: LinkerRemovedCallee, 2026-10-17.
 
 The public toolchain has armcc but no armlink, so the original link step cannot be rerun. The
@@ -89,6 +94,7 @@ The older v3 review fixes below preceded its adoption. V4 never changes v3's fro
 | `armlink5-inline-branchnop-v18` | frozen opt-in, adopted gates v1.20; implementation PASS | complete raw group/ownership census, own-original witness and per-unit composition proofs, modern positive full receipts and era-scoped historical verification |
 | `armlink5-inline-branchnop-v19` (`1cecd2e13`) | **retired**, never adopted | nested `ObjectFile.combine()` collided `UNALLOCATED_` keys and reused declined 2026-10-25 Thumb `v19` label; sealed FAIL in `scratch/review/linker-v19/{claude,codex}/SEAL.json` |
 | `armlink5-inline-branchnop-v20` | frozen opt-in, adopted gates v1.22 (`51a18362a`) | v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols defined in non-allocated members of checked `GRP_COMDAT` groups (`sh_size % 4 == 0`, `sh_flags == 0`, `sh_addr == 0`, zero or power-of-two `sh_addralign`, `sh_entsize == 4`, `sh_link == .symtab`, non-empty signature, group header preceding all members, member `sh_addr == 0` and zero or power-of-two `sh_addralign`, no outside `sh_link`/`SHF_INFO_LINK`/flagged-`SHT_REL`/`SHT_RELA` `sh_info`, unflagged `SHT_REL` `sh_info` tolerated, same `(group_signature, section_name, sh_type, sh_flags)`, e.g. ARMCC 4.1/5.04 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` inside COMDAT group `__ARM_common_memcpy4_5`), tracked by per-symbol object identity; allocated relocations targeting any non-allocated group member refuse |
+| `armlink5-inline-branchnop-v21` | **draft**, selectable; proposed gates v1.23 **pending, not adopted** | v20 verbatim plus T1 (an unconditional `BX r0`–`BX r12` whose every incoming path restores SP, r4–r11, s16–s31 and the entry return address in lr or the target register is a tail exit, not a successor edge) and T2 (`SXTB`/`SXTH`/`UXTB`/`UXTH` modeled effects; an unrotated same-register extension of a switch index only within its identity range); see "Frame-proven indirect exits and extended switch indexes (v21)" |
 
 ## Function-entry alias identity (introduced in v6, inherited by v8–v20)
 
@@ -1099,6 +1105,135 @@ Activation of v1.22 follows `### V20 adoption sequencing` in `docs/GATES.md` (in
 cross-family approval of implementation and exact gate text, Main's full suite, and recording
 between checkpoints). This proposal grants no credit and does not itself activate v20.
 
+## Frame-proven indirect exits and extended switch indexes (v21; proposed gates v1.23, pending)
+
+Under every model through v20, R1's original-code CFG (`arm_call_abi_context`) refuses the
+whole caller (`unresolved_control_flow`) when any reachable instruction's flow is `unknown`.
+Two ordinary ARMCC 5.04 idioms reach that refusal with no evidence against the helper's call
+ABI (reported by ScenesExam, 2026-12-07; the same causes are recorded independently in seven
+other workers' manifests):
+
+- **Virtual tail calls.** `ldr rN, [r0]; ldr rN, [rN, #slot]; ...; pop {..., lr}; bx rN` (or a
+  frameless leaf's `ldr rN, ...; bx rN`). `BX rN` with N ≠ lr is not an ordinary return, so it
+  stays `unknown` (QuestionHandwritingScene_Update `func_001e2ef8`, MainMenuScene_Update
+  `func_001b1f20`, `func_00151724`, `func_00151658`, `func_00196e14`).
+- **Halfword/byte extensions.** v4's owner-wide effect allowlist has no `SXTB`/`SXTH`/`UXTB`/
+  `UXTH` class, so one extension anywhere in an owner prevents every bounded table from
+  resolving (Exam_SelectGradeController `func_00163770`: two `SXTH` outside any guard window).
+
+Only **`armlink5-inline-branchnop-v21`** enables `indirect_tail_calls` and
+`switch_index_extensions`. It inherits every v20 R1, L1, U1 and COMDAT rule verbatim; both new
+rules apply only inside R1's call-context CFG (with v4's `bounded_switches`) and change no
+rewrite, placement, byte comparison or removal rule. `strict-v1` through `v20` call the same
+functions with both policies off and keep their exact behavior (`tests/test_linker_v21.py`
+runs every other selectable model on the public T1 and T2 consumer fixtures).
+
+### T1 — frame-proven indirect exit
+
+1. **Candidate.** An unconditional (`cond == AL`) A1 `BX rN` (`0xE12FFF1N`) with N in r0–r12
+   whose flow is otherwise `unknown`. Conditional `BX`, `BX sp`, `BX pc`, `BLX` and every other
+   PC write keep their v20 classification; `BX lr` remains the existing ordinary return.
+2. **Frame proof.** After v4 table resolution, a forward must-analysis runs from every
+   catalogued entry over the complete decoded CFG: fall-through, branch and every bounded table
+   edge. Unknown transfers, including every candidate, have no successors. On **every** path
+   that reaches the candidate it must establish:
+   - SP equals its value at the entry the path started from;
+   - r4–r11 and s16–s31 (d8–d15) hold their entry values;
+   - the entry return address is in lr (an indirect tail call) or in rN itself (an indirect
+     return through the target register).
+3. **Modeled state.** Core destinations come only from the explicit v4 effect model (plus T2's
+   classes); missing decoder writes are never preservation evidence. SP changes only through
+   SP-based LDM/STM and VLDM/VSTM (including PUSH/POP and VPUSH/VPOP), immediate pre-/post-indexed
+   single loads/stores on SP, and `ADD`/`SUB sp, sp, #imm` without flags. Every other SP write
+   (register operands, `MOV sp`, a loaded SP, register-offset writeback) and every conditional
+   SP change make the path unproven; differing SP depths at a join are unproven. A register
+   keeps its entry value until a possible write. It regains one only from a stack word that
+   still holds that value (stored there by a push or SP-based word store, not overwritten by any
+   overlapping SP-based store, never below SP since), or by a plain `MOV rd, rm` (`LSL #0`)
+   copy. Both readings of a VFP destination field (D:Vd and Vd:D) and every VMOV/VLDR/VLDM VFP
+   target count as written. A call (BL/BLX) and every candidate removed-call site clobber
+   r0–r3, r12, lr and s0–s15 per the AAPCS; a conditional instruction keeps only what holds
+   whether it executes or not. A branch, ordinary return or table writer changes nothing on its
+   in-function edges.
+4. **Effect.** A proven candidate has flow `tail_call` and **no successor edge**. The incoming
+   provenance walk is unchanged (an exit is never a predecessor). The outgoing clobber walk still
+   checks the BX's own register read against r1–r3/r12 (a clobbered target is `reads_arguments`)
+   and then ends that path exactly as it ends at a call or an unconditional return. Anything
+   else stays `unknown`, and the caller is refused as before.
+
+### T2 — extended switch indexes
+
+1. **Modeled class.** Only under v21, `_arm_switch_effects` admits the A1 non-accumulating
+   `SXTB`, `SXTH`, `UXTB` and `UXTH` encodings (`cond != 0xF`, Rn field `0b1111`, bits 9:8 zero,
+   Rd and Rm not PC, any rotation): exactly one core destination Rd and no NZCV write. This also
+   satisfies v4's owner-wide allowlist precondition for resolving either table form. The
+   accumulating `SXTA*`/`UXTA*`, the dual `SXTB16`/`UXTB16` and every other unmodeled class
+   remain refusals.
+2. **Exact range rule.** Between the guarding `CMP rI, #N` and the table writer, an extension
+   writing the index rI is admitted only when it is unconditional, unrotated and `rI → rI`, and
+   every index the writer admits (0..N−1 for LO, 0..N for LS) lies inside its identity range:
+   `SXTB` ≤ `0x7F`, `UXTB` ≤ `0xFF`, `SXTH` ≤ `0x7FFF`, `UXTH` ≤ `0xFFFF`. The extended value then
+   equals the compared value on every path the writer takes. A rotated, conditional or
+   other-source extension of rI, or one whose range does not cover every admitted index, is an
+   index write: the table stays unresolved. Extensions of other registers are ordinary modeled
+   writes. All other v4 guard, slot, ownership, endianness and fall-through conditions apply
+   unchanged.
+
+### What v21 does not prove
+
+- **Exit target and contract.** T1 does not identify the BX target, prove that it lies outside
+  this function, or check the tail exit's implicit argument reads (r0–r3 at the BX). As for
+  ordinary calls, reviewers retain the existing "implicit arguments at later calls or tail
+  exits" obligation for every affected R1 caller.
+- **Memory aliasing.** Saved stack words are assumed to change only through the SP-based
+  stores modeled above. Stores through other base registers (including SP-derived pointers)
+  and stores by callees are not modeled as reaching a saved word; words below SP are treated
+  as lost. This is the AAPCS frame contract, not a memory-safety proof.
+- **Intent.** A frame-restoring `BX rN` is classified structurally. T1 does not distinguish a
+  compiler tail call from hand-written code that restores the frame and then jumps elsewhere.
+- **Identity.** As for every R1 helper, neither rule recovers the original helper, its source
+  or its semantics. `[INFERENCE]` notes and QUALIFIED provenance remain mandatory; this is an
+  emulated in-place link, not an execution of armlink.
+
+### Evidence
+
+`tests/test_linker_v21.py` (compiler-free; independently written encodings) checks the model
+registration (v20 plus exactly two flags; no other model has either; defaults unchanged), T1
+positives (framed VFP epilogue, frameless leaf, return through the target register, `MOV`
+round trip) and fail-closed negatives (conditional BX, `BX sp`, BX before the pop/`ADD sp`/
+`VPOP`, unrestored d8, wrong pop registers, callee-saved or lr changed after the restore,
+overwritten saved r4/s17 words, register SP changes, lr moved without saving, one path skipping
+the epilogue, an unmodeled SP change on one path, an entry inside the frame, conditional and
+removed-site calls clobbering lr, a clobbered target register); T2's class/encoding admission
+and every-decoder-ID refusal policy, all four identity bounds at LO/LS edges, rotated/
+conditional/other-source refusals, table recovery under v21 only, and an unmodeled `SXTAH`
+still refusing. Public `InPlaceLinker.link` consumers link both shapes only under v21 and refuse
+them under every other selectable model. Mutation checks (no frame proof, no identity bound,
+VFP state ignored, unproven paths outvoted at joins) each fail at least one test.
+
+Measured on 2026-12-07 at base `0f61a0b71` (counts and addresses only):
+
+- Original-code R1 sites `0x1e3028` (QHS), `0x1b27a8`/`0x1b27f0` (MainMenu), `0x1638d4`,
+  `0x163c2c`, `0x163e30`, `0x163f04` (Exam_SelectGradeController) and `0x151760` are
+  `unresolved_control_flow` under v20 and `consistent` under v21. `0x151700` and `0x196e70`
+  now resolve their CFG but stay `arguments_not_materialised`: a conditional branch inside the
+  four-word setup window, an unchanged R1 rule.
+- Whole catalogue (ARM functions with a decoded entry): the caller CFG resolves for 3,788
+  under v20 and 4,048 under v21 (+260: 132 owners with a `BX rN` exit and 128 with an
+  extension, none with both); none resolves under v20 and not under v21. Of 141 unconditional
+  `BX r0`–`BX r12` instructions, 140 are proven; the other is reached only past an unmodeled
+  `SMULBB`. The 488 owners still unresolved are blocked by other unmodeled classes (`MRC`,
+  single-register `LDR rX, [sp], #4`, `SVC`, register-shifted operands, `LDREX`, ...).
+- Light author-loop runs (scratch sources, not accepted evidence): `func_00151724`
+  (`fresh-128-255-wave2`, `middleware`, split `SequenceReader` data helper) is refused under v20
+  and **MATCH 244 B** under v21. QuestionHandwritingScene_Update and MainMenuScene_Update now
+  link under v21 and compare as ordinary source MISMATCHes (the author's recorded residue);
+  Exam_SelectGradeController passes its first R1 site and is refused at a later one whose
+  candidate call offset does not yet equal the original's inlined instruction.
+
+Activation follows `### V21 adoption sequencing` in `docs/GATES.md`. This draft grants no
+credit and does not activate v21.
+
 ## Sources
 
 [DUI0474K] *ARM Compiler v5.05 armlink User Guide* (ARM DUI0474K, 2014; its history lists issue J
@@ -1220,8 +1355,9 @@ any catalogued function and not general dead-code removal:
    check remains mandatory for entry-argument forwarding. This bounds ABI consistency in the
    decoded CFG, not historical helper identity, argument meanings or original source provenance.
    V3 keeps its frozen CFG behavior. Explicitly selected v4 (and its successors v6, v8, v18, v20,
-   plus recorded historical drafts v9–v17)
+   draft v21, plus recorded historical drafts v9–v17)
    enables the bounded-switch policy described below; v4's range/return refinements are not applied to v3.
+   Only draft v21 adds T1 frame-proven `BX rN` exits and T2 extension effects to this CFG.
 5. After inlining, **every** reference to the section in every supplied allocated section must
    be gone, even in an otherwise unplaced section. A function pointer, `B` tail call,
    `R_ARM_NONE` dependency, incompatible I3 condition or non-ABI site raises `LinkError`; the
@@ -1475,7 +1611,9 @@ The rewrite retains `target: null`. Results are under
 
 The `r1-jumptables` extension resolves two bounded ARM compiler switch idioms inside R1's
 **original-code CFG** under explicitly selected **`armlink5-inline-branchnop-v4`** (and its
-successors **`v6`**, **`v8`**, **`v18`**, **`v20`**, plus recorded historical drafts **`v9`–`v17`**).
+successors **`v6`**, **`v8`**, **`v18`**, **`v20`**, draft **`v21`**, plus recorded historical drafts **`v9`–`v17`**).
+Only draft v21 adds the T2 extension classes and exact-range index rule (see "Frame-proven
+indirect exits and extended switch indexes (v21)"); every condition below is otherwise unchanged.
 Frozen strict/v2/v3 policies retain their exact prior behavior, including v3's original caller
 decoding and return classification. It does not add a helper shape, a rewriting rule or relaxed
 byte comparison. Every R1 retention, retained-callee equality, reference-elimination,
@@ -1590,7 +1728,8 @@ acceptance tests bind both receipts/history and reopen unchanged R1 callers on v
 New build receipts also bind `tools/linker_models.py` in their harness hashes, so the registry's
 selected policy flags are input-bound; historical receipts are not rewritten. The census has
 an explicit `--linker-model` selector and enables v4's CFG for explicitly selected v4 and its
-successors (`v6`, `v8`, `v18`, `v20`, and recorded historical drafts `v9`–`v17`).
+successors (`v6`, `v8`, `v18`, `v20`, draft `v21`, and recorded historical drafts `v9`–`v17`);
+under v21 it also passes the T1/T2 policies.
 
 Independent reviewers must re-derive the compare's decoded immediate, unsigned bound/count,
 same-index and flag preservation, entry/dominance proof, every slot and the default edge from

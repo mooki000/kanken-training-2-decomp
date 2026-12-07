@@ -193,4 +193,4 @@ class PerUnitU1BuildTest(unittest.TestCase):
         self.assertTrue(selected.per_unit_u1)
         self.assertTrue(all(not model.per_unit_u1 for name, model in inplace.LINKER_MODELS.items()
                             if name not in (MODEL, "armlink5-inline-branchnop-v17", "armlink5-inline-branchnop-v18",
-                                            "armlink5-inline-branchnop-v20")))
+                                            "armlink5-inline-branchnop-v20", "armlink5-inline-branchnop-v21")))

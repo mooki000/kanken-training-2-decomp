@@ -33,6 +33,8 @@ class LinkerModel:
     closed_u1_composition: bool = False  # v17: complete all-copy group closure and positive unit evidence
     complete_group_declarations: bool = False  # v18: census every raw group, even empty/orphaned declarations
     nonallocated_comdat_signatures: bool = False  # v20: deduplicate identical unreferenced non-allocated COMDAT member symbols (e.g., .debug_frame)
+    indirect_tail_calls: bool = False  # v21: frame-proven unconditional `bx rN` exits in R1 caller CFGs
+    switch_index_extensions: bool = False  # v21: modeled SXTB/SXTH/UXTB/UXTH effects and exact-range index identity
 
 
 LINKER_MODELS = {m.name: m for m in (
@@ -100,6 +102,14 @@ LINKER_MODELS = {m.name: m for m in (
                 structural_companion_edges=True, complete_symbol_resolution=True,
                 single_object_u1=True, per_unit_u1=True, closed_u1_composition=True,
                 complete_group_declarations=True, nonallocated_comdat_signatures=True),
+    LinkerModel("armlink5-inline-branchnop-v21", inline=True, branchnop=True, removed_inline=True,
+                bounded_switches=True, function_entry_aliases=True, removed_unwind=True,
+                unreferenced_destructors=True, unreferenced_destructor_unwind=True,
+                checked_destructor_removal=True, complete_section_metadata=True,
+                structural_companion_edges=True, complete_symbol_resolution=True,
+                single_object_u1=True, per_unit_u1=True, closed_u1_composition=True,
+                complete_group_declarations=True, nonallocated_comdat_signatures=True,
+                indirect_tail_calls=True, switch_index_extensions=True),
 )}
 DEFAULT_LINKER_MODEL = "armlink5-inline-branchnop-v2"
 # Names recorded by earlier artifacts whose rules are withdrawn: never run again (docs/LINKER.md).

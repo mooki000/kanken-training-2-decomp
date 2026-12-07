@@ -243,7 +243,7 @@ class CompleteSectionMetadataTest(unittest.TestCase):
                             if name not in (MODEL, "armlink5-inline-branchnop-v13", "armlink5-inline-branchnop-v14",
                                             "armlink5-inline-branchnop-v15", "armlink5-inline-branchnop-v16",
                                             "armlink5-inline-branchnop-v17", "armlink5-inline-branchnop-v18",
-                                            "armlink5-inline-branchnop-v20")))
+                                            "armlink5-inline-branchnop-v20", "armlink5-inline-branchnop-v21")))
         self.assertEqual(inplace.DEFAULT_LINKER_MODEL, "armlink5-inline-branchnop-v2")
         self.assertEqual(inplace.DEFAULT_LITERAL_MODEL, "none")
 

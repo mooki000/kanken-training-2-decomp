@@ -159,10 +159,12 @@ _ARM_CALLER_SAVED = frozenset((cs_arm.ARM_REG_R1, cs_arm.ARM_REG_R2, cs_arm.ARM_
 _ARM_RESULTS = frozenset((cs_arm.ARM_REG_R0, cs_arm.ARM_REG_R1))
 
 
-def _arm_call_flow(insn, *, bounded_switches: bool = False) -> str:
-    """R1 flow classification; v4 models effects without reinterpreting frozen v3."""
+def _arm_call_flow(insn, *, bounded_switches: bool = False, extensions: bool = False) -> str:
+    """R1 flow classification; v4 models effects without reinterpreting frozen v3.
+
+    `extensions` (v21 only) adds the modeled SXTB/SXTH/UXTB/UXTH classes; the default keeps v4-v20."""
     if bounded_switches:
-        effects = _arm_switch_effects(insn)
+        effects = _arm_switch_effects(insn, extensions)
         if effects is None:
             return "unknown"
         if insn.id in (cs_arm.ARM_INS_BL, cs_arm.ARM_INS_BLX):
@@ -252,9 +254,16 @@ _ARM_SWITCH_MODELED_IDS = frozenset(_ARM_SWITCH_DP_OPS) | frozenset(_ARM_SWITCH_
     _ARM_SWITCH_EXTRA_MEMORY) | _ARM_SWITCH_MULTI_MEMORY | _ARM_SWITCH_VFP_DATA | _ARM_SWITCH_VFP_MEMORY | (
     _ARM_SWITCH_MULTIPLY | _ARM_SWITCH_CONTROL | _ARM_SWITCH_HINTS
     | {cs_arm.ARM_INS_VMOV, cs_arm.ARM_INS_VMRS, cs_arm.ARM_INS_FMSTAT})
+# V21 only: the four ARMv6 register extensions (A1 encodings without accumulation, Rn == 0b1111),
+# each with the largest bound B such that extending any unsigned index in [0, B] is the identity.
+# Frozen v4-v20 never consult this table: for them these classes stay unmodeled refusals.
+_ARM_SWITCH_EXTENSIONS = {
+    cs_arm.ARM_INS_SXTB: (0x06AF0070, 0x7F), cs_arm.ARM_INS_SXTH: (0x06BF0070, 0x7FFF),
+    cs_arm.ARM_INS_UXTB: (0x06EF0070, 0xFF), cs_arm.ARM_INS_UXTH: (0x06FF0070, 0xFFFF),
+}
 
 
-def _arm_switch_effects(insn) -> tuple[frozenset[int], bool] | None:
+def _arm_switch_effects(insn, extensions: bool = False) -> tuple[frozenset[int], bool] | None:
     """Complete possible core writes and NZCV writes for allowed A32 classes; None is refusal.
 
     Only validated, ordinary encodings with known processor-state effects are admitted.
@@ -263,8 +272,9 @@ def _arm_switch_effects(insn) -> tuple[frozenset[int], bool] | None:
     VFP data/FP-status writes do not change core registers, CPSR.NZCV or CPSR.E; VMOV/VMRS
     core transfers and scalar/multiple load/writeback destinations are decoded explicitly.
     Calls retain the existing LE entry/ABI-conforming-return contract, not a callee-state proof.
+    Only `extensions` (v21) admits SXTB/SXTH/UXTB/UXTH: one core destination Rd, no NZCV write.
     """
-    if insn.id not in _ARM_SWITCH_MODELED_IDS:
+    if insn.id not in _ARM_SWITCH_MODELED_IDS and not (extensions and insn.id in _ARM_SWITCH_EXTENSIONS):
         return None
     word = _arm_word(insn)
     condition, rn, rd = word >> 28, (word >> 16) & 15, (word >> 12) & 15
@@ -406,6 +416,11 @@ def _arm_switch_effects(insn) -> tuple[frozenset[int], bool] | None:
     elif insn.id in _ARM_SWITCH_VFP_DATA:
         if word & 0x0F000E10 != 0x0E000A00:
             return None
+    elif insn.id in _ARM_SWITCH_EXTENSIONS:
+        # cond 0110 1op1 1111 Rd rotate 00 0111 Rm; Rd/Rm == PC is UNPREDICTABLE.
+        if word & 0x0FFF03F0 != _ARM_SWITCH_EXTENSIONS[insn.id][0] or rd == 15 or word & 15 == 15:
+            return None
+        written.add(_ARM_NUMBERED[rd])
     else:
         return None
     return frozenset(written), flags
@@ -426,18 +441,37 @@ def _arm_compare_bound(insn) -> tuple[int, int] | None:
     return (word >> 16) & 0xF, value
 
 
-def _arm_may_change(insn, register: int) -> bool:
+def _arm_may_change(insn, register: int, extensions: bool = False) -> bool:
     """An unmodeled instruction is never evidence that the index or NZCV is preserved."""
-    effects = _arm_switch_effects(insn)
+    effects = _arm_switch_effects(insn, extensions)
     return effects is None or register in effects[0] or effects[1]
 
 
-def _arm_switch_guard(instructions: dict, flows: dict, writer: int, index: int) -> tuple[int, int] | None:
+def _arm_index_extension(insn, index: int) -> int | None:
+    """V21: the identity bound of an unconditional, unrotated `SXTB/SXTH/UXTB/UXTH rI, rI` of the
+    switch index itself, else None. Any other extension is an ordinary index write."""
+    entry = _ARM_SWITCH_EXTENSIONS.get(insn.id)
+    if entry is None:
+        return None
+    word = _arm_word(insn)
+    if (word >> 28 != _COND_AL or word & 0x0FFF0FF0 != entry[0]
+            or (word >> 12) & 15 != index or word & 15 != index):
+        return None
+    return entry[1]
+
+
+def _arm_switch_guard(instructions: dict, flows: dict, writer: int, index: int,
+                      extensions: bool = False) -> tuple[int, int] | None:
     """(address, value) of the `cmp rIndex, #value` that bounds the index at `writer`: the nearest
     earlier word in straight-line code, with nothing between that can change the index or the
-    flags (every word between must be a plain, non-transferring instruction)."""
+    flags (every word between must be a plain, non-transferring instruction).
+
+    V21 (`extensions`) also admits `?XT? rIndex, rIndex` (no rotation, unconditional) in that
+    window, but only when every index the writer's LO/LS condition admits lies inside the
+    extension's identity range, so the extended value equals the compared value exactly."""
     register = _ARM_NUMBERED[index]
     address = writer
+    limit = None
     while True:
         address -= 4
         insn = instructions.get(address)
@@ -445,14 +479,20 @@ def _arm_switch_guard(instructions: dict, flows: dict, writer: int, index: int) 
             return None
         bound = _arm_compare_bound(insn)
         if bound is not None and bound[0] == index:
+            if limit is not None and bound[1] + _SWITCH_EXTRA_ENTRIES[_arm_word(instructions[writer]) >> 28] - 1 > limit:
+                return None  # some admitted index would be changed by an extension: unproven bound
             return address, bound[1]
-        if _arm_may_change(insn, register):
+        identity = _arm_index_extension(insn, index) if extensions else None
+        if identity is not None:
+            limit = identity if limit is None else min(limit, identity)
+        elif _arm_may_change(insn, register, extensions):
             return None
 
 
 
 
-def _arm_jump_tables(instructions: dict, flows: dict, entries: set[int], words: dict[int, int]) -> dict[int, list[int]]:
+def _arm_jump_tables(instructions: dict, flows: dict, entries: set[int], words: dict[int, int],
+                     extensions: bool = False) -> dict[int, list[int]]:
     """Successors of every ARMCC jump-table writer whose bound and every target are proven.
 
     The bound comes from the guarding `cmp rM, #N` (see `_arm_switch_guard`) and the writer's own
@@ -467,8 +507,9 @@ def _arm_jump_tables(instructions: dict, flows: dict, entries: set[int], words: 
     V4 resolves no table unless every decoded owner instruction has a modeled ordinary
     processor-state effect, even when unreachable. Incomplete/unknown classes and exception
     returns cannot establish preserved state; the target's LE entry/call ABI remains required.
+    `extensions` (v21 only) adds the modeled extension classes and their exact-range guard rule.
     """
-    if any(_arm_switch_effects(insn) is None for insn in instructions.values()):
+    if any(_arm_switch_effects(insn, extensions) is None for insn in instructions.values()):
         return {}
     candidates = {}
     for address, insn in instructions.items():
@@ -479,7 +520,7 @@ def _arm_jump_tables(instructions: dict, flows: dict, entries: set[int], words: 
         extra = _SWITCH_EXTRA_ENTRIES.get(word >> 28)
         if form is None or extra is None or word & 0xF == 15:
             continue
-        guard = _arm_switch_guard(instructions, flows, address, word & 0xF)
+        guard = _arm_switch_guard(instructions, flows, address, word & 0xF, extensions)
         fall = instructions.get(address + 4)
         if (guard is None or guard[1] + extra < 1 or fall is None
                 or fall.cc not in (cs_arm.ARM_CC_AL, cs_arm.ARM_CC_INVALID)
@@ -515,9 +556,214 @@ def _arm_jump_tables(instructions: dict, flows: dict, entries: set[int], words: 
             if not any(window in entered for window in range(guard + 4, address + 4, 4))}
 
 
+# -- V21 frame-proven indirect exits (docs/LINKER.md, "Frame-proven indirect exits and extended
+#    switch indexes (v21)") ---------------------------------------------------------------------
+
+class _Frame(NamedTuple):
+    """What certainly holds on every path to one instruction (v21 only).
+
+    `sp` is SP minus its value at the catalogued entry the path started from. `core` (r0-r15) and
+    `vfp` (s0-s31) name the entry register whose entry value each register certainly still holds,
+    else None; only the AAPCS callee-saved r4-r11/s16-s31 and the return address (lr) are named.
+    `slots` lists the entry-relative stack words at or above SP certainly holding such a value."""
+
+    sp: int
+    core: tuple
+    vfp: tuple
+    slots: frozenset
+
+
+_FRAME_ENTRY = _Frame(0, tuple(f"r{n}" if 4 <= n <= 11 else "lr" if n == 14 else None for n in range(16)),
+                      tuple(f"s{n}" if n >= 16 else None for n in range(32)), frozenset())
+_FRAME_CALL_CLOBBERED = (0, 1, 2, 3, 12, 14)  # AAPCS: a call may change r0-r3, r12, lr and s0-s15
+_FRAME_LOADS = frozenset((cs_arm.ARM_INS_LDR, cs_arm.ARM_INS_LDRB, cs_arm.ARM_INS_LDRH, cs_arm.ARM_INS_LDRSB,
+                          cs_arm.ARM_INS_LDRSH, cs_arm.ARM_INS_LDRD))
+_FRAME_SIZES = {cs_arm.ARM_INS_LDR: 4, cs_arm.ARM_INS_STR: 4, cs_arm.ARM_INS_LDRB: 1, cs_arm.ARM_INS_STRB: 1,
+                cs_arm.ARM_INS_LDRH: 2, cs_arm.ARM_INS_STRH: 2, cs_arm.ARM_INS_LDRSB: 1, cs_arm.ARM_INS_LDRSH: 2,
+                cs_arm.ARM_INS_LDRD: 8, cs_arm.ARM_INS_STRD: 8}
+_FRAME_WORDS = {cs_arm.ARM_INS_LDR: 1, cs_arm.ARM_INS_STR: 1, cs_arm.ARM_INS_LDRD: 2, cs_arm.ARM_INS_STRD: 2}
+_FRAME_BX = 0xE12FFF10  # unconditional `bx rN`
+
+
+def _frame_meet(first: _Frame | None, second: _Frame | None) -> _Frame | None:
+    """What holds on both paths; None (no proof) when either has none or their SP depths differ."""
+    if first is None or second is None or first.sp != second.sp:
+        return None
+    return _Frame(first.sp, tuple(a if a == b else None for a, b in zip(first.core, second.core)),
+                  tuple(a if a == b else None for a, b in zip(first.vfp, second.vfp)), first.slots & second.slots)
+
+
+def _frame_step(insn, frame: _Frame, call: bool, extensions: bool) -> _Frame | None:
+    """The frame after `insn` executes; None when its SP effect (or the instruction) is not modeled.
+
+    Core destinations come only from `_arm_switch_effects`. SP may change only through exact
+    LDM/STM (PUSH/POP), VLDM/VSTM (VPUSH/VPOP), immediate pre/post-indexed single loads/stores
+    and `ADD`/`SUB sp, sp, #imm`; anything else writing SP is a refusal. Exact values move only
+    through SP-based word transfers and plain `MOV rd, rm`; every other destination is unknown.
+    Stores through any other base register are not modeled as aliasing a saved stack word."""
+    effects = _arm_switch_effects(insn, extensions)
+    if effects is None:
+        return None
+    word = _arm_word(insn)
+    rn, rd = (word >> 16) & 15, (word >> 12) & 15
+    pre, up, writeback, loading = ((word >> bit) & 1 for bit in (24, 23, 21, 20))
+    sp, core, vfp, slots = frame.sp, list(frame.core), list(frame.vfp), dict(frame.slots)
+    written = {_ARM_NUMBERED.index(register) for register in effects[0]}
+    exact = set()  # destinations given their exact (possibly unknown) value below
+
+    def store(address: int, size: int, tags: list | None) -> None:
+        for offset in range(address & ~3, address + size, 4):
+            slots.pop(offset, None)
+        if tags is not None and not address & 3:
+            slots.update((address + 4 * index, tag) for index, tag in enumerate(tags) if tag is not None)
+
+    def load(address: int, count: int) -> list:
+        return [None if address & 3 else slots.get(address + 4 * index) for index in range(count)]
+
+    if insn.id in _ARM_SWITCH_MULTI_MEMORY:
+        registers = [n for n in range(16) if word >> n & 1]
+        size = 4 * len(registers)
+        if rn == 13:
+            low = sp + 4 * pre if up else sp - size + 4 * (1 - pre)
+            if loading:
+                for n, tag in zip(registers, load(low, len(registers))):
+                    core[n] = tag
+                exact.update(n for n in registers if n != 13)  # a loaded SP stays a refusal below
+            else:
+                store(low, size, [core[n] for n in registers])
+            if writeback:
+                sp += size if up else -size
+                exact.add(13)
+    elif insn.id in _FRAME_SIZES:
+        size, words = _FRAME_SIZES[insn.id], _FRAME_WORDS.get(insn.id, 0)
+        if insn.id in _ARM_SWITCH_SINGLE_MEMORY:
+            immediate, offset = not word & (1 << 25), word & 0xFFF
+        else:
+            immediate, offset = bool(word & (1 << 22)), (word >> 4) & 0xF0 | word & 0xF
+        if rn == 13:
+            if not immediate:
+                if insn.id not in _FRAME_LOADS:
+                    slots.clear()  # an unknown SP-relative address may hit any saved word
+            else:
+                delta = offset if up else -offset
+                address = sp + delta if pre else sp
+                registers = (rd, rd + 1)[:words]
+                if insn.id in _FRAME_LOADS:
+                    for n, tag in zip(registers, load(address, words)):
+                        core[n] = tag
+                    exact.update(n for n in registers if n != 13)
+                else:
+                    store(address, size, [core[n] for n in registers] if words else None)
+                if not pre or writeback:
+                    sp += delta
+                    exact.add(13)
+    elif insn.id in _ARM_SWITCH_VFP_MEMORY:
+        double, high = bool(word & (1 << 8)), (word >> 22) & 1
+        first = 2 * (high << 4 | rd) if double else rd << 1 | high
+        if insn.id in (cs_arm.ARM_INS_VLDR, cs_arm.ARM_INS_VSTR):
+            count, address, change = 2 if double else 1, sp + (4 if up else -4) * (word & 0xFF), 0
+        else:
+            count = word & 0xFF
+            address, change = (sp, 4 * count) if up else (sp - 4 * count, -4 * count)
+        registers = range(first, first + count)
+        if rn == 13:
+            if loading:
+                for n, tag in zip(registers, load(address, count)):
+                    if n < 32:
+                        vfp[n] = tag
+            else:
+                store(address, 4 * count, [vfp[n] if n < 32 else None for n in registers])
+            if writeback:
+                sp += change
+                exact.add(13)
+        elif loading:
+            for n in registers:
+                if n < 32:
+                    vfp[n] = None
+    elif insn.id in _ARM_SWITCH_VFP_DATA or insn.id == cs_arm.ARM_INS_VMOV and word & 0x0F000E10 == 0x0E000A00:
+        # Both readings of the destination field (double D:Vd and single Vd:D) are possibly written.
+        high = (word >> 22) & 1
+        for n in (2 * (high << 4 | rd), 2 * (high << 4 | rd) + 1, rd << 1 | high):
+            if n < 32:
+                vfp[n] = None
+    elif insn.id == cs_arm.ARM_INS_VMOV and not loading:
+        if word & 0x0FE00F7F == 0x0E000A10:
+            vfp[rn << 1 | (word >> 7) & 1] = None  # VMOV Sn, Rt
+        else:
+            vfp[2 * (word & 15)] = vfp[2 * (word & 15) + 1] = None  # VMOV Sm, Sm1 / Dm, Rt, Rt2 (M == 0)
+    elif insn.id in _ARM_SWITCH_DP_OPS:
+        opcode = (word >> 21) & 15
+        if 13 in written:
+            if word & (1 << 25) and rn == 13 and not word & (1 << 20) and opcode in (2, 4):
+                rotate, value = (word >> 7) & 0x1E, word & 0xFF
+                if rotate:
+                    value = (value >> rotate | value << (32 - rotate)) & 0xFFFFFFFF
+                sp += value if opcode == 4 else -value
+                exact.add(13)
+        elif opcode == 13 and not word & (1 << 25) and not word & 0xFF0 and rd != 15:
+            core[rd] = core[word & 15]  # plain MOV rd, rm (LSL #0); SP/PC sources hold no entry value
+            exact.add(rd)
+    for n in written - exact:
+        if n == 13:
+            return None
+        if n != 15:
+            core[n] = None
+    if call:
+        for n in _FRAME_CALL_CLOBBERED:
+            core[n] = None
+        vfp[:16] = [None] * 16
+    return _Frame(sp, tuple(core), tuple(vfp), frozenset((offset, tag) for offset, tag in slots.items() if offset >= sp))
+
+
+def _arm_tail_calls(instructions: dict, flows: dict, successors: dict, entries: set[int],
+                    call_sites: set[int], extensions: bool) -> set[int]:
+    """V21: every unconditional `bx rN` (r0-r12) proven to leave the function as a tail call or return.
+
+    A forward must-analysis from every catalogued entry over the complete decoded CFG (resolved
+    tables included; unknown transfers, including every candidate itself, have no successors)
+    must establish on **every** path reaching the BX: SP back at its entry depth; r4-r11 and
+    s16-s31 (d8-d15) holding their entry values; and the entry return address in lr (a tail
+    call) or in rN itself (a return). Conditional instructions meet their executed and skipped
+    states; calls and removed-call sites clobber r0-r3/r12/lr/s0-s15. Anything else stays unknown.
+    """
+    candidates = {address for address, insn in instructions.items()
+                  if flows[address] == "unknown" and _arm_word(insn) & 0xFFFFFFF0 == _FRAME_BX
+                  and _arm_word(insn) & 15 < 13}
+    if not candidates:
+        return set()
+    frames: dict[int, _Frame | None] = {}
+    pending = []
+    for entry in entries & instructions.keys():
+        frames[entry] = _FRAME_ENTRY
+        pending.append(entry)
+    while pending:
+        address = pending.pop()
+        frame, insn = frames[address], instructions[address]
+        flow = "call" if address in call_sites else flows[address]
+        if frame is None or flow in ("branch", "return", "switch"):
+            out = frame  # these write only the PC: every in-function edge sees the frame unchanged
+        else:
+            executed = _frame_step(insn, frame, flow == "call", extensions)
+            out = executed if insn.cc in (cs_arm.ARM_CC_AL, cs_arm.ARM_CC_INVALID) else _frame_meet(frame, executed)
+        for following in successors[address]:
+            merged = _frame_meet(frames[following], out) if following in frames else out
+            if following not in frames or merged != frames[following]:
+                frames[following] = merged
+                pending.append(following)
+    proven = set()
+    for address in candidates:
+        frame = frames.get(address)
+        if (frame is not None and frame.sp == 0 and frame.core[4:12] == _FRAME_ENTRY.core[4:12]
+                and frame.vfp[16:] == _FRAME_ENTRY.vfp[16:]
+                and "lr" in (frame.core[14], frame.core[_arm_word(instructions[address]) & 15])):
+            proven.add(address)
+    return proven
+
+
 def arm_call_abi_context(instructions: dict, site: int, arguments: set[int], condition: int,
                          entries: set[int] | None = None, call_sites: set[int] | None = None,
-                         words: dict[int, int] | None = None, *, bounded_switches: bool = False) -> str:
+                         words: dict[int, int] | None = None, *, bounded_switches: bool = False,
+                         indirect_tail_calls: bool = False, switch_index_extensions: bool = False) -> str:
     """Conservative whole-caller CFG filter, not evidence of a historical helper's identity.
 
     An input is defined in the preceding four straight-line words on every incoming path,
@@ -528,17 +774,24 @@ def arm_call_abi_context(instructions: dict, site: int, arguments: set[int], con
     `words` limited to this caller's own original pools. The default retains frozen v3 behavior.
     Afterwards, follow every successor until a call/return or unconditional definitions of all
     caller-saved registers/flags. r0 may be a result. Candidate removed calls are call barriers.
+    Only v21 (with `bounded_switches`) passes `switch_index_extensions` (modeled extension
+    classes) and `indirect_tail_calls`: a frame-proven `bx rN` exit then ends its path like a
+    call followed by a return, with no successor edge; its own register read is still checked.
     """
     if site not in instructions:
         return "arguments_not_materialised"
     entries = set(entries) if entries is not None else {min(instructions)}
     call_sites = call_sites or set()
-    flows = {address: _arm_call_flow(insn, bounded_switches=bounded_switches)
+    flows = {address: _arm_call_flow(insn, bounded_switches=bounded_switches, extensions=switch_index_extensions)
              for address, insn in instructions.items()}
-    tables = _arm_jump_tables(instructions, flows, entries, words or {}) if bounded_switches else {}
+    tables = (_arm_jump_tables(instructions, flows, entries, words or {}, switch_index_extensions)
+              if bounded_switches else {})
     successors = {address: tables[address] if address in tables else _arm_successors(instructions, insn, flows[address])
                   for address, insn in instructions.items()}
     flows.update(dict.fromkeys(tables, "switch"))
+    if bounded_switches and indirect_tail_calls:
+        flows.update(dict.fromkeys(_arm_tail_calls(instructions, flows, successors, entries, call_sites,
+                                                   switch_index_extensions), "tail_call"))
     reachable, pending = set(), list(entries)
     while pending:
         address = pending.pop()
@@ -607,7 +860,7 @@ def arm_call_abi_context(instructions: dict, site: int, arguments: set[int], con
         flow = "call" if address in call_sites else flows[address]
         if flow == "unknown":
             return "unresolved_control_flow"
-        if flow == "call" or flow == "return" and not conditional or not live and flags_defined:
+        if flow in ("call", "tail_call") or flow == "return" and not conditional or not live and flags_defined:
             continue
         pending.extend((following, live, flags_defined) for following in successors[address])
     return "consistent"
@@ -2539,7 +2792,9 @@ class InPlaceLinker:
                     if (fn["isa"] != "arm" or site not in instructions
                             or arm_call_abi_context(instructions, site, arguments, replacement.cc,
                                                     {placed.base, *(entry["address"] for entry in fn.get("entries", ()))},
-                                                    call_sites, words, bounded_switches=self.model.bounded_switches) != "consistent"
+                                                    call_sites, words, bounded_switches=self.model.bounded_switches,
+                                                    indirect_tail_calls=self.model.indirect_tail_calls,
+                                                    switch_index_extensions=self.model.switch_index_extensions) != "consistent"
                             or next((kind for offset, kind in reversed(section.mapping) if offset <= rel.offset), "$a") != "$a"):
                         decision = None
                 if decision is None:
