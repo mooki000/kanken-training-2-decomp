@@ -1,8 +1,9 @@
-#include "game/font_resource.h"
-/* [INFERENCE] Registered copy callback: the first word is an unsigned value;
- * a null output deliberately suppresses the copy. */
-void func_001107b4(const struct WordProperty *property, unsigned *output)
+#include "game/runtime.h"
+/* [INFERENCE] ThreadStartOps::copy for a void * thread parameter: copies the
+ * caller's parameter into the new thread's storage; a null destination
+ * suppresses the copy, as a placement construction does. */
+void func_001107b4(void *const *source, void **destination)
 {
-    if (output)
-        *output = property->value;
+    if (destination)
+        *destination = *source;
 }

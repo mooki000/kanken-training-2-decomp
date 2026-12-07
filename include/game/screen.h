@@ -518,6 +518,9 @@ extern void func_001826fc(struct DisplayObject *object, int active);
 extern void func_00195a08(struct DisplayObject *object, int index, int active);
 extern unsigned char func_0017a9a0(const struct DisplayObject *object, int index);
 extern void func_0017a968(struct DisplayObject *object, const struct NameTable *table, int index, int mode);
+extern void func_0016f4ec(const struct DisplayData *object, float *width, float *height);
+extern struct ResourceEvent *func_00170a20(int texture_id, int screen, int active,
+                                           int priority, float x, float y, float z);
 extern void func_0017a9ac(struct TopBgPanel *screen);
 extern void func_00170e50(struct Screen *screen, int index);
 extern void func_0017a6f4(struct TopBgPanel *screen, int index);

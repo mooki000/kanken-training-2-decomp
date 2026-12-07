@@ -3,9 +3,11 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: public header unchanged except standalone relative include paths
- * Modified 2026-12-07: TextureInfo::m_Format is a 32-bit word in the target NW4C 3.7.5
- * layout ([INFERENCE] evidenced by the whole-record 5-word copies in
- * func_001cc444/func_001cceb8/func_001cd008); sizeof(TextureInfo) stays 20.
+ * Modified 2026-12-07: TextureInfo keeps the 8-bit m_Format and gains an explicit 3-byte
+ * tail padding member ([INFERENCE] spelling m_Padding). Evidence: lyt::LoadTexture
+ * (0x001cbc10) stores m_Format with a byte store at +0x10, while the whole-record copies in
+ * func_001cc444/func_001cceb8 move all 20 bytes as five words, which ARMCC emits only when
+ * the tail bytes are a member. sizeof(TextureInfo) and every member offset are unchanged.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #pragma once
@@ -992,7 +994,8 @@ protected:
     uptr    m_PhysicalAddress;
     TexSize m_Size;
     TexSize m_RealSize;
-    u32     m_Format;
+    u8      m_Format;
+    u8      m_Padding[3]; // [INFERENCE] tail bytes: set by no constructor, copied with the record
 };
 
 typedef nn::math::VEC2 TexCoordQuad[VERTEX_MAX];

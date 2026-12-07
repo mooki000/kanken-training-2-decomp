@@ -206,7 +206,9 @@ struct ExamScene {
     struct ScreenResourceManager base;
 #endif
     int depth;                         /* +0x90 */
-    int stages[10];                    /* +0x94..+0xbb */
+    int stages[7];                     /* +0x94..+0xaf */
+    int selected;                      /* +0xb0 (func_001632ac resets it to -1) */
+    unsigned reservedb4[2];            /* +0xb4..+0xbb */
     int resource;                      /* +0xbc */
     int first;                         /* +0xc0 */
     int first_value;                   /* +0xc4 */
@@ -292,7 +294,7 @@ struct QuestionHandwritingScene {
     int page;                          /* +0xd4 (page_index) */
     int answer_index;                  /* +0xd8 */
     int audio_mode;                    /* +0xdc */
-    unsigned reservede0;               /* +0xe0 */
+    int char_limit;                    /* +0xe0 (last answer cell index) */
     int display_mode;                  /* +0xe4 (control_mode) */
     int audio_id;                      /* +0xe8 */
     int audio_phase;                   /* +0xec (scroll_shown) */
@@ -314,12 +316,13 @@ struct QuestionHandwritingScene {
     unsigned char flag1bf;             /* +0x1bf */
     unsigned char showing_link;        /* +0x1c0 */
     unsigned char reserved1c1;         /* +0x1c1 */
-    unsigned short text[128];          /* +0x1c2..+0x2c1 */
+    unsigned short text[128];          /* +0x1c2..+0x2c1 (text[0] also receives the
+                                        * recognized handwriting character, func_001e30a0) */
     unsigned short character;          /* +0x2c2 */
     unsigned char reserved2c4[0x104];
     float progress;                    /* +0x3c8 */
     int score;                         /* +0x3cc */
-    unsigned reserved3d0;
+    int drawing_state;                 /* +0x3d0 (0 idle, 1 drawing, 2 recognized) */
     struct L041PromptTable *prompts;          /* +0x3d4 (auxiliary) */
     unsigned char reserved3d8;
     unsigned char ready;               /* +0x3d9 */
@@ -350,7 +353,9 @@ struct QuestionChoiceScene {
 #endif
     int current;                       /* +0x90 */
     int previous;                      /* +0x94 */
-    int substates[6];                  /* +0x98..+0xaf */
+    int states[3];                     /* +0x98..+0xa3 (per-layer state) */
+    int phase;                         /* +0xa4 */
+    unsigned reserveda8[2];            /* +0xa8..+0xaf */
     int selection;                     /* +0xb0 */
     int item;                          /* +0xb4 */
     int page_count;                    /* +0xb8 */
@@ -359,7 +364,7 @@ struct QuestionChoiceScene {
     unsigned reservedc4;               /* +0xc4 */
     int display_mode;                  /* +0xc8 */
     int side;                          /* +0xcc */
-    unsigned reservedd0;               /* +0xd0 */
+    int audio_id;                      /* +0xd0 (prompt audio of the current item) */
     int overlay_active;                /* +0xd4 */
     unsigned char reservedd8[0xa8];
     unsigned char has_link;            /* +0x180 */
@@ -448,7 +453,7 @@ struct KanjiDictionaryScene {
     int last_page;                     /* +0xc0 */
     int item_count;                    /* +0xc4 */
     int item_index;                    /* +0xc8 */
-    unsigned char reservedcc[0x384];
+    unsigned short entries[450];       /* +0xcc..+0x44f (search results; capacity 450) */
     int drawing_state;                 /* +0x450 */
     unsigned short character;          /* +0x454 */
     unsigned char reserved456[0x1e];
@@ -478,8 +483,11 @@ struct IdiomDictionaryScene {
     short indices[495];                /* +0xcc..+0x4a9 */
     unsigned char reserved4aa[2];
     int phase;                         /* +0x4ac */
-    unsigned short recognized;         /* +0x4b0 */
-    unsigned char reserved4b2[0x1e];
+    /* +0x4b0..+0x4bf: search text read back from the character panel
+     * (func_001bbc50); query[0] also receives the last recognized
+     * handwriting character (func_001bd68c). */
+    unsigned short query[8];
+    unsigned char reserved4c0[0x10];
     struct W11ControlScreen *rows;            /* +0x4d0 */
 #ifdef __cplusplus
     void set_state(int state)
@@ -578,6 +586,9 @@ extern "C" {
 #endif
 extern void func_00160694(struct QuestionChoiceScene *scene);
 extern void func_00161240(struct QuestionChoiceScene *scene);
+extern void func_0015fae4(struct QuestionChoiceScene *state);
+extern void func_00160298(struct QuestionChoiceScene *screen);
+extern int func_001601bc(struct QuestionChoiceScene *state, int step);
 extern void func_001608b4(struct QuestionChoiceScene *scene);
 #ifdef __cplusplus
 }

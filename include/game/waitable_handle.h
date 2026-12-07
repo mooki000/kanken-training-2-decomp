@@ -42,6 +42,12 @@ extern void func_00185d74(struct WorkerThread *worker);
 extern void func_00149270(void *argument, void *context);
 extern struct WorkerThread *func_00143ac8(struct WorkerThread *worker);
 extern struct WaitableHandle *func_001c52bc(struct WaitableHandle *object);
+/* [INFERENCE] Source-only typed no-op registration: the original call to the
+ * return-only __aeabi_atexit (0x00164ebc) was erased by armlink. It retains
+ * func_001c52bc's concrete destructor type; no callback is stored or invoked
+ * and the helper is removed by the selected linker model. */
+extern void register_waitable_handle_cleanup(struct WaitableHandle *object,
+    struct WaitableHandle *(*destroy)(struct WaitableHandle *), void (*image_base)(void));
 extern struct LargeResourceElement *func_001c3100(struct LargeResourceElement *element);
 extern void func_0019f6b4(struct LargeResourceElement *array,
     struct LargeResourceElement *(*destroy)(struct LargeResourceElement *),

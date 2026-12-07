@@ -66,14 +66,6 @@ struct InputDeviceState {
 };
 #endif
 
-struct ThreadStartContext {
-    void (*cleanup)(void *context);
-    void (*entry)(void *argument, void *context);
-    void *argument;
-    void *context;
-    void *termination_argument;
-};
-
 struct DisplayBufferState {
     void *storage;
     unsigned count;

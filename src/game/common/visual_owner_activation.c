@@ -26,3 +26,16 @@ void func_00166f20(struct W11jVisualOwner *controller, int index, int enabled)
         set_active(enabled, group->objects[i]);
     }
 }
+
+static void set_all_active(struct W11jVisualOwner *controller, int enabled)
+{
+    int i;
+    for (i = 0; i < 72; ++i) {
+        func_00166f20(controller, i, enabled);
+    }
+}
+
+void func_00173fb4(struct W11jVisualOwner *controller)
+{
+    set_all_active(controller, 0);
+}

@@ -19,10 +19,15 @@ TextureContainer::FindTextureByName(const char* name)
     {
         if (std::strcmp(name, iter->GetResourceName()) == 0)
         {
+            // ORIGINAL BUG: the whole 20-byte record is copied, including the
+            // m_Padding tail bytes that no TextureInfo constructor initializes.
             return iter->GetTextureInfo();
         }
     }
 
+    // ORIGINAL BUG: the default TextureInfo sets only the texture object and
+    // physical address; m_Size, m_RealSize, m_Format and m_Padding of the
+    // returned miss record are uninitialized (only IsValid() is meaningful).
     return TextureInfo();
 }
 

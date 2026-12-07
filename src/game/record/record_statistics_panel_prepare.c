@@ -3,8 +3,6 @@
 #include "game/resource_descriptors.h"
 #include "game/selection_components.h"
 
-extern struct ResourceEvent *func_00170a20(int texture_slot, int screen, int arg2, int arg3,
-                                           float x, float y, float z);
 
 void func_001ae2e4(struct W19SelectionPanel *panel)
 {

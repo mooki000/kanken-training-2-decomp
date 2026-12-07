@@ -165,7 +165,6 @@ extern void func_001d89a0(struct SoundUpdateFlag *object);
 extern void func_001dae98(struct FontResource *reader, struct FontFile *file,
                    struct FontInformation *information);
 extern unsigned func_001db354(const struct BinaryFileHeader *file);
-extern void func_001107b4(const struct WordProperty *property, unsigned *output);
 extern int func_001179c4(struct S1179b4 *object);
 extern int func_001179d4(struct S1179b4 *object);
 extern void func_0011e97c(const struct WordProperty *property, unsigned *output);

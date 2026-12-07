@@ -55,9 +55,9 @@ begin_drawing:
         break;
     case 2:
         if (func_0016d2fc(screen->controller)) {
-            screen->recognized = func_0016d2dc(screen->controller);
-            if (screen->recognized) {
-                func_0016e61c(screen->characters, screen->selected, screen->recognized);
+            screen->query[0] = func_0016d2dc(screen->controller);
+            if (screen->query[0]) {
+                func_0016e61c(screen->characters, screen->selected, screen->query[0]);
                 if (++screen->selected >= screen->count)
                     --screen->selected;
                 screen->selected = func_0016dc50(screen->characters, screen->selected);

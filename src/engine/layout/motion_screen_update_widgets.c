@@ -3,7 +3,6 @@
 #include "game/runtime.h"
 
 extern void func_0016e924(struct MotionState *state, float elapsed);
-extern float func_0016e874(const struct MotionState *state);
 
 void func_0017457c(struct W6ListController *screen)
 {

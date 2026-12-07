@@ -53,7 +53,6 @@ extern int func_0015e31c(unsigned value, unsigned parameter);
 extern int func_0015e2b4(int value);
 extern int func_001b6d44(struct MenuOptionGroup *options);
 extern int func_001b7f50(struct MenuOptionGroup *options);
-extern float func_0016e874(const struct MotionState *state);
 #ifdef __cplusplus
 }
 #endif

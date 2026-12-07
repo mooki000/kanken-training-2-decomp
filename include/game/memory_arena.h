@@ -44,6 +44,13 @@ extern int func_00195cd8(unsigned *address, unsigned requested_address,
                        unsigned physical_address, unsigned size,
                        unsigned operation, unsigned permissions);
 extern void func_0010be94(void *memory, unsigned size);
+/* The APT display-capture path maps the transfer block through these on the
+ * same MappedMemoryBlock record, then unmaps and closes it. */
+extern int func_00147f68(struct MappedMemoryBlock *block, void *address,
+                         unsigned size, unsigned access, unsigned permissions);
+extern int func_00146664(struct MappedMemoryBlock *block, void *address,
+                         unsigned size, unsigned access);
+extern void func_00182198(struct MappedMemoryBlock *block);
 #ifdef __cplusplus
 }
 #endif

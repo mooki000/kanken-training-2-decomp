@@ -59,3 +59,11 @@ extern "C" void func_001e8810(W6ListController *screen, int index)
         func_001e9ea4(screen, index);
     }
 }
+
+/* [INFERENCE] Releases every list group's items (func_001e8810 for each of the
+ * 20 slots); the groups themselves stay allocated. */
+extern "C" void func_001e958c(W6ListController *screen)
+{
+    for (int index = 0; index < 20; ++index)
+        func_001e8810(screen, index);
+}

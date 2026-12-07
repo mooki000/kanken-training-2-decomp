@@ -1,5 +1,4 @@
-extern void func_00111114(void *destination, const void *source,
-                           unsigned size, int release_source);
+#include "game/runtime.h"
 
 void func_001110f0(unsigned char *destination, unsigned offset,
                    const void *source, unsigned size)

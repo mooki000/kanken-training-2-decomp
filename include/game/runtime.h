@@ -34,8 +34,41 @@ struct BufferOwner {
     void *buffer;
     unsigned count, owned, state, active;
     int stop;
-    struct WorkerThread thread;
+    struct WaitableHandle thread;      /* +0xc20 */
+    unsigned char stack[0x1000];       /* +0xc28 */
+    struct SignalState signal;         /* +0x1c28 */
 };
+
+/* [INFERENCE] nn::os::Thread::Start parameter operations for a void * thread
+ * parameter. func_0019dd50 copies the caller's parameter onto the new thread's
+ * stack with copy and records destroy and invoke in a ThreadStartContext,
+ * which the thread trampoline func_0012d104 runs. Providers: copy
+ * func_001107b4, destroy func_001107d0, invoke func_001107c4. Callback slot
+ * types carry C linkage, like their extern "C" providers. */
+#ifdef __cplusplus
+extern "C" {
+#endif
+struct ThreadStartOps {
+    unsigned size;
+    void (*copy)(void *const *source, void **destination);
+    void (*destroy)(void **storage);
+    void (*invoke)(void (*function)(void *argument, void *context), void **storage);
+};
+/* Start record built on the new thread's stack by func_0019dd50 and consumed
+ * by func_0012d104. storage is the copied parameter; invoke passes *storage as
+ * the thread function's argument and storage itself as its context (unused by
+ * every thread function). termination_argument is the auto-allocated stack, or
+ * null. */
+struct ThreadStartContext {
+    void (*destroy)(void **storage);
+    void (*invoke)(void (*function)(void *argument, void *context), void **storage);
+    void (*function)(void *argument, void *context);
+    void **storage;
+    void *termination_argument;
+};
+#ifdef __cplusplus
+}
+#endif
 
 struct ByteWriter { unsigned char *data; unsigned position; };
 struct Allocation {
@@ -126,6 +159,7 @@ extern void func_0016ec84(struct MotionState *state, int first, int last);
 extern void func_0016ec6c(struct MotionState *state, int looping);
 extern void func_0016ec28(struct MotionState *state, int frame);
 extern void func_0016e924(struct MotionState *state, float delta);
+extern float func_0016e874(const struct MotionState *state);
 extern const struct MotionKey data_002188e8[4];
 extern const struct MotionKey data_002180fc[3];
 extern const struct MotionKey data_00218508[3];
@@ -134,7 +168,22 @@ extern unsigned char *func_00152d48(struct BitmapPool *pool);
 extern void func_0017e5f4(struct BitmapPool *pool, const void *element);
 extern struct BufferOwner bss_002d4270;
 extern void func_0010aa28(void *argument, void *context);
+extern void func_001107b4(void *const *source, void **destination);
+extern void func_001107d0(void **storage);
+extern void func_001107c4(void (*function)(void *argument, void *context), void **storage);
+/* [INFERENCE] nn::os::Thread::Start back end: returns the creation result;
+ * auto_stack nonzero makes the trampoline release stack_top on exit. */
+extern CtrResult func_0019dd50(struct WaitableHandle *thread, const struct ThreadStartOps *ops,
+    void (*function)(void *argument, void *context), void *const *parameter,
+    void *stack_top, int priority, int core_no, int auto_stack);
+/* Two inputs: the decoder body reads only r0/r1; r2/r3 are overwritten before
+ * any read and are not preserved across its internal clear call. Returns the
+ * decoded byte count. */
 extern int func_00192c20(const unsigned char *source, unsigned char *destination);
+/* [INFERENCE] Synchronous ECD-aware copy; use_temp_buffer selects a temporary
+ * heap decode buffer instead of bss_002d4270.buffer. */
+extern void func_00111114(void *destination, const void *source,
+                          unsigned size, int use_temp_buffer);
 extern struct ExtendedBufferState bss_0049da8c;
 extern struct TaggedBufferState bss_0049cbc0;
 extern struct Allocation bss_0049cbb4;

@@ -1,5 +1,7 @@
-/* [INFERENCE] Callback result is unused; the argument is read through one pointer. */
-void func_001107c4(void (*callback)(void *), void *const *argument)
+#include "game/runtime.h"
+/* [INFERENCE] ThreadStartOps::invoke: calls the thread function with the stored
+ * parameter; storage remains in r1 and is the (unused) context argument. */
+void func_001107c4(void (*function)(void *argument, void *context), void **storage)
 {
-    callback(*argument);
+    function(*storage, storage);
 }

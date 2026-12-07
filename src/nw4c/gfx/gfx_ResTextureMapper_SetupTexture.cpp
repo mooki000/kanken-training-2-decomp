@@ -3,12 +3,12 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-12-07: select the file-static SetupTexture helper as the address-named
- * func_001c7760 declared in game/texture_mapper.h; the ResTexture::Setup call is the
- * address-named func_001c74e8 declared in game/texture_resource.h. Algorithm unchanged.
+ * func_001c7760 declared in game/texture_mapper.h (the declaration its accepted caller
+ * func_001c8a40 uses). Algorithm unchanged.
  * GNU GPL version 3; see src/nw4c/LICENSE.txt and THIRD_PARTY.md.
  */
 #include "game/texture_mapper.h"
-#include "game/texture_resource.h"
+#include <nw/gfx/res/gfx_ResUtil.h>
 #include <utility>
 
 using namespace nw::gfx;
@@ -55,7 +55,7 @@ extern "C" Result func_001c7760(nw::os::IAllocator *allocator,
 
     if (existTexture)
     {
-        result |= func_001c74e8(&setupTexture, allocator, graphicsFile);
+        result |= setupTexture.Setup(allocator, graphicsFile);
     }
 
     return result;

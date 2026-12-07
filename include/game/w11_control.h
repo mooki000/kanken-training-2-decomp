@@ -12,15 +12,18 @@ struct W11ControlScreen {
  * complete native owner or validation of arbitrary indices. */
 struct W11jNumberFormat {
     unsigned kind;
-    unsigned reserved04[6];
+    unsigned reserved04;
+    unsigned flags;                         /* +0x08 (alignment bits 0x10/0x20) */
+    unsigned reserved0c[4];
 };
 struct W11jVisualNode {
     unsigned reserved00;
     struct DisplayObject *objects[10];
     short count;
-    unsigned char reserved2e[0x52];
+    signed char kinds[10];                  /* +0x2e (below 10: fixed 16-unit glyph cell) */
+    unsigned char reserved38[0x48];
     float position[2];
-    unsigned char reserved88[8];
+    float offset[2];                        /* +0x88 (last item offset from position) */
     float scale_x, scale_y;
     unsigned char color[4];
 };

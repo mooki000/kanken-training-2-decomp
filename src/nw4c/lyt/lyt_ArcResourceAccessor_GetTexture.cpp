@@ -13,6 +13,8 @@ namespace lyt {
 
 const TextureInfo ArcResourceAccessor::GetTexture(const char *name)
 {
+    // ORIGINAL BUG: every TextureInfo copy here (and the registered copy) moves
+    // the m_Padding tail bytes that no TextureInfo constructor initializes.
     TextureInfo texInfo = this->m_TextureList.FindTextureByName(name);
     if (texInfo.IsValid())
     {

@@ -7,8 +7,6 @@
 
 extern void func_0015d704(void *destination, const void *source, unsigned int count);
 extern void func_001ad848(struct MessageLayout *layout, int index);
-extern struct ResourceEvent *func_00170a20(int texture_slot, int screen, int arg2, int arg3,
-                                           float x, float y, float z);
 
 void func_00176c6c(struct MessageLayout *layout)
 {

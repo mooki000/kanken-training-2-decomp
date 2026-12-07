@@ -18,6 +18,10 @@ struct SoundArchiveReader;
 struct ArchiveInternalFile { unsigned group, offset, size; };
 struct ArchiveFileLocation { unsigned size, offset; const char *path; };
 struct ArchiveResourceInfo { unsigned file_id, size; unsigned char external; };
+/* [INFERENCE] Leading file-id word of a type-6 archive info record. */
+struct ArchiveStreamInfo {
+    unsigned file_id;
+};
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -28,6 +32,8 @@ extern const struct ArchiveResourceReference *func_00144114(const struct SoundAr
 extern unsigned func_001441d4(const struct ArchiveResourceReference *reference);
 extern const struct ArchiveInternalFile *func_001441f8(const struct ArchiveResourceReference *reference);
 extern const char *func_001441a8(const struct ArchiveResourceReference *reference);
+extern const struct ArchiveStreamInfo *func_001f2030(const struct SoundArchiveInfo *info,
+                                                     unsigned resource_id);
 #ifdef __cplusplus
 }
 #endif

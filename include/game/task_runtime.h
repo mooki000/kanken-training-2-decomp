@@ -1,6 +1,7 @@
 #ifndef GAME_TASK_RUNTIME_H
 #define GAME_TASK_RUNTIME_H
 #include "game/synchronization.h"
+#include "game/waitable_handle.h"
 
 /* [INFERENCE] One address-rooted runtime; activity slots and submission words
  * are independently used by the all-slots query and task submission routine. */
@@ -54,10 +55,18 @@ struct TaskRuntime {
     struct SoundStarter *starter;
     struct W24eSoundLoadContext *sound;
     struct RegionHeapOwner *heap;
-    unsigned char reserved2f6b0[0x31708 - 0x2f6b0];
+    unsigned char reserved2f6b0[0x2f6c8 - 0x2f6b0];
+    unsigned worker0_ready, worker0_pending;       /* +0x2f6c8 */
+    int worker0_exiting;                           /* +0x2f6d0 */
+    unsigned char reserved2f6d4[0x306e8 - 0x2f6d4];
+    unsigned init_ready, init_pending;             /* +0x306e8 */
+    int init_exiting;                              /* +0x306f0 */
+    unsigned char reserved306f4[0x31708 - 0x306f4];
     unsigned ready, pending;
     int exiting;
-    unsigned char reserved31714[0x32720 - 0x31714];
+    struct WaitableHandle loader_thread;           /* +0x31714 */
+    unsigned reserved3171c;
+    unsigned char loader_stack[0x1000];            /* +0x31720 */
     struct SignalState signal;
     unsigned values[48];
     int write_index;
@@ -68,6 +77,7 @@ struct TaskRuntime {
 extern "C" {
 #endif
 extern struct TaskRuntime bss_0029f540;
+extern void func_0010a704(void *argument, void *context);
 extern int func_0015e2b8(int index);
 extern void func_00138cdc(struct RegionHeapOwner *owner);
 extern void func_00138d30(struct RegionHeapOwner *owner, int count);

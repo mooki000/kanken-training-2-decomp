@@ -4011,6 +4011,11 @@
       "address": 1197288,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/gfx/gfx_GraphicsDevice.json; complete CLI confirmation is adjacent."
     },
+    "_ZN2nw3gfx3res10ResTexture5SetupEPNS_2os10IAllocatorENS1_15ResGraphicsFileE": {
+      "address": 1864936,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::gfx::res::ResTexture::Setup(IAllocator*, ResGraphicsFile): sole catalogue caller 0x001c76d4 is the final setupTexture.Setup(allocator, graphicsFile) of the upstream file-static SetupTexture helper func_001c7760 (this in r0, allocator r1, file r2, Result read from r0); the 0x001c74e8 body reads the type-info word of the texture data, calls the matching cell of the five-entry setup-hook table data_002434fc (the accepted empty hook func_001c8890 is at data_00243508 = +0x0c) and returns RESOURCE_RESULT_OK, the upstream ResTexture::Setup typeInfo switch over s_TextureSetupTable. No address-named provider of 0x001c74e8 is credited; the former explicit-this alias func_001c74e8 (include/game/texture_resource.h) is retired with this binding."
+    },
     "_ZN2nw3gfx3res10ResTexture7CleanupEv": {
       "address": 1589468,
       "evidence": "Original relocation destination at 0x00130c80 from located public gfx_ResGraphicsFile section; adjacent match.py receipt confirms the full unit."
@@ -4168,7 +4173,7 @@
     "_ZN2nw3lyt19ArcResourceAccessor10GetTextureEPKc": {
       "address": 1887928,
       "kind": "function",
-      "evidence": "[INFERENCE] nw::lyt::ArcResourceAccessor::GetTexture(const char*): GetTexture cell (address point + 0x0c) of the original ArcResourceAccessor vtable (_ZTVN2nw3lyt19ArcResourceAccessorE, address point 0x00224128), between the bound GetFont (0x001ccf78) and inherited LoadTexture (0x001cc24c) cells; native unit src/nw4c/lyt/lyt_ArcResourceAccessor_GetTexture.cpp reproduces it."
+      "evidence": "[INFERENCE] nw::lyt::ArcResourceAccessor::GetTexture(const char*): GetTexture cell (address point + 0x10) of the original ArcResourceAccessor vtable (_ZTVN2nw3lyt19ArcResourceAccessorE, address point 0x00224128), between the bound GetFont (+0x0c, 0x001ccf78) and inherited LoadTexture (+0x14, 0x001cc24c) cells; native unit src/nw4c/lyt/lyt_ArcResourceAccessor_GetTexture.cpp reproduces it."
     },
     "_ZN2nw3lyt19ArcResourceAccessor11GetResourceEjPKcPj": {
       "address": 1888032,
