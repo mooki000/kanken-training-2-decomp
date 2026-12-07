@@ -706,6 +706,11 @@
       "kind": "function",
       "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x00020000 (CFG:SecureInfoGetRegion) via svcSendSyncRequest (svc 0x32). CFG:SecureInfoGetRegion (0x00020000) on data_00243054 (cfg:u)."
     },
+    "CTR_AC_CloseSessionLocked": {
+      "address": 1234040,
+      "kind": "function",
+      "evidence": "[INFERENCE] Locks bss_0049ee70, closes active AC session in data_00242a1c, and clears initialized (src/sdk/misc/ac_close_session_locked.cpp)."
+    },
     "CTR_AC_Finalize": {
       "address": 1095684,
       "kind": "function",
@@ -726,10 +731,25 @@
       "kind": "function",
       "evidence": "[INFERENCE] nn::am::Initialize opening 'am:app' into data_0024377c."
     },
+    "CTR_APT_InitScreenCapturePermission": {
+      "address": 1054484,
+      "kind": "function",
+      "evidence": "[INFERENCE] Locks APT handle, calls func_0010d418 to register screen capture permission flag, and unlocks (src/sdk/apt/apt_init_screen_capture_permission.cpp)."
+    },
+    "CTR_APT_PrepareToStartLibraryApplet": {
+      "address": 1639504,
+      "kind": "function",
+      "evidence": "[INFERENCE] Prepares library applet launch and stores optional reply/parameter outputs (src/sdk/apt/apt_prepare_library_applet.cpp)."
+    },
     "CTR_CFG_Finalize": {
       "address": 1185720,
       "kind": "function",
       "evidence": "[INFERENCE] nn::cfg::Finalize closing cfg:u handle data_00243054."
+    },
+    "CTR_CFG_GetHardwareInfoChecked": {
+      "address": 1097836,
+      "kind": "function",
+      "evidence": "[INFERENCE] Queries CFG HardwareInfo block and invokes fatal handler func_0019d6c4 on error (src/sdk/misc/cfg_get_config_checked.cpp)."
     },
     "CTR_CFG_GetRegion": {
       "address": 1271900,
@@ -751,10 +771,40 @@
       "kind": "function",
       "evidence": "[INFERENCE] nn::dsp::CTR::Finalize closing dsp::DSP session data_00242afc and events under data_00242b0c."
     },
+    "CTR_DSP_GetSemaphoreEventHandle": {
+      "address": 1334960,
+      "kind": "function",
+      "evidence": "[INFERENCE] Checks data_00242afc.session and forwards to DSP:GetSemaphoreEventHandle (func_00148198) (src/sdk/snd/dsp_get_semaphore_event_handle.cpp)."
+    },
     "CTR_DSP_IsComponentLoaded": {
       "address": 1634328,
       "kind": "function",
       "evidence": "[INFERENCE] nn::dsp::CTR::IsComponentLoaded returning data_00242afc.published."
+    },
+    "CTR_DSP_RecvData": {
+      "address": 1335304,
+      "kind": "function",
+      "evidence": "[INFERENCE] Checks data_00242afc.session and forwards to DSP:RecvData (func_001481cc) (src/sdk/snd/dsp_recv_data.cpp)."
+    },
+    "CTR_DSP_RecvDataIsReady": {
+      "address": 1334792,
+      "kind": "function",
+      "evidence": "[INFERENCE] Checks data_00242afc.session and forwards to DSP:RecvDataIsReady (func_001480d4) (src/sdk/snd/dsp_recv_data_is_ready.cpp)."
+    },
+    "CTR_DSP_SetSemaphore": {
+      "address": 1343508,
+      "kind": "function",
+      "evidence": "[INFERENCE] Checks data_00242afc.session and forwards to DSP:SetSemaphore (func_0014aed0) (src/sdk/snd/dsp_set_semaphore.cpp)."
+    },
+    "CTR_DSP_SetSemaphoreMask": {
+      "address": 1334916,
+      "kind": "function",
+      "evidence": "[INFERENCE] Checks data_00242afc.session and forwards to DSP:SetSemaphoreMask (func_00148118) (src/sdk/snd/dsp_set_semaphore_mask.cpp)."
+    },
+    "CTR_ERR_Session_StaticInit": {
+      "address": 2054252,
+      "kind": "function",
+      "evidence": "[INFERENCE] Initializes ERR session mutex/critical section and registers static teardown (src/sdk/misc/err_session_init.cpp)."
     },
     "CTR_ERR_ThrowFatalErr": {
       "address": 1693380,
@@ -791,10 +841,80 @@
       "kind": "function",
       "evidence": "[INFERENCE] nn::fnd::HeapBase::FindContainHeap walking IntrusiveList."
     },
+    "CTR_FS_AocState_StaticInit": {
+      "address": 2155308,
+      "kind": "function",
+      "evidence": "[INFERENCE] Constructs initial error Result(0xe7e3ffff) in bss_0049f000.result at startup (src/sdk/fs/fs_aoc_state_init.cpp)."
+    },
+    "CTR_FS_FileHandle_SetPriority": {
+      "address": 1854192,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns 0xe0e046bc on null FileHandleObject, otherwise forwards set_priority(priority) (src/sdk/fs/fs_file_handle_set_priority.cpp)."
+    },
+    "CTR_FS_FileSession_GetSize": {
+      "address": 2030040,
+      "kind": "function",
+      "evidence": "[INFERENCE] Acquires file session handle via func_0016bd7c and queries file size via FSFILE_GetSize (func_001c500c) (src/sdk/fs/fs_file_session_get_size.cpp)."
+    },
+    "CTR_FS_FileSession_SetSize": {
+      "address": 1854324,
+      "kind": "function",
+      "evidence": "[INFERENCE] Acquires file session handle via func_0016bd7c and sets file size via FSFILE_SetSize (func_001c5044) (src/sdk/fs/fs_file_session_set_size.cpp)."
+    },
+    "CTR_FS_File_TryWrite": {
+      "address": 1854092,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls func_001211b8(0) and dispatches Resource::write when outputs and buffer are non-null (src/sdk/fs/fs_file_try_write.cpp)."
+    },
     "CTR_FS_GetUserSession": {
       "address": 1649276,
       "kind": "function",
       "evidence": "[INFERENCE] nn::fs::CTR::detail::GetFileSystemSession reading data_00242c08/data_00242c0c."
+    },
+    "CTR_FS_MountContext_StaticInit": {
+      "address": 2179384,
+      "kind": "function",
+      "evidence": "[INFERENCE] Placement-constructs ServiceContext at data_002430e0 and registers destructor at startup (src/sdk/fs/fs_mount_context_init.cpp)."
+    },
+    "CTR_FS_MountLookupEntry": {
+      "address": 1636932,
+      "kind": "function",
+      "evidence": "[INFERENCE] Validates mount generation on ServiceContext and returns &bss_004b47d0 on success (src/sdk/fs/fs_mount_lookup_entry.cpp)."
+    },
+    "CTR_FS_OpenArchiveWithOptions": {
+      "address": 1123756,
+      "kind": "function",
+      "evidence": "[INFERENCE] Checks ServiceObject result and opens archive record using W23JOpenOptions (src/sdk/fs/fs_open_archive_options.cpp)."
+    },
+    "CTR_FS_OpenFileWithOptions": {
+      "address": 1125088,
+      "kind": "function",
+      "evidence": "[INFERENCE] Checks ServiceObject result and opens file record using FileOpenOptions (src/sdk/fs/fs_open_file_options.cpp)."
+    },
+    "CTR_FS_PathIterator_Next": {
+      "address": 1856340,
+      "kind": "function",
+      "evidence": "[INFERENCE] Advances UTF-16 PathIterator to the next '/'-delimited component, returning 0xe0e046c8 if >= 256 chars (src/sdk/fs/fs_path_iterator_next.cpp)."
+    },
+    "CTR_FS_RomFs_FindDirectory": {
+      "address": 1459268,
+      "kind": "function",
+      "evidence": "[INFERENCE] Searches RomLookupTable directory records via func_001644d0 (src/sdk/fs/fs_romfs_find_directory.cpp)."
+    },
+    "CTR_FS_ServiceDescription_Open": {
+      "address": 1126160,
+      "kind": "function",
+      "evidence": "[INFERENCE] Opens counted service records from ServiceConfigurationData and ServiceDescription (src/sdk/fs/fs_service_description_open.cpp)."
+    },
+    "CTR_FS_ServiceObject_Close": {
+      "address": 1095980,
+      "kind": "function",
+      "evidence": "[INFERENCE] Verifies ServiceObject state via func_00192ae8, closes via func_00112de0, and resets state (src/sdk/fs/fs_service_object_close.cpp)."
+    },
+    "CTR_FS_ServiceObject_GetResult": {
+      "address": 1649384,
+      "kind": "function",
+      "evidence": "[INFERENCE] Queries func_0019058c(object) and normalizes non-error codes to Result(0) (src/sdk/fs/fs_service_object_get_result.cpp)."
     },
     "CTR_GSP_Finalize": {
       "address": 1190508,
@@ -846,6 +966,11 @@
       "kind": "function",
       "evidence": "[INFERENCE] nn::ndm::Initialize opening 'ndm:u' into data_00243794."
     },
+    "CTR_NDM_SuspendDefaultDaemons": {
+      "address": 1098556,
+      "kind": "function",
+      "evidence": "[INFERENCE] Checks NDM state via func_001927a8/func_00192794 and suspends default daemons (src/sdk/misc/ndm_suspend_default_daemons.cpp)."
+    },
     "CTR_NDSP_Finalize": {
       "address": 1188200,
       "kind": "function",
@@ -855,6 +980,16 @@
       "address": 1320804,
       "kind": "function",
       "evidence": "[INFERENCE] nn::ndsp::Initialize setting up data_00242d90, bss_004b5234, bss_004b5284, bss_004b6888."
+    },
+    "CTR_NIM_AocCopyBalancePrefix": {
+      "address": 1125368,
+      "kind": "function",
+      "evidence": "[INFERENCE] Queries NIM service configuration words and copies prefix bytes into destination (src/sdk/misc/nim_aoc_copy_balance_prefix.cpp)."
+    },
+    "CTR_NIM_AocGetBalance": {
+      "address": 1187456,
+      "kind": "function",
+      "evidence": "[INFERENCE] Checks NIM init via func_00186538 and calls NIM_GetBalance IPC stub func_0012f170 (src/sdk/misc/nim_aoc_get_balance.cpp)."
     },
     "CTR_NIM_AocInitialize": {
       "address": 1095864,
@@ -910,6 +1045,16 @@
       "address": 1058524,
       "kind": "function",
       "evidence": "[INFERENCE] Initializes 8 CameraDefaults records and CameraSelection at bss_00497720 / bss_004989c0."
+    },
+    "CharacterPanel_EnableControls": {
+      "address": 1546020,
+      "kind": "function",
+      "evidence": "[INFERENCE] Enables CharacterPanel controller slots and clears disabled flag bit 0 (src/game/common/character_panel_enable_controls.cpp)."
+    },
+    "ChoicePane_Activate": {
+      "address": 1783660,
+      "kind": "function",
+      "evidence": "[INFERENCE] Activates DisplayObject entries on choice pane according to display type (3/5/6) (src/game/common/choice_pane_activate.cpp)."
     },
     "CreditsScene_Dtor": {
       "address": 1798840,
@@ -1120,6 +1265,11 @@
       "address": 1544544,
       "kind": "function",
       "evidence": "[INFERENCE] Sets (x, y) scale on W8DisplaySet->handles[index]."
+    },
+    "DisplaySurface_SetColor": {
+      "address": 1434612,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets both top (0) and bottom (1) text colors on DisplaySurface::text (src/engine/layout/display_surface_set_color.cpp)."
     },
     "Display_ApplyNameTable": {
       "address": 1550696,
@@ -1485,6 +1635,11 @@
       "kind": "function",
       "evidence": "[INFERENCE] Initializes g_font_sheets (0x2d3d60)."
     },
+    "FormattedText_GetCapacity": {
+      "address": 2037216,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns (text->buffer_bytes >> 1) - 1 UTF-16 character capacity (or 0 if empty) (src/engine/layout/formatted_text_get_length.cpp)."
+    },
     "GSPGPU_AcquireRight": {
       "address": 1243756,
       "kind": "function",
@@ -1539,6 +1694,11 @@
       "address": 1520464,
       "kind": "function",
       "evidence": "[INFERENCE] Shared Kanken Training 2 voice/SE feedback player dispatching BCSAR IDs 0x01000010/16777223/16777229/16777231 across game modes."
+    },
+    "GraphicsResourcePool_CreateTargets": {
+      "address": 1085332,
+      "kind": "function",
+      "evidence": "[INFERENCE] Creates render-target GraphicsResource entries in bss_0049da58 via func_001936a0 (src/engine/graphics/graphics_resource_pool_create_targets.cpp)."
     },
     "HIDUSER_GetIPCHandles": {
       "address": 1187112,
@@ -1808,6 +1968,11 @@
       "kind": "function",
       "evidence": "[INFERENCE] Sets InputRectangle (x, y, width, height)."
     },
+    "ItemPage_Init": {
+      "address": 1472420,
+      "kind": "function",
+      "evidence": "[INFERENCE] Allocates ItemPage MenuItem pointer table, value buffers, and flags and constructs each MenuItem (src/engine/layout/item_page_init.cpp)."
+    },
     "KanjiDictionaryScene_Dtor": {
       "address": 1810936,
       "kind": "unmatched_function",
@@ -1842,6 +2007,11 @@
       "address": 1953728,
       "kind": "function",
       "evidence": "[INFERENCE] Searches Kanken kanji reading/kana entry table (L041ReadingEntry); sole caller Scene 15 Kanji Dictionary."
+    },
+    "LayoutAlignment_SetVertical": {
+      "address": 1435696,
+      "kind": "function",
+      "evidence": "[INFERENCE] Updates vertical text alignment component and dirty bit on W19AlignmentState (src/engine/layout/layout_alignment_vertical.cpp)."
     },
     "Layout_TextFlowAdvanceX": {
       "address": 1766812,
@@ -1892,6 +2062,11 @@
       "address": 1549372,
       "kind": "function",
       "evidence": "[INFERENCE] Sets left and right UTF-16 text strings on MessageLayout (7+ callers)."
+    },
+    "MessageLayout_SetWidgetPosition": {
+      "address": 1758956,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets animation_x and animation_y on MessageLayout::entries[2] when active (src/engine/layout/message_layout_set_widget_position.cpp)."
     },
     "MotionState_Play": {
       "address": 1502248,
@@ -2128,6 +2303,11 @@
       "kind": "unmatched_function",
       "evidence": "[INFERENCE] Scene 11 (Handwriting Question) main interaction controller (960 B; called only by Scene 11 0x1debb4/0x1decc0)."
     },
+    "QuestionHandwriting_SetOverlayAlpha": {
+      "address": 1477868,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets slot 6 overlay RGBA (255,255,255,alpha) on handwriting WidgetController via func_0016e300 (src/game/question/question_handwriting_set_overlay_alpha.cpp)."
+    },
     "QuestionSession_DispatchDeckBuilder": {
       "address": 1519264,
       "kind": "function",
@@ -2152,6 +2332,11 @@
       "address": 2029316,
       "kind": "unmatched_function",
       "evidence": "[INFERENCE] Scene 13 (Study Records mode (arcAppRecDat.bin, Rec_* radar/mountain/graph layouts, selection 11)) vtable 0x223934 slot04 (Update)."
+    },
+    "RendererPool_Shutdown": {
+      "address": 1067708,
+      "kind": "function",
+      "evidence": "[INFERENCE] Frees RendererShutdownState allocation in bss_0049d93c via HeapManager_Free (func_0019dc20) (src/engine/graphics/renderer_pool_shutdown.cpp)."
     },
     "ResourceEventPool_Allocate": {
       "address": 1266280,
@@ -2247,6 +2432,11 @@
       "address": 1118764,
       "kind": "unmatched_function",
       "evidence": "[INFERENCE] Executes kind-1 save-file write work item on mounted 'data:' archive; sole caller SaveFsWorker_ThreadMain (0x10af8c)."
+    },
+    "SaveStream_SeekAndWrite": {
+      "address": 1638196,
+      "kind": "function",
+      "evidence": "[INFERENCE] Seeks PositionedOutputStream to position + buffer_offset and writes buffer slice (src/engine/archive/save_stream_seek_and_write.cpp)."
     },
     "SceneBase_InitComponents": {
       "address": 1524868,
@@ -2480,6 +2670,16 @@
       "kind": "function",
       "evidence": "[INFERENCE] Updates HomeNixSign / HomeNixSign_InOut overlay animation on g_scene_dispatch (0x23ee9c)."
     },
+    "SelectionCell_Teardown": {
+      "address": 1756880,
+      "kind": "function",
+      "evidence": "[INFERENCE] Releases ResourceEvent handles on two four-byte selection cells via func_00183208 (src/game/common/selection_cell_teardown.cpp)."
+    },
+    "ShaderConfig_Destroy": {
+      "address": 1144452,
+      "kind": "function",
+      "evidence": "[INFERENCE] Disables 4 vertex attributes, deletes texture and GLES2 shader program when ShaderConfiguration is initialized (src/engine/graphics/gfx_shader_config_dtor.cpp)."
+    },
     "ShaderRegistry_Init": {
       "address": 1073164,
       "kind": "function",
@@ -2559,6 +2759,11 @@
       "address": 1599812,
       "kind": "function",
       "evidence": "[INFERENCE] Sets task[index].binding.wait in g_task_scheduler (0x495c8c)."
+    },
+    "TextResources_Release": {
+      "address": 1439204,
+      "kind": "function",
+      "evidence": "[INFERENCE] Releases W22TextResources object array and owned allocations (src/engine/layout/text_resources_release.cpp)."
     },
     "TextTable_GetEntry": {
       "address": 1544672,
@@ -2654,6 +2859,11 @@
       "address": 1981172,
       "kind": "unmatched_function",
       "evidence": "[INFERENCE] Scene 0 (Boot splash / title intro (Ttl_Bg_Up/Lo_00,02; transitions to Scene 1)) vtable 0x2237b4 slot04 (Update)."
+    },
+    "TopBg_ApplyState": {
+      "address": 1550772,
+      "kind": "function",
+      "evidence": "[INFERENCE] Applies active state to TopBg WidgetSlot DisplayObjects (src/game/common/top_bg_apply_state.cpp)."
     },
     "TouchButton_Update": {
       "address": 1794032,
@@ -2795,6 +3005,11 @@
       "kind": "unmatched_function",
       "evidence": "[INFERENCE] Scene 3 (User profile setup/edit (Usr_Bg_Up_00, Usr_BtnL_00/01; transitions to Scene 4 or 10)) vtable 0x22374c slot04 (Update)."
     },
+    "UserSetup_ApplyActionState": {
+      "address": 1491192,
+      "kind": "function",
+      "evidence": "[INFERENCE] Applies ScreenAction enable/disable list to ScreenActionOwner handles via func_001c3988 (src/game/user/user_setup_action_state.cpp)."
+    },
     "Utf16_FindChar": {
       "address": 1432924,
       "kind": "function",
@@ -2819,6 +3034,11 @@
       "address": 1436580,
       "kind": "function",
       "evidence": "[INFERENCE] Releases all WidgetSlot ResourceEvents owned by WidgetController."
+    },
+    "WidgetController_SetEnabled": {
+      "address": 1791212,
+      "kind": "function",
+      "evidence": "[INFERENCE] Updates enabled/disabled flags across WidgetController widget slots (src/game/common/widget_controller_set_enabled.cpp)."
     },
     "WidgetController_SetSlotActive": {
       "address": 1501152,
@@ -3957,6 +4177,11 @@
       "address": 1306896,
       "evidence": "Original relocation destination at 0x00125a68 in relocation-masked located _ZN2nw3snd8internal9FrameHeap9SaveStateEv; complete source confirmation is recorded in match/snd_FrameHeap/snd_FrameHeap.result.json."
     },
+    "_ZN2nw2ut9FrameHeap7DestroyEv": {
+      "address": 1586340,
+      "kind": "function",
+      "evidence": "[INFERENCE] c029-deliv-b-v20-r13: native nw::ut::FrameHeap::Destroy() (calls HeapBase::Finalize() at 0x001467e8 and returns this) matching 0x001834a4 (0x14/0x14)."
+    },
     "_ZN2nw3gfx13FragmentLight23DestroyResFragmentLightEPNS_2os10IAllocatorEPNS0_3res20ResFragmentLightDataE": {
       "address": 1139452,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/gfx/gfx_FragmentLight.json; complete CLI confirmation is adjacent."
@@ -4249,6 +4474,11 @@
       "address": 1572108,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/lyt/lyt_Material.json; complete CLI confirmation is adjacent."
     },
+    "_ZN2nw3lyt8Material15GetBlendModePtrEv": {
+      "address": 1364460,
+      "kind": "function",
+      "evidence": "[INFERENCE] c029-deliv-b-v20-r11: relocation target at 0x0014d1ec called by nw::lyt::Material::SetBlendMode in func_0014ab30."
+    },
     "_ZN2nw3lyt8Material15SetColorElementEjh": {
       "address": 1899860,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-middleware/sources/libraries/lyt/lyt_Material.json; complete CLI confirmation is adjacent."
@@ -4257,6 +4487,11 @@
       "address": 1571964,
       "kind": "function",
       "evidence": "[INFERENCE] c029-deliv-b-v20-r5: relocation target at 0x0017fc7c called immediately after nw::lyt::Material::SetTexMapNum(0) (0x0017fd0c) in func_00181100 (0xb8/0xb8 native nw::lyt::Pane/Material match using include/nw/lyt/lyt_Material.h)."
+    },
+    "_ZN2nw3lyt8Material18GetAlphaComparePtrEv": {
+      "address": 1364564,
+      "kind": "function",
+      "evidence": "[INFERENCE] c029-deliv-b-v20-r11: native nw::lyt::Material::GetAlphaComparePtr() matching 0x0014d254 (texMap*32 + texSRT*20 + texCoordGen*4) and called by Material::SetAlphaCompare in func_0014aaf4."
     },
     "_ZN2nw3lyt8internal11TexCoordAry4FreeEv": {
       "address": 1485428,
@@ -6083,6 +6318,11 @@
       "kind": "function",
       "evidence": "[INFERENCE] CTR-SDK nn::font::CharWriter::PrintGlyph (calls Glyph ctor 0x12f4e4 and Font::GetGlyph)."
     },
+    "nn_font_DispStringBuffer_Init": {
+      "address": 1098996,
+      "kind": "function",
+      "evidence": "[INFERENCE] Initializes SizedBuffer with requested capacity if non-null (src/sdk/font/nnfont_disp_string_buffer_init.cpp)."
+    },
     "nn_font_Glyph_ctor": {
       "address": 1242340,
       "kind": "function",
@@ -6128,6 +6368,21 @@
       "kind": "function",
       "evidence": "[INFERENCE] CTR-SDK nn::hid::CTR::PadReader::SetStickClamp forwarding to AnalogStickClamper::SetStickClamp (0x1139e4)."
     },
+    "nn_snd_DspCmd_SetAuxParamsA": {
+      "address": 1385708,
+      "kind": "function",
+      "evidence": "[INFERENCE] Updates DSP AudioDspParameterBlock auxiliary parameters (variant A) (src/sdk/snd/ndsp_cmd_set_aux_params.cpp)."
+    },
+    "nn_snd_DspCmd_SetAuxParamsB": {
+      "address": 1385824,
+      "kind": "function",
+      "evidence": "[INFERENCE] Updates DSP AudioDspParameterBlock auxiliary parameters (variant B) (src/sdk/snd/ndsp_cmd_set_aux_params.cpp)."
+    },
+    "nn_snd_DualHandleState_dtor": {
+      "address": 1857744,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets DualHandleState::state = -1 and destroys both ScopedKernelHandle members (src/sdk/snd/ndsp_dual_handle_dtor.cpp)."
+    },
     "nn_snd_Voice_AppendWaveBuffer": {
       "address": 1857940,
       "kind": "function",
@@ -6147,6 +6402,11 @@
       "address": 1394156,
       "kind": "function",
       "evidence": "[INFERENCE] CTR-SDK nn::snd::Voice::SetInterpolationType forwarder to VoiceImpl (0x1545f4)."
+    },
+    "nn_snd_WorkerThread_dtor": {
+      "address": 1344260,
+      "kind": "function",
+      "evidence": "[INFERENCE] Joins ServiceWorkers ThreadHandle via func_0019df84 and closes kernel handle via svcCloseHandle (src/sdk/snd/ndsp_worker_thread_dtor.cpp)."
     },
     "nngxActiveDisplay": {
       "address": 1663252,
@@ -6242,6 +6502,71 @@
       "kind": "function",
       "evidence": "[INFERENCE] CTR-SDK nninitSystem startup routine called by entry func_00100000 invoking nn::os init (func_0010bed4) and nn::srv init (func_0019edcc)."
     },
+    "nw_gfx_RenderContext_ResetMaterialHash": {
+      "address": 1645716,
+      "kind": "function",
+      "evidence": "[INFERENCE] Invalidates nw::gfx::RenderContext::MaterialHash entries matching flags mask (src/nw4c/gfx/gfx_RenderContext_ResetMaterialHash.cpp)."
+    },
+    "nw_gfx_ResLookupTable_CleanupEntryA": {
+      "address": 1862196,
+      "kind": "function",
+      "evidence": "[INFERENCE] NW4C ResLookupTable cleanup helper entry A in gfx_ResLookupTableSet_Cleanup.cpp (src/nw4c/gfx/gfx_ResLookupTableSet_Cleanup.cpp)."
+    },
+    "nw_gfx_ResLookupTable_CleanupEntryB": {
+      "address": 1867536,
+      "kind": "function",
+      "evidence": "[INFERENCE] NW4C ResLookupTable cleanup helper entry B in gfx_ResLookupTableSet_Cleanup.cpp (src/nw4c/gfx/gfx_ResLookupTableSet_Cleanup.cpp)."
+    },
+    "nw_gfx_ResReferenceTexture_Cleanup": {
+      "address": 1870212,
+      "kind": "function",
+      "evidence": "[INFERENCE] Clears ResReferenceTexture::toTargetTexture pointer (src/nw4c/gfx/gfx_ResReferenceTexture_Cleanup.cpp)."
+    },
+    "nw_gfx_ResTextureMapper_CleanupTexture": {
+      "address": 1870620,
+      "kind": "function",
+      "evidence": "[INFERENCE] Cleans up valid ResTexture bound to ResTextureMapper (src/nw4c/gfx/gfx_ResTextureMapper_CleanupTexture.cpp)."
+    },
+    "nw_gfx_ResTextureMapper_ReferResTexture": {
+      "address": 1865768,
+      "kind": "function",
+      "evidence": "[INFERENCE] NW4C gfx::res::ResTextureMapper::ReferResTexture adapted from gfx_ResTextureMapper.cpp (src/nw4c/gfx/gfx_ResTextureMapper_ReferResTexture.cpp)."
+    },
+    "nw_gfx_ResTexture_NoopCleanup": {
+      "address": 1870224,
+      "kind": "function",
+      "evidence": "[INFERENCE] Empty no-op ResTexture cleanup slot (src/nw4c/gfx/gfx_ResTexture_NoopCleanup.cpp)."
+    },
+    "nw_lyt_DrawCommandState_Prepare": {
+      "address": 1944824,
+      "kind": "function",
+      "evidence": "[INFERENCE] Initializes DrawCommandState mode/kind/flags and emits setup commands via func_0016b27c and func_001dad48 (src/nw4c/lyt/lyt_draw_command_state_prepare.c)."
+    },
+    "nw_lyt_Material_AppendAnimBinding": {
+      "address": 1899932,
+      "kind": "function",
+      "evidence": "[INFERENCE] Inserts AnimationBinding::link at tail of AnimationMaterial::animations PoolList (src/nw4c/lyt/lyt_material_append_anim_binding.c)."
+    },
+    "nw_lyt_Material_GetTexCoordGenAry": {
+      "address": 2037404,
+      "kind": "function",
+      "evidence": "[INFERENCE] Computes TexCoordGen array pointer from PackedResource::capacity and data (src/nw4c/lyt/lyt_Material_GetTexCoordGenAry.cpp)."
+    },
+    "nw_lyt_Material_SetColorSlot": {
+      "address": 1896908,
+      "kind": "function",
+      "evidence": "[INFERENCE] Writes four-channel LayoutColor into LayoutColors140::colors[index] (src/nw4c/lyt/lyt_material_set_color_slot.c)."
+    },
+    "nw_lyt_Pane_AppendAnimBinding": {
+      "address": 1890564,
+      "kind": "function",
+      "evidence": "[INFERENCE] Inserts AnimationBinding::link at tail of AnimationPane::animations PoolList (src/nw4c/lyt/lyt_pane_append_anim_binding.c)."
+    },
+    "nw_snd_AuxBus_AppendEffect": {
+      "address": 1377648,
+      "kind": "function",
+      "evidence": "[INFERENCE] Stops active aux ramp, resets channel gain to 1.0f, registers aux callback if empty, and appends AuxEffectNode (src/nw4c/snd/snd_aux_effect_bus_append.c)."
+    },
     "nw_snd_InitLfoWaveTable": {
       "address": 1340536,
       "kind": "function",
@@ -6272,15 +6597,115 @@
       "kind": "function",
       "evidence": "[INFERENCE] NW4C nw::snd LFO triangle waveform callback installed by 0x147478."
     },
+    "nw_snd_MmlSeqTrack_Close": {
+      "address": 1564396,
+      "kind": "function",
+      "evidence": "[INFERENCE] Closes NW4C sequence AnimationTrack, stops active AudioVoice nodes, frees voices, and clears active (src/nw4c/snd/snd_mml_seq_track_close.c)."
+    },
+    "nw_snd_MmlSeqTrack_FreeAllChannel": {
+      "address": 1920184,
+      "kind": "function",
+      "evidence": "[INFERENCE] Releases all AudioVoice nodes in AnimationTrack::activity.voices via func_0017dae0 (src/nw4c/snd/snd_mml_seq_track_free_all_channels.c)."
+    },
+    "nw_snd_MmlSeqTrack_SetSeqData": {
+      "address": 1565400,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets sequence track begin and end pointers (begin, begin + size) (src/nw4c/snd/snd_mml_seq_track_set_data.c)."
+    },
+    "nw_snd_ObjectManager_UnlinkEntry": {
+      "address": 1566260,
+      "kind": "function",
+      "evidence": "[INFERENCE] Removes RegistryEntry::link from ObjectManager::active PoolList via func_0018d868 (src/nw4c/snd/snd_object_manager_unlink_entry.c)."
+    },
+    "nw_snd_Operation_StopAndUnlink": {
+      "address": 1924112,
+      "kind": "function",
+      "evidence": "[INFERENCE] Marks Operation::stopping = 1, unlinks manager_entry if linked, and clears running (src/nw4c/snd/snd_operation_stop_and_unlink.c)."
+    },
+    "nw_snd_OptionTable_ReadBit": {
+      "address": 1583004,
+      "kind": "function",
+      "evidence": "[INFERENCE] Counts set option bits up to bit in serialized parameter word table and reads value if present (src/nw4c/snd/snd_option_table_read_bit.cpp)."
+    },
+    "nw_snd_PackedRecord_ReadAligned": {
+      "address": 2041884,
+      "kind": "function",
+      "evidence": "[INFERENCE] Seeks stream to base + stride * index, reads 0x100 bytes into 32-byte aligned buffer, copies to output (src/nw4c/snd/snd_packed_record_read_aligned.cpp)."
+    },
+    "nw_snd_PlayerBaseState_Reset": {
+      "address": 1482856,
+      "kind": "function",
+      "evidence": "[INFERENCE] Resets NW4C sound BaseState flags, scale_x/scale_y (1.0f), float fields, and level (255) (src/nw4c/snd/snd_player_base_state_reset.c)."
+    },
     "nw_snd_PrefetchFile_GetPrefetchDataBlock": {
       "address": 1392424,
       "kind": "function",
       "evidence": "[INFERENCE] NW4C nw::snd::internal PrefetchFile lookup of PFD block 0x4004."
     },
+    "nw_snd_SequenceSoundFileReader_Init": {
+      "address": 1565416,
+      "kind": "function",
+      "evidence": "[INFERENCE] Validates 'CSEQ' (0x51455343) signature/version and resolves SequenceReader data and label blocks (src/nw4c/snd/snd_SequenceSoundFileReader_Init.c)."
+    },
+    "nw_snd_SoundArchiveFileReader_GetFileOffset": {
+      "address": 1314260,
+      "kind": "function",
+      "evidence": "[INFERENCE] Computes file block offset + header + GetOffsetFromFileBlockBody(index) (src/nw4c/snd/snd_archive_reader_get_file_offset.cpp)."
+    },
+    "nw_snd_SoundArchiveFileReader_GetItemFileId": {
+      "address": 1313288,
+      "kind": "function",
+      "evidence": "[INFERENCE] Forwards ArchiveIndex::table item file-id lookup; called directly by nw::snd::SoundArchive::GetItemFileId (0x0018d514) (src/nw4c/snd/snd_SoundArchiveFileReader_GetItemFileId.c)."
+    },
+    "nw_snd_SoundArchiveFileReader_GetPlayerCount": {
+      "address": 1352576,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns player count from SoundArchiveReader::info via func_0014c2b0 (src/nw4c/snd/snd_archive_file_reader_counts.cpp)."
+    },
+    "nw_snd_SoundArchiveFileReader_ReadFileInfo": {
+      "address": 1352596,
+      "kind": "function",
+      "evidence": "[INFERENCE] Reads SoundFileResult count and size from SoundArchiveReader::info (src/nw4c/snd/snd_archive_file_reader_counts.cpp)."
+    },
+    "nw_snd_SoundArchiveFileReader_ReadPlayerInfo": {
+      "address": 1352644,
+      "kind": "function",
+      "evidence": "[INFERENCE] Populates SoundPlayerResult counts (sound, sequence, stream, bank, wave) from SoundArchiveReader (src/nw4c/snd/snd_archive_file_reader_counts.cpp)."
+    },
+    "nw_snd_SoundArchiveHeader_Parse": {
+      "address": 1339476,
+      "kind": "function",
+      "evidence": "[INFERENCE] Validates 'CSAR' (0x52415343) header signature and copies SoundArchiveHeader (src/nw4c/snd/snd_sound_archive_header_parse.cpp)."
+    },
+    "nw_snd_SoundArchiveReader_GetFileLocation": {
+      "address": 1314324,
+      "kind": "function",
+      "evidence": "[INFERENCE] Resolves internal offset/size or external path from SoundArchiveReader::info reference (src/nw4c/snd/snd_SoundArchiveReader_GetFileLocation.c)."
+    },
+    "nw_snd_SoundArchiveReader_GetSoundType": {
+      "address": 1251624,
+      "kind": "function",
+      "evidence": "[INFERENCE] Looks up SoundRecord via func_0018341c and returns sound type via func_001833ec (src/nw4c/snd/snd_SoundArchiveReader_GetSoundType.c)."
+    },
+    "nw_snd_SoundArchiveReader_ReadStreamSoundInfo": {
+      "address": 2043452,
+      "kind": "function",
+      "evidence": "[INFERENCE] Reads BCSAR type-2 stream sound option fields from SoundArchiveReader across format versions >= 0x02030100 (src/nw4c/snd/snd_SoundArchiveReader_ReadStreamSoundInfo.c)."
+    },
+    "nw_snd_SoundArchive_ReadSoundInfo": {
+      "address": 1595612,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls func_0013923c(archive->reader, id, out) and optional archive->addon->read_sound (src/nw4c/snd/snd_archive_read_sound_info.cpp)."
+    },
     "nw_snd_SoundHandle_DetachSound": {
       "address": 1639996,
       "kind": "function",
       "evidence": "[INFERENCE] NW4C nw::snd::SoundHandle::DetachSound clearing primary/secondary back-pointers on BasicSound."
+    },
+    "nw_snd_SoundInstance_UnlinkSelection": {
+      "address": 1912048,
+      "kind": "function",
+      "evidence": "[INFERENCE] Erases SoundInstance::selection_link from PoolList and calls func_001d2d14 (src/nw4c/snd/snd_sound_instance_unlink_selection.c)."
     },
     "nw_snd_StreamSoundFile_GetRegionBlockOffset": {
       "address": 2039628,
@@ -6296,6 +6721,86 @@
       "address": 2039484,
       "kind": "function",
       "evidence": "[INFERENCE] NW4C 3.7.5 StreamSoundFile::FileHeader check for SEEK block 0x4001 (method absent from earlier curated snd_StreamSoundFile.h)."
+    },
+    "nw_snd_StreamSoundPlayer_DecodeTask_Execute": {
+      "address": 1927360,
+      "kind": "function",
+      "evidence": "[INFERENCE] Allocates and dispatches AudioDecodeEvent on StreamManager (src/nw4c/snd/snd_StreamSoundPlayer_DecodeTask_Execute.cpp)."
+    },
+    "nw_snd_TimedCounters_StepBase": {
+      "address": 1911784,
+      "kind": "function",
+      "evidence": "[INFERENCE] Advances first, second, and third TimedCounter fields on ExtendedTimedState up to their limits (src/nw4c/snd/snd_timed_counters_step_base.c)."
+    },
+    "nw_snd_TimedCounters_StepChannels": {
+      "address": 1912808,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls func_001d2be8 and steps each enabled channel TimedCounter (bits 0..3) on ExtendedTimedState (src/nw4c/snd/snd_timed_counters_step_channels.c)."
+    },
+    "nw_snd_Track_SetChildrenEnabled": {
+      "address": 1920244,
+      "kind": "function",
+      "evidence": "[INFERENCE] Walks SoundTrack::children toggling enabled state and notifying func_0016a27c (src/nw4c/snd/snd_track_set_children_enabled.cpp)."
+    },
+    "nw_snd_Util_CalcDecibelRatio": {
+      "address": 1375764,
+      "kind": "function",
+      "evidence": "[INFERENCE] NW4C snd_Util table-based scale/decibel lookup helper (float -> unsigned) (src/nw4c/snd/snd_Util_ScaleLookup.cpp)."
+    },
+    "nw_snd_Util_CalcPitchRatio": {
+      "address": 1375916,
+      "kind": "function",
+      "evidence": "[INFERENCE] NW4C snd_Util pitch-to-ratio lookup helper (int pitch -> float) (src/nw4c/snd/snd_Util_ScaleLookup.cpp)."
+    },
+    "nw_snd_Util_CalcVolumeRatio": {
+      "address": 1376216,
+      "kind": "function",
+      "evidence": "[INFERENCE] NW4C snd_Util float scale lookup helper (float -> float) (src/nw4c/snd/snd_Util_ScaleLookup.cpp)."
+    },
+    "nw_snd_VoiceGroup_ReleaseChannels": {
+      "address": 1586512,
+      "kind": "function",
+      "evidence": "[INFERENCE] Releases active channels in AudioVoiceGroup via func_001829d0 and returns group to manager (src/nw4c/snd/snd_voice_group_release_channels.cpp)."
+    },
+    "nw_snd_VoiceGroup_Stop": {
+      "address": 1586616,
+      "kind": "function",
+      "evidence": "[INFERENCE] Disables active AudioVoiceGroup channels via func_001526b4 and clears group flags (src/nw4c/snd/snd_voice_group_stop.cpp)."
+    },
+    "nw_snd_VoiceNoteOnCallback_NoteOn": {
+      "address": 2047568,
+      "kind": "function",
+      "evidence": "[INFERENCE] Forwards note-on callback (state, key, velocity, value, enabled) to func_001d4ea8 (src/nw4c/snd/snd_voice_note_on_callback.cpp)."
+    },
+    "nw_snd_Voice_SetBiquadFilter": {
+      "address": 1376444,
+      "kind": "function",
+      "evidence": "[INFERENCE] Clamps biquad factor to [0.0f, 1.0f] with nw::ut::Clamp, updates type/factor, and sets dirty |= 0x20 (src/nw4c/snd/snd_Voice_SetBiquadFilter.cpp)."
+    },
+    "nw_snd_Voice_Update": {
+      "address": 1372436,
+      "kind": "function",
+      "evidence": "[INFERENCE] Updates NW4C audio voice DSP parameters (adapted from snd_Voice.cpp) (src/nw4c/snd/snd_Voice_Update.cpp)."
+    },
+    "nw_snd_WaveFileReader_Init": {
+      "address": 1916024,
+      "kind": "function",
+      "evidence": "[INFERENCE] Validates 'CWAV' (0x56415743) header/version and 'INFO'/'DATA' blocks to initialize SoundWaveReader (src/nw4c/snd/snd_WaveFileReader_Init.c)."
+    },
+    "nw_snd_WaveSoundFileReader_ReadSoundInfo": {
+      "address": 2041600,
+      "kind": "function",
+      "evidence": "[INFERENCE] Reads WaveSoundParameters (pitch, sends, envelope, optional fields) from WaveSoundReader (src/nw4c/snd/snd_WaveSoundFileReader_ReadSoundInfo.c)."
+    },
+    "nw_ut_HeapBase_RootListStaticInit": {
+      "address": 2155408,
+      "kind": "function",
+      "evidence": "[INFERENCE] Placement-constructs nw::ut::internal::g_RootList HeapList at startup (src/nw4c/ut/ut_HeapBase_RootListInit.cpp)."
+    },
+    "nw_ut_ObjectPool_PushBack": {
+      "address": 1642820,
+      "kind": "function",
+      "evidence": "[INFERENCE] Inserts PoolLink at tail sentinel of ObjectPool::active via func_00191154 (src/nw4c/ut/ut_object_pool_push_back.c)."
     },
     "startup_constructors_begin": {
       "address": 2318520,
@@ -6400,21 +6905,6 @@
     "vtable_scene_20": {
       "address": 2242660,
       "evidence": "[INFERENCE] Virtual method table in .rodata installed on Scene 20 singleton g_scene_20 (bss_0028ff10) by its constructor in func_00203810."
-    },
-    "_ZN2nw3lyt8Material18GetAlphaComparePtrEv": {
-      "address": 1364564,
-      "kind": "function",
-      "evidence": "[INFERENCE] c029-deliv-b-v20-r11: native nw::lyt::Material::GetAlphaComparePtr() matching 0x0014d254 (texMap*32 + texSRT*20 + texCoordGen*4) and called by Material::SetAlphaCompare in func_0014aaf4."
-    },
-    "_ZN2nw3lyt8Material15GetBlendModePtrEv": {
-      "address": 1364460,
-      "kind": "function",
-      "evidence": "[INFERENCE] c029-deliv-b-v20-r11: relocation target at 0x0014d1ec called by nw::lyt::Material::SetBlendMode in func_0014ab30."
-    },
-    "_ZN2nw2ut9FrameHeap7DestroyEv": {
-      "address": 1586340,
-      "kind": "function",
-      "evidence": "[INFERENCE] c029-deliv-b-v20-r13: native nw::ut::FrameHeap::Destroy() (calls HeapBase::Finalize() at 0x001467e8 and returns this) matching 0x001834a4 (0x14/0x14)."
     }
   }
 }
