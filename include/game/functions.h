@@ -179,7 +179,10 @@ extern int func_0016d000(int);
 extern void func_0016d310(struct W10DrawingInput *);
 extern int func_0016dc50(struct CharacterPanel *, int);
 extern void func_0016f024(struct MotionState *);
-extern void func_0016f55c(int, int, unsigned int, unsigned int, unsigned int, float, float);
+/* Parameter order follows struct TransformEntry (value, x, y, count, flags); core and VFP
+ * registers are allocated independently, so callee code is the same as the old order. */
+extern void func_0016f55c(int group, int index, unsigned int value, float x, float y,
+                          unsigned int count, unsigned int flags);
 extern void func_0016fa18(int);
 extern void func_0016fa38(int);
 extern int func_00174430(void);

@@ -121,7 +121,7 @@ struct UserSetupScene {
     int field_ac;                      /* +0xac */
     int drawing_state;                 /* +0xb0 */
     int text_length;                   /* +0xb4 */
-    int option;                        /* +0xb8 */
+    unsigned option;                   /* +0xb8 (written through func_001db964's unsigned *) */
     struct UserProfileDraft profile;          /* +0xbc..+0xf1 */
     unsigned short reservedf2;         /* +0xf2 */
     struct ResourceEvent *first_asset;        /* +0xf4 */
@@ -206,7 +206,11 @@ struct ExamScene {
     struct ScreenResourceManager base;
 #endif
     int depth;                         /* +0x90 */
-    int stages[7];                     /* +0x94..+0xaf */
+    int stages[3];                     /* +0x94..+0x9f, indexed by depth */
+    int previous_stages[3];            /* +0xa0..+0xab [INFERENCE] stage saved before it is replaced
+                                        * (depth-indexed copy +0x94 -> +0xa0 in func_00163770);
+                                        * onInit stores -1 to each word */
+    float elapsed;                     /* +0xac [INFERENCE] cleared by onInit (vstr; MyKankenScene layout) */
     int selected;                      /* +0xb0 (onSubUpdate 0x001632ac resets it to -1) */
     unsigned reservedb4[2];            /* +0xb4..+0xbb */
     int resource;                      /* +0xbc */

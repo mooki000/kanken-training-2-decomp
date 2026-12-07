@@ -31,6 +31,12 @@ extern void func_00174658(struct W11jItemController *panel, struct W11HandleB *c
 extern void func_00172034(struct PairCollection *ctrl, struct W11HandleA *const *values);
 extern void func_001c38ac(struct AssetSlot **slots);
 extern void func_001c4340(struct AssetSlot **slots);
+/* [INFERENCE] UserSetupScene::onEnter loader pair for slots19 (+0x210) and slots18 (+0x214):
+ * the getters return the tables that the reset helpers then receive. */
+extern struct AssetSlot **func_001c37b8(void);
+extern struct AssetSlot **func_001c424c(void);
+extern void func_001c395c(struct AssetSlot **slots);
+extern void func_001c43f0(struct AssetSlot **slots);
 extern struct ResourceEvent *func_0017060c(
     const wchar_t *text, unsigned short *buffer,
     unsigned char r, unsigned char g, unsigned char b, unsigned char a,
@@ -47,6 +53,7 @@ extern const struct MotionKey data_00218b64[4];
 extern const MemberCallback data_00218650;
 extern const MemberCallback data_002188a0;
 extern const MemberCallback data_00218948;
+extern const MemberCallback data_00218adc;
 extern const MemberCallback data_00218ae4;
 }
 #endif

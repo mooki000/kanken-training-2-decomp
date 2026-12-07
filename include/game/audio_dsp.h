@@ -26,7 +26,9 @@ struct AudioDspSettings {
     unsigned short value1e;
     unsigned short reserved20;
     unsigned short value22;
-    unsigned char reserved24[0x14];
+    unsigned char reserved24[4];
+    short aux_bus_enable[2];   /* +0x28 [INFERENCE] per-AUX-bus enable, written by func_00180d10 (strh) */
+    unsigned char reserved2c[0x0c];
     unsigned char mode38, option39;
     short value3a, first, second;
     short coefficients[5];

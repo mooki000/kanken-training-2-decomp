@@ -32,7 +32,7 @@ int func_001137c4(struct InputService *service, const char *service_name)
 
     if (*initialized)
         return (CtrResult)0xe0a04ff9u;
-    result = func_0019edcc();
+    result = func_0019edcc().value;
     if (((unsigned)result & 0x3ff) != 0x3f9)
         assert_success(result);
     result = func_00192b44(&data_0024311c.handle, service_name, strlen(service_name), 0);

@@ -17,7 +17,7 @@ void UserSelectScene::onExit()
     } else {
         func_00181b58(8);
         index = 3;
-        func_0016f55c(3, 0, 1, 0, 0, 0.0f, 0.0f);
+        func_0016f55c(3, 0, 1, 0.0f, 0.0f, 0, 0);
     }
     func_00176e24(this);
     func_00176df4();

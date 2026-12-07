@@ -68,3 +68,35 @@ Result func_0019e81c(const ServiceResult *result)
         return selected;
     }
 }
+
+/* [INFERENCE] FS-module (78) result-range predicates over the translated
+ * result: the module field is compared in place (output-shaping: the module()
+ * helper changes the code size), ranges on the description. They share this
+ * unit with the translator: their callers' frames are not realigned around the
+ * same-unit call (lr-only save). */
+int func_001266e4(const ServiceResult *result)
+{
+    Result code = func_0019e81c(result);
+    unsigned d;
+    if ((code.value & 0x3fc00) != (0x4eu << 10))
+        return 0;
+    d = description(code);
+    return (d >= 0xc0 && d < 0x100) || (d >= 0x140 && d < 0x180) || (d >= 0x40 && d < 0x60);
+}
+
+int func_0012672c(const ServiceResult *result)
+{
+    Result code = func_0019e81c(result);
+    if ((code.value & 0x3fc00) != (0x4eu << 10))
+        return 0;
+    switch (static_cast<int>(code.value)) {
+    case (int)0xc8a13909u:
+    case (int)0xc8c13885u:
+    case (int)0xc941390du:
+    case (int)0xc9413910u:
+    case (int)0xc9413912u:
+    case (int)0xc961391au:
+        return 1;
+    }
+    return description(code) >= 0x60 && description(code) < 0x80;
+}

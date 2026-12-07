@@ -1415,11 +1415,6 @@
       "kind": "unmatched_function",
       "evidence": "[INFERENCE] Scene 7 (Kentei Exam mode (arcAppKntDat.bin, Knt_* layouts, arcSikenPrmDat.bin)) vtable 0x223544 slot03 (Prepare)."
     },
-    "ExamScene_SubDispatch": {
-      "address": 1454764,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] Scene 7 (Kentei Exam mode (arcAppKntDat.bin, Knt_* layouts, arcSikenPrmDat.bin)) vtable 0x223544 slot06 (SubDispatch)."
-    },
     "Exam_MainController": {
       "address": 1540436,
       "kind": "unmatched_function",
@@ -1983,11 +1978,6 @@
       "kind": "unmatched_function",
       "evidence": "[INFERENCE] Scene 14 (User name-edit screen (Usr_Bg_Up_00, Qst_Btn_* handwriting input, Fnc_Bg_Up_Lbl_00; returns to Scene 4)) vtable 0x2237e0 slot00 (Dtor)."
     },
-    "NameEditScene_Enter": {
-      "address": 1984668,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] Scene 14 (User name-edit screen (Usr_Bg_Up_00, Qst_Btn_* handwriting input, Fnc_Bg_Up_Lbl_00; returns to Scene 4)) vtable 0x2237e0 slot02 (Enter)."
-    },
     "NameEditScene_Exit": {
       "address": 1983500,
       "kind": "unmatched_function",
@@ -2002,11 +1992,6 @@
       "address": 1982264,
       "kind": "unmatched_function",
       "evidence": "[INFERENCE] Scene 14 (User name-edit screen (Usr_Bg_Up_00, Qst_Btn_* handwriting input, Fnc_Bg_Up_Lbl_00; returns to Scene 4)) vtable 0x2237e0 slot06 (SubDispatch)."
-    },
-    "NameEditScene_Update": {
-      "address": 1986964,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] Scene 14 (User name-edit screen (Usr_Bg_Up_00, Qst_Btn_* handwriting input, Fnc_Bg_Up_Lbl_00; returns to Scene 4)) vtable 0x2237e0 slot04 (Update)."
     },
     "NameTable_PopulateNames": {
       "address": 1801552,
@@ -2199,9 +2184,9 @@
       "evidence": "[INFERENCE] Mounts SaveData archive ('data:') via nn::fs mount (0x120dc4) and handles format fallback (0x120e40); called by SaveFsWorker_ThreadMain (0x10af8c)."
     },
     "SaveFsWorker_ReadItem": {
-      "address": 1119600,
+      "address": 1118764,
       "kind": "unmatched_function",
-      "evidence": "[INFERENCE] Executes kind-0 save-file read work item on mounted 'data:' archive; sole caller SaveFsWorker_ThreadMain (0x10af8c)."
+      "evidence": "[INFERENCE] Executes a kind-1 (read) work item on the mounted 'data:' archive: opens the item path with nn::fs open mode 1 (read; `mov r2, #1` at 0x00111298 before bl 0x0019d6f4 at 0x001112a8), reads only (four bl 0x0019000c), then calls the item callback (blx r3 at 0x00111534); sole caller SaveFsWorker_ThreadMain (bl at 0x0010b068, kind == 1). Corrected in c038 (was swapped with SaveFsWorker_WriteItem)."
     },
     "SaveFsWorker_ResetWorkItems": {
       "address": 1068504,
@@ -2219,24 +2204,24 @@
       "evidence": "[INFERENCE] Signals stop on g_save_fs_worker_signal (0x2d3158), joins SaveFsWorker thread, and frees g_save_fs_worker (bss_002d2138) work items."
     },
     "SaveFsWorker_SubmitRead": {
-      "address": 1580244,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] Allocates/populates a read work item in g_save_fs_worker (bss_002d2138) and signals g_save_fs_worker_signal (0x2d3158)."
-    },
-    "SaveFsWorker_SubmitWrite": {
       "address": 1334204,
       "kind": "unmatched_function",
-      "evidence": "[INFERENCE] Allocates/populates a write work item in g_save_fs_worker (bss_002d2138) and signals g_save_fs_worker_signal (0x2d3158)."
+      "evidence": "[INFERENCE] Claims a free 44-byte work item in g_save_fs_worker (bss_002d2138), stores kind 1 (`str r8, [r4, #4]` with r8 = 1 at 0x00145c24; kind 1 runs SaveFsWorker_ReadItem 0x11122c) and signals g_save_fs_worker_signal (0x2d3158); sole caller func_001415ec (bl at 0x001416e0). Corrected in c038 (was swapped with SaveFsWorker_SubmitWrite)."
+    },
+    "SaveFsWorker_SubmitWrite": {
+      "address": 1580244,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Claims a free 44-byte work item in g_save_fs_worker (bss_002d2138), stores kind 0 (`str r5, [r4, #4]` with r5 = 0 at 0x00181d3c; kind 0 runs SaveFsWorker_WriteItem 0x111570) and signals g_save_fs_worker_signal (0x2d3158); callers func_001415ec (bl at 0x00141708, 0x00141728, 0x00141748). Corrected in c038 (was swapped with SaveFsWorker_SubmitRead)."
     },
     "SaveFsWorker_ThreadMain": {
       "address": 1093516,
       "kind": "function",
-      "evidence": "[INFERENCE] Background thread entry for g_save_fs_worker (bss_002d2138): mounts 'data:' (g_save_mount_name 0x242218), optionally formats SaveData, executes read/write items (0x111570/0x11122c), commits, and unmounts."
+      "evidence": "[INFERENCE] Background thread entry for g_save_fs_worker (bss_002d2138): mounts 'data:' (g_save_mount_name 0x242218), optionally formats SaveData, executes write/read items (kind 0 -> 0x111570, kind 1 -> 0x11122c), commits, and unmounts."
     },
     "SaveFsWorker_WriteItem": {
-      "address": 1118764,
+      "address": 1119600,
       "kind": "unmatched_function",
-      "evidence": "[INFERENCE] Executes kind-1 save-file write work item on mounted 'data:' archive; sole caller SaveFsWorker_ThreadMain (0x10af8c)."
+      "evidence": "[INFERENCE] Executes a kind-0 (write) work item on the mounted 'data:' archive: stamps a random u32 at +8 and at the image tail and the 8-byte magic, calls the item callback (blx r3 at 0x0011168c), reads the existing file with open mode 1 (0x001116dc, bl 0x0019d6f4 at 0x001116f4) and rewrites it with open mode 6 (write|create; `mov r2, #6` at 0x00111848, bl 0x0019d6f4 at 0x0011185c) through bl 0x0018ff34; sole caller SaveFsWorker_ThreadMain (bl at 0x0010b054, kind == 0). Corrected in c038 (was swapped with SaveFsWorker_ReadItem)."
     },
     "SceneBase_InitComponents": {
       "address": 1524868,
@@ -2685,11 +2670,6 @@
       "kind": "unmatched_function",
       "evidence": "[INFERENCE] Scene 9 (Kunren Training mode (arcAppKrnDat.bin, Krn_* layouts)) vtable 0x223570 slot05 (Exit)."
     },
-    "TrainingScene_Prepare": {
-      "address": 1720508,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] Scene 9 (Kunren Training mode (arcAppKrnDat.bin, Krn_* layouts)) vtable 0x223570 slot03 (Prepare)."
-    },
     "TrainingScene_SubDispatch": {
       "address": 1715612,
       "kind": "unmatched_function",
@@ -2764,11 +2744,6 @@
       "address": 1838420,
       "kind": "unmatched_function",
       "evidence": "[INFERENCE] Scene 3 (User profile setup/edit (Usr_Bg_Up_00, Usr_BtnL_00/01; transitions to Scene 4 or 10)) vtable 0x22374c slot00 (Dtor)."
-    },
-    "UserSetupScene_Enter": {
-      "address": 1828492,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] Scene 3 (User profile setup/edit (Usr_Bg_Up_00, Usr_BtnL_00/01; transitions to Scene 4 or 10)) vtable 0x22374c slot02 (Enter)."
     },
     "UserSetupScene_Exit": {
       "address": 1827200,
@@ -3038,12 +3013,12 @@
     "_ZN13NameEditScene7onEnterEv": {
       "address": 1984668,
       "kind": "function",
-      "evidence": "[INFERENCE] NameEditScene::onEnter slot[2] of _ZTV13NameEditScene (0x002237d8): cell 0x002237e8 = address point 0x002237e0 + 0x08 holds 0x001e489c, its only reference; the same table holds D1 0x001e567c (+0x00), onUpdate 0x001e5194 (+0x10), onExit 0x001e440c (+0x14) and onSubUpdate 0x001e3f38 (+0x18). Same address as NameEditScene_Enter."
+      "evidence": "[INFERENCE] NameEditScene::onEnter slot[2] of _ZTV13NameEditScene (0x002237d8): cell 0x002237e8 = address point 0x002237e0 + 0x08 holds 0x001e489c, its only reference; the same table holds D1 0x001e567c (+0x00), onUpdate 0x001e5194 (+0x10), onExit 0x001e440c (+0x14) and onSubUpdate 0x001e3f38 (+0x18). Replaces the readability label NameEditScene_Enter (retired in c038)."
     },
     "_ZN13NameEditScene8onUpdateEv": {
       "address": 1986964,
       "kind": "function",
-      "evidence": "[INFERENCE] NameEditScene::onUpdate slot[4] of _ZTV13NameEditScene (0x002237d8): cell 0x002237f0 = address point 0x002237e0 + 0x10 holds 0x001e5194, its only reference. Same address as NameEditScene_Update."
+      "evidence": "[INFERENCE] NameEditScene::onUpdate slot[4] of _ZTV13NameEditScene (0x002237d8): cell 0x002237f0 = address point 0x002237e0 + 0x10 holds 0x001e5194, its only reference. Replaces the readability label NameEditScene_Update (retired in c038)."
     },
     "_ZN13NameEditSceneC1Ev": {
       "address": 1988184,
@@ -3092,7 +3067,7 @@
     "_ZN13TrainingScene6onInitEv": {
       "address": 1720508,
       "kind": "function",
-      "evidence": "[INFERENCE] TrainingScene::onInit slot[3] of _ZTV13TrainingScene (0x00223568): cell 0x0022357c = address point 0x00223570 + 0x0c holds 0x001a40bc, its only reference; the same table holds onUpdate 0x001a73e8 (+0x10) and onExit 0x001a407c (+0x14). Same address as TrainingScene_Prepare."
+      "evidence": "[INFERENCE] TrainingScene::onInit slot[3] of _ZTV13TrainingScene (0x00223568): cell 0x0022357c = address point 0x00223570 + 0x0c holds 0x001a40bc, its only reference; the same table holds onUpdate 0x001a73e8 (+0x10) and onExit 0x001a407c (+0x14). Replaces the readability label TrainingScene_Prepare (retired in c038)."
     },
     "_ZN13TrainingScene8onUpdateEv": {
       "address": 1733608,
@@ -3313,6 +3288,11 @@
     "_ZN14UserSetupScene6onInitEv": {
       "address": 1827400,
       "evidence": "[INFERENCE] Scene 03 (UserSetupScene) vtable 0x0022374c slot[3] onInit."
+    },
+    "_ZN14UserSetupScene7onEnterEv": {
+      "address": 1828492,
+      "kind": "function",
+      "evidence": "[INFERENCE] UserSetupScene::onEnter slot[2] of _ZTV14UserSetupScene (0x00223744): cell 0x00223754 = address point 0x0022374c + 0x08 holds 0x001be68c, its only reference; the same table holds D1 0x001c0d54 (+0x00), null D0 (+0x04), onInit 0x001be248 (+0x0c), onUpdate 0x001bf018 (+0x10), onExit 0x001be180 (+0x14) and a null slot[6]. Replaces the readability label UserSetupScene_Enter (retired in c038)."
     },
     "_ZN14UserSetupSceneC1Ev": {
       "address": 1838384,
@@ -4238,6 +4218,11 @@
     "_ZN2nw3lyt4Pane18FindMaterialByNameEPKcb": {
       "address": 1890580,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-game/sources/libraries/lyt/lyt_Pane.json; full-unit match receipt is beside this overlay."
+    },
+    "_ZN2nw3lyt4Pane18SetAnimationEnableEPNS0_13AnimTransformEbb": {
+      "address": 1890776,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::lyt::Pane::SetAnimationEnable(AnimTransform*, bool, bool): its only references are the five vtable cells 0x002241c4, 0x002242bc, 0x00224344, 0x002243c4, 0x0022444c, each 0x18 after a cell holding the bound Pane::BindAnimation 0x001cd7ec (0x002241ac, 0x002242a4, 0x0022432c, 0x002243ac, 0x00224434) and 0x14 after the bound Pane::UnbindAnimation 0x001cd8a0, i.e. six slots after BindAnimation in the upstream lyt_Pane.h virtual order (UnbindAnimation, UnbindAllAnimation, UnbindAnimationSelf, two FindAnimationLinkSelf overloads, SetAnimationEnable(AnimTransform*, bool, bool)); the five tables are the Pane-derived layout classes (class identities [INFERENCE])."
     },
     "_ZN2nw3lyt4Pane7AnimateEj": {
       "address": 1890980,

@@ -17,7 +17,7 @@ static __forceinline bool result_failed(unsigned result)
 struct Result func_0012e7f8(unsigned *handle, const char *name)
 {
     struct Result out;
-    unsigned result = func_0019edcc();
+    unsigned result = func_0019edcc().value;
     if (result_failed(result))
         func_0019f568();
     if (*handle != 0) {

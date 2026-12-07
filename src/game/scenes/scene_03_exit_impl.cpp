@@ -18,7 +18,7 @@ void UserSetupScene::onExit()
         func_0016d310(controller);
     }
     if (option) {
-        func_0016f55c(3, 1, 1, 0, 0, 0.0f, 0.0f);
+        func_0016f55c(3, 1, 1, 0.0f, 0.0f, 0, 0);
         index = 10;
     } else {
         index = 4;

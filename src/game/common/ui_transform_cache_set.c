@@ -1,10 +1,11 @@
 #include "game/functions.h"
 #include "game/notification.h"
 
-/* Core and VFP parameter allocation is independent. The callers supply all five
- * core words together with x and y in the first two floating-point inputs. */
-void func_0016f55c(int group, int index, unsigned value, unsigned count,
-                   unsigned flags, float x, float y)
+/* Parameters follow struct TransformEntry's field order. Core and VFP argument registers are
+ * allocated independently, so this order only shows at call sites (argument evaluation order
+ * decides where an enclosing scene's literal pool lands). */
+void func_0016f55c(int group, int index, unsigned value, float x, float y,
+                   unsigned count, unsigned flags)
 {
     struct TransformEntry *entry = &bss_00280af0.transforms[group][index];
     entry->reserved00 = value;

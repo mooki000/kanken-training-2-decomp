@@ -17,7 +17,7 @@ static __forceinline void exit_user_setup(UserSetupScene *scene)
             func_0016d310(scene->controller);
         }
         if (scene->option) {
-            func_0016f55c(3, 1, 1u, 0u, 0u, 0.0f, 0.0f);
+            func_0016f55c(3, 1, 1u, 0.0f, 0.0f, 0u, 0u);
             scene->index = 10;
         } else {
             scene->index = 4;

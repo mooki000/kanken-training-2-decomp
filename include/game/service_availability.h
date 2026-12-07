@@ -6,6 +6,7 @@ struct ServiceConfigurationWords;
 struct ServiceReferenceState;
 struct StreamMutex;
 
+#include "game/result.h"
 #include "game/runtime.h"
 #include "ctr/ipc.h"
 
@@ -22,7 +23,9 @@ extern "C" {
 extern struct StreamMutex bss_0049ee70;
 extern struct ServiceReferenceState data_00242a1c;
 extern const char data_0021ab9c[];
-int func_0019edcc(void);
+/* [INFERENCE] SDK service-manager initialization; returns the one-word result
+ * object (a struct return, as its C++ callers' register allocation shows). */
+struct Result func_0019edcc(void);
 void func_0010bed4(void);
 void func_0010be58(void);
 void func_0010bf74(void);

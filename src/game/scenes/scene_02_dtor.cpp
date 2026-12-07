@@ -15,7 +15,7 @@ static __forceinline void exit_user_select(UserSelectScene *scene)
             func_00181b58(9);
         } else {
             func_00181b58(8);
-            func_0016f55c(scene->index = 3, 0, 1u, 0u, 0u, 0.0f, 0.0f);
+            func_0016f55c(scene->index = 3, 0, 1u, 0.0f, 0.0f, 0u, 0u);
         }
         func_00176e24(scene);
         func_00176df4();

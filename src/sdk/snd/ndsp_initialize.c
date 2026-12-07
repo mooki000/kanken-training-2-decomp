@@ -48,7 +48,7 @@ unsigned func_00142764(void)
     signed char value;
     if (data_00242d90.initialized)
         return 0x0820abf9;
-    result = func_0019edcc();
+    result = func_0019edcc().value;
     if (result_failed(result))
         return result;
     result = func_00142838(&bss_004b5284, 0);

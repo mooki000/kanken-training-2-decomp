@@ -18,9 +18,9 @@ static void refresh_rows(struct IdiomDictionaryScene *screen)
     int row;
     for (row = 0; row < 5; ++row) {
         int index = i + base;
-        /* ORIGINAL BUG: a negative page yields a negative index, which passes
-         * both signed upper-bound checks and reads indices[index] out of
-         * bounds (as in func_0016c9f0). */
+        /* func_001bbc50 resets page to 0 before this refresh, so index = row
+         * (0..4) here; the unchecked negative-page case belongs to the
+         * page-driven refresh func_0016c9f0. */
         if (index < screen->item_count && index < 495)
             func_001eafa0(screen->base.display, i,
                           func_00170c00(screen->base.primary, screen->indices[index]));

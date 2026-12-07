@@ -26,9 +26,12 @@ extern "C" u32 func_0019576c(const nw::ut::FloatColor *color)
 namespace nn {
 namespace math {
 
-/* [INFERENCE] Inline CTR-SDK clamp; include/nn/math.h only declares it. The
- * body is supplied after its use, so the instantiation is emitted at the end
- * of this translation unit. */
+/* [INFERENCE] Inline CTR-SDK clamp; include/nn/math.h only declares it (non-inline:
+ * declared inline there, units that reach nw/ut/ut_Color.h without this body fail
+ * with armcc #821, inline function referenced but not defined). Output-shaping
+ * placement: the body is supplied after its four uses (the instantiation is then
+ * emitted at the end of this translation unit); defined before func_0019576c, the
+ * function mismatches at +0x0. */
 template <typename T>
 inline T Clamp(T x, T low, T high)
 {

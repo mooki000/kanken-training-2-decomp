@@ -12,8 +12,6 @@ struct W17DisplayGroup;
 struct W17Panel1578;
 struct W17Panel16e8;
 struct W17Panel1dc4;
-struct W17Panel395c;
-struct W17Panel43f0;
 
 #include "game/screen.h"
 #include "game/pane_descriptors.h"
@@ -59,9 +57,9 @@ extern void func_001c2280(struct W6DisplayCollection *view, int year, int month,
 extern void func_001c20d0(struct W18DisplayCollection *collection);
 extern void func_001c2020(struct W18DisplayCollection *collection);
 extern void func_00170fc4(struct W18DisplayCollection *objects, int index, int value);
-/* [INFERENCE] W6DisplayCollection destructor, registered as the calendar
- * view's static destructor by func_001c21c8 (not yet matched): it releases the
- * 63 cells of objects[0], frees and clears the table and returns this. */
+/* [INFERENCE] W6DisplayCollection destructor (not yet matched), registered by
+ * func_001c21c8 as the calendar view's static destructor: it releases the 63
+ * cells of objects[0], frees and clears the table and returns this. */
 extern struct W6DisplayCollection *func_001c2c44(struct W6DisplayCollection *collection);
 /* [INFERENCE] Source-only typed no-op registration (removed by the linker
  * model): the original call to the return-only __aeabi_atexit (0x00164ebc)

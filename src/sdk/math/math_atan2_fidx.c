@@ -1,4 +1,4 @@
-extern float func_001c5bc0(float value);
+#include "game/matrix.h"
 
 float func_001c5c7c(float y, float x)
 {
