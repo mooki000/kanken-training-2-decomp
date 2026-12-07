@@ -1,14 +1,16 @@
 # Gate design — frozen v1.22 (2026-12-05)
 
 Revisions:
-- **v1.23** (**PENDING — proposed 2026-12-07, NOT ADOPTED**; requires the V21 adoption sequencing
-  below; until then frozen v1.22 governs and no checkpoint may select v21): adds the explicitly
-  selected immutable model `armlink5-inline-branchnop-v21`, identical to adopted
-  `armlink5-inline-branchnop-v20` (inheriting all adopted R1, L1, U1 and COMDAT rules and
-  obligations verbatim) except for two fail-closed refinements of R1's original-code call-ABI
-  CFG: **T1**, an unconditional `BX rN` (N in r0–r12) is a tail exit with no successor edge only
-  when every path reaching it restores SP, r4–r11, s16–s31 and the entry return address in lr
-  or rN; and **T2**, `SXTB`/`SXTH`/`UXTB`/`UXTH` have modeled effects, and an unrotated,
+- **v1.23** (**PENDING — proposed 2026-12-07, revised r2, NOT ADOPTED**; requires the V21
+  adoption sequencing below; until then frozen v1.22 governs and no checkpoint may select v21,
+  which the tooling does not enforce): adds the explicitly selected immutable model
+  `armlink5-inline-branchnop-v21`, identical to adopted `armlink5-inline-branchnop-v20`
+  (inheriting all adopted R1, L1, U1 and COMDAT rules and obligations verbatim) except for two
+  fail-closed refinements of R1's original-code call-ABI CFG: **T1**, an unconditional `BX rN`
+  (N in r0–r12) is a tail exit with no successor edge only when every path reaching it
+  restores SP, r4–r11, s16–s31 and the entry return address in lr or rN, and rN is not
+  PC-derived on any path; and **T2**, `SXTB`/`SXTH`/`UXTB`/`UXTH` have modeled effects (so
+  a reachable extension no longer makes its whole caller unresolvable), and an unrotated,
   unconditional same-register extension of a bounded-switch index preserves it only when every
   admitted index lies in its identity range. Frozen `strict-v1`..`v20` are unmodified; defaults
   remain `v2`/`none`.
@@ -402,6 +404,9 @@ texts, Main running the integrated full suite, and finalization and closure of e
 checkpoint under its existing frozen evidence. Record the revision only **between**
 checkpoints and before the first new prepare selecting `armlink5-inline-branchnop-v21`. Do not
 change an in-flight checkpoint's gates/model or retroactively reinterpret any earlier selection.
+`tools/accept.py` accepts every registered model name, so this barrier is procedural: a
+prepare that selects `armlink5-inline-branchnop-v21` before v1.23 is recorded as adopted is
+invalid and must be discarded, not reviewed.
 
 The inherited v4/v6/v8/v18/v20 bounded-switch, function-entry-alias, independent-binding, R1,
 complete own-unwind, witnessed U1 and non-allocated COMDAT authorizations also apply under
@@ -719,28 +724,41 @@ A credited caller may use R1 only when all the following conditions hold:
    every catalogued entry over the complete decoded CFG (fall-through, branches and every
    bounded table edge; unknown transfers have no successors) establishes on every path
    reaching it: SP equal to its entry value; r4–r11 and s16–s31 holding their entry values;
-   and the entry return address in lr or in rN. Core destinations come only from the explicit
-   effect allowlist. SP may change only through SP-based LDM/STM and VLDM/VSTM, immediate
-   pre-/post-indexed single SP-based loads/stores and `ADD`/`SUB sp, sp, #imm` without flags;
-   any other or conditional SP change, or differing depths at a join, is unproven. A register
-   regains an entry value only from a stack word still proven to hold it (not overwritten by
-   any overlapping SP-based store, never below SP since) or a plain `MOV rd, rm`. Both readings
-   of a VFP destination field count as written. Calls and removed-call sites clobber r0–r3,
-   r12, lr and s0–s15; conditional instructions keep only what holds either way. The outgoing
-   clobber walk still checks the BX's own register read, then ends that path as at a call.
-   Conditional BX, `BX sp`/`BX pc` and every unproven candidate remain unknown and refuse.
+   the entry return address in lr or in rN; and rN not PC-derived. Core destinations come only
+   from the explicit effect allowlist. SP may change only through SP-based LDM/STM and
+   VLDM/VSTM, immediate pre-/post-indexed single SP-based loads/stores and `ADD`/`SUB sp, sp,
+   #imm` without flags; any other or conditional SP change, or differing depths at a join, is
+   unproven. A register regains an entry value only from a stack word still proven to hold it
+   (not overwritten by any overlapping SP-based store, never below SP since) or a plain
+   `MOV rd, rm`. Both readings of a VFP destination field count as written. Calls and
+   removed-call sites clobber r0–r3, r12, lr and s0–s15; conditional instructions keep only
+   what holds either way. A register is PC-derived, on any path, after a data-processing
+   instruction whose Rn or register operand is PC or a PC-derived register, or after
+   `LDR rd, [pc, #±imm]` whose literal word in the caller's own pool lies in its decoded code;
+   any other write clears it. The outgoing clobber walk still checks the BX's own register
+   read, then ends that path as at a call. Conditional BX, `BX sp`/`BX pc` and every unproven
+   candidate remain unknown and refuse.
 
    **T2 — extended switch indexes.** The effect allowlist also admits A1 non-accumulating
-   `SXTB`/`SXTH`/`UXTB`/`UXTH` (Rn field `0b1111`, bits 9:8 zero, Rd/Rm not PC, not
-   unconditional-only): one core destination, no NZCV. In the guard window an extension writing
-   the index is admitted only when unconditional, unrotated and same-register, and every index
-   the writer admits (0..N−1 for LO, 0..N for LS) lies within its identity range (`SXTB` ≤ 0x7F,
-   `UXTB` ≤ 0xFF, `SXTH` ≤ 0x7FFF, `UXTH` ≤ 0xFFFF). Any other extension of the index is an index
-   write and leaves the table unresolved; all other v4 table conditions apply unchanged.
+   `SXTB`/`SXTH`/`UXTB`/`UXTH` (condition field not `0b1111`, Rn field `0b1111`, bits 9:8
+   zero, Rd/Rm not PC): one core destination, no NZCV. Under v4–v20 every reachable extension
+   had unknown flow and refused its whole caller, with or without a switch; this admission
+   alone is most of T2's effect (115 of the 128 measured newly resolved callers have no
+   resolved table). In the guard window an extension writing the index is admitted only when
+   unconditional, unrotated and same-register, and every index the writer admits (0..N−1 for
+   LO, 0..N for LS) lies within the identity range of every such extension (`SXTB` ≤ 0x7F,
+   `UXTB` ≤ 0xFF, `SXTH` ≤ 0x7FFF, `UXTH` ≤ 0xFFFF). Any other extension of the index is an
+   index write and leaves the table unresolved; all other v4 table conditions apply unchanged.
+   No current catalogue table has an index extension in its guard window.
 
-   T1/T2 do not prove the BX target, that it lies outside the caller, the tail exit's implicit
-   argument reads, the absence of saved-word aliasing through non-SP pointers or callees, or
-   any historical helper identity; reviewers discharge these as for ordinary calls and exits.
+   T1/T2 do not prove: the BX target or that it lies outside the caller (an in-function
+   address reaching rN through memory is not detected, and `BX r4`–`BX r11` holding the
+   caller's entry value with lr intact is accepted); the tail exit's implicit argument reads;
+   that callees return and preserve SP, r4–r11 and s16–s31 (assumed per the AAPCS at every
+   call and removed-call site); paths that do not start at a catalogued entry (exception
+   landing pads, jumps from other functions into shared code); the absence of saved-word
+   aliasing through non-SP pointers or callees; or any historical helper identity. Reviewers
+   discharge these as for ordinary calls and exits.
 5. At least one call to each removed entity is inlined. No reference survives in
    any supplied allocated section, including otherwise unplaced sections. A
    pointer, tail B, dependency, interior/addended target, incompatible condition
@@ -881,12 +899,17 @@ Records: `accept/<cp>/` (exclusive-create JSON; FAIL kept), `docs/progress-histo
   zero value/size, identical binding/visibility, no allocated relocation targeting any
   non-allocated group member) and that retired `v19` remains unselectable.
 - For v21 (pending v1.23, not adopted), follow the V21 adoption sequencing above before any
-  prepare selects it. For every affected R1 caller, inspect each proven `BX rN` exit: re-derive
-  the restored SP depth, r4–r11/s16–s31 and return-address location on every incoming path
-  from the original catalogue ranges; confirm the exit is a tail call or return of this
-  function rather than an intra-function transfer; check the tail exit's implicit argument
-  registers against the removed helper's clobbers; and for every extension in a switch guard
-  window, re-derive the decoded bound, condition and identity range.
+  prepare selects it, and reject any prepare that selected it earlier. For every affected R1
+  caller, inspect each proven `BX rN` exit: re-derive the restored SP depth, r4–r11/s16–s31 and
+  return-address location on every incoming path from the original catalogue ranges; confirm
+  the exit is a tail call or return of this function rather than an intra-function transfer
+  (including targets reaching rN through memory, and `BX r4`–`BX r11` caller-value transfers);
+  check the tail exit's implicit argument registers against the removed helper's clobbers;
+  confirm no path into the caller starts outside a catalogued entry; and accept that callees
+  preserve the AAPCS callee-saved state. For T2, note that most affected callers have no
+  switch: there, review the extension as an ordinary data-flow instruction in the R1 walks. For
+  any extension in a switch guard window (none in the current catalogue), re-derive the decoded
+  bound, condition and every identity range.
 - Inspect every original SHT_GROUP declaration and ownership witness, including empty,
   zero-sized and filtered/nonallocated cases. Establish each affected copy/member's own
   removal proof and complete metadata/target agreement; signatures, outer unit labels

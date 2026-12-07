@@ -565,16 +565,19 @@ class _Frame(NamedTuple):
     `sp` is SP minus its value at the catalogued entry the path started from. `core` (r0-r15) and
     `vfp` (s0-s31) name the entry register whose entry value each register certainly still holds,
     else None; only the AAPCS callee-saved r4-r11/s16-s31 and the return address (lr) are named.
-    `slots` lists the entry-relative stack words at or above SP certainly holding such a value."""
+    `slots` lists the entry-relative stack words at or above SP certainly holding such a value.
+    `pc_derived` is the opposite, a may-property: core registers that hold a value computed from
+    the PC, or a literal address inside this caller's code, on at least one path."""
 
     sp: int
     core: tuple
     vfp: tuple
     slots: frozenset
+    pc_derived: frozenset
 
 
 _FRAME_ENTRY = _Frame(0, tuple(f"r{n}" if 4 <= n <= 11 else "lr" if n == 14 else None for n in range(16)),
-                      tuple(f"s{n}" if n >= 16 else None for n in range(32)), frozenset())
+                      tuple(f"s{n}" if n >= 16 else None for n in range(32)), frozenset(), frozenset())
 _FRAME_CALL_CLOBBERED = (0, 1, 2, 3, 12, 14)  # AAPCS: a call may change r0-r3, r12, lr and s0-s15
 _FRAME_LOADS = frozenset((cs_arm.ARM_INS_LDR, cs_arm.ARM_INS_LDRB, cs_arm.ARM_INS_LDRH, cs_arm.ARM_INS_LDRSB,
                           cs_arm.ARM_INS_LDRSH, cs_arm.ARM_INS_LDRD))
@@ -590,17 +593,22 @@ def _frame_meet(first: _Frame | None, second: _Frame | None) -> _Frame | None:
     if first is None or second is None or first.sp != second.sp:
         return None
     return _Frame(first.sp, tuple(a if a == b else None for a, b in zip(first.core, second.core)),
-                  tuple(a if a == b else None for a, b in zip(first.vfp, second.vfp)), first.slots & second.slots)
+                  tuple(a if a == b else None for a, b in zip(first.vfp, second.vfp)), first.slots & second.slots,
+                  first.pc_derived | second.pc_derived)
 
 
-def _frame_step(insn, frame: _Frame, call: bool, extensions: bool) -> _Frame | None:
+def _frame_step(insn, frame: _Frame, call: bool, extensions: bool, pool: dict[int, int],
+                extent: tuple[int, int]) -> _Frame | None:
     """The frame after `insn` executes; None when its SP effect (or the instruction) is not modeled.
 
     Core destinations come only from `_arm_switch_effects`. SP may change only through exact
     LDM/STM (PUSH/POP), VLDM/VSTM (VPUSH/VPOP), immediate pre/post-indexed single loads/stores
     and `ADD`/`SUB sp, sp, #imm`; anything else writing SP is a refusal. Exact values move only
     through SP-based word transfers and plain `MOV rd, rm`; every other destination is unknown.
-    Stores through any other base register are not modeled as aliasing a saved stack word."""
+    Stores through any other base register are not modeled as aliasing a saved stack word.
+    A data-processing result computed from the PC or a PC-derived register, and an `LDR rd,
+    [pc, #imm]` whose literal word in this caller's `pool` lies inside `extent`, are PC-derived;
+    any other write clears that property."""
     effects = _arm_switch_effects(insn, extensions)
     if effects is None:
         return None
@@ -708,15 +716,28 @@ def _frame_step(insn, frame: _Frame, call: bool, extensions: bool) -> _Frame | N
             return None
         if n != 15:
             core[n] = None
+    derived = set(frame.pc_derived) - written
+    if insn.id in _ARM_SWITCH_DP_OPS and rd in written and rd != 15:
+        sources = set() if (word >> 21) & 15 in (13, 15) else {rn}  # MOV/MVN have no Rn operand
+        if not word & (1 << 25):
+            sources.add(word & 15)
+        if sources & (frame.pc_derived | {15}):
+            derived.add(rd)
+    elif insn.id == cs_arm.ARM_INS_LDR and rn == 15 and not word & (1 << 25) and rd in written:
+        literal = pool.get(insn.address + 8 + (word & 0xFFF if up else -(word & 0xFFF)))
+        if literal is not None and extent[0] <= literal & ~1 < extent[1]:
+            derived.add(rd)
     if call:
         for n in _FRAME_CALL_CLOBBERED:
             core[n] = None
         vfp[:16] = [None] * 16
-    return _Frame(sp, tuple(core), tuple(vfp), frozenset((offset, tag) for offset, tag in slots.items() if offset >= sp))
+        derived -= set(_FRAME_CALL_CLOBBERED)
+    return _Frame(sp, tuple(core), tuple(vfp), frozenset((offset, tag) for offset, tag in slots.items() if offset >= sp),
+                  frozenset(derived))
 
 
 def _arm_tail_calls(instructions: dict, flows: dict, successors: dict, entries: set[int],
-                    call_sites: set[int], extensions: bool) -> set[int]:
+                    call_sites: set[int], extensions: bool, pool: dict[int, int]) -> set[int]:
     """V21: every unconditional `bx rN` (r0-r12) proven to leave the function as a tail call or return.
 
     A forward must-analysis from every catalogued entry over the complete decoded CFG (resolved
@@ -724,13 +745,15 @@ def _arm_tail_calls(instructions: dict, flows: dict, successors: dict, entries: 
     must establish on **every** path reaching the BX: SP back at its entry depth; r4-r11 and
     s16-s31 (d8-d15) holding their entry values; and the entry return address in lr (a tail
     call) or in rN itself (a return). Conditional instructions meet their executed and skipped
-    states; calls and removed-call sites clobber r0-r3/r12/lr/s0-s15. Anything else stays unknown.
+    states; calls and removed-call sites clobber r0-r3/r12/lr/s0-s15. A target register that
+    may be PC-derived on any path (see `_frame_step`) is refused. Anything else stays unknown.
     """
     candidates = {address for address, insn in instructions.items()
                   if flows[address] == "unknown" and _arm_word(insn) & 0xFFFFFFF0 == _FRAME_BX
                   and _arm_word(insn) & 15 < 13}
     if not candidates:
         return set()
+    extent = min(instructions), max(instructions) + 4
     frames: dict[int, _Frame | None] = {}
     pending = []
     for entry in entries & instructions.keys():
@@ -743,7 +766,7 @@ def _arm_tail_calls(instructions: dict, flows: dict, successors: dict, entries: 
         if frame is None or flow in ("branch", "return", "switch"):
             out = frame  # these write only the PC: every in-function edge sees the frame unchanged
         else:
-            executed = _frame_step(insn, frame, flow == "call", extensions)
+            executed = _frame_step(insn, frame, flow == "call", extensions, pool, extent)
             out = executed if insn.cc in (cs_arm.ARM_CC_AL, cs_arm.ARM_CC_INVALID) else _frame_meet(frame, executed)
         for following in successors[address]:
             merged = _frame_meet(frames[following], out) if following in frames else out
@@ -752,10 +775,10 @@ def _arm_tail_calls(instructions: dict, flows: dict, successors: dict, entries: 
                 pending.append(following)
     proven = set()
     for address in candidates:
-        frame = frames.get(address)
+        frame, target = frames.get(address), _arm_word(instructions[address]) & 15
         if (frame is not None and frame.sp == 0 and frame.core[4:12] == _FRAME_ENTRY.core[4:12]
                 and frame.vfp[16:] == _FRAME_ENTRY.vfp[16:]
-                and "lr" in (frame.core[14], frame.core[_arm_word(instructions[address]) & 15])):
+                and "lr" in (frame.core[14], frame.core[target]) and target not in frame.pc_derived):
             proven.add(address)
     return proven
 
@@ -775,8 +798,9 @@ def arm_call_abi_context(instructions: dict, site: int, arguments: set[int], con
     Afterwards, follow every successor until a call/return or unconditional definitions of all
     caller-saved registers/flags. r0 may be a result. Candidate removed calls are call barriers.
     Only v21 (with `bounded_switches`) passes `switch_index_extensions` (modeled extension
-    classes) and `indirect_tail_calls`: a frame-proven `bx rN` exit then ends its path like a
-    call followed by a return, with no successor edge; its own register read is still checked.
+    classes) and `indirect_tail_calls`: a frame-proven `bx rN` exit whose target is not PC-derived
+    then ends its path like a call followed by a return, with no successor edge; its own register
+    read is still checked. `words` also supplies the literals the PC-derived check reads.
     """
     if site not in instructions:
         return "arguments_not_materialised"
@@ -791,7 +815,7 @@ def arm_call_abi_context(instructions: dict, site: int, arguments: set[int], con
     flows.update(dict.fromkeys(tables, "switch"))
     if bounded_switches and indirect_tail_calls:
         flows.update(dict.fromkeys(_arm_tail_calls(instructions, flows, successors, entries, call_sites,
-                                                   switch_index_extensions), "tail_call"))
+                                                   switch_index_extensions, words or {}), "tail_call"))
     reachable, pending = set(), list(entries)
     while pending:
         address = pending.pop()

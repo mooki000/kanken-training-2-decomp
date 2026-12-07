@@ -161,6 +161,137 @@ class IndirectTailCallContextTest(unittest.TestCase):
         self.assertEqual(context(words, model=PREVIOUS), "unresolved_control_flow")
 
 
+FRAMED = [PUSH_R4_LR, MOV_R1_7, STORE]  # push {r4, lr}; the removed setter at +8
+CMP_R0_0, ADD_SP_8_NE = 0xE3500000, 0x128DD008
+BRANCH = base.JumpTableContextTest.branch
+
+
+class FrameGuardTest(unittest.TestCase):
+    """Each T1 frame-proof guard on its own: every negative differs from an accepted shape only in
+    the one fact the guard checks, so removing that guard turns it into an accepted exit."""
+
+    def assert_exit(self, words, site, expected):
+        self.assertEqual(context(words, site=site), expected)
+
+    def test_sp_must_be_back_at_its_entry_depth(self):
+        # A leaf that never releases `sub sp, #8`: r4-r11, s16-s31 and lr are all untouched.
+        self.assert_exit([SUB_SP_8, MOV_R1_7, STORE, LOAD_SLOT, BX_R1], 8, "unresolved_control_flow")
+        self.assert_exit([SUB_SP_8, MOV_R1_7, STORE, LOAD_SLOT, ADD_SP_8, BX_R1], 8, "consistent")
+
+    def test_single_transfer_writeback_moves_sp(self):
+        # str r3, [sp, #-8]! leaves SP 8 below entry; str lr, [sp, #-8]! ... ldr lr, [sp]; add sp, #8 restores.
+        self.assert_exit([MOV_R1_7, STORE, 0xE52D3008, LOAD_SLOT, BX_R1], 4, "unresolved_control_flow")
+        self.assert_exit([0xE52DE008, MOV_R1_7, STORE, 0xE3A0E000, 0xE59DE000, ADD_SP_8, LOAD_SLOT, BX_R1], 8,
+                         "consistent")
+
+    def test_a_join_of_different_sp_depths_is_unproven(self):
+        # cmp r0, #0; one arm subtracts 8 from SP; both arms meet at the exit. Either arm order.
+        fall_through = [MOV_R1_7, STORE, CMP_R0_0, BRANCH(BASE + 12, BASE + 20, 0x0), SUB_SP_8, LOAD_SLOT, BX_R1]
+        taken = [MOV_R1_7, STORE, CMP_R0_0, BRANCH(BASE + 12, BASE + 24, 0x1), SUB_SP_8,
+                 BRANCH(BASE + 20, BASE + 28), 0xE320F000, LOAD_SLOT, BX_R1]
+        for case, words in (("fall-through", fall_through), ("taken", taken)):
+            with self.subTest(case):
+                self.assert_exit(words, 4, "unresolved_control_flow")
+
+    def test_conditional_instructions_meet_executed_and_skipped_states(self):
+        for case, words, conditional, unconditional in (
+                ("popne", [*FRAMED, LOAD_SLOT, CMP_R0_0, 0x18BD4010, BX_R1], 5, POP_R4_LR),
+                ("addne sp", [SUB_SP_8, MOV_R1_7, STORE, LOAD_SLOT, CMP_R0_0, ADD_SP_8_NE, BX_R1], 5, ADD_SP_8)):
+            with self.subTest(case):
+                self.assert_exit(words, 8, "unresolved_control_flow")
+                words[conditional] = unconditional
+                self.assert_exit(words, 8, "consistent")
+
+    def test_saved_words_must_survive_every_joining_path(self):
+        # One arm overwrites the saved r4 word; r4 itself is overwritten after the join, so only the
+        # pop could restore it.
+        branch = [*FRAMED, CMP_R0_0, BRANCH(BASE + 16, BASE + 24, 0x1), 0xE58D0000, 0xE3A04000, LOAD_SLOT,
+                  POP_R4_LR, BX_R1]
+        conditional = [*FRAMED, CMP_R0_0, 0x158D0000, 0xE3A04000, LOAD_SLOT, POP_R4_LR, BX_R1]  # strne r0, [sp]
+        for case, words in (("branch", branch), ("conditional store", conditional)):
+            with self.subTest(case):
+                self.assert_exit(words, 8, "unresolved_control_flow")
+        self.assert_exit([*FRAMED, CMP_R0_0, 0xE3A04000, LOAD_SLOT, POP_R4_LR, BX_R1], 8, "consistent")
+
+    def test_stack_words_below_sp_are_lost(self):
+        # After the pop, ldr r4, [sp, #-8] re-reads r4's old saved word, which is below SP.
+        self.assert_exit([*FRAMED, LOAD_SLOT, POP_R4_LR, 0xE3A04000, 0xE51D4008, BX_R1], 8,
+                         "unresolved_control_flow")
+        self.assert_exit([*FRAMED, LOAD_SLOT, 0xE3A04000, 0xE59D4000, POP_R4_LR, BX_R1], 8, "consistent")
+
+    def test_every_store_overlapping_a_saved_word_invalidates_it(self):
+        for case, store in (("strb aligned", 0xE5CD0000), ("strb misaligned", 0xE5CD0001),
+                            ("strh straddling", 0xE1CD00B3), ("str misaligned", 0xE58D0002),
+                            ("strd", 0xE1CD00F0), ("register offset", 0xE78D0004)):
+            with self.subTest(case):
+                self.assert_exit([*FRAMED, store, LOAD_SLOT, POP_R4_LR, BX_R1], 8, "unresolved_control_flow")
+        # The same byte store into a local word below the saved words keeps them.
+        self.assert_exit([PUSH_R4_LR, SUB_SP_8, MOV_R1_7, STORE, 0xE5CD0007, LOAD_SLOT, ADD_SP_8, POP_R4_LR, BX_R1],
+                         12, "consistent")
+
+    def test_both_readings_of_a_vfp_destination_are_written(self):
+        # vadd.f32 s17, s0, s0 (D=1): only the single-precision reading names s17.
+        self.assert_exit([MOV_R1_7, STORE, 0xEE708A00, LOAD_SLOT, BX_R1], 4, "unresolved_control_flow")
+        # vadd.f64 d8, d8, d0 writes s16 and s17; restoring only s16 from its saved word is not enough.
+        words = [VPUSH_D8, MOV_R1_7, STORE, 0xEE388B00, 0xED9D8A00, LOAD_SLOT, ADD_SP_8, BX_R1]
+        self.assert_exit(words, 8, "unresolved_control_flow")
+        words[4] = VPOP_D8
+        del words[6]
+        self.assert_exit(words, 8, "consistent")
+
+    def test_vfp_writes_through_other_bases_and_core_transfers_clear_s16_s31(self):
+        for case, word in (("vldr s17, [r0]", 0xEDD08A00), ("vldmia r0, {d8}", 0xEC908B02),
+                           ("vmov s17, r0", 0xEE080A90), ("vmov d8, r0, r4", 0xEC440B18)):
+            with self.subTest(case):
+                self.assert_exit([MOV_R1_7, STORE, word, LOAD_SLOT, BX_R1], 4, "unresolved_control_flow")
+
+    def test_calls_clobber_the_caller_saved_vfp_registers(self):
+        # s16's saved word travels through s0 (vldr s0, [sp]; vstr s0, [sp]) and back into s16 by the
+        # vpop. Without a call s0 still holds it; across a BL it does not.
+        words = [PUSH_R4_LR, VPUSH_D8, 0xED9D0A00, BL, 0xED8D0A00, MOV_R1_7, STORE, LOAD_SLOT, VPOP_D8,
+                 POP_R4_LR, BX_R1]
+        self.assert_exit(words, 24, "unresolved_control_flow")
+        del words[3]
+        self.assert_exit(words, 20, "consistent")
+
+    def test_loads_from_other_bases_clear_their_destinations(self):
+        # ldm r0, {r4, lr} after the pop: neither register holds its entry value any more.
+        self.assert_exit([*FRAMED, LOAD_SLOT, POP_R4_LR, 0xE8904010, BX_R1], 8, "unresolved_control_flow")
+
+    def test_only_an_unshifted_mov_copies_a_value(self):
+        # mov r12, r4; mov r4, #0; mov r4, r12 restores r4; with `lsl #1` it does not.
+        words = [MOV_R1_7, STORE, 0xE1A0C004, 0xE3A04000, 0xE1A0400C, LOAD_SLOT, BX_R1]
+        self.assert_exit(words, 4, "consistent")
+        words[4] = 0xE1A0408C
+        self.assert_exit(words, 4, "unresolved_control_flow")
+
+
+class PcDerivedTargetTest(unittest.TestCase):
+    """T1 refuses an exit whose target register may hold a PC-derived (in-function) address."""
+
+    def test_pc_arithmetic_and_its_copies_are_refused(self):
+        tail = [0xE5911000, BX_LR]  # code after the exit that a PC-derived target could reach
+        for case, words in (("add r1, pc, #0", [MOV_R1_7, STORE, 0xE28F1000, BX_R1, *tail]),
+                            ("sub r3, pc, #4", [MOV_R1_7, STORE, 0xE24F3004, 0xE12FFF13, *tail]),
+                            ("copied by mov", [MOV_R1_7, STORE, 0xE28F3000, 0xE1A01003, BX_R1, *tail]),
+                            ("one path only", [MOV_R1_7, STORE, CMP_R0_0, LOAD_SLOT, 0x028F1000, BX_R1, *tail])):
+            with self.subTest(case):
+                self.assertEqual(context(words, site=4), "unresolved_control_flow")
+        # A later load replaces the PC-derived value with an ordinary pointer.
+        self.assertEqual(context([MOV_R1_7, STORE, 0xE28F1000, LOAD_SLOT, BX_R1, *tail], site=4), "consistent")
+
+    def test_a_literal_inside_this_callers_code_is_refused(self):
+        # ldr r1, [pc, #4] loads the pool word at +0x14; a target outside the caller is an ordinary tail call.
+        words = [MOV_R1_7, STORE, 0xE59F1004, BX_R1, BX_LR]
+        for target, expected in ((BASE + 0x10, "unresolved_control_flow"), (BASE + 0x1000, "consistent")):
+            with self.subTest(target=target):
+                instructions = decode(words)
+                result = inplace.arm_call_abi_context(
+                    instructions, BASE + 4, {R0, R1}, inplace.cs_arm.ARM_CC_AL, None, None, {BASE + 0x14: target},
+                    bounded_switches=True, indirect_tail_calls=True, switch_index_extensions=True)
+                self.assertEqual(result, expected)
+
+
 class IndirectTailCallLinkTest(unittest.TestCase):
     """Public consumer: the removed setter before a virtual tail call links only under v21."""
 
@@ -249,11 +380,11 @@ class SwitchIndexExtensionTest(unittest.TestCase):
                 self.assertIsNone(inplace._arm_switch_effects(SimpleNamespace(id=instruction_id), True))
 
     def guard(self, compare, extension, writer, extensions=True):
-        words = [compare, extension, writer]
+        words = [compare, *(extension if isinstance(extension, tuple) else (extension,)), writer]
         instructions = decode(words)
         flows = {address: inplace._arm_call_flow(insn, bounded_switches=True, extensions=extensions)
                  for address, insn in instructions.items()}
-        return inplace._arm_switch_guard(instructions, flows, BASE + 8, 2, extensions)
+        return inplace._arm_switch_guard(instructions, flows, BASE + 4 * (len(words) - 1), 2, extensions)
 
     def test_an_index_extension_preserves_the_bound_only_inside_its_identity_range(self):
         ldrlo, ldrls = 0x379FF102, 0x979FF102
@@ -276,6 +407,13 @@ class SwitchIndexExtensionTest(unittest.TestCase):
             with self.subTest(case):
                 self.assertIsNone(self.guard(0xE3520003, word, 0x379FF102))
         self.assertEqual(self.guard(0xE3520003, SXTH_R5_R0, 0x379FF102), (BASE, 3))  # not the index
+
+    def test_chained_index_extensions_take_the_narrowest_identity_range(self):
+        # uxtb r2, r2 and sxtb r2, r2 in either order: indexes 0..0xFF fit UXTB but not SXTB.
+        for window in ((0xE6EF2072, 0xE6AF2072), (0xE6AF2072, 0xE6EF2072)):
+            with self.subTest(window=window):
+                self.assertIsNone(self.guard(0xE3520C01, window, 0x379FF102))  # cmp r2, #0x100; ldrlo
+                self.assertEqual(self.guard(0xE3520080, window, 0x379FF102), (BASE, 0x80))
 
     def test_bounded_tables_recover_with_extensions_only_under_v21(self):
         jump = base.JumpTableContextTest()
