@@ -250,7 +250,7 @@ struct TrainingScene {
     int mode;                          /* +0x90 */
     int phases[3];                     /* +0x94..+0x9f */
     int previous_phases[3];            /* +0xa0..+0xab */
-    unsigned reservedac;
+    float elapsed;                     /* +0xac [INFERENCE] cleared to 0.0f by onInit (vstr; MyKankenScene twin layout) */
     int selection;                     /* +0xb0 */
     int secondary_selection;           /* +0xb4 */
 };
@@ -331,7 +331,10 @@ struct QuestionHandwritingScene {
     unsigned char choices[4];          /* +0x3e0 */
     int choice_count;                  /* +0x3e4 */
     int attempts;                      /* +0x3e8 */
-    unsigned char first_flag;          /* +0x3ec */
+    signed char first_flag;            /* +0x3ec [INFERENCE] signed: func_001690a8 forms r4+0x300
+                                        * before its 8-bit-offset byte load (ldrsb range); every
+                                        * original access is one byte (strb in func_001de638 and
+                                        * func_001e0afc, ldrb in func_001dfe88 for == 1) */
     bool free_mode;                    /* +0x3ed */
     unsigned char reserved3ee[2];
     int identifier;                    /* +0x3f0 */

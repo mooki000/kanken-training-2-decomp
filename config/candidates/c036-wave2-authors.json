@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "checkpoint": "c036-wave2-authors",
+  "description": "Wave-2 author matches staged on top of c035-stockpile-wave1: 8 new functions (+4,404 B) from claude-snd (native WaveArchiveFileReader::InitializeFileTable), claude-a4-mid-low (QuestionHandwritingScene item-hint refresh), claude-a1-scenes-twins (NameEditScene::onUpdate), claude-scene-nearmiss (NameEditScene::onEnter, TrainingScene::onInit), claude-small-nm (memory-arena block unlink, user-select slot assets) and claude-small-fresh (AM ListDLCTicketInfos IPC), plus one uncredited R1 helper unit. Native snd/a5 units that would bind new member aliases onto accepted C-view providers are dropped (docs/known-issues-c036-wave2-authors.md).",
+  "units": [
+    {
+      "source": "src/nw4c/snd_WaveArchiveFileReader__InitializeFileTable.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_00140970"
+      ],
+      "author": "claude-snd",
+      "reason": "Native nw::snd::internal::WaveArchiveFileReader::InitializeFileTable() (upstream body; retail availability byte at +0x0c tested before the wave-file count read); no callee and no credited caller"
+    },
+    {
+      "source": "src/game/question/question_handwriting_refresh_item.c",
+      "profile": "game",
+      "functions": [
+        "func_001690a8"
+      ],
+      "author": "claude-a4-mid-low",
+      "reason": "QuestionHandwritingScene item-hint refresh and answer-row layout over the canonical scene, MenuItem and ItemPageSet types; new R1 caller of tier4_item_hint_id, tier4_item_hint_detail_text and tier4_item_name_count"
+    },
+    {
+      "source": "src/game/common/question_item_accessors.c",
+      "profile": "game",
+      "functions": [],
+      "author": "claude-a4-mid-low",
+      "reason": "Uncredited candidate-only MenuItem accessors (tier4_item_hint_detail_text, tier4_item_name_count) removed by the linker model (R1) at func_001690a8"
+    },
+    {
+      "source": "src/game/scenes/scene_14_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e5194"
+      ],
+      "author": "claude-a1-scenes-twins",
+      "reason": "NameEditScene::onUpdate member of the native scene hierarchy adopted in c027/c028 (vtable 0x002237e0 slot[4])"
+    },
+    {
+      "source": "src/game/scenes/scene_14_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e489c"
+      ],
+      "author": "claude-scene-nearmiss",
+      "reason": "NameEditScene::onEnter member of the native scene hierarchy adopted in c027/c028 (vtable 0x002237e0 slot[2])"
+    },
+    {
+      "source": "src/game/scenes/scene_09_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a40bc"
+      ],
+      "author": "claude-scene-nearmiss",
+      "reason": "TrainingScene::onInit member of the native scene hierarchy adopted in c027/c028 (vtable 0x00223570 slot[3]); reuses the accepted removed initializers of func_001ed874"
+    },
+    {
+      "source": "src/sdk/os/os_memory_block_arena_unlink.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0014ae4c"
+      ],
+      "author": "claude-small-nm",
+      "reason": "Memory-arena block unlink under the arena mutex, implementing the accepted prototype in include/game/memory_arena.h (callers func_00148004, func_0018f6c8)"
+    },
+    {
+      "source": "src/game/scenes/user_select_create_slot_assets.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c3670"
+      ],
+      "author": "claude-small-nm",
+      "reason": "User-select asset-slot display creation, implementing the accepted prototype in include/game/resource_runtime.h (caller func_001ba338)"
+    },
+    {
+      "source": "src/sdk/misc/am_ipc_10070102_list_dlc_ticket_infos.c",
+      "profile": "sdk",
+      "functions": [
+        "func_0012d680"
+      ],
+      "author": "claude-small-fresh",
+      "reason": "AM IPC command 0x1007 ([INFERENCE] ListDLCTicketInfos) twin of accepted func_0012d550; contract of the accepted caller func_0011f6c8"
+    }
+  ]
+}

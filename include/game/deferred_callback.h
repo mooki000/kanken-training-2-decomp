@@ -27,6 +27,7 @@ extern const MemberCallback data_002184b0;
 extern const MemberCallback data_002184b8;
 extern const MemberCallback data_002184c8;
 extern const MemberCallback data_002184d8;
+extern const MemberCallback data_00218628;
 extern const MemberCallback data_00218640;
 extern const MemberCallback data_00218658;
 extern const MemberCallback data_00218660;

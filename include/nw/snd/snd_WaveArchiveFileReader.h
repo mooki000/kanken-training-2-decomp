@@ -3,6 +3,10 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: public header unchanged except standalone relative include paths
+ * Modified 2026-12-07: retail 16-byte reader with a byte availability flag at +0xc
+ *   (m_IsAvailable, [INFERENCE] name), set by the constructor (0x183c84) and tested by
+ *   InitializeFileTable (0x140970), GetWaveFile (0x183bfc) and SetWaveFile (0x183bc8);
+ *   IsAvailable() reads it (claude-snd overlay, reduced to what credited code uses).
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_WAVE_ARCHIVE_FILE_READER_H_
@@ -24,7 +28,7 @@ public:
     WaveArchiveFileReader(const void* pWaveArchiveFile, bool isIndividual = false);
 
     void InitializeFileTable();
-    bool IsAvailable() const { return m_pHeader != NULL; }
+    bool IsAvailable() const { return m_IsAvailable; }
 
     u32 GetWaveFileCount() const;
     u32 GetWaveFileSize(u32 waveIndex) const;
@@ -65,6 +69,7 @@ private:
     const WaveArchiveFile::FileHeader*      m_pHeader;
     const WaveArchiveFile::InfoBlockBody*   m_pInfoBlockBody;
     IndividualLoadTable*                    m_pLoadTable;
+    bool                                    m_IsAvailable;  // [INFERENCE] name; retail +0xc
 };
 
 } // namespace internal

@@ -38,6 +38,10 @@ extern CtrResult func_0012d550(unsigned *count, struct ArchiveInfo *entries,
 extern CtrResult func_0011f6a8(unsigned *count, struct ArchiveInfo *entries,
     unsigned capacity, unsigned char mode, unsigned long long token,
     unsigned index);
+/* [INFERENCE] AM 0x1007 ticket-record listing: the final three words are an aligned 64-bit
+ * identifier and a word; on success *count receives the number of 24-byte records written. */
+extern CtrResult func_0012d680(unsigned *count, void *records, unsigned capacity,
+    unsigned long long identifier, unsigned offset);
 extern struct WordPair *func_00117ad8(struct WordPair *result,
     const struct FileArchiveHandle *archive, unsigned *count,
     struct ArchiveInfo *entries, unsigned capacity, unsigned index);

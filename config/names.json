@@ -3045,6 +3045,16 @@
       "address": 1983500,
       "evidence": "[INFERENCE] Wave B: Scene 14 (NameEditScene) onExit (vtable slot[5])"
     },
+    "_ZN13NameEditScene7onEnterEv": {
+      "address": 1984668,
+      "kind": "function",
+      "evidence": "[INFERENCE] NameEditScene::onEnter slot[2] of _ZTV13NameEditScene (0x002237d8): cell 0x002237e8 = address point 0x002237e0 + 0x08 holds 0x001e489c, its only reference; the same table holds D1 0x001e567c (+0x00), onUpdate 0x001e5194 (+0x10), onExit 0x001e440c (+0x14) and onSubUpdate 0x001e3f38 (+0x18). Same address as NameEditScene_Enter."
+    },
+    "_ZN13NameEditScene8onUpdateEv": {
+      "address": 1986964,
+      "kind": "function",
+      "evidence": "[INFERENCE] NameEditScene::onUpdate slot[4] of _ZTV13NameEditScene (0x002237d8): cell 0x002237f0 = address point 0x002237e0 + 0x10 holds 0x001e5194, its only reference. Same address as NameEditScene_Update."
+    },
     "_ZN13NameEditSceneC1Ev": {
       "address": 1988184,
       "evidence": "[INFERENCE] Wave B: Scene 14 (NameEditScene) C1 ctor"
@@ -3088,6 +3098,11 @@
     "_ZN13TrainingScene6onExitEv": {
       "address": 1720444,
       "evidence": "[INFERENCE] Wave B: Scene 09 (TrainingScene) onExit (vtable slot[5])"
+    },
+    "_ZN13TrainingScene6onInitEv": {
+      "address": 1720508,
+      "kind": "function",
+      "evidence": "[INFERENCE] TrainingScene::onInit slot[3] of _ZTV13TrainingScene (0x00223568): cell 0x0022357c = address point 0x00223570 + 0x0c holds 0x001a40bc, its only reference; the same table holds onUpdate 0x001a73e8 (+0x10) and onExit 0x001a407c (+0x14). Same address as TrainingScene_Prepare."
     },
     "_ZN13TrainingScene8onUpdateEv": {
       "address": 1733608,
@@ -4515,6 +4530,11 @@
     "_ZN2nw3snd8internal21PlayerHeapDataManagerC2Ev": {
       "address": 1918224,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_PlayerHeapDataManager.json; full-unit match receipt is beside this overlay."
+    },
+    "_ZN2nw3snd8internal21WaveArchiveFileReader19InitializeFileTableEv": {
+      "address": 1313136,
+      "kind": "function",
+      "evidence": "[INFERENCE] WaveArchiveFileReader::InitializeFileTable(): both catalogue callers construct a stack reader with WaveArchiveFileReader(file, true) (0x00183c84) and then call 0x00140970 on it (0x001408d8 in func_0014077c, 0x00185a08 in func_00185934), the upstream LoadWaveArchiveTable shape; the body clears m_pLoadTable (+0x08) for the count read through m_pInfoBlockBody (+0x04) after testing the +0x0c availability byte."
     },
     "_ZN2nw3snd8internal8PoolImpl11DestroyImplEPvj": {
       "address": 1586980,
