@@ -1,10 +1,11 @@
 #include "game/command_group.h"
-#include "game/archive.h"
+#include "game/path_iterator.h"
 
-void func_001c540c(struct ArchiveReader *reader)
+/* Clears the path iterator that func_001c52e8 and func_001c5354 advance (func_002171f4). */
+void func_001c540c(struct PathIterator *iterator)
 {
-    reader->file = 0;
-    reader->info = 0;
-    reader->cache = 0;
-    reader->initialized = 0;
+    iterator->begin = 0;
+    iterator->end = 0;
+    iterator->next = 0;
+    iterator->finished = 0;
 }

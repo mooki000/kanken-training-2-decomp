@@ -46,7 +46,7 @@ struct SoundArchiveWaveInfo {
 extern "C" {
 #endif
 
-/* Partial CWAR resource-file views. Only accessed fields are named. */
+/* Partial resource-file header views. Only accessed fields are named. */
 struct ArchiveBlockReference {
     unsigned short type;                   /* 0x00 */
     unsigned char reserved02[2];
@@ -61,8 +61,8 @@ struct ArchiveFile {
     unsigned file_size;
     unsigned short block_count, reserved12;
 #ifdef __cplusplus
-    /* The existing C++ clients use these two CWAR references only. This is
-     * an observed prefix, not the complete extent of every resource file. */
+    /* C++ units only pass this header by pointer. The two references are an
+     * observed prefix, not the complete extent of every resource file. */
     struct ArchiveBlockReference blocks[2];
 #else
     /* Serialized files supply block_count records after the fixed header. */
@@ -89,35 +89,6 @@ struct ArchiveBlockHeader {
     unsigned signature;                    /* 0x00 */
     unsigned char reserved04[4];
 };
-
-/* Serialized CWAR table entries share the same sized-reference format used by
- * the original wave lookup and the canonical cache reader. */
-struct ArchiveSizedFileReference {
-    unsigned short type, reserved02;
-    unsigned offset, size;
-};
-struct ArchiveInfoTable {
-    unsigned count;
-#ifdef __cplusplus
-    /* ORIGINAL BUG: the native serialized table indexes its one-element tail
-     * beyond the C++ bound. The file count, not this spelling, supplies extent. */
-    struct ArchiveSizedFileReference entries[1];
-    unsigned GetOffsetFromFileBlockBody(unsigned index) const
-    {
-        return entries[index].offset;
-    }
-#else
-    struct ArchiveSizedFileReference entries[];
-#endif
-};
-struct ArchiveReader {
-    const struct ArchiveFile *file;         /* 0x00 */
-    const struct ArchiveInfoTable *info;    /* 0x04 */
-    const void **cache;                     /* 0x08 */
-    unsigned char initialized;             /* 0x0c */
-};
-extern unsigned func_00140dd4(const struct ArchiveReader *reader, int index);
-extern const void *func_00183bfc(const struct ArchiveReader *reader, unsigned index);
 
 /* A typed, self-relative resource reference; unsupported types resolve to null. */
 struct RelativeReference {
@@ -395,8 +366,6 @@ extern const struct ArchiveFileInfo *func_00144140(const struct ArchiveResourceT
 extern unsigned func_00144188(const struct ArchiveFileInfo *info);
 extern unsigned func_0014766c(const struct SoundContainerFile *file);
 extern unsigned func_001476ac(const struct SoundContainerFile *file);
-extern unsigned func_00140a08(struct ArchiveIndex *index, unsigned resource_id);
-extern unsigned func_00140a10(const struct ArchiveResourceTable *table, unsigned resource_id);
 extern const struct ArchiveIdList *func_00140ecc(const struct ArchiveIndex *index, unsigned resource_id);
 extern const struct BankBlock *func_0014a440(const struct BankFile *file);
 extern const struct BankWaveArchiveTable *func_00140fc0(const struct SoundReference *reference);
@@ -422,16 +391,6 @@ extern const void *func_001f2308(const struct RelativeReference *reference, int 
 extern struct WordPair *func_00194a34(struct WordPair *out, unsigned result);
 extern void func_00136448(struct WordPair *pair, unsigned int first, unsigned int second);
 extern const void *func_0017ded4(const struct RelativeReference *reference);
-
-extern const struct ArchiveBlockHeader *func_0014a2f0(const struct ArchiveFile *file);
-extern unsigned func_00183c54(const struct ArchiveFile *file);
-extern struct ArchiveReader *func_00183c84(struct ArchiveReader *reader,
-                                          const struct ArchiveFile *file, int use_table);
-extern const void *func_00183bc8(const struct ArchiveReader *reader, unsigned index,
-                                const void *replacement);
-extern const void *func_00183bfc(const struct ArchiveReader *reader, unsigned index);
-extern int func_001391d8(const struct ArchiveReader *reader);
-extern const unsigned data_00220b58;
 
 #ifdef __cplusplus
 }
@@ -530,7 +489,6 @@ extern unsigned func_0012d4d0(void *destination, unsigned char mode,
                               const unsigned short *source, unsigned count);
 extern const struct ArchiveBlockHeader *func_001f481c(const struct SoundWaveFile *file);
 extern const struct ArchiveBlockHeader *func_001f47b4(const struct SoundWaveFile *file);
-extern const struct ArchiveBlockHeader *func_001440b8(const struct ArchiveFile *file);
 extern struct WordPair *func_001861ec(struct WordPair *out, int year, int month, int day,
                               int hour, int minute, int second, int millisecond);
 extern bool func_001392b0(const struct SoundArchiveReader *reader, unsigned item_id,
@@ -598,7 +556,6 @@ struct ResourceData {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern unsigned func_001440ec(const struct ArchiveFile *file);
 extern bool func_001f2894(const struct ResourceBlock *block, const struct ArchiveFile *file);
 extern int func_001f28cc(const struct ResourceBlock *block, struct ResourceData *output);
 #ifdef __cplusplus

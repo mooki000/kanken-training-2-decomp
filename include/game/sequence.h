@@ -5,7 +5,6 @@
 
 struct AnimationTrack;
 struct AnimationTrackVTable;
-struct ArchiveReader;
 struct AudioVoice;
 struct AudioVoiceGroup;
 struct BankReader;
@@ -88,7 +87,9 @@ struct SequencePlayer {
     struct AnimationTrack *tracks[16];
     short variables[16];
     unsigned char reservedef4[4];
-    struct ArchiveReader wave_archives[4];
+    /* Four native nw::snd::internal::WaveArchiveFileReader objects (16 bytes each);
+     * never accessed through this C view. */
+    unsigned char reserved_wave_archive_readers[4][0x10];
     struct BankReader banks[4];
     unsigned char state, reserved165, registered;
 };
