@@ -7,8 +7,9 @@
  * [INFERENCE] Target NW4C 3.7.5 binary takes a 4-register ABI (StreamFileLoader *self,
  * ResourceBlock *reader, void *buffer, unsigned int buffer_size), differing from the
  * public NW4C 3.7.4 header (include/nw/snd/snd_StreamSoundFileLoader.h) which embeds
- * m_Reader and takes (void *buffer, unsigned long size). Method identity and class
- * ownership for func_001d4554 therefore remain inferred (see known-issues-c029-deliv-b-v20-r3.md).
+ * m_Reader and takes (void *buffer, unsigned long size). Method identity, class
+ * ownership, and the unused 8-byte stack prefix preceding ResourceData (required for
+ * matching stack layout) therefore remain inferred/qualified (see known-issues-c029-deliv-b-v20-r9.md).
  * GNU GPL version 3; see src/nw4c/LICENSE.txt and THIRD_PARTY.md.
  */
 #include <preinclude.h>
@@ -40,6 +41,11 @@ static inline bool read_stream_header(nw::io::FileStream *stream, unsigned char 
 extern "C" bool func_001d4554(StreamFileLoader *self, struct ResourceBlock *reader,
                               void *buffer, unsigned int buffer_size)
 {
+    /* [INFERENCE] Code-generation stack-layout qualification (status: QUALIFIED):
+     * reserved_header (8 bytes) is never accessed directly; only &stack_info.info
+     * is passed to func_001f28cc. Removing this 8-byte stack prefix mismatches
+     * while any 8-byte prefix matches, so no historical enclosing object identity
+     * is claimed beyond the observed stack frame offset. */
     struct {
         struct ResourceBlock reserved_header;
         struct ResourceData info;
