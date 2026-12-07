@@ -45,8 +45,7 @@ struct TaskRuntime {
     unsigned active;
     unsigned reserved04;
     int tag_count;
-    int tags[48];
-    unsigned char reservedcc[0x10c - 0xcc];
+    int tags[64];
     struct RuntimeBgmControl bgm;
     unsigned char reserved1bae0[0x2f600 - 0x1bae0];
     struct RuntimeActiveSlot slots[16];
@@ -70,6 +69,8 @@ extern "C" {
 #endif
 extern struct TaskRuntime bss_0029f540;
 extern int func_0015e2b8(int index);
+extern void func_00138cdc(struct RegionHeapOwner *owner);
+extern void func_00138d30(struct RegionHeapOwner *owner, int count);
 extern int func_0015e320(unsigned slot, unsigned resource);
 extern void func_0010e664(struct S10e664 *s);
 extern void func_0010e670(struct S10e670 *object);

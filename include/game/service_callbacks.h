@@ -24,6 +24,7 @@ struct ServiceCallbackNode {
     struct ServiceCallbackNode *next;
     ServiceNotifyCallback callback;
     void *context;
+    int priority;
 };
 
 struct ServiceCallbacks {
@@ -52,7 +53,7 @@ struct ServiceCallbackState {
     signed char status;
     unsigned char reserved01[3];
     struct ServiceCallbackNode *notifications;
-    unsigned reserved08;
+    struct ServiceCallbackNode *notifications_tail;
     struct ServiceCallbacks callbacks;
     void *contexts[16];
 };
@@ -61,6 +62,7 @@ struct ServiceCallbackState {
 extern "C" {
 #endif
 extern struct ServiceCallbackState data_00242a6c;
+extern struct StreamMutex bss_0049eeac;
 #ifdef __cplusplus
 }
 #endif

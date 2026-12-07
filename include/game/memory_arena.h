@@ -43,6 +43,7 @@ extern int func_0010bd7c(unsigned size);
 extern int func_00195cd8(unsigned *address, unsigned requested_address,
                        unsigned physical_address, unsigned size,
                        unsigned operation, unsigned permissions);
+extern void func_0010be94(void *memory, unsigned size);
 #ifdef __cplusplus
 }
 #endif

@@ -1,7 +1,25 @@
 #ifndef GAME_HWR_IMAGE_H
 #define GAME_HWR_IMAGE_H
 
-struct HwrImage;
+/* [INFERENCE] PUX HWR 2.0.1 secondary/radical dictionary header pointed to by
+ * HwrImage.table (+0x30) and published into data_00243858 by func_0014db64. */
+struct HwrDictTable {
+    unsigned short count;
+    unsigned short max_strokes;
+    const void *ptr04;
+    const void *ptr08;
+    const unsigned int *table;
+};
+
+/* [INFERENCE] PUX HWR 2.0.1 dictionary image header bound into data_00243854. */
+struct HwrImage {
+    unsigned short count;
+    unsigned char reserved02[0x22];
+    const unsigned char *entries;
+    unsigned char reserved28[0x08];
+    struct HwrDictTable *table;
+};
+
 struct HwrImageSource {
     struct HwrImage *image;
     unsigned option_a;
@@ -9,7 +27,7 @@ struct HwrImageSource {
 };
 struct HwrOutputState {
     unsigned short mode, reserved02;
-    unsigned count;
+    int count;
 };
 
 #ifdef __cplusplus

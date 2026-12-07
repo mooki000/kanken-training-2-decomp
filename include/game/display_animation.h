@@ -68,7 +68,7 @@ struct QuestionTable {
 };
 
 struct DisplayRegistration {
-    struct DisplayObject *object;
+    struct BoundDisplayObject *object;
     int enabled;
 };
 

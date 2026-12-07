@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include "game/hwr_candidates.h"
+#include "game/hwr_image.h"
 
 struct HwrCharBucket;
 
@@ -29,9 +30,19 @@ struct RecognitionCandidate {
 #endif
 };
 
+/* [INFERENCE] PUX HWR 2.0.1 character/radical tree node stored in bss_004e001c[].
+ * Extends the earlier 16-byte HwrCharBucket view (head at +0x0c) with the
+ * radical-decomposition fields read by func_0017d214 and func_00159e94. */
 struct HwrCharBucket {
-    unsigned int reserved00[3];
+    unsigned short character;
+    unsigned char reserved02;
+    unsigned char split_flags;
+    unsigned char min_strokes;
+    unsigned char max_strokes;
+    unsigned char reserved06[6];
     const struct RecognitionCandidate *head;
+    const struct HwrCharBucket *left;
+    const struct HwrCharBucket *right;
 };
 
 struct RecognitionEntry {
@@ -74,6 +85,13 @@ struct RecognitionState {
 struct HwrPoint {
     unsigned char x;
     unsigned char y;
+};
+
+/* [INFERENCE] Decoded stroke point buffer passed from func_0015d548 to
+ * func_00156f74 and func_0015bb18. */
+struct HwrStroke {
+    unsigned short count;
+    struct HwrPoint points[256];
 };
 
 /* [INFERENCE] 14-byte segment/tree node at HwrWorkspace+0x028a (320 nodes).
@@ -176,13 +194,6 @@ struct HwrConfiguration {
     int area;
     unsigned short flags, mode_b, mode_a, limit_a, limit_b;
 };
-struct HwrContext {
-    unsigned short reserved00, strokes, points;
-    unsigned char reserved06[0x16];
-    unsigned short encoded_size;
-    unsigned char reserved1e[0xa];
-    unsigned short *group_count;
-};
 struct HwrCandidate {
     unsigned reserved00;
     unsigned short score, identifier;
@@ -191,6 +202,28 @@ struct HwrCandidate {
 #ifdef __cplusplus
 extern "C" {
 #endif
+/* [INFERENCE] Non-overlapping PUX HWR 2.0.1 .data globals (0x00243834..0x0024385f),
+ * replacing the retired overlapping struct HwrContext aggregate. data_00243854 is
+ * declared in game/hwr_image.h and defined alongside these slots in
+ * src/hwr/hwr_collect_candidates.c. */
+extern unsigned char data_00243834;
+extern unsigned char data_00243835;
+extern unsigned short data_00243836;
+extern unsigned short data_00243838;
+extern unsigned short data_0024383a;
+extern unsigned short data_0024383c;
+extern unsigned short data_0024383e;
+extern unsigned short data_00243840;
+extern unsigned short data_00243842;
+extern unsigned short data_00243844;
+extern unsigned short data_00243846;
+extern unsigned short data_00243848;
+extern unsigned short data_0024384a;
+extern unsigned short data_0024384c;
+extern unsigned short data_0024384e;
+extern unsigned short data_00243850;
+extern short data_00243852;
+extern struct HwrDictTable *data_00243858;
 extern struct HwrWorkspace *data_0024385c;
 extern struct HwrCandidateStorage *data_00243830;
 extern struct HwrCandidateStorage bss_004de5cc;
@@ -205,20 +238,41 @@ extern struct HwrCharBucket *bss_004e001c[];
 extern struct HwrScratchBuffer bss_004e1e04;
 extern struct RecognitionState bss_004e071c;
 extern struct HwrConfiguration bss_004bfce0;
-extern struct HwrContext data_00243834;
+extern unsigned char bss_004bfd0c[256];
+extern struct HwrStroke bss_004b94e8;
+extern unsigned short data_00243822;
+extern const void *data_00243824;
+extern const unsigned int *data_00243828;
+extern const void *data_0024382c;
+extern unsigned short data_002438a0;
+extern const unsigned int *bss_004c110c[];
+extern struct HwrPoint bss_004dff4c[];
+extern unsigned short bss_004dffdc[];
 extern int func_0014c4cc(unsigned flags, int mode_a, int mode_b,
                          int width, int height, unsigned limit_a, unsigned limit_b);
 /* [INFERENCE] Caller func_0014c33c supplies r0=0; parameter unused by callee. */
 extern unsigned func_0014dae0(unsigned unused);
+extern int func_0014db64(void);
+extern int func_00156f74(struct HwrStroke *stroke, int update_selection);
+extern unsigned int func_001576d4(const struct HwrCharBucket *node,
+                                  unsigned short first_a, unsigned short count_a,
+                                  unsigned short first_b, unsigned short count_b);
 extern void func_00157fe8(void);
+extern unsigned short func_001580f4(const struct RecognitionCandidate *leaf_cand,
+                                    unsigned short first_stroke,
+                                    unsigned short stroke_count,
+                                    unsigned short best);
+extern void func_001582ac(unsigned short count, const struct HwrPoint *points);
 extern void func_00158b64(unsigned short count, const struct HwrPoint *pts);
 extern void func_00158f28(const unsigned short *hist, unsigned char *bounds);
 extern int func_00159e94(struct HwrCandidate *output, int capacity);
 extern int func_0015b07c(void);
 extern void func_0015b950(unsigned short group_count, int option);
+extern int func_0015bb18(struct HwrStroke *stroke);
 extern void func_0015c5a4(struct RecognitionList *candidates);
 extern int func_0015c5b4(unsigned short stroke_a, unsigned short stroke_b);
 extern void func_0015c734(unsigned int unused_mode, unsigned short mode);
+extern void func_0015c9a4(void);
 extern short func_0015d1b8(struct HwrTemplateMeta *meta, struct HwrFeatureWord *out);
 extern void func_0017ade4(void);
 extern void func_0017af20(unsigned short start);
@@ -236,6 +290,9 @@ extern unsigned int func_0017b5b4(const struct RecognitionPattern *pattern,
                                   unsigned int a, unsigned int b);
 extern unsigned int func_0017cc9c(unsigned short *buf, const unsigned char *dirs,
                                   unsigned int dir_count, unsigned int limit);
+extern unsigned short func_0017d214(const struct HwrCharBucket *node,
+                                    unsigned short first_stroke,
+                                    unsigned short stroke_count);
 extern int func_0017d67c(uint16_t first, uint16_t count, uint16_t *min_x,
                          uint16_t *min_y, uint16_t *max_x, uint16_t *max_y);
 extern void func_0017d8a8(unsigned short index);

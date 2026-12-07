@@ -9,20 +9,11 @@ struct HwrDictEntry {
     unsigned short word_count;
 };
 
-struct HwrDictTable;
-
-struct HwrImage {
-    unsigned short count;
-    unsigned char reserved02[0x22];
-    const unsigned char *entries;
-    unsigned char reserved28[0x08];
-    struct HwrDictTable *table;
-};
-
 unsigned short func_0017b178(unsigned short code)
 {
     unsigned short result = 0;
     int i;
+    /* ORIGINAL BUG: data_00243854 and data_00243854->entries are not null-checked. */
     const unsigned char *p = data_00243854->entries;
 
     for (i = 0; i < (int)data_00243854->count; ++i) {
