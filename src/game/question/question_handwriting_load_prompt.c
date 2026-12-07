@@ -9,7 +9,7 @@ void func_001dd884(struct QuestionHandwritingScene *screen)
     struct ItemPage *page = func_0017a4e8(set, screen->page);
     /* ORIGINAL BUG: page and item lookup results are used without null checks. */
     struct MenuItem *item = func_0017a49c(page, screen->item, 0);
-    int kind = item->text.kind;
+    int kind = item->kind;
     screen->display_mode = 0;
     screen->audio_mode = 0;
     screen->practice_selected = -1;
@@ -32,7 +32,7 @@ void func_001dd884(struct QuestionHandwritingScene *screen)
         break;
     default:
         screen->display_mode = 1;
-        if (func_0017adc4(func_001791e0(&item->text, 0)) == 1)
+        if (func_0017adc4(func_001791e0(item, 0)) == 1)
             screen->audio_mode = 1;
         else
             screen->audio_mode = 2;

@@ -7,7 +7,7 @@ extern struct MenuItem *func_0017a49c(struct ItemPage *page, int index, int *cha
 
 static signed char item_kind(const struct MenuItem *item)
 {
-    return item->text.kind;
+    return item->kind;
 }
 
 void func_0015fae4(struct QuestionChoiceScene *state)
@@ -28,7 +28,7 @@ void func_0015fae4(struct QuestionChoiceScene *state)
         break;
     default:
         state->display_mode = 1;
-        if (func_0017adc4(func_001791e0(&item->text, 0)) == 1)
+        if (func_0017adc4(func_001791e0(item, 0)) == 1)
             state->audio_mode = 1;
         else
             state->audio_mode = 2;

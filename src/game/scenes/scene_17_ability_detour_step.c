@@ -8,7 +8,7 @@
 
 
 
-static __forceinline void set_mode(struct AbilityDetourScene *screen, int mode)
+static void set_mode(struct AbilityDetourScene *screen, int mode)
 {
     screen->modes[screen->stack_index] = mode;
 }

@@ -4,10 +4,10 @@
  * neither helper identity nor original spelling is recovered. */
 int r41279_item_identifier(const struct MenuItem *item)
 {
-    return (int)item->text.identifier;
+    return (int)item->identifier;
 }
 
 int r41279_item_category(const struct MenuItem *item)
 {
-    return (signed char)item->text.reserved10;
+    return (signed char)item->reserved10;
 }

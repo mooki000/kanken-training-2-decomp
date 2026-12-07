@@ -20,20 +20,15 @@ struct W17Panel43f0;
 #include "game/command_state.h"
 #include "game/resource_runtime.h"
 
-#ifdef __cplusplus
 /* [INFERENCE] Descriptive types and callback roles follow the matching consumers. */
-
-
-
-
-
-
-struct W17SmallCollection {
-    DisplayHandle *handles[9];
-};
 struct W6DisplayCollection {
     unsigned char reserved00[0x18];
     struct ResourceEvent **objects[1];
+};
+
+#ifdef __cplusplus
+struct W17SmallCollection {
+    DisplayHandle *handles[9];
 };
 struct W17WideHandle {
     unsigned int reserved00;

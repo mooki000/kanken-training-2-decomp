@@ -1,3 +1,4 @@
+#include "game/functions.h"
 #include "game/training_screen.h"
 #include "game/scene_lifecycle.h"
 
@@ -17,8 +18,8 @@ static __forceinline void exit_question_handwriting(QuestionHandwritingScene *sc
     func_00181b58(6);
     func_00168dbc();
     hide_lesson_audio(scene);
-    /* [INFERENCE] callee identity: inlined by armlink. */
-    release_prompt_table(scene->prompts);
+    /* [INFERENCE] callee identity: inlined by armlink; empty prompt-table teardown. */
+    func_001acc18(scene->prompts);
     if (scene->controller != 0) {
         func_0016d4f8(scene->controller);
         func_0016d310(scene->controller);

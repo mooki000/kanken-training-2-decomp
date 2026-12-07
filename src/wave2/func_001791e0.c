@@ -1,8 +1,8 @@
 #include "game/text.h"
 
-const unsigned short *func_001791e0(const struct TextTable *table, int index)
+const unsigned short *func_001791e0(const struct MenuItem *item, int index)
 {
-    if (index >= 0 && index < table->count)
-        return text_table_entries(table)[index];
+    if (index >= 0 && index < item->tables[0].count)
+        return item->tables[0].entries[index];
     return 0;
 }
