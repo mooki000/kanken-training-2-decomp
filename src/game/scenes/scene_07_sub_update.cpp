@@ -6,15 +6,15 @@
 
 /* [INFERENCE] Not yet matched: the exam scene's primary-depth step and its
  * selection reset helper. */
-extern void func_00163770(struct ExamScene *scene);
-extern void func_00178154(struct ExamScene *scene, int value);
+extern "C" void func_00163770(ExamScene *scene);
+extern "C" void func_00178154(ExamScene *scene, int value);
 
-static void set_stage(struct ExamScene *scene, int stage)
+static void set_stage(ExamScene *scene, int stage)
 {
     scene->stages[scene->depth] = stage;
 }
 
-static void step_submode(struct ExamScene *scene)
+static void step_submode(ExamScene *scene)
 {
     switch (scene->stages[1]) {
     case 0x10:
@@ -38,18 +38,19 @@ static void step_submode(struct ExamScene *scene)
     }
 }
 
-/* [INFERENCE] Exam scene sub-update: dispatches on the current depth. */
-void func_001632ac(struct ExamScene *scene)
+/* [INFERENCE] ExamScene::onSubUpdate (vtable slot[6]): dispatches on the
+ * current depth. */
+void ExamScene::onSubUpdate()
 {
-    switch (scene->depth) {
+    switch (depth) {
     case 0:
-        func_00163770(scene);
+        func_00163770(this);
         break;
     case 1:
-        step_submode(scene);
+        step_submode(this);
         break;
     case 2:
-        func_001a00f8(scene);
+        func_001a00f8(this);
         break;
     }
 }

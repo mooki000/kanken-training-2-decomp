@@ -40,7 +40,7 @@ void func_001ea6d8(struct W11jVisualOwner *layout, int index, float x, float y)
                 width = 16.0f;
             else
                 func_0016f4ec((const struct DisplayData *)item, &width, &height);
-            total += width * node->scale_x;
+            total += width * node->scale[0];
         }
     }
 
@@ -59,8 +59,8 @@ void func_001ea6d8(struct W11jVisualOwner *layout, int index, float x, float y)
                 width = 16.0f;
             else
                 func_0016f4ec((const struct DisplayData *)item, &width, &height);
-            total -= width * node->scale_x;
-            node->offset[0] = total + node->scale_x * (width * 0.5f);
+            total -= width * node->scale[0];
+            node->offset[0] = total + node->scale[0] * (width * 0.5f);
             node->offset[1] = 0.0f;
             place_item(item, node->position, node->offset[0], node->offset[1]);
             switch (func_0017a9a0(item, 0)) {

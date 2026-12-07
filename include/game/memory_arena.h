@@ -45,11 +45,15 @@ extern int func_00195cd8(unsigned *address, unsigned requested_address,
                        unsigned operation, unsigned permissions);
 extern void func_0010be94(void *memory, unsigned size);
 /* The APT display-capture path maps the transfer block through these on the
- * same MappedMemoryBlock record, then unmaps and closes it. */
-extern int func_00147f68(struct MappedMemoryBlock *block, void *address,
-                         unsigned size, unsigned access, unsigned permissions);
-extern int func_00146664(struct MappedMemoryBlock *block, void *address,
-                         unsigned size, unsigned access);
+ * same MappedMemoryBlock record, then unmaps and closes it. handle is the
+ * shared-memory block handle: func_00147f68 stores it in block->handle and
+ * passes it to svcMapMemoryBlock with the two permissions; the mapped address
+ * is allocated by func_00147f68 itself. */
+extern int func_00147f68(struct MappedMemoryBlock *block, CtrHandle handle, unsigned size,
+                         CtrMemoryPermission other_permission,
+                         CtrMemoryPermission my_permission);
+extern int func_00146664(struct MappedMemoryBlock *block, CtrHandle handle, unsigned size,
+                         CtrMemoryPermission other_permission);
 extern void func_00182198(struct MappedMemoryBlock *block);
 #ifdef __cplusplus
 }

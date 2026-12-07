@@ -24,7 +24,7 @@ struct W11jVisualNode {
     unsigned char reserved38[0x48];
     float position[2];
     float offset[2];                        /* +0x88 (last item offset from position) */
-    float scale_x, scale_y;
+    float scale[2];                         /* +0x90 (x, y; copied as a pair) */
     unsigned char color[4];
 };
 struct W11jVisualOwner {

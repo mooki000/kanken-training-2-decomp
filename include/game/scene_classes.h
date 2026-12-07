@@ -207,7 +207,7 @@ struct ExamScene {
 #endif
     int depth;                         /* +0x90 */
     int stages[7];                     /* +0x94..+0xaf */
-    int selected;                      /* +0xb0 (func_001632ac resets it to -1) */
+    int selected;                      /* +0xb0 (onSubUpdate 0x001632ac resets it to -1) */
     unsigned reservedb4[2];            /* +0xb4..+0xbb */
     int resource;                      /* +0xbc */
     int first;                         /* +0xc0 */

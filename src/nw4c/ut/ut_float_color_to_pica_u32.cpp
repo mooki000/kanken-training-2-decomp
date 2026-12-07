@@ -1,9 +1,19 @@
+/* SPDX-License-Identifier: GPL-3.0-only
+ * NintendoWare4Ctr contributors; upstream include/nw/ut/ut_Color.h
+ * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
+ * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
+ * Modified 2026-12-07: the body of the inline nw::ut::FloatColor::ToPicaU32() const,
+ * copied as the address-named free function func_0019576c with an explicit
+ * const FloatColor * receiver (r, g, b, a respelled color->r, ...); algorithm unchanged.
+ * GNU GPL version 3; see src/nw4c/LICENSE.txt and THIRD_PARTY.md.
+ */
 #include <preinclude.h>
 #include <nw/ut/ut_Color.h>
 
-/* [INFERENCE] Free-standing FloatColor to PICA RGBA8 packing (the same
- * computation as nw::ut::FloatColor::ToPicaU32(), with each channel's result
- * narrowed to u8 before packing). */
+/* [INFERENCE] The out-of-line instance of nw::ut::FloatColor::ToPicaU32():
+ * clamps each channel to [0, 1], scales it to u8 and packs RGBA8 for PICA.
+ * The body is the upstream one; calling the inline member instead schedules
+ * the clamps differently, so the copy itself is what reproduces the bytes. */
 extern "C" u32 func_0019576c(const nw::ut::FloatColor *color)
 {
     u8 red   = u8(0.5f + nn::math::Clamp(color->r, 0.f, 1.f) * 255.f);

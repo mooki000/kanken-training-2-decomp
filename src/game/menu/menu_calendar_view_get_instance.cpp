@@ -6,9 +6,6 @@ extern "C" {
 /* Guard word and storage of the function-local static calendar view. */
 extern volatile unsigned int data_0023efc8;
 extern struct W6DisplayCollection bss_00290d70;
-/* [INFERENCE] Registered static destructor of the calendar view (not yet
- * matched); registration passes the object as ObjectDestructor's argument. */
-extern void func_001c2c44(void *collection);
 }
 
 /* [INFERENCE] Main-menu calendar view singleton: on first use allocates the
@@ -30,8 +27,10 @@ extern "C" W6DisplayCollection *func_001c21c8(void)
                 view->objects[i] = cells;
             }
         }
-        /* [INFERENCE] callee identity: inlined by armlink */
-        func_00164ebc(view, func_001c2c44, func_00100000);
+        /* [INFERENCE] Typed source-only no-op registration; the original
+         * __aeabi_atexit call identity is erased. It neither stores nor
+         * invokes func_001c2c44. */
+        register_display_collection_cleanup(view, func_001c2c44, func_00100000);
         /* [INFERENCE] callee identity: inlined by armlink */
         func_00215ec4(&data_0023efc8);
     }

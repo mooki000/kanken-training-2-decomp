@@ -1,4 +1,3 @@
-#include <stdint.h>
 #include "ctr/svc.h"
 #include "game/framebuffer.h"
 #include "game/memory_arena.h"
@@ -49,9 +48,8 @@ struct Result func_00142a58(unsigned channel)
     struct DisplayFramebufferPair pair;
     struct DisplayFramebuffer *current = pair.display;
     struct MappedMemoryBlock block;
-    unsigned handle;
-    void *handle_ptr;
-    unsigned size;
+    CtrHandle handle;
+    CtrHandle block_handle;
 
     __aeabi_vec_ctor_nocookie_nodtor(current, func_00142a54,
                                      sizeof(*current), 2);
@@ -67,10 +65,15 @@ struct Result func_00142a58(unsigned channel)
     init_mapped_block(&block);
     send_display_layout(channel, 2, &bss_0049ee8c);
     handle = 0;
+    /* ORIGINAL BUG: the results of func_00142bf0 (wait), func_00142d74 (handle
+     * receive) and func_00146664 (map) are ignored. If the map fails (for
+     * example a size that is not 4 KiB aligned, where func_00147f68 returns
+     * before touching the block, or an invalid handle), block.address is still
+     * 0 and func_00180a4c copies both framebuffers to the layout offsets from
+     * it; the function still reports success. */
     func_00142d74(channel, &handle);
-    handle_ptr = (void *)(uintptr_t)handle;
-    size = bss_0049ee8c.size;
-    func_00146664(&block, handle_ptr, size, 3);
+    block_handle = handle;
+    func_00146664(&block, block_handle, bss_0049ee8c.size, 3);
     func_00180a4c(block.address, pair.display, &bss_0049ee8c);
     func_00182198(&block);
     func_00142fa4(&bss_0049ee8c, sizeof(bss_0049ee8c));

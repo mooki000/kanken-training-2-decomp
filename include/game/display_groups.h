@@ -59,6 +59,17 @@ extern void func_001c2280(struct W6DisplayCollection *view, int year, int month,
 extern void func_001c20d0(struct W18DisplayCollection *collection);
 extern void func_001c2020(struct W18DisplayCollection *collection);
 extern void func_00170fc4(struct W18DisplayCollection *objects, int index, int value);
+/* [INFERENCE] W6DisplayCollection destructor, registered as the calendar
+ * view's static destructor by func_001c21c8 (not yet matched): it releases the
+ * 63 cells of objects[0], frees and clears the table and returns this. */
+extern struct W6DisplayCollection *func_001c2c44(struct W6DisplayCollection *collection);
+/* [INFERENCE] Source-only typed no-op registration (removed by the linker
+ * model): the original call to the return-only __aeabi_atexit (0x00164ebc)
+ * was erased by armlink. It keeps func_001c2c44's concrete destructor type; no
+ * callback is stored or invoked. */
+extern void register_display_collection_cleanup(struct W6DisplayCollection *object,
+    struct W6DisplayCollection *(*destroy)(struct W6DisplayCollection *),
+    void (*image_base)(void));
 #ifdef __cplusplus
 }
 #endif

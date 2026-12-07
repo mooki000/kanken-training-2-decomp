@@ -4014,7 +4014,7 @@
     "_ZN2nw3gfx3res10ResTexture5SetupEPNS_2os10IAllocatorENS1_15ResGraphicsFileE": {
       "address": 1864936,
       "kind": "function",
-      "evidence": "[INFERENCE] nw::gfx::res::ResTexture::Setup(IAllocator*, ResGraphicsFile): sole catalogue caller 0x001c76d4 is the final setupTexture.Setup(allocator, graphicsFile) of the upstream file-static SetupTexture helper func_001c7760 (this in r0, allocator r1, file r2, Result read from r0); the 0x001c74e8 body reads the type-info word of the texture data, calls the matching cell of the five-entry setup-hook table data_002434fc (the accepted empty hook func_001c8890 is at data_00243508 = +0x0c) and returns RESOURCE_RESULT_OK, the upstream ResTexture::Setup typeInfo switch over s_TextureSetupTable. No address-named provider of 0x001c74e8 is credited; the former explicit-this alias func_001c74e8 (include/game/texture_resource.h) is retired with this binding."
+      "evidence": "[INFERENCE] nw::gfx::res::ResTexture::Setup(IAllocator*, ResGraphicsFile): its sole catalogue caller site is the bl at 0x001c77d4 (func_001c7760 + 0x74), the final setupTexture.Setup(allocator, graphicsFile) of the upstream file-static SetupTexture helper func_001c7760 (this in r0, allocator r1, file r2, Result read from r0); the 0x001c74e8 body reads the type-info word of the texture data, calls the matching cell of the five-entry setup-hook table data_002434fc (the accepted empty hook func_001c8890 is at data_00243508 = +0x0c) and returns RESOURCE_RESULT_OK, the upstream ResTexture::Setup typeInfo switch over s_TextureSetupTable. No address-named provider of 0x001c74e8 is credited; the former explicit-this alias func_001c74e8 (include/game/texture_resource.h) is retired with this binding."
     },
     "_ZN2nw3gfx3res10ResTexture7CleanupEv": {
       "address": 1589468,
@@ -4643,6 +4643,11 @@
     "_ZN7S2073fc12WindowMotionC2Eififififif": {
       "address": 1461196,
       "evidence": "[INFERENCE] Base-object constructor alias emitted with _ZN7S2073fc12WindowMotionC1Eififififif at 0x00164bcc (src/wave18/func_00164bcc.cpp, sdk profile)."
+    },
+    "_ZN9ExamScene11onSubUpdateEv": {
+      "address": 1454764,
+      "kind": "function",
+      "evidence": "[INFERENCE] ExamScene::onSubUpdate slot[6] of _ZTV9ExamScene (0x0022353c): cell 0x0022355c = address point 0x00223544 + 0x18, after onExit (0x001a0200), the slot every other scene with a non-null slot[6] fills with onSubUpdate; that cell is its only reference. Native unit src/game/scenes/scene_07_sub_update.cpp reproduces it."
     },
     "_ZN9ExamScene6onExitEv": {
       "address": 1704448,

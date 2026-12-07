@@ -25,9 +25,9 @@ TextureContainer::FindTextureByName(const char* name)
         }
     }
 
-    // ORIGINAL BUG: the default TextureInfo sets only the texture object and
-    // physical address; m_Size, m_RealSize, m_Format and m_Padding of the
-    // returned miss record are uninitialized (only IsValid() is meaningful).
+    // ORIGINAL BUG: the default TextureInfo sets the texture object and physical
+    // address, and TexSize() zeroes m_Size and m_RealSize, but m_Format and
+    // m_Padding of the returned miss record are uninitialized.
     return TextureInfo();
 }
 

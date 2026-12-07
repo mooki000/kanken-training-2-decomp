@@ -45,7 +45,7 @@ static void draw_single_digit(unsigned kind, struct W11jVisualNode *node, int va
 
     func_0017a968(object, table, value, 1);
     apply_position(object, node->position);
-    apply_scale(object, &node->scale_x);
+    apply_scale(object, node->scale);
     func_00170088(object, node->color[0], node->color[1],
                   node->color[2], node->color[3]);
 }
