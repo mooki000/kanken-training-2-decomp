@@ -2,6 +2,16 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-07 — stockpile wave 1 `c035-stockpile-wave1-r2` accepted (seq 29 — 3,134 functions / 412.4 KB live); gates v1.23 adopted
+
+**Accepted:** **3,134 / 4,545 functions (`68.95%`) / 412,404 / 1,120,082 B (`36.82%`)** through seq 29 (`c035-stockpile-wave1-r2`, `+34` brand-new functions / `+9,880 B`, 2 moves, byte-identical `code.bin` and ExeFS `.code`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).
+- **What landed:** 8 native NW4C lyt/gfx C++ functions (`c033` packet, revised after `claude-c033-a` FAIL on `TextureInfo::m_Format` width: now `u8` + explicit padding), 6 deferred-contract functions (`c034` packet: slot-typed show-pos functions, ECD copy buffer/worker with the two-argument `func_00192c20` decoder, audio loader thread with one typed `ThreadStartOps`/`ThreadStartContext` and new `include/game/thread_start.h`, APT static init with `WaitableHandle`), 20 game/engine functions (`c032` packet), and the review fixes from the failed `c035-stockpile-wave1` round (kernel handles typed `CtrHandle` in `memory_arena.h`, `ExamScene::onSubUpdate` credited as the native virtual member, `func_001f2b04` withdrawn pending native `nw::snd` provider adoption, `W11jVisualNode::scale[2]`, typed `W6DisplayCollection` destructor registration).
+- **Reviews & known issues:** `claude-c035r2-a` and `claude-c035r2-b` both `PASS_WITH_QUALIFICATIONS` with 0 blockers/majors (single-family Anthropic review under `docs/rulings/2026-12-07-claude-opus-subagents.md`; the c032/c034 packets were authored by OpenAI-family workers). Known issues: `docs/known-issues-c035-stockpile-wave1-r2.md`. Open minors for a follow-up: ExamScene `stages[7]` spans a second stage array (+0xa0..+0xa8) and a float (+0xac); `nn::math::Clamp` inline placement in `func_0019576c` is output-shaping; one `ORIGINAL BUG:` claim in `func_001bbc50` is unreachable.
+- **Gates v1.23 adopted** (`armlink5-inline-branchnop-v21`: frame-proven `BX rN` tail exits and switch-index extensions; sealed PASS by `claude-v21-a`/`claude-v21-b` at r3; Main full suite 1,249 tests / 0 failed modules). It resolves the R1 call-ABI CFG for 260 more catalogue functions; future checkpoints may select it.
+- **Readability:** rehomed `2,148 / 3,066` units (`70.06%`), descriptive filenames `72.54%`, semantic names `984 / 4,545` (`21.65%`).
+- **Port:** the owner ruled the post-decomp direction (`docs/rulings/2026-12-07-port-static-recomp-surface-api.md`): static recompilation in Rust, Windows/Surface first, single-screen layouts, learning-hub API. The port repository (local) already boots the user's dump in its reference interpreter to the first GSP frame.
+- **Next:** `c036-wave2-authors` (8 functions / 4,404 B, packaged on top of seq 29), then the `nw::snd` native provider adoption checkpoint, then fresh author matches.
+
 ## 2026-12-07 — Phase 2 wave 4 HWR/SDK/audio `c031-wave4-hwr-misc-r3` accepted (seq 28 — 3,100 functions / 402.5 KB live)
 
 **Accepted:** **3,100 / 4,545 functions (`68.21%`) / 402,524 / 1,120,082 B (`35.94%`)** through seq 28 (`c031-wave4-hwr-misc-r3`, `+7` brand-new functions / `+2,444 B`, byte-identical `code.bin` and ExeFS `.code`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`, Gates v1.22).
