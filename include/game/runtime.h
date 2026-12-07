@@ -175,8 +175,6 @@ extern "C" {
 #endif
 void func_0019dc1c(void *allocation);
 extern void func_001bbc0c(void *allocation);
-extern void func_00111114(void *destination, const void *source,
-                          unsigned size, int use_temp_buffer);
 #ifdef __cplusplus
 }
 #endif
