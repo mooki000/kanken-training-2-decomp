@@ -59,8 +59,11 @@ void func_001d4174(SoundLoaderState *loader, const SoundArchive *archive);
 void func_001d4124(CachedSoundLoaderState *owner, const SoundArchive *archive);
 extern const SoundLoaderVTable data_00224810;
 /* [INFERENCE] The wave loader forwards its opaque loader unchanged to lookup.
- * It uses the real native archive interface and the canonical 16-byte CWAR
- * reader; neither is aliased to the other historical loader/archive views. */
+ * Its wave-archive reader and WaveSoundFileReader::ReadNoteInfo are native
+ * providers. Two native members it calls still resolve, through their
+ * names.json names, to inherited non-native providers: the WaveSoundFileReader
+ * constructor (0x00185820, C func_00185820 over struct WaveSoundReader) and
+ * SoundArchive::ReadWaveArchiveInfo (0x00183eb0, ArchiveAccess::read_resource_info). */
 const void *func_0016a29c(SoundLoaderState *loader, unsigned id);
 const void *func_0016a888(const void *file, unsigned index,
                          const nw::snd::SoundArchive *archive, SoundLoaderState *loader);

@@ -861,16 +861,6 @@
       "kind": "function",
       "evidence": "[INFERENCE] nn::nim::aoc::Initialize opening 'nim:aoc' into data_002430d8."
     },
-    "CTR_OS_GetDeviceMemoryAddress": {
-      "address": 1691736,
-      "kind": "function",
-      "evidence": "[INFERENCE] nn::os::GetDeviceMemoryAddress returning data_00242d68.base."
-    },
-    "CTR_OS_GetDeviceMemorySize": {
-      "address": 1691720,
-      "kind": "function",
-      "evidence": "[INFERENCE] nn::os::GetDeviceMemorySize returning data_00242d68.size."
-    },
     "CTR_OS_InitMemoryBlockArena": {
       "address": 1097568,
       "kind": "function",
@@ -3908,6 +3898,21 @@
       "address": 1934860,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r301/match/func_001d860c/final-middleware/func_001d860c.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
     },
+    "_ZN2nn2os19GetDeviceMemorySizeEv": {
+      "address": 1691720,
+      "kind": "function",
+      "evidence": "[INFERENCE] nn::os::GetDeviceMemorySize(): returns data_00242d68.size. Called second (bl at 0x00183e0c, after GetDeviceMemoryAddress at 0x00183e00) by the inlined nw::snd::internal::Util::IsDeviceMemory of LoadIndividualWave (0x00183d3c), which compares buffer + size with address + size, the upstream head/tail test. Replaces the C name CTR_OS_GetDeviceMemorySize."
+    },
+    "_ZN2nn2os22GetDeviceMemoryAddressEv": {
+      "address": 1691736,
+      "kind": "function",
+      "evidence": "[INFERENCE] nn::os::GetDeviceMemoryAddress(): returns data_00242d68.base. Called first (bl at 0x00183e00) by the inlined nw::snd::internal::Util::IsDeviceMemory of LoadIndividualWave (0x00183d3c) as the head compared with the allocated buffer. Replaces the C name CTR_OS_GetDeviceMemoryAddress."
+    },
+    "_ZN2nn3snd3CTR14FlushDataCacheEjj": {
+      "address": 1585200,
+      "kind": "function",
+      "evidence": "[INFERENCE] nn::snd::CTR::FlushDataCache(uptr, size_t): last call of LoadIndividualWave (0x00183d3c) (bl at 0x00183e9c, r0 = buffer + 0x20 = the loading address, r1 = the wave file size), as upstream LoadIndividualWave ends; the body falls through into the DSP flush func_00183034."
+    },
     "_ZN2nn4math9MTX34CopyEPNS0_5MTX34EPKS1_": {
       "address": 1659700,
       "evidence": "Original relocation destination at 0x001f149c from located public lyt_TextBox section; full source confirmation is in the adjacent receipt."
@@ -4495,6 +4500,11 @@
       "address": 1249732,
       "evidence": "Original relocation destination at 0x001d4310 from located public snd_SoundArchiveLoader__d01f03425073 section; adjacent match.py receipt confirms the full unit."
     },
+    "_ZN2nw3snd8internal18SoundArchiveLoader20LoadWaveArchiveTableEjPNS0_22SoundMemoryAllocatableEj": {
+      "address": 1312636,
+      "kind": "function",
+      "evidence": "[INFERENCE] SoundArchiveLoader::LoadWaveArchiveTable(warcId, pAllocator, loadBlockSize): bl at 0x00183d90 in LoadIndividualWave (0x00183d3c) with (this, warcId, pAllocator, loadBlockSize) when the file-address lookup returned NULL; its body stores SIGNATURE_WARC_TABLE (0x00220b58) and calls WaveArchiveFileReader::InitializeFileTable (0x001408d8), the upstream shape."
+    },
     "_ZN2nw3snd8internal18SoundArchiveLoader37detail_LoadWaveArchiveByWaveSoundFileEPKviPNS0_22SoundMemoryAllocatableE": {
       "address": 1917596,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-middleware/sources/libraries/snd/snd_SoundArchiveLoader.json; complete CLI confirmation is adjacent."
@@ -4507,9 +4517,24 @@
       "address": 1627944,
       "evidence": "Original relocation destination at 0x00131268 from located public snd_SoundArchiveLoader__b94b2919de9e section; adjacent match.py receipt confirms the full unit."
     },
+    "_ZN2nw3snd8internal18SoundArchiveLoader8ReadFileEjPvjij": {
+      "address": 1587660,
+      "kind": "function",
+      "evidence": "[INFERENCE] SoundArchiveLoader::ReadFile(fileId, buffer, size, offset, loadBlockSize): bl at 0x00183e68 in LoadIndividualWave (0x00183d3c) with r0 = this, r1 = fileId, r2 = buffer + 0x20, r3 = wave size, [sp] = GetWaveFileOffsetFromFileHead result, [sp+4] = loadBlockSize; the result is compared with the wave size, the upstream readSize check."
+    },
     "_ZN2nw3snd8internal18SoundArchiveLoaderC2Ev": {
       "address": 1339348,
       "evidence": "Original relocation destination at 0x001d4528 from located public snd_PlayerHeapDataManager__PlayerHeapDataManager_PlayerHeapDataManager section; full source confirmation is in the adjacent receipt."
+    },
+    "_ZN2nw3snd8internal19ExternalSoundPlayer19detail_CanPlaySoundEi": {
+      "address": 1917968,
+      "kind": "function",
+      "evidence": "[INFERENCE] ExternalSoundPlayer::detail_CanPlaySound(int): false when the playable count (+0xc) is 0; when the list size (+0) reaches it, calls GetLowestPrioritySound (0x001d4464) and refuses a start priority below the dropped sound's usat(+0x9d byte + +0x50 word, 7), the upstream body."
+    },
+    "_ZN2nw3snd8internal19ExternalSoundPlayer22GetLowestPrioritySoundEv": {
+      "address": 1918052,
+      "kind": "function",
+      "evidence": "[INFERENCE] ExternalSoundPlayer::GetLowestPrioritySound(): sole caller detail_CanPlaySound (bl at 0x001d4430); walks the list headed at this+0 (end node this+4) with node offset 0x110 in BasicSound (m_ExtSoundPlayerPlayLink) and keeps the first sound with the lowest usat(priority byte +0x9d + ambient priority word +0x50, 7), starting from 0x80 (PRIORITY_MAX + 1)."
     },
     "_ZN2nw3snd8internal19WaveSoundFileReaderC1EPKv": {
       "address": 1595424,
@@ -4531,10 +4556,25 @@
       "address": 1918224,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_PlayerHeapDataManager.json; full-unit match receipt is beside this overlay."
     },
+    "_ZN2nw3snd8internal21WaveArchiveFileReader11SetWaveFileEjPKv": {
+      "address": 1588168,
+      "kind": "function",
+      "evidence": "[INFERENCE] WaveArchiveFileReader::SetWaveFile(u32, const void*): bl at 0x00183e90 in LoadIndividualWave (0x00183d3c) with (reader, waveIndex, buffer + 0x20) after a successful ReadFile; stores into the load table and returns the previous entry."
+    },
     "_ZN2nw3snd8internal21WaveArchiveFileReader19InitializeFileTableEv": {
       "address": 1313136,
       "kind": "function",
       "evidence": "[INFERENCE] WaveArchiveFileReader::InitializeFileTable(): both catalogue callers construct a stack reader with WaveArchiveFileReader(file, true) (0x00183c84) and then call 0x00140970 on it (0x001408d8 in func_0014077c, 0x00185a08 in func_00185934), the upstream LoadWaveArchiveTable shape; the body clears m_pLoadTable (+0x08) for the count read through m_pInfoBlockBody (+0x04) after testing the +0x0c availability byte."
+    },
+    "_ZN2nw3snd8internal21WaveArchiveFileReader20SIGNATURE_WARC_TABLEE": {
+      "address": 2231128,
+      "kind": "data",
+      "evidence": "[INFERENCE] WaveArchiveFileReader::SIGNATURE_WARC_TABLE: the read-only word 0x54415743 ('CWAT'); LoadWaveArchiveTable (0x0014077c) loads it through its address (pool word 0x00140900, ldr at 0x001408bc) and stores it at buffer + file-block offset, the upstream memcpy of &SIGNATURE_WARC_TABLE."
+    },
+    "_ZN2nw3snd8internal21WaveArchiveFileReaderC1EPKvb": {
+      "address": 1588356,
+      "kind": "function",
+      "evidence": "[INFERENCE] WaveArchiveFileReader(const void*, bool): clears +0x0/+0x4/+0x8 and the availability byte +0xc, checks 'CWAR' (0x52415743) and version 0x01000000, sets m_pInfoBlockBody = GetInfoBlock (0x0014a2f0) + 8 and, for isIndividual (r2), the load table after the 'CWAT' word at GetFileBlockOffset (0x00183c54). LoadIndividualWave (0x00183d3c) constructs it on the stack with r2 = 1 (bl at 0x00183da4)."
     },
     "_ZN2nw3snd8internal8PoolImpl11DestroyImplEPvj": {
       "address": 1586980,
@@ -4834,6 +4874,26 @@
       "address": 1251532,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_GroupFileReader.json; full-unit match receipt is beside this overlay."
     },
+    "_ZNK2nw3snd8internal15WaveArchiveFile10FileHeader12GetFileBlockEv": {
+      "address": 1327288,
+      "kind": "function",
+      "evidence": "[INFERENCE] WaveArchiveFile::FileHeader::GetFileBlock(): header + offset of the type-0x6801 reference (upstream GetFileBlock); sole caller WaveArchiveFileReader::GetWaveFile (0x00183bfc)."
+    },
+    "_ZNK2nw3snd8internal15WaveArchiveFile10FileHeader12GetInfoBlockEv": {
+      "address": 1352432,
+      "kind": "function",
+      "evidence": "[INFERENCE] WaveArchiveFile::FileHeader::GetInfoBlock(): header + offset of the type-0x6800 reference; the reader constructor stores its result + 8 (&InfoBlock::body) as m_pInfoBlockBody (bl at 0x00183cd0, str at 0x00183ce0)."
+    },
+    "_ZNK2nw3snd8internal15WaveArchiveFile10FileHeader18GetFileBlockOffsetEv": {
+      "address": 1588308,
+      "kind": "function",
+      "evidence": "[INFERENCE] WaveArchiveFile::FileHeader::GetFileBlockOffset(): offset of the toBlocks reference with type 0x6801 (26625, upstream GetReferenceBy(26625)); 0x68xx block types occur only in the wave-archive file. Called by the reader constructor (0x00183d04, 0x00183d1c) and LoadWaveArchiveTable (0x00140828)."
+    },
+    "_ZNK2nw3snd8internal15WaveArchiveFile10FileHeader18GetInfoBlockOffsetEv": {
+      "address": 1327340,
+      "kind": "function",
+      "evidence": "[INFERENCE] WaveArchiveFile::FileHeader::GetInfoBlockOffset(): offset of the toBlocks reference with type 0x6800 (26624, upstream GetReferenceBy(26624)); sole caller LoadWaveArchiveTable (bl at 0x00140834, right after GetFileBlockOffset at 0x00140828, the upstream order)."
+    },
     "_ZNK2nw3snd8internal16SoundArchiveFile10FileHeader18GetFileBlockOffsetEv": {
       "address": 1352476,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_SoundArchiveFile.json; full-unit match receipt is beside this overlay."
@@ -4873,6 +4933,31 @@
     "_ZNK2nw3snd8internal19WaveSoundFileReader12ReadNoteInfoEPNS1_17WaveSoundNoteInfoEjj": {
       "address": 1595236,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_WaveSoundFileReader.json; full-unit match receipt is beside this overlay."
+    },
+    "_ZNK2nw3snd8internal21WaveArchiveFileReader11GetWaveFileEj": {
+      "address": 1588220,
+      "kind": "function",
+      "evidence": "[INFERENCE] WaveArchiveFileReader::GetWaveFile(u32): bl at 0x00183dbc in LoadIndividualWave (0x00183d3c) on the stack reader after its +0xc availability byte tested non-zero (the inlined IsLoaded); returns the load-table entry or, without a table, FILE block body + offset through GetFileBlock (0x001440b8)."
+    },
+    "_ZNK2nw3snd8internal21WaveArchiveFileReader15GetWaveFileSizeEj": {
+      "address": 1314220,
+      "kind": "function",
+      "evidence": "[INFERENCE] WaveArchiveFileReader::GetWaveFileSize(u32): bl at 0x00183dd4 in LoadIndividualWave (0x00183d3c); the result + 0x20 is the allocation size; reads the size word of the indexed InfoBlockBody entry, 0 for an unavailable reader."
+    },
+    "_ZNK2nw3snd8internal21WaveArchiveFileReader22HasIndividualLoadTableEv": {
+      "address": 1282520,
+      "kind": "function",
+      "evidence": "[INFERENCE] WaveArchiveFileReader::HasIndividualLoadTable(): for an available reader (+0xc byte) compares the word at header + GetFileBlockOffset (0x00183c54) with 'CWAT' (0x54415743), the upstream test."
+    },
+    "_ZNK2nw3snd8internal21WaveArchiveFileReader29GetWaveFileOffsetFromFileHeadEj": {
+      "address": 1314260,
+      "kind": "function",
+      "evidence": "[INFERENCE] WaveArchiveFileReader::GetWaveFileOffsetFromFileHead(u32): bl at 0x00183e50 in LoadIndividualWave (0x00183d3c); its result is ReadFile's offset argument; returns GetFileBlockOffset (0x00183c54) + 8 + the entry offset, 0 for an unavailable reader."
+    },
+    "_ZNK2nw3snd8internal22SoundArchiveFileReader13GetItemFileIdEj": {
+      "address": 1313288,
+      "kind": "function",
+      "evidence": "[INFERENCE] SoundArchiveFileReader::GetItemFileId(ItemId): sole caller SoundArchive::GetItemFileId (0x0018d514, which passes m_pFileReader at SoundArchive+4); forwards m_pInfoBlockBody (+0x3c) to SoundArchiveFile::InfoBlockBody::GetItemFileId (0x00140a10)."
     },
     "_ZNK2nw3snd8internal8BankFile10FileHeader12GetInfoBlockEv": {
       "address": 1352768,

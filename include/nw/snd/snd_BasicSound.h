@@ -3,6 +3,9 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: public header unchanged except standalone relative include paths
+ * Modified 2026-12-07: member layout brought to the retail BasicSound (links at +0xf8..+0x117)
+ *   from Initialize (0x16a560), Finalize (0x16a3e0), SoundPlayer::detail_RemoveSound (0x1d2c44),
+ *   the priority walks (0x1d4464, 0x1d30a0); SoundActorParam has a fourth word (claude-snd overlay).
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_BASIC_SOUND_H_
@@ -84,11 +87,14 @@ struct SoundActorParam
     f32 volume;
     f32 pitch;
     f32 pan;
+    f32 span;   // [INFERENCE] name and constructor value; retail fourth word, zeroed with pan by
+                // the Reset inlined in BasicSound::Initialize (0x16a560, store to +0x64)
 
     SoundActorParam(): 
         volume(1.0f),
         pitch(1.0f),
-        pan(0.0f) 
+        pan(0.0f),
+        span(0.0f)
     {
     }
 
@@ -96,6 +102,7 @@ struct SoundActorParam
     {
         volume = pitch = 1.0f;
         pan = 0.0f;
+        span = 0.0f;
     }
 };
 
@@ -287,27 +294,31 @@ private:
 
     MoveValue<f32, int> m_FadeVolume;
     MoveValue<f32, int> m_PauseFadeVolume;
+    MoveValue<f32, int> m_MuteFadeVolume;   // [INFERENCE] name; retail +0x88, InitValue(1.0f) in Initialize
 
-    bool m_InitializeFlag;
     bool m_StartFlag;
     bool m_StartedFlag;
     bool m_AutoStopFlag;
     bool m_FadeOutFlag;
-    bool m_PlayerAvailableFlag;
+    bool m_PlayerAvailableFlag;             // +0x9c: the PLAYER_INIT command's availableFlagPtr
 
-    PlayerState m_PlayerState;
+    u8 m_Priority;                          // +0x9d
+    s8 m_BiquadFilterType;                  // +0x9e
+    u8 m_InitializeFlag;                    // +0x9f: retail 1 after Initialize, 2 after Finalize
+
+    PlayerState m_PlayerState;              // +0xa0
     PauseState m_PauseState;
     bool m_UnPauseFlag;
+    bool m_MuteFlag;                        // [INFERENCE] name; +0xa3, cleared by Initialize
 
     s32 m_AutoStopCounter;
     u32 m_UpdateCounter;
+    u32 m_PlayingCounter;                   // [INFERENCE] name; +0xac, cleared by Initialize
 
-    u8 m_Priority;
-    s8 m_BiquadFilterType;
+    u32 m_Id;                               // +0xb0
+    u32 m_InstanceId;                       // [INFERENCE] name; +0xb4, Initialize takes a global serial
 
-    u32 m_Id;
-
-    MoveValue<f32, int> m_ExtMoveVolume;
+    MoveValue<f32, int> m_ExtMoveVolume;    // +0xb8
     f32 m_InitVolume;
     f32 m_ExtPan;
     f32 m_ExtPitch;
@@ -315,10 +326,14 @@ private:
     f32 m_BiquadFilterValue;
     f32 m_MainSend;
     f32 m_FxSend[AUX_BUS_NUM];
-    f32 m_ExtSurroundPan;
+    f32 m_ExtSurroundPan;                   // +0xe8
+
+    void* m_pUserParam;                     // [INFERENCE] name; +0xec, Initialize clears m_UserParamSize bytes here
+    size_t m_UserParamSize;                 // [INFERENCE] name; +0xf0
+    void (*m_FinalizeCallback)();           // [INFERENCE] name; +0xf4, Finalize calls it once and clears it
 
 public:
-    ut::LinkListNode m_PriorityLink;
+    ut::LinkListNode m_PriorityLink;        // +0xf8
     ut::LinkListNode m_SoundPlayerPlayLink;
     ut::LinkListNode m_SoundPlayerPriorityLink;
     ut::LinkListNode m_ExtSoundPlayerPlayLink;

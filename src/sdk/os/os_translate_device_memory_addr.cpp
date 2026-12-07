@@ -1,6 +1,9 @@
+/* C++ so the device-memory range comes from the native nn::os::GetDeviceMemoryAddress and
+ * nn::os::GetDeviceMemorySize (include/nn/os.h); the prototype stays extern "C" (game/functions.h). */
+#include <preinclude.h>
+#include "nn/os.h"
 #include "game/functions.h"
 #include "game/sdk_init.h"
-
 
 static int ContainsRange(unsigned base, unsigned size, unsigned start, unsigned end)
 {
@@ -9,11 +12,11 @@ static int ContainsRange(unsigned base, unsigned size, unsigned start, unsigned 
            base <= end && end <= limit && start < end;
 }
 
-unsigned func_00182b5c(unsigned address, unsigned size)
+extern "C" unsigned func_00182b5c(unsigned address, unsigned size)
 {
     unsigned end = address + size;
-    unsigned base = func_0019d058();
-    unsigned span_size = func_0019d048();
+    unsigned base = nn::os::GetDeviceMemoryAddress();
+    unsigned span_size = nn::os::GetDeviceMemorySize();
     if (ContainsRange(base, span_size, address, end))
         return data_00243798.second + address;
     return 0;

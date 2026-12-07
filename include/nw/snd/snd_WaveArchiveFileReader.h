@@ -7,6 +7,8 @@
  *   (m_IsAvailable, [INFERENCE] name), set by the constructor (0x183c84) and tested by
  *   InitializeFileTable (0x140970), GetWaveFile (0x183bfc) and SetWaveFile (0x183bc8);
  *   IsAvailable() reads it (claude-snd overlay, reduced to what credited code uses).
+ * Modified 2026-12-07: IsLoaded tests IsAvailable() before GetWaveFile, as inlined in the
+ *   retail SoundArchiveLoader::LoadIndividualWave (0x183d3c) (claude-snd overlay).
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_WAVE_ARCHIVE_FILE_READER_H_
@@ -39,7 +41,7 @@ public:
     const void* SetWaveFile(u32 waveIndex, const void* pWaveFile);
     bool IsLoaded(u32 waveIndex) const
     {
-        if (GetWaveFile(waveIndex) != NULL)
+        if (IsAvailable() && GetWaveFile(waveIndex) != NULL)
         {
             return true;
         }

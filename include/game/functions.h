@@ -77,8 +77,6 @@ extern struct PoolLink *func_0017e790(struct PoolList *registry, struct Registry
 extern struct ObjectManager *func_00185d1c(void);
 extern struct PoolList *func_0017e7c4(void);
 extern void func_0017e818(struct TimingState *state);
-extern unsigned func_0019d048(void);
-extern unsigned func_0019d058(void);
 extern void *func_001c5b88(void *object);
 extern void func_001c6adc(void);
 extern void func_001db134(void *object);
