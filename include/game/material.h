@@ -5,8 +5,6 @@ struct BoundDisplayObject;
 struct DisplayPaneHolder;
 struct DisplayPane;
 struct Material;
-struct MaterialPair;
-struct MaterialWord;
 struct PaneColor;
 struct ResourceArray;
 struct ResourceDimensions;
@@ -14,27 +12,8 @@ struct ResourceDimensions;
 #include "game/runtime.h"
 #include "game/screen.h"
 
-/* [INFERENCE] Descriptive names; widths and offsets follow matching clients. */
-struct MaterialPair {
-    unsigned int mode : 8;
-    unsigned int reserved : 24;
-    float value;
-};
-
-struct MaterialWord { unsigned int value; };
-
-#ifndef __cplusplus
-/* C layout view of nw::lyt::Material (0x50 bytes, flags at +0x4d). */
-struct Material {
-    const void *vtable;
-    unsigned char reserved04[0x28];
-    unsigned int capacity;
-    unsigned int count;
-    unsigned char *parameters;
-    unsigned char reserved38[0x15];
-    unsigned char flags;
-};
-#endif
+/* [INFERENCE] Descriptive names; widths and offsets follow matching clients.
+ * struct Material is opaque to C; C++ units use native nw::lyt::Material directly. */
 
 struct DisplayPaneHolder {
     unsigned char reserved00[0x10];
@@ -76,12 +55,6 @@ struct RenderModeCommands {
 
 #ifdef __cplusplus
 extern "C" {
-#endif
-#ifndef __cplusplus
-extern struct Material *func_0017fd68(struct DisplayPane *pane);
-extern struct MaterialPair *func_0014d254(struct Material *material);
-extern struct MaterialWord *func_0014d1ec(struct Material *material);
-#else
 extern nw::lyt::Material *func_0017fe04(nw::lyt::Material *material);
 extern void func_0017fda4(struct DisplayPane *pane, nw::lyt::Material *material);
 extern void func_0014c5c4(struct DisplayPane *pane, nw::lyt::Material **material,
@@ -100,7 +73,9 @@ extern const unsigned data_00243148[0x5c];
 extern void func_0018e764(void *destination, const void *source, unsigned size);
 extern void func_00181100(struct BoundDisplayObject *object, int resource, int replace);
 extern void func_0014aaf4(struct BoundDisplayObject *object, int mode, float value);
-extern void func_0014ab30(struct BoundDisplayObject *object, unsigned int value);
+#ifdef __cplusplus
+extern void func_0014ab30(struct BoundDisplayObject *object, nw::lyt::BlendMode mode);
+#endif
 extern void func_0015e9dc(struct BoundDisplayObject *object, int index,
                    unsigned char alpha);
 extern int func_0017e948(int index);

@@ -379,7 +379,99 @@
       ],
       "author": "integrator13-deliv-b-rebased-v20",
       "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
+    },
+    {
+      "source": "src/engine/layout/display_pane_link_set_active.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0015e954"
+      ],
+      "author": "w13h"
+    },
+    {
+      "source": "src/engine/layout/display_pane_link_set_position.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0015e698"
+      ],
+      "author": "c009-wave17"
+    },
+    {
+      "source": "src/engine/layout/display_pane_link_set_scale.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0015e480"
+      ],
+      "author": "c009-wave17"
+    },
+    {
+      "source": "src/wave20/func_0014d02c.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_0014d02c"
+      ],
+      "author": "c009-wave20"
+    },
+    {
+      "source": "src/engine/layout/layout_func_0014d254.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0014d254"
+      ],
+      "author": "w13c"
+    },
+    {
+      "source": "src/wave13/func_0014aaf4.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0014aaf4"
+      ],
+      "author": "w13c"
+    },
+    {
+      "source": "src/wave13/func_0014ab30.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0014ab30"
+      ],
+      "author": "w13c"
     }
   ],
-  "moves": []
+  "moves": [
+    {
+      "function": "func_0015e954",
+      "from": "src/engine/layout/display_pane_link_set_active.c",
+      "to": "src/engine/layout/display_pane_link_set_active.cpp"
+    },
+    {
+      "function": "func_0015e698",
+      "from": "src/engine/layout/display_pane_link_set_position.c",
+      "to": "src/engine/layout/display_pane_link_set_position.cpp"
+    },
+    {
+      "function": "func_0015e480",
+      "from": "src/engine/layout/display_pane_link_set_scale.c",
+      "to": "src/engine/layout/display_pane_link_set_scale.cpp"
+    },
+    {
+      "function": "func_0014d02c",
+      "from": "src/wave20/func_0014d02c.c",
+      "to": "src/wave20/func_0014d02c.cpp"
+    },
+    {
+      "function": "func_0014d254",
+      "from": "src/engine/layout/layout_func_0014d254.c",
+      "to": "src/engine/layout/layout_func_0014d254.cpp"
+    },
+    {
+      "function": "func_0014aaf4",
+      "from": "src/wave13/func_0014aaf4.c",
+      "to": "src/wave13/func_0014aaf4.cpp"
+    },
+    {
+      "function": "func_0014ab30",
+      "from": "src/wave13/func_0014ab30.c",
+      "to": "src/wave13/func_0014ab30.cpp"
+    }
+  ]
 }

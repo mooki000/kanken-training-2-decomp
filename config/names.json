@@ -6400,6 +6400,16 @@
     "vtable_scene_20": {
       "address": 2242660,
       "evidence": "[INFERENCE] Virtual method table in .rodata installed on Scene 20 singleton g_scene_20 (bss_0028ff10) by its constructor in func_00203810."
+    },
+    "_ZN2nw3lyt8Material18GetAlphaComparePtrEv": {
+      "address": 1364564,
+      "kind": "function",
+      "evidence": "[INFERENCE] c029-deliv-b-v20-r11: native nw::lyt::Material::GetAlphaComparePtr() matching 0x0014d254 (texMap*32 + texSRT*20 + texCoordGen*4) and called by Material::SetAlphaCompare in func_0014aaf4."
+    },
+    "_ZN2nw3lyt8Material15GetBlendModePtrEv": {
+      "address": 1364460,
+      "kind": "function",
+      "evidence": "[INFERENCE] c029-deliv-b-v20-r11: relocation target at 0x0014d1ec called by nw::lyt::Material::SetBlendMode in func_0014ab30."
     }
   }
 }

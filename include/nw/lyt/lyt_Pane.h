@@ -8,7 +8,8 @@
  * (GetBasePositionH/V, SetBasePositionH/V) to mask the low nibble (0x0f) and
  * preserve the high nibble (0xf0) for in-domain 0..2 alignment values
  * ([INFERENCE] target NW4C 3.7.5 layout evidenced by func_0015e830 and func_001803d0;
- * out-of-range inputs are not re-masked to preserve matching codegen).
+ * out-of-range inputs are not re-masked to preserve matching codegen), and add
+ * SetVisibleRaw(int) compatibility helper for C int-typed active wrappers.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #pragma once
@@ -232,6 +233,10 @@ public:
 
     bool IsVisible() const { return internal::TestBit(m_Flag, PANEFLAG_VISIBLE); }
     void SetVisible(bool bVisible) { internal::SetBit(&m_Flag, PANEFLAG_VISIBLE, bVisible); }
+    /* [INFERENCE] Compatibility setter for existing C int-typed active wrappers
+     * (func_0015e948/func_0015e954); ORIGINAL BUG under int signature: values
+     * outside {0, 1} are ORed into m_Flag without masking to bit 0. */
+    void SetVisibleRaw(int active) { m_Flag = static_cast<u8>((m_Flag & 0xfe) | active); }
 
     virtual void CalculateMtx(const DrawInfo& drawInfo);
 

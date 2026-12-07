@@ -1,6 +1,8 @@
 #ifndef GAME_SCREEN_H
 #define GAME_SCREEN_H
 
+#include <stdbool.h>
+
 #include "game/matrix.h"
 #ifdef __cplusplus
 #include <preinclude.h>
@@ -90,32 +92,12 @@ struct DisplayPane
 #endif
 };
 
-#ifndef __cplusplus
-/* C base-pane view matching nw::lyt::Pane (+0x00..+0xd3) without subclass tail fields. */
-struct DisplayPaneBase {
-    const void *vtable;
-    unsigned char reserved04[0x24];
-    float position[3];                      /* 0x28 */
-    float rotation[3];                      /* 0x34 */
-    float scale[2];                         /* 0x40 */
-    float size[2];                          /* 0x48 */
-    unsigned char reserved50[0x64];
-    unsigned char alpha;                    /* 0xb4 */
-    unsigned char reservedb5;               /* 0xb5 */
-    unsigned char text_alignment;           /* 0xb6 */
-    unsigned char flags;                    /* 0xb7 */
-    unsigned char reservedb8[0x1c];         /* 0xb8..0xd3 */
-};
-#endif
-
+#ifdef __cplusplus
 struct DisplayPaneLink {
     unsigned char reserved00[8];
-#ifdef __cplusplus
     nw::lyt::TextBox *pane;
-#else
-    struct DisplayPaneBase *pane;
-#endif
 };
+#endif
 
 struct DisplayBindingTarget {
     unsigned char reserved00[0x0c];
