@@ -3,9 +3,6 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: public header unchanged except standalone relative include paths
- * Modified 2026-12-07: FILE_ALIGNMENT 32: the retail IndividualWaveInfo is 0x20 bytes
- *   (LoadIndividualWave 0x183d3c allocates the wave size + 0x20, copies 0x20 bytes and loads
- *   the wave at buffer + 0x20); FILE_ALIGNMENT sizes nothing else (claude-snd overlay).
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_SOUND_ARCHIVE_LOADER_H_
@@ -38,7 +35,7 @@ class SoundArchiveLoader
 public:
     static const u32 SIGNATURE_INDIVIDUAL_WAVE = NW_UT_MAKE_SIGWORD('C', 'I', 'W', 'V');
 
-    static const u32 FILE_ALIGNMENT = 32;
+    static const u32 FILE_ALIGNMENT = 64;
 
     struct IndividualWaveInfo
     {

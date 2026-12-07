@@ -2,7 +2,7 @@
 #include "game/sound_loader.h"
 #include <nw/snd/snd_SoundArchive.h>
 #include <nw/snd/snd_WaveSoundFileReader.h>
-#include <nw/snd/snd_WaveArchiveFileReader.h>
+#include "game/archive.h"
 
 
 const void *func_0016a888(const void *file, unsigned index,
@@ -18,7 +18,9 @@ const void *func_0016a888(const void *file, unsigned index,
     {
         nw::snd::SoundArchive::WaveArchiveInfo group;
         archive->ReadWaveArchiveInfo(info.waveArchiveId, &group);
-        nw::snd::internal::WaveArchiveFileReader reader(loaded_file, group.isLoadIndividual);
-        return reader.GetWaveFile(info.waveIndex);
+        ArchiveReader reader;
+        func_00183c84(&reader, static_cast<const ArchiveFile *>(loaded_file),
+                      group.isLoadIndividual);
+        return func_00183bfc(&reader, info.waveIndex);
     }
 }

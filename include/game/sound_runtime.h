@@ -119,6 +119,11 @@ struct SoundFileGroup {
     unsigned char active;
 };
 
+struct SoundSelectionList {
+    struct PoolList sounds;
+    int limit;
+};
+
 struct SoundFileBuffer {
     const void *vtable;
     unsigned reserved04;
@@ -269,6 +274,7 @@ extern const unsigned data_002245d8[];
 extern void func_00190634(struct SoundInstance *sound);
 extern void func_0019063c(struct SoundHandle *handle);
 extern int func_001d2ce0(const struct SoundInstance *sound);
+extern struct SoundInstance *func_001d4464(const struct SoundSelectionList *selection);
 extern void func_001d2d14(struct SoundInstance *object, struct PoolList *registry);
 extern unsigned func_001d0614(struct SoundArchivePlayer *player,
     struct SoundHandle *handle, unsigned sound_id, struct SoundInstance *attached,

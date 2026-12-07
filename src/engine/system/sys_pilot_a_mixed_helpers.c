@@ -24,6 +24,11 @@ int func_00136930(int c, int next) {
     return 1;
 }
 
+struct E140dac { int a, b, c; };
+struct H140dac { char pad[0xc]; struct E140dac e[]; };
+struct S140dac { int pad0; struct H140dac *p; int pad8; u8 flag; };
+int func_00140dac(struct S140dac *s, int i) { if (!s->flag) return 0; return s->p->e[i].a; }
+
 int func_001179b4(struct S1179b4 *s) { return s->p ? s->p->b : 0; }
 
 struct Q1263b8 { char pad[0x14]; int x; };
