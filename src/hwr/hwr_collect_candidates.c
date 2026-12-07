@@ -48,6 +48,7 @@ int func_00156f74(struct HwrStroke *stroke, int update_selection)
 {
     int i;
     int pos;
+    unsigned char *raw;
     struct HwrPoint *dst;
 
     if (bss_004bfce0.state != 2 && bss_004bfce0.state != 3)
@@ -71,16 +72,22 @@ int func_00156f74(struct HwrStroke *stroke, int update_selection)
     if (data_00243850 + stroke->count * 2 > 0x100) {
         data_00243850 += stroke->count * 2;
     } else {
+        /* bss_004bfd0c is declared struct HwrPoint[128]; data_00243850 is an even
+         * byte offset (zeroed by func_00156f04 and incremented by 2 * count), so
+         * raw + data_00243850 addresses element bss_004bfd0c[data_00243850 / 2]
+         * and raw[data_00243850 - 2] clears bit 7 of the preceding point's .x byte
+         * via standard character access. */
+        raw = (unsigned char *)bss_004bfd0c;
         if (stroke->count != 0) {
             for (i = 0; i < stroke->count; i++) {
-                dst = (struct HwrPoint *)(bss_004bfd0c + data_00243850);
+                dst = (struct HwrPoint *)(raw + data_00243850);
                 dst[i].x = stroke->points[i].x | 0x80;
                 dst[i].y = stroke->points[i].y;
                 pos = i * 2 + data_00243850;
             }
             data_00243850 = pos + 2;
         }
-        bss_004bfd0c[data_00243850 - 2] &= 0x7f;
+        raw[data_00243850 - 2] &= 0x7f;
     }
 
     if (update_selection != 0)

@@ -28,6 +28,6 @@ void func_0015c9a4(void)
         }
         func_001582ac(out, bss_004dff4c);
     } else {
-        func_001582ac(data_00243850 >> 1, (const struct HwrPoint *)bss_004bfd0c);
+        func_001582ac(data_00243850 >> 1, bss_004bfd0c);
     }
 }

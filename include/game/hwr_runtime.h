@@ -238,7 +238,7 @@ extern struct HwrCharBucket *bss_004e001c[];
 extern struct HwrScratchBuffer bss_004e1e04;
 extern struct RecognitionState bss_004e071c;
 extern struct HwrConfiguration bss_004bfce0;
-extern unsigned char bss_004bfd0c[256];
+extern struct HwrPoint bss_004bfd0c[128];
 extern struct HwrStroke bss_004b94e8;
 extern unsigned short data_00243822;
 extern const void *data_00243824;

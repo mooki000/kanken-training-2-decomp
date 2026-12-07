@@ -5666,7 +5666,7 @@
     "g_hwr_context": {
       "address": 2373684,
       "kind": "data",
-      "evidence": "[INFERENCE] HwrContext (.data) holding active stroke/point/encoded_size counters and group_count pointer; accessed by Hwr_BeginStrokeSession (0x156f04) and Hwr_CollectCandidates (0x157098)."
+      "evidence": "[INFERENCE] First byte (data_00243834) of the 20 non-overlapping PUX HWR 2.0.1 .data session globals (0x00243834..0x0024385f) owned by src/hwr/hwr_collect_candidates.c (replacing the retired aggregate view)."
     },
     "g_hwr_decoded_stroke": {
       "address": 4953320,

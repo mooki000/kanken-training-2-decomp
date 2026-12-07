@@ -29,6 +29,9 @@ void func_0012d1d8(int count, int preserve)
         }
         return;
     }
+    /* ORIGINAL BUG: when preserve != 0 and count < 0, tag_count clamps at 0
+     * so tag_count <= count is never satisfied, causing a nonterminating loop;
+     * tag_count is also not upper-bounds-checked against the 64-slot tags array. */
     for (;;) {
         if (bss_0029f540.tag_count <= count)
             break;

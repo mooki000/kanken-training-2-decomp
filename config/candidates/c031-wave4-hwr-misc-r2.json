@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "checkpoint": "c031-wave4-hwr-misc-r2",
+  "description": "Land 10 brand-new Phase 2 functions (+3,820 B) from wave4 packages: 4 PUX HWR 2.0.1 functions (retiring overlapping struct HwrContext onto 20 non-overlapping .data globals, typing bss_004bfd0c as struct HwrPoint[128], and merging func_00156f04 into hwr_collect_candidates.c), 2 cast-free DisplayRegistration slot functions, APT callback registration, OS device memory+heap setup, ECD buffer copy, and audio tag-stack release.",
+  "units": [
+    {
+      "source": "src/hwr/hwr_collect_candidates.c",
+      "profile": "middleware",
+      "functions": [
+        "func_00156f04",
+        "func_00156f74",
+        "func_00157098"
+      ],
+      "author": "wave4-d35",
+      "reason": "Unified PUX HWR 2.0.1 session API .data-owning TU (moves func_00156f04 from wave17, adds func_00156f74, updates func_00157098)"
+    },
+    {
+      "source": "src/hwr/func_0017d214.c",
+      "profile": "middleware",
+      "functions": [
+        "func_0017d214"
+      ],
+      "author": "wave4-d35",
+      "reason": "Recursive radical-tree stroke partition evaluator (D35 HWR unblock, 1,072 B)"
+    },
+    {
+      "source": "src/hwr/func_0015c9a4.c",
+      "profile": "middleware",
+      "functions": [
+        "func_0015c9a4"
+      ],
+      "author": "wave4-d35",
+      "reason": "Stroke point dispatch / workspace rebuild (D35 HWR unblock, 272 B)"
+    },
+    {
+      "source": "src/hwr/func_0014db64.c",
+      "profile": "middleware",
+      "functions": [
+        "func_0014db64"
+      ],
+      "author": "wave4-d35",
+      "reason": "Dictionary sub-table metadata publisher (D35 HWR unblock, 196 B)"
+    },
+    {
+      "source": "src/game/menu/menu_calendar_slot_show_pos.c",
+      "profile": "game",
+      "functions": [
+        "func_0016fcdc"
+      ],
+      "author": "wave4-d34",
+      "reason": "Calendar slot show/position (D34 pure C, cast-free BoundDisplayObject upgrade)"
+    },
+    {
+      "source": "src/game/user/user_select_top_slot_show_pos.c",
+      "profile": "game",
+      "functions": [
+        "func_001c32f4"
+      ],
+      "author": "wave4-d34",
+      "reason": "User-select top slot show/position (D34 pure C, cast-free BoundDisplayObject upgrade)"
+    },
+    {
+      "source": "src/sdk/apt/apt_register_callback_node.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_00146590"
+      ],
+      "author": "wave4-d29",
+      "reason": "APT priority-ordered callback node insertion (D29 C++, promoted bss_0049eeac)"
+    },
+    {
+      "source": "src/engine/audio/audio_manager_release_tags.c",
+      "profile": "game",
+      "functions": [
+        "func_0012d1d8"
+      ],
+      "author": "wave4-d32",
+      "reason": "Audio manager tag-stack release (D32 pure C, promoted func_00138cdc/138d30)"
+    },
+    {
+      "source": "src/sdk/os/os_setup_device_memory_and_heap.c",
+      "profile": "middleware",
+      "functions": [
+        "func_00106f00"
+      ],
+      "author": "wave4-d32",
+      "reason": "OS device memory & heap setup (D32 pure C, promoted func_0010be94)"
+    },
+    {
+      "source": "src/engine/archive/ecd_copy_buffer.c",
+      "profile": "game",
+      "functions": [
+        "func_00111114"
+      ],
+      "author": "wave4-d32",
+      "reason": "Synchronous ECD decode/copy helper (D32 pure C, promoted func_00111114)"
+    }
+  ],
+  "moves": [
+    {
+      "function": "func_00156f04",
+      "from": "src/wave17/func_00156f04.c",
+      "to": "src/hwr/hwr_collect_candidates.c"
+    }
+  ]
+}
