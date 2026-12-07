@@ -497,3 +497,24 @@ also commented in the source.
   bytes as opaque arrays.
 - **`func_00131540`** (44 B, held FONT-SLOTS): excluded by the assignment; it adds an `ascent` slot to the
   partially opaque `LayoutSurfaceVTable` (`include/game/layout_draw.h`).
+
+## Post-review corrections
+
+Minor findings from the accepted reviews (`claude-c038-a`, `claude-c038-b`). Sources are unchanged
+here; the comments are corrected in `c039-small-wave-names`.
+
+- **`src/nw4c/lyt_Pane__SetAnimationEnable.cpp` (claude-c038-a F01, claude-c038-b F01):** the notice's
+  "algorithm unchanged" is incomplete. The body replaces upstream's
+  `internal::FindAnimationLink(&m_AnimList, …)` with the virtual `FindAnimationLinkSelf(...)`, which the
+  original calls through vtable slot +0x4c (`0x1cd9e8..0x1cd9f8`); the verbatim upstream lookup
+  mismatches at +0x8. This is a retail difference and an output-shaping qualification of `func_001cd9d8`.
+- **`src/sdk/math/math_sin_fidx.c` (claude-c038-a F02, claude-c038-b F03):** a turn is 256 angle units,
+  not 65536. The table `data_0021b100` holds one turn in 256 entries (entry 64 is 1.0) and the index is
+  masked with `& 0xff`; the 65536 reduction only keeps the float-to-u16 conversion in range.
+- **`src/sdk/font/nnfont_res_font_base_char_widths.cpp` (claude-c038-b F02):** its local
+  `FontScanEntry`/`FontScanMap` copy the native `nw::font::CMapScanEntry`/`CMapInfoScan` from
+  `include/nw/font/font_ResourceFormat.h`, and the native structs also match. The "Inherited shadow, not
+  extended" line is therefore wrong for this unit; the copies are replaced by the native types next.
+- **Notes:** `scene_enter_decls.h` calls `func_001c395c`/`func_001c43f0` "reset helpers", but they only
+  request a name table (claude-c038-a F03); `scene_07_scroll_arrows.cpp` also reads `stages[0]`
+  (claude-c038-a F04); `func_00182cc4` is declared locally in two units (claude-c038-b F04).

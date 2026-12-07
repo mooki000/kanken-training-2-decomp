@@ -2,6 +2,14 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-07 — wave 3 authors `c038-wave3-authors` accepted (seq 32 — 3,156 functions / 421.2 KB live)
+
+**Accepted:** **3,156 / 4,545 functions (`69.44%`) / 421,208 / 1,120,082 B (`37.61%`)** through seq 32 (`c038-wave3-authors`, `+12` brand-new functions / `+3,952 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).
+- **What landed:** `UserSetupScene::onEnter` (2,444 B), native `nw::lyt::Pane::SetAnimationEnable`, sine/arctangent table helpers, an orthographic `Matrix44` builder and seven more; the input driver's service-coordinator contract fix; ExamScene's stage arrays and elapsed time modelled as fields; the save worker's read and write names corrected (proven from the file service's open modes and IPC commands); stale labels removed.
+- **Reviews & known issues:** `claude-c038-a` and `claude-c038-b` both `PASS_WITH_QUALIFICATIONS`, 0 blockers/majors; their minor comment findings are answered in the "Post-review corrections" section of `docs/known-issues-c038-wave3-authors.md` and fixed in the next checkpoint.
+- **Readability:** rehomed `2,172 / 3,087` units (`70.36%`), descriptive filenames `72.79%`, semantic names `1,002 / 4,545` (`22.05%`).
+- **Next:** `c039-small-wave-names` (four small matches plus 145 names harvested from the port work and 21 file re-homes).
+
 ## 2026-12-07 — native sound providers `c037-snd-native-providers-r2` accepted (seq 31 — 3,144 functions / 417.3 KB live)
 
 **Accepted:** **3,144 / 4,545 functions (`69.17%`) / 417,256 / 1,120,082 B (`37.25%`)** through seq 31 (`c037-snd-native-providers-r2`, `+2` brand-new functions / `+448 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).

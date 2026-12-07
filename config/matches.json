@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "Accepted ledger as of checkpoint c037-snd-native-providers-r2.",
+ "note": "Accepted ledger as of checkpoint c038-wave3-authors.",
  "units": [
   {
    "source": "src/pilot/pilot_b.c",
@@ -21130,15 +21130,6 @@
    "reason": "CTR-SDK FS service-list append using canonical game/service_list.h (zero header edits)."
   },
   {
-   "source": "src/sdk/fs/fs_translate_service_result.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_0019e81c"
-   ],
-   "author": "c019-harvest:nm-sdk-sys",
-   "reason": "CTR-SDK FS service-result translator reconciled to game/service_result.h ServiceResult (zero header edits)."
-  },
-  {
    "source": "src/sdk/gx/gsp_ipc_00130042_get_gpu_status.c",
    "profile": "middleware",
    "functions": [
@@ -25019,6 +25010,99 @@
    ],
    "author": "claude-snd",
    "reason": "Accepted caller of nn::os::GetDeviceMemoryAddress/Size rewritten in C++ to call the native names; same body and extern \"C\" prototype"
+  },
+  {
+   "source": "src/game/scenes/scene_03_enter.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001be68c"
+   ],
+   "author": "claude-scene-nearmiss",
+   "reason": "UserSetupScene::onEnter member of the native scene hierarchy adopted in c027/c028 (vtable 0x0022374c slot[2])"
+  },
+  {
+   "source": "src/sdk/nim/nim_connect_service.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00113c0c"
+   ],
+   "author": "claude-small-nm2",
+   "reason": "Once-guarded service-port connect implementing the accepted service_clients.h prototype (caller func_0010b8b8); func_0019edcc now returns the one-word Result"
+  },
+  {
+   "source": "src/sdk/math/math_atan_fidx.c",
+   "profile": "game",
+   "functions": [
+    "func_001c5bc0"
+   ],
+   "author": "claude-small-nm2",
+   "reason": "Arctangent table interpolation called by the accepted atan2 func_001c5c7c"
+  },
+  {
+   "source": "src/sdk/math/math_sin_fidx.c",
+   "profile": "game",
+   "functions": [
+    "func_001c5c00"
+   ],
+   "author": "claude-small-nm2",
+   "reason": "Sine table interpolation over the shared data_0021b100 table (sibling of the accepted cosine func_00181ff4)"
+  },
+  {
+   "source": "src/engine/graphics/gfx_matrix44_ortho.c",
+   "profile": "game",
+   "functions": [
+    "func_00194680"
+   ],
+   "author": "claude-small-nm2",
+   "reason": "Orthographic projection into the canonical Matrix44"
+  },
+  {
+   "source": "src/nw4c/lyt_Pane__SetAnimationEnable.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001cd9d8"
+   ],
+   "author": "claude-small-nm2",
+   "reason": "Native nw::lyt::Pane::SetAnimationEnable(AnimTransform*, bool, bool) (upstream body), filling the slot six after the bound Pane::BindAnimation in five lyt vtables"
+  },
+  {
+   "source": "src/engine/layout/selection_set_two_cells_active.c",
+   "profile": "game",
+   "functions": [
+    "func_00173e48"
+   ],
+   "author": "claude-small-fresh",
+   "reason": "Two-cell twin of accepted func_001af258 over SelectionSet2, implementing the accepted selection.h prototype (accepted caller func_001a2fc4, uncredited caller func_00178154)"
+  },
+  {
+   "source": "src/sdk/fs/fs_service_result_filters.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0019e81c",
+    "func_001266e4",
+    "func_0012672c"
+   ],
+   "author": "claude-small-fresh",
+   "reason": "FS-module result-range predicates added to the accepted translator unit (moved from src/sdk/fs/fs_translate_service_result.cpp); both call the translator as a same-unit callee"
+  },
+  {
+   "source": "src/sdk/font/nnfont_res_font_base_char_widths.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001f49b0",
+    "func_001f4a2c"
+   ],
+   "author": "claude-small-fresh",
+   "reason": "nn::font ResFontBase-shaped GetCharWidths/FindGlyphIndex copy over the canonical FontResource model, twin of the accepted NW4C func_001efd08"
+  },
+  {
+   "source": "src/sdk/snd/ndsp_aux_set_enable.cpp",
+   "profile": "game",
+   "functions": [
+    "func_0017e858"
+   ],
+   "author": "claude-small-nm",
+   "reason": "NDSP AUX-bus enable under the session mutex, implementing the accepted input_runtime.h prototype (callers ndsp_aux_*_impl.c); calls func_00180d10 through its new shared declaration"
   }
  ]
 }
