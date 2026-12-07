@@ -155,14 +155,6 @@
       "author": "w12b"
     },
     {
-      "source": "src/nw4c/snd/snd_SoundArchiveReader_ReadStreamSoundInfo.c",
-      "profile": "middleware",
-      "functions": [
-        "func_001f2e3c"
-      ],
-      "author": "w12c"
-    },
-    {
       "source": "src/nw4c/lyt/lyt_draw_command_state_prepare.c",
       "profile": "middleware",
       "functions": [
@@ -211,14 +203,6 @@
       "author": "w7a"
     },
     {
-      "source": "src/nw4c/snd/snd_CurveAdshr_SetHold.c",
-      "profile": "game",
-      "functions": [
-        "func_0016a158"
-      ],
-      "author": "w7e"
-    },
-    {
       "source": "src/nw4c/snd/snd_CurveAdshr_SetRelease.c",
       "profile": "game",
       "functions": [
@@ -257,14 +241,6 @@
         "func_00183724"
       ],
       "author": "w8d"
-    },
-    {
-      "source": "src/nw4c/snd/snd_SoundArchiveLoader_SetSoundArchive.c",
-      "profile": "game",
-      "functions": [
-        "func_001d4174"
-      ],
-      "author": "w8g"
     },
     {
       "source": "src/nw4c/snd/snd_SoundArchiveReader_GetSoundType.c",
@@ -451,14 +427,6 @@
       "author": "r305"
     },
     {
-      "source": "src/sdk/font/nnfont_disp_string_buffer_init.cpp",
-      "profile": "game",
-      "functions": [
-        "func_0010c4f4"
-      ],
-      "author": "w12d"
-    },
-    {
       "source": "src/sdk/fs/fs_file_handle_set_priority.cpp",
       "profile": "game",
       "functions": [
@@ -505,15 +473,6 @@
         "func_001c51d0"
       ],
       "author": "w18i"
-    },
-    {
-      "source": "src/sdk/apt/apt_prepare_library_applet.cpp",
-      "profile": "game",
-      "functions": [
-        "func_00190450"
-      ],
-      "author": "WaveW3Codex",
-      "reason": "RQ-G01..03: full event result, genuine optional outputs and canonical aligned timeout."
     },
     {
       "source": "src/sdk/misc/func_001f5930.cpp",
@@ -798,14 +757,6 @@
       "author": "c011-integration"
     },
     {
-      "source": "src/nw4c/snd/snd_Voice_Update.cpp",
-      "profile": "middleware",
-      "functions": [
-        "func_0014f114"
-      ],
-      "author": "nf176"
-    },
-    {
       "source": "src/nw4c/snd/snd_Util_ScaleLookup.cpp",
       "profile": "middleware",
       "functions": [
@@ -814,16 +765,6 @@
         "func_0014ffd8"
       ],
       "author": "c011-integration"
-    },
-    {
-      "source": "src/nw4c/snd/snd_archive_file_reader_counts.cpp",
-      "profile": "sdk",
-      "functions": [
-        "func_0014a380",
-        "func_0014a394",
-        "func_0014a3c4"
-      ],
-      "author": "tu1149 canonical archive reader rehome"
     },
     {
       "source": "src/nw4c/snd/snd_archive_adapter_read_range.cpp",
@@ -1211,7 +1152,7 @@
       "author": "w14f"
     },
     {
-      "source": "src/engine/layout/formatted_text_get_length.cpp",
+      "source": "src/engine/layout/formatted_text_get_capacity.cpp",
       "profile": "game",
       "functions": [
         "func_001f15e0"
