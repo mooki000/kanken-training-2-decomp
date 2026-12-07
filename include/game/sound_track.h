@@ -140,7 +140,7 @@ extern void func_0016b260(void *allocation);
 extern struct StorageArena *func_001db07c(struct StorageArena *arena,
                                         unsigned int capacity);
 extern CtrResult func_00130308(void);
-extern void func_0018ef04(void);
+extern CtrResult func_0018ef04(void);
 extern const unsigned data_00224964[];
 extern struct SoundTrack *func_001d540c(struct SoundTrack *track);
 extern struct FreeListNode *func_0017dfdc(struct FreeListNode **head);

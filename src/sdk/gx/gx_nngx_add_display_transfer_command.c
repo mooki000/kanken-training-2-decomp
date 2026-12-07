@@ -1,6 +1,4 @@
-extern void func_00137adc(const void *input, unsigned input_width,
-    unsigned input_height, void *output, unsigned output_width,
-    unsigned output_height, unsigned flags);
+#include "game/wave2_pure_c_decls.h"
 
 void func_00132324(const void *input, unsigned input_width,
     unsigned input_height, void *output, unsigned output_width,

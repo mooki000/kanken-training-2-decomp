@@ -28,9 +28,23 @@ struct SoundHandle {
     struct SoundInstance *sound;
 };
 
+struct AmbientArgAllocator;
+struct AmbientArgAllocatorVTable {
+    unsigned char reserved00[0x0c];
+    void (*free_arg)(struct AmbientArgAllocator *allocator, void *arg,
+                     struct SoundInstance *sound);
+};
+struct AmbientArgAllocator {
+    const struct AmbientArgAllocatorVTable *vtable;
+};
+
 struct SoundInstanceVTable {
     unsigned char reserved00[0x10];
     void (*stop)(struct SoundInstance *sound);
+    void (*reserved14)(struct SoundInstance *sound);
+    bool (*is_attached_temp_special_handle)(struct SoundInstance *sound);
+    void (*detach_temp_special_handle)(struct SoundInstance *sound);
+    void *(*get_player_handle)(struct SoundInstance *sound);
 };
 
 struct SoundInstance {
@@ -40,14 +54,27 @@ struct SoundInstance {
     struct SoundHandle *secondary_handle;
     struct SoundPlayer *player;
     unsigned char reserved14[4];
-    unsigned selection_state;
-    unsigned char reserved1c[0x34];
+    struct PoolList *selection_state;
+    unsigned char reserved1c[8];
+    struct AmbientArgAllocator *arg_allocator;
+    void *ambient_arg;
+    unsigned char reserved2c[0x24];
     int priority_offset;
-    unsigned char reserved54[0x49];
+    unsigned char reserved54[0x45];
+    unsigned char start_flag;
+    unsigned char reserved9a;
+    unsigned char fade_out_flag;
+    unsigned char player_available;
     unsigned char priority;
-    unsigned char reserved9e[0x2a];
+    unsigned char reserved9e;
+    unsigned char init_state;
+    unsigned char player_state;
+    unsigned char reserveda1[0x0f];
+    unsigned sound_id;
+    unsigned char reservedb4[0x14];
     float volume;
-    unsigned char reservedcc[0x2c];
+    unsigned char reservedcc[0x28];
+    void (*finalize_callback)(void);
     struct PoolLink pool_link;
     struct PoolLink play_link;
     struct PoolLink player_link;
@@ -262,6 +289,8 @@ extern void func_00143328(struct SoundPlayer *player, struct SoundInstance *soun
  * this body only clears the stored pointer; caller inputs are not discarded. */
 extern void func_001d2c78(struct SoundInstance *sound, struct SoundPlayer *player);
 extern void func_0016a3e0(struct SoundInstance *sound);
+extern void func_001d2c44(struct SoundPlayer *player, struct SoundInstance *sound);
+extern void func_001d2cf0(struct PoolList *registry, struct SoundInstance *object);
 extern void func_001d3bcc(struct SequenceSoundControl *sound);
 extern void func_001d9c14(struct WaveSoundControl *sound);
 extern void func_001d3230(struct SequencePoolSound *sound);

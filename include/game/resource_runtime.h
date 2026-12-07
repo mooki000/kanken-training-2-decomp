@@ -53,6 +53,7 @@ struct W6ListController;
 struct W8DisplaySet;
 struct TopBgPanel;
 struct Screen;
+struct ProgressPanel;
 struct W6Selector;
 struct W6HandlePanel10;
 struct ScalarCollection;
@@ -72,8 +73,8 @@ struct L041PromptTable;
  * Inherited by all 21 static scene singletons (bss_0028d9a4..bss_0028ff10).
  * All 22 component slots (+0x38..+0x8c) and all 3 display vectors (+0x08..+0x10)
  * carry one unified type across construction, per-frame update, teardown, and
- * concrete scenes. Slots +0x60 (navigation, 29 handles) and +0x70 (progress,
- * 4 handles) retain the over-broad [INFERENCE] struct Screen * view. */
+ * concrete scenes. Slot +0x70 (progress, 4 handles) is narrowed to struct ProgressPanel *;
+ * slot +0x60 (navigation, 29 handles) retains the over-broad [INFERENCE] struct Screen * view. */
 #ifdef __cplusplus
 struct ScreenResourceManager : CallbackTarget {
     virtual void slot07();          /* uncompiled key fn -> zero _ZTV/_ZTI/_ZTS emitted */
@@ -112,7 +113,7 @@ struct ScreenResourceManager {
     struct ScalarCollection *scalar;               /* +0x64 (func_001b695c, component09) */
     struct R41169OptionalPanel *optional_panel;    /* +0x68 (func_001b44fc, component10) */
     struct AnimationState *animation;              /* +0x6c (func_00167284, component11) */
-    struct Screen *progress;                       /* +0x70 (func_001aea80, component12) */
+    struct ProgressPanel *progress;                       /* +0x70 (func_001aea80, component12) */
     struct SelectionSet2 *subpanel;                /* +0x74 (func_001acc88, component13) */
     struct MessageLayout *message;                 /* +0x78 (func_001ad2e0, component14) */
     struct CharacterPanel *characters;             /* +0x7c (func_001b50bc, component15) */
@@ -164,7 +165,7 @@ extern struct W6Selector *func_001af370(void);
 extern struct W6HandlePanel10 *func_001acf28(void);
 extern struct Screen *func_001671d4(void);
 extern struct R41169OptionalPanel *func_001b44fc(void);
-extern struct Screen *func_001aea80(void);
+extern struct ProgressPanel *func_001aea80(void);
 extern struct SelectionSet2 *func_001acc88(void);
 extern struct MessageLayout *func_001ad2e0(void);
 extern struct CharacterPanel *func_001b50bc(void);
@@ -181,7 +182,7 @@ extern void func_001acff0(struct W6HandlePanel10 *component);
 extern void func_001b6a0c(struct ScalarCollection *component);
 extern void func_001b45ac(struct R41169OptionalPanel *component);
 extern void func_001b41b8(struct AnimationState *component);
-extern void func_001aeb30(struct Screen *component);
+extern void func_001aeb30(struct ProgressPanel *component);
 extern void func_001acd38(struct SelectionSet2 *component);
 extern void func_001ad708(struct MessageLayout *component);
 extern void func_001b5e44(struct CharacterPanel *component);
@@ -202,11 +203,11 @@ extern int func_001acc1c(struct Screen *component);
 extern int func_001b6b88(struct ScalarCollection *component);
 extern int func_001b4718(struct R41169OptionalPanel *component);
 extern void func_001b4310(struct AnimationState *component);
-extern int func_001af244(struct Screen *component);
+extern int func_001af244(struct ProgressPanel *component);
 extern int func_001acebc(struct SelectionSet2 *component);
 extern void func_001ad7a0(struct MessageLayout *component);
 extern void func_001b6098(struct CharacterPanel *component);
-extern void func_001b4d58(struct SoundResourceCache *component);
+extern int func_001b4d58(struct SoundResourceCache *component);
 extern int func_001b7c88(struct ChoiceCollection *component);
 extern void func_001adff8(struct W19SelectionPanel *component);
 extern int func_001b6604(struct PairCollection *component);

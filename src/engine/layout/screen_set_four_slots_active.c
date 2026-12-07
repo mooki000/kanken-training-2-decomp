@@ -10,22 +10,22 @@ static void set_display_active(struct ResourceEvent *object, int enabled)
     }
 }
 
-static void set_slot_active(struct WidgetSlot *slot, int enabled)
+static void set_slot_active(struct ProgressSlot *slot, int enabled)
 {
     if (slot) set_display_active(slot->object, enabled);
 }
 
-static void set_index_active(struct Screen *screen, int index, int enabled)
+static void set_index_active(struct ProgressPanel *panel, int index, int enabled)
 {
-    set_slot_active(screen->slots[index], enabled);
+    set_slot_active(panel->slots[index], enabled);
 }
 
-static void set_four_active(struct Screen *screen, int enabled)
+static void set_four_active(struct ProgressPanel *panel, int enabled)
 {
-    int i; for (i = 0; i < 4; ++i) set_index_active(screen, i, enabled);
+    int i; for (i = 0; i < 4; ++i) set_index_active(panel, i, enabled);
 }
 
-void func_001af258(struct Screen *screen, int enabled)
+void func_001af258(struct ProgressPanel *panel, int enabled)
 {
-    set_four_active(screen, enabled);
+    set_four_active(panel, enabled);
 }

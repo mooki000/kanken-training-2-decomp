@@ -1,6 +1,6 @@
 #include "game/screen.h"
 
-static __forceinline void set_active(struct WidgetSlot *slot, int enabled)
+static __forceinline void set_active(struct ProgressSlot *slot, int enabled)
 {
     struct ResourceEvent *event = slot->object;
     struct DisplayObject *object;
@@ -20,9 +20,9 @@ static __forceinline void set_active(struct WidgetSlot *slot, int enabled)
     }
 }
 
-void func_001701b4(struct Screen *controller, int index, int enabled)
+void func_001701b4(struct ProgressPanel *controller, int index, int enabled)
 {
-    struct WidgetSlot *slot = controller->slots[index];
+    struct ProgressSlot *slot = controller->slots[index];
     if (slot != 0)
         set_active(slot, enabled);
 }

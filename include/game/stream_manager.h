@@ -98,6 +98,7 @@ extern struct StreamManager *func_00185bfc(void);
 extern void func_00131284(struct StreamManager *manager);
 extern struct StreamQueue *func_00183f18(struct StreamQueue *queue);
 extern int func_001837c8(struct StreamQueue *queue, struct StreamEvent **output);
+extern void *func_00183854(struct StreamManager *manager, unsigned int count);
 #ifdef __cplusplus
 }
 #endif

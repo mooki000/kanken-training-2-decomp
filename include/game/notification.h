@@ -136,6 +136,7 @@ extern void func_001dc918(int grade, int index, int value);
 extern void func_001dc744(int grade, int index, int value);
 extern void func_001dc170(int value);
 extern void func_001dc230(int value);
+extern void func_001dc258(int index, const unsigned short *name);
 extern void func_001dbcec(int grade, int category, int value);
 extern void func_001dbfdc(int grade, int category, int value);
 #ifdef __cplusplus

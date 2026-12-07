@@ -96,8 +96,8 @@ struct PipelineConfiguration {
 struct W6eGpuBufferPayload {
     void *device_memory;
     void *host_memory;
-    unsigned size;
-    unsigned reserved0c;
+    const void *client_data;
+    unsigned byte_size;
     unsigned usage;
     unsigned module;
     int mode;
@@ -116,15 +116,15 @@ struct W6eGpuBuffer {
 enum { PIPELINE_STORAGE_INITIALIZED_BYTES = 0x854 };
 
 struct PipelineSnapshot {
-    unsigned value;
+    struct W6eGpuBuffer *buffer;
 };
 
 struct PipelineStorage {
     struct W6eGpuBuffer *buckets[512];
     struct PipelineConfiguration *configuration;
     unsigned reserved804;
-    unsigned current;
-    unsigned reserved80c;
+    struct W6eGpuBuffer *array_buffer;
+    struct W6eGpuBuffer *element_buffer;
 #ifndef __cplusplus
     struct PipelineSnapshot snapshots[];
 #endif

@@ -1,7 +1,6 @@
 #include "game/packed_records.h"
 #include "game/messages.h"
 
-extern void func_001775e0(struct MessageLayout *layout);
 extern const unsigned short data_00227650[];
 
 static void set_animation(struct MessageLayout *layout, int index, float x, float y)

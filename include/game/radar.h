@@ -1,6 +1,8 @@
 #ifndef GAME_RADAR_H
 #define GAME_RADAR_H
 
+#include "game/screen.h" 
+
 union RadarFloatWord {
     float value;
     int word;
@@ -31,16 +33,10 @@ struct RadarChart {
 #endif
 };
 
-struct RadarChartSlot {
-    unsigned char reserved00[0x28];
-    struct RadarChart *chart;
-};
-
+/* [INFERENCE] Type-4 custom-draw ResourceEvent whose bindings[index]->payload.chart
+ * holds a RadarChart; embedding ResourceEvent allows cast-free pool/display calls. */
 struct RadarWidget {
-    unsigned reserved00[0x25]; /* retain four-byte prefix alignment in C and C++ */
-#ifndef __cplusplus
-    struct RadarChartSlot *slots[];
-#endif
+    struct ResourceEvent event;
 };
 
 #ifdef __cplusplus
@@ -48,6 +44,16 @@ extern "C" {
 #endif
 extern struct RadarChart *func_00167cec(const struct RadarWidget *widget, int index);
 extern void func_00167918(const struct RadarWidget *widget, int index, int draw);
+extern void func_001705a8(const struct RadarWidget *widget, float red, float green,
+                          float blue, float alpha);
+extern void func_0018da44(int count, unsigned *handles);
+extern void func_00193d64(unsigned target, unsigned handle);
+extern void func_0018d8e4(unsigned target, unsigned size, const void *source, unsigned usage);
+extern void func_001e5a20(const struct RadarWidget *widget, int index);
+extern void func_001e59d4(const struct RadarWidget *widget, int index);
+extern struct RadarWidget *func_001e5738(int count, float radius, float center_x,
+                                         unsigned screen, int active,
+                                         float center_y, float depth);
 #ifdef __cplusplus
 }
 #endif

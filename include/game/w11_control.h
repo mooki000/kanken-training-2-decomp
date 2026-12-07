@@ -31,18 +31,29 @@ struct W11jVisualOwner {
     struct W11jVisualNode *nodes[];
 #endif
 };
+struct AssetSlot;
 struct SelectionSet2;
 struct PairCollection;
+struct TouchMotion;
 struct AnimationState {
-    unsigned char reserved00[0x10];
-    void *primary;
-    unsigned char reserved14[0x20];
-    unsigned char disabled, has_secondary;
-    unsigned char reserved36[0x0e];
-    float start, finish;
-    unsigned char reserved4c[8];
-    int enabled;
-    float lower, upper, current;
+    struct WidgetController controller; /* +0x00..+0x0b */
+    struct AssetSlot *slots[10];        /* +0x0c..+0x33 (slots[1]=primary, [2]=bar_primary, [3]=bar_secondary) */
+    unsigned char disabled, has_secondary; /* +0x34..+0x35 */
+    unsigned char reserved36[2];
+    struct TouchMotion *drag_touch;     /* +0x38 */
+    struct TouchMotion *next_touch;     /* +0x3c */
+    struct TouchMotion *prev_touch;     /* +0x40 */
+    float start, finish;                /* +0x44..+0x4b */
+    float bar_length;                   /* +0x4c */
+    float drag_anchor;                  /* +0x50 */
+    int enabled;                        /* +0x54 */
+    float lower, upper, current;        /* +0x58..+0x63 */
+    float start_current;                /* +0x64 */
+    unsigned reserved68;                /* +0x68 */
+    float step;                         /* +0x6c */
+    float last_pos;                     /* +0x70 */
+    float last_delta;                   /* +0x74 */
+    struct MotionState motion;          /* +0x78..+0xab */
 };
 struct W11jListRecord {
     int state;
@@ -90,6 +101,9 @@ extern void func_001eaa7c(struct W11jVisualOwner *owner, int index,
                          unsigned char blue, unsigned char alpha);
 extern void func_00173fb4(struct W11jVisualOwner *owner);
 extern void func_001b3c0c(struct AnimationState *state, int delta);
+extern void func_001b3d48(struct AnimationState *state);
+extern void func_001b3f04(struct AnimationState *state);
+extern void func_001b405c(struct AnimationState *state);
 extern void func_0016f288(struct AnimationState *state, float value);
 extern void func_00166f1c(struct W11jVisualOwner *owner, int index, int enabled);
 extern void func_00166f20(struct W11jVisualOwner *owner, int index, int enabled);

@@ -1,19 +1,5 @@
 #include "game/archive.h"
 
-struct ResourceData {
-    unsigned char flags[4];
-    unsigned reserved04;
-    unsigned range_start;
-    unsigned range_end;
-    unsigned parameters[8];
-    struct WordPair first_reference;
-    unsigned short kind;
-    unsigned short reserved3a;
-    struct WordPair second_reference;
-    unsigned extended_start;
-    unsigned extended_end;
-};
-
 int func_001f28cc(const struct ResourceBlock *block, struct ResourceData *output)
 {
     const struct ResourceData *source = func_0017ded4(block->reference);

@@ -109,19 +109,33 @@ struct UserSetupScene : ScreenResourceManager {
 struct UserSetupScene {
     struct ScreenResourceManager base;
 #endif
-    unsigned char reserved90[0x14];
-    int review_index;                  /* +0xa4 */
-    unsigned char reserveda8[0x10];
+    int state;                         /* +0x90 */
+    float elapsed;                     /* +0x94 */
+    int previous_state;                /* +0x98 */
+    int mode;                          /* +0x9c */
+    int name_state;                    /* +0xa0 */
+    unsigned char flag_a4;             /* +0xa4 */
+    unsigned char reserveda5[3];       /* +0xa5..+0xa7 */
+    int field_a8;                      /* +0xa8 */
+    int field_ac;                      /* +0xac */
+    int drawing_state;                 /* +0xb0 */
+    int text_length;                   /* +0xb4 */
     int option;                        /* +0xb8 */
-    unsigned char reservedbc[0x38];
+    struct UserProfileDraft profile;          /* +0xbc..+0xf1 */
+    unsigned short reservedf2;         /* +0xf2 */
     struct ResourceEvent *first_asset;        /* +0xf4 */
-    unsigned char reservedf8[0xc0];
+    unsigned short name_text_buf[96];  /* +0xf8..+0x1b7 */
     struct ResourceEvent *second_asset;       /* +0x1b8 */
-    unsigned char reserved1bc[0x20];
+    unsigned short cursor_text_buf[16];/* +0x1bc..+0x1db */
     struct MotionState motion;                /* +0x1dc..+0x20f */
     struct AssetSlot **slots19;               /* +0x210 */
     struct AssetSlot **slots18;               /* +0x214 */
-    unsigned char reserved218[0x10];
+    int field_218;                     /* +0x218 */
+    short field_21c;                   /* +0x21c */
+    short field_21e;                   /* +0x21e */
+    short field_220;                   /* +0x220 */
+    short field_222;                   /* +0x222 */
+    float field_224;                   /* +0x224 */
 };
 
 /* Scene 04: bss_0028dfa4 (0x23c B), vtable 0x0022360c (_ZTV 0x00223604) */
@@ -401,7 +415,9 @@ struct NameEditScene {
     int initialized;                   /* +0xa4 */
     unsigned char reserveda8[0x08];
     int text_length;                   /* +0xb0 */
-    unsigned char reservedb4[0x08];
+    unsigned char reservedb4[0x04];
+    signed char flag_b8;               /* +0xb8 */
+    unsigned char reservedb9[0x03];
     int phase;                         /* +0xbc */
     unsigned short text[25];           /* +0xc0..+0xf1 */
     unsigned char reservedf2[0x8e];

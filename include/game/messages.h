@@ -7,7 +7,7 @@
 #include "game/packed_records.h"
 
 struct MessageEntry {
-    struct DisplayObject *object;
+    struct ResourceEvent *object;
     unsigned short *output;
     float width, spacing, x, y, animation_x, animation_y;
 };
@@ -15,13 +15,14 @@ struct MessageLayout {
     struct MessageEntry *entries[3];
     float x, y;
     unsigned position;
-    unsigned reserved18;
+    int texture_slot;
     /* [INFERENCE] The shared +0x78 receiver in 001b8908 reaches both the text
      * assignment family and 00177b84; the latter updates this word at +0x1c.
      * Its preceding bytes are not seven independently evidenced handle slots. */
     int activity_state;
     int lines;
-    unsigned reserved24;
+    unsigned char ready;
+    unsigned char reserved25[3];
     unsigned short *text;
     void *buffer;
 };

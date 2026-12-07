@@ -1,6 +1,7 @@
 #include "game/command_state.h"
-struct ParameterValue *func_00175108(struct ParameterValue *parameter)
+
+struct ParameterRecord *func_00175108(struct ParameterRecord *parameter)
 {
-    parameter->value = -1;
+    parameter->kind = -1;
     return parameter;
 }

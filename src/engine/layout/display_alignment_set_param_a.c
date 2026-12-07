@@ -3,5 +3,5 @@
 
 void func_0015e780(struct BoundDisplayObject *widget, unsigned value)
 {
-    func_0015e78c(widget->bindings[0]->link, value);
+    func_0015e78c(widget->bindings[0]->payload.link, value);
 }

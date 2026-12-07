@@ -27,7 +27,7 @@ struct MenuItem {
     unsigned char reserved10;               /* +0x10 */
     signed char kind;                       /* +0x11 */
     unsigned char reserved12[6];            /* +0x12..+0x17 */
-    int hint_id;                            /* +0x18 */
+    const unsigned short *hint_text;        /* +0x18 */
     unsigned reserved1c;                    /* +0x1c */
     int action_first;                       /* +0x20 */
     int action_second;                      /* +0x24 */

@@ -39,13 +39,23 @@ draw-info and renderer contract. Public `Draw`/`DrawSelf` remain unchanged;
 complete historical identity for the target root prefix remains unproved.
 
 The accepted `src/checkpoint12/intake-r22/final_func_00153ebc/func_00153ebc.cpp`
-unit (finalized through Seq 24) reuses the existing canonical CSPT
+unit (finalized through Seq 26) reuses the existing canonical CSPT
 `PrefetchFileHeader` lookup interface. The same pinned public
 declaration/helper provenance and license remain applicable. Larger native
 layout, sound-manager, stream and TextBox proposals that do not close their
 actual owner/provider families are quarantined under
 `scratch/integrator/c012/r4/held-sources/`, with their per-file notices intact;
 they are not adopted library implementations or new library/data credit.
+
+The four NW4C C++ units introduced in `c029-deliv-b-v20`
+(`src/nw4c/gfx/gfx_ResTextureMapper_Setup.cpp`,
+`src/nw4c/snd/snd_StreamSoundFileLoader_LoadFileHeader.cpp`,
+`src/nw4c/snd/snd_archive_reader_read_wave_archive_info.cpp`, and
+`src/nw4c/snd/snd_sound_archive_loader_load_wave_archive_table.cpp`) adapt the
+same pinned `ctrdecomp/NintendoWare4Ctr` commit
+(`15ddb5632db5a6f0d2f46e3827fc78df468684bd`, `GPL-3.0-only`). Each retains its
+per-file SPDX license identifier, upstream path, and modification notice; the
+upstream license remains in `src/nw4c/LICENSE.txt`.
 
 Policy: only sources whose license is compatible with GPL-3.0 are copied; attribution, the
 upstream license and modification notices stay with the copied code. Public repositories without a

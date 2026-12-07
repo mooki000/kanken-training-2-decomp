@@ -15,6 +15,7 @@ struct WaveSoundParameters;
 
 struct SoundBankArchiveInfo {
     unsigned file_id;
+    struct SoundReference wave_archive_ids;
 };
 
 struct ArchiveStreamEntry {

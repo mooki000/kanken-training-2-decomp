@@ -1,10 +1,8 @@
+#include "game/radar.h"
 #include "game/shader.h"
 
 extern const unsigned short data_0021c744[6];
 extern const float data_0021c750[4];
-extern void func_0018da44(int count, unsigned *handles);
-extern void func_00193d64(unsigned target, unsigned handle);
-extern void func_0018d8e4(unsigned target, unsigned size, const void *source, unsigned usage);
 
 void func_00116c1c(struct RendererState *state)
 {

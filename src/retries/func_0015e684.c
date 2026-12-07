@@ -8,5 +8,5 @@ void func_0015e684(struct BoundDisplayObject *object, int index,
     object->base.position[0] = x;
     object->base.position[1] = y;
     object->base.position[2] = z;
-    func_0015e698(binding->link, x, y, z);
+    func_0015e698(binding->payload.link, x, y, z);
 }

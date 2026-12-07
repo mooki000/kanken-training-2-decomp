@@ -6379,6 +6379,22 @@
     "vtable_scene_20": {
       "address": 2242660,
       "evidence": "[INFERENCE] Virtual method table in .rodata installed on Scene 20 singleton g_scene_20 (bss_0028ff10) by its constructor in func_00203810."
+    },
+    "_ZN17AbilityIntroScene7onEnterEv": {
+      "address": 1753600,
+      "evidence": "[INFERENCE] Scene 10 (AbilityIntroScene) vtable 0x002235c8 slot[2] onEnter."
+    },
+    "_ZN15UserSelectScene7onEnterEv": {
+      "address": 1811896,
+      "evidence": "[INFERENCE] Scene 02 (UserSelectScene) vtable 0x002236b8 slot[2] onEnter."
+    },
+    "_ZN14DevStub19Scene7onEnterEv": {
+      "address": 1996616,
+      "evidence": "[INFERENCE] Scene 19 (DevStub19Scene) vtable 0x00223838 slot[2] onEnter."
+    },
+    "_ZN14UserSetupScene6onInitEv": {
+      "address": 1827400,
+      "evidence": "[INFERENCE] Scene 03 (UserSetupScene) vtable 0x0022374c slot[3] onInit."
     }
   }
 }

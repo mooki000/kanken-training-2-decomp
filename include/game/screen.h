@@ -7,6 +7,9 @@ struct W10DrawingInput;
 struct Material;
 struct W19SelectionPanel;
 struct ScreenResourceManager;
+struct AnimationHeader;
+struct RadarChart;
+struct ProgressPanel;
 
 
 /* Menu screen with widget slots (partial). Offsets are fixed by the original code. */
@@ -91,20 +94,29 @@ struct DisplaySurface {
 #endif
 
 struct DisplayBindingTarget {
-    unsigned char reserved00[0x10];
+    unsigned char reserved00[0x0c];
+    const struct AnimationHeader *header;
     float value;
 };
+/* [INFERENCE] Unified per-slot binding record (shared across layout, animation,
+ * text surface, and custom radar draw objects; payload member selected by
+ * DisplayObject::types[0]: 4=chart, 5=surface, 6=link). */
 struct DisplayBinding {
-    unsigned int reserved00;
-    unsigned int flags;
+    unsigned reserved00;
+    unsigned flags;
     float value;
-    unsigned char reserved0c[8];
+    float speed;
+    unsigned reserved10;
     int mode;
     float duration;
-    unsigned reserved1c;
+    void (*callback)(struct ResourceEvent *object, int index);
     struct DisplayBindingTarget *target;
     unsigned reserved24;
-    struct DisplayPaneLink *link;
+    union {
+        struct DisplayPaneLink *link;
+        struct DisplaySurface *surface;
+        struct RadarChart *chart;
+    } payload;
     unsigned char reserved2c[8];
     struct DisplayPane *pane;
 };
@@ -112,11 +124,10 @@ struct DisplayBinding {
 /* Evidenced by func_00135268 (0xcc pool stride), func_0018663c (init), and
  * func_0019d3b4 (calls DisplayQueue_Dequeue/Unlink directly on pool entries):
  * BoundDisplayObject (0xc4 B) is the exact embedded prefix of ResourceEvent (0xcc B),
- * with bindings[0..1] at +0x94..+0x9b and active at +0xa0 (no overlap). */
+ * with bindings[0..2] at +0x94..+0x9f and active at +0xa0 (no overlap). */
 struct BoundDisplayObject {
     struct DisplayObject base;                /* +0x00..+0x93 */
-    struct DisplayBinding *bindings[2];       /* +0x94..+0x9b */
-    unsigned reserved9c;                      /* +0x9c */
+    struct DisplayBinding *bindings[3];       /* +0x94..+0x9f */
     unsigned active;                          /* +0xa0 */
     float reserveda4;                         /* +0xa4 */
     int screen;                               /* +0xa8 */
@@ -311,6 +322,13 @@ public:
 
 struct NameTable : ResourceDescriptor {
 #else
+struct ResourceDescriptor {
+    const void *vtable;
+    int kind;                               /* 0x04 */
+    int category;                           /* 0x08 */
+    int identifier;                         /* 0x0c */
+    const char *name;                       /* 0x10 */
+};
 struct NameTableVTable;
 struct NameTable {
     const struct NameTableVTable *vtable;
@@ -361,7 +379,9 @@ static __forceinline struct DisplayObject *widget_display(struct WidgetSlot *slo
 /* Shared fixed prefix of widget controllers. Each concrete panel declares its
  * own typed slots array directly (TopBgPanel, CharacterPanel, Screen, etc.). */
 struct WidgetController {
-    unsigned char reserved00[0x0c];
+    int bits_per_word;
+    int word_count;
+    unsigned int masks[1];
 };
 
 struct CharacterPanel;
@@ -382,6 +402,21 @@ struct Screen {
     const struct NameTable *const *labels;  /* 0x1e4 */
 };
 
+/* [INFERENCE] Dedicated 4-slot progress/mountain panel at ScreenResourceManager +0x70
+ * (func_001aea80, func_001aeb30, func_00170298, func_001702fc, func_001af00c,
+ * func_001af154, func_001af244, func_001af258). */
+struct ProgressSlot {
+    struct ResourceEvent *object;
+    const struct NameTable *table;
+    unsigned short flag;
+    unsigned short reserved0a;
+    int timer;
+};
+struct ProgressPanel {
+    struct WidgetController controller;     /* +0x00..+0x0b */
+    struct ProgressSlot *slots[4];          /* +0x0c..+0x1b */
+};
+
 extern struct ResourceRegistrationState bss_0049cbd0;
 extern struct DisplayQueueFlags data_0023ee9c;
 extern struct DisplayQueueCounter bss_00495c70;
@@ -399,7 +434,7 @@ extern void func_001b7e9c(struct MenuOptionGroup *options);
 extern void func_00176b24(struct TopBgPanel *selection);
 extern void func_0017697c(struct Screen *selection);
 extern void func_0015eac8(struct DisplayObject *object, int index, float value);
-extern void func_001701b4(struct Screen *controller, int index, int enabled);
+extern void func_001701b4(struct ProgressPanel *controller, int index, int enabled);
 extern void func_00175b8c(struct W8DisplaySet *screen);
 extern void func_00179160(struct W8DisplaySet *set, int index, float x, float y);
 extern void func_00166eb0(struct W8DisplaySet *set, int index, float x, float y);
@@ -407,7 +442,8 @@ extern unsigned data_0023ecdc;
 extern struct W8DisplaySet bss_00245364;
 extern struct W8DisplaySet *func_001eb0d0(struct W8DisplaySet *owner);
 extern struct W8DisplaySet *func_001eade0(void);
-extern struct ResourceEvent *func_0017a818(const struct NameTable *table,
+/* [INFERENCE] Accepts either ResourceDescriptor or derived NameTable (kind==0 reads 0x14 B). */
+extern struct ResourceEvent *func_0017a818(const void *table,
     int screen, int active, float x, float y, float z);
 extern void func_00175ab8(struct W8DisplaySet *screen, int index,
                          int red, int green, int blue, int alpha);
@@ -423,7 +459,7 @@ extern void func_00181448(struct BoundDisplayObject *object);
 extern void func_0019637c(struct BoundDisplayObject *object,
                           struct BoundDisplayObject **head, int primary);
 extern void func_0018528c(struct BoundDisplayObject *object);
-extern void func_001af258(struct Screen *panel, int enabled);
+extern void func_001af258(struct ProgressPanel *panel, int enabled);
 extern const struct NameTable *bss_00246f4c[];
 extern void func_0016e7e0(struct CharacterPanel *controller, int index, int enabled);
 extern void func_001b5b60(struct CharacterPanel *controller, int index, int value);
@@ -488,6 +524,24 @@ extern struct BoundDisplayObject *data_00242250;
 extern void func_0018695c(struct BoundDisplayObject *object,
                           struct BoundDisplayObject **head, int primary);
 extern void func_001eafa0(void *screen, int index, const unsigned short *text);
+extern void func_00167e08(struct BoundDisplayObject *object, int corner,
+                          unsigned char red, unsigned char green,
+                          unsigned char blue, unsigned char alpha);
+extern void func_00167cfc(struct ResourceEvent *object,
+                          float x, float y, float z,
+                          float scale_x, float scale_y,
+                          float rot_x, float rot_y);
+extern void func_001e5b30(struct ResourceEvent *object, int texture_id,
+                          int screen, int active, int priority,
+                          float x, float y, float z);
+extern struct BoundDisplayObject *func_001e5718(struct BoundDisplayObject *object,
+                                                float width, float height);
+extern void func_0016fff8(struct BoundDisplayObject *object, unsigned char red,
+                          unsigned char green, unsigned char blue, unsigned char alpha);
+extern void func_00170014(struct BoundDisplayObject *object, unsigned char red,
+                          unsigned char green, unsigned char blue, unsigned char alpha);
+extern int func_00170c20(struct ResourceEvent *widget, int mode,
+                         const unsigned short *text, unsigned short *output, int reset);
 
 #ifdef __cplusplus
 }

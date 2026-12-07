@@ -4,25 +4,55 @@
 
 /* [INFERENCE] One address-rooted runtime; activity slots and submission words
  * are independently used by the all-slots query and task submission routine. */
-struct RuntimeActiveSlot { int identifier; unsigned reserved04; };
+struct AnimatedObject;
+struct SoundStarter;
+struct SoundTrack;
+struct PlaybackHandle {
+    struct AnimatedObject *object;
+};
+struct S10e664 {
+    char pad[0x1c];
+    int x1c;
+};
+struct S10e670 {
+    unsigned char reserved00[0x30];
+    unsigned state;
+};
+struct RuntimeActiveSlot {
+    int identifier;
+    struct SoundTrack **track;
+};
 struct W24eSoundLoadContext;
 struct RegionHeapOwner;
-struct PlaybackHandle;
 /* [INFERENCE] Four independent playback records occupy the previously
  * unrecovered +0x2f680 region, before the prepared sound/heap fields. */
 struct RuntimePlaybackChannel {
     int resource;
     struct PlaybackHandle *handle;
 };
+struct RuntimeBgmControl {
+    int bgm_id;
+    struct PlaybackHandle *bgm_handle;
+    struct S10e670 bgm_worker_a;
+    unsigned char reserved3c[0x13c - 0x3c];
+    int bgm_flag_a;
+    unsigned char reserved140[0x1b960 - 0x140];
+    struct S10e664 bgm_worker_b;
+    unsigned char reserved1b980[0x1b9d0 - 0x1b980];
+    int bgm_flag_b;
+};
 struct TaskRuntime {
     unsigned active;
     unsigned reserved04;
     int tag_count;
     int tags[48];
-    unsigned char reservedcc[0x2f600 - 0xcc];
+    unsigned char reservedcc[0x10c - 0xcc];
+    struct RuntimeBgmControl bgm;
+    unsigned char reserved1bae0[0x2f600 - 0x1bae0];
     struct RuntimeActiveSlot slots[16];
     struct RuntimePlaybackChannel channels[4];
-    unsigned char reserved2f6a0[8];
+    unsigned reserved2f6a0;
+    struct SoundStarter *starter;
     struct W24eSoundLoadContext *sound;
     struct RegionHeapOwner *heap;
     unsigned char reserved2f6b0[0x31708 - 0x2f6b0];
@@ -40,6 +70,10 @@ extern "C" {
 #endif
 extern struct TaskRuntime bss_0029f540;
 extern int func_0015e2b8(int index);
+extern int func_0015e320(unsigned slot, unsigned resource);
+extern void func_0010e664(struct S10e664 *s);
+extern void func_0010e670(struct S10e670 *object);
+extern void func_0010e3a0(struct SoundStarter *starter);
 #ifdef __cplusplus
 }
 #endif

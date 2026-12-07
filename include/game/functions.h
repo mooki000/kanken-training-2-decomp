@@ -51,6 +51,7 @@ struct TimingState {
  * use a source-defined protocol retaining each concrete callable type. */
 typedef void (*ObjectDestructor)(void *object);
 
+struct ProgressPanel;
 struct Screen; struct TopBgPanel; struct WidgetController; struct SelectionSet2; struct W6HandlePanel10; struct ChoiceCollection;
 struct R41169OptionalPanel; struct ScalarCollection; struct RecordSet; struct W11jVisualOwner; struct W8DisplaySet;
 #ifdef __cplusplus
@@ -216,7 +217,7 @@ extern int func_001acc1c(struct Screen *);
 extern int func_001acebc(struct SelectionSet2 *);
 extern int func_001ad134(struct W6HandlePanel10 *);
 extern void func_001adff8(struct W19SelectionPanel *);
-extern int func_001af244(struct Screen *);
+extern int func_001af244(struct ProgressPanel *);
 extern int func_001b4718(struct R41169OptionalPanel *);
 extern int func_001b6b88(struct ScalarCollection *);
 extern int func_001b7c88(struct ChoiceCollection *);

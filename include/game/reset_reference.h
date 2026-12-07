@@ -27,6 +27,7 @@ extern unsigned data_00242dc0;
 extern struct InitialRegisterState data_00242dc4;
 extern struct ResetReference bss_004b2a44[24];
 extern void *func_00156da0(void *storage);
+extern void func_00156dcc(void *unused);
 extern void *__aeabi_vec_ctor_nocookie_nodtor(void *array, void *(*constructor)(void *),
                                             size_t element_size, size_t element_count);
 /* ARM-to-Thumb veneer of the same generic array-construction runtime. */

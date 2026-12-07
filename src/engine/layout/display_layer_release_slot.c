@@ -1,7 +1,6 @@
 #include "game/runtime.h"
-struct ResourceGroupObject;
-
-extern void func_00186884(struct ResourceGroupObject *object);
+#include "game/screen.h"
+#include "game/wave2_pure_c_decls.h" 
 
 void func_00186874(int screen, int index)
 {

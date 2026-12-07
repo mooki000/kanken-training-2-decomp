@@ -220,7 +220,10 @@ extern void func_0015c5a4(struct RecognitionList *candidates);
 extern int func_0015c5b4(unsigned short stroke_a, unsigned short stroke_b);
 extern void func_0015c734(unsigned int unused_mode, unsigned short mode);
 extern short func_0015d1b8(struct HwrTemplateMeta *meta, struct HwrFeatureWord *out);
+extern void func_0017ade4(void);
 extern void func_0017af20(unsigned short start);
+extern signed char func_0017affc(short x1, short y1, short x2, short y2,
+                                unsigned short *out_weight);
 extern void func_0017b260(struct RecognitionList *list,
                           const struct RecognitionCandidate *candidate,
                           unsigned short score, unsigned short first,

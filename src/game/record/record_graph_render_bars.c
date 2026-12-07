@@ -2,11 +2,7 @@
 #include "game/screen.h"
 
 #include "game/category_progress.h"
-
-extern struct ResourceEvent *func_0016eea4(
-    unsigned int red, unsigned int green, unsigned int blue, unsigned int alpha,
-    int layer, int active, int kind,
-    float width, float height, float x, float y, float z);
+#include "game/wave2_pure_c_decls.h" 
 
 static void create_bar(struct L044TrainingFrame *panel, int index)
 {

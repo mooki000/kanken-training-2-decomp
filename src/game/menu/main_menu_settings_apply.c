@@ -4,7 +4,6 @@
 #include "game/animation.h"
 #include "game/screen_transition.h"
 extern int func_0017abf8(int channel, int sound);
-extern void func_0017433c(int channel, int duration);
 
 void func_001b06a4(struct MainMenuScene *screen)
 {

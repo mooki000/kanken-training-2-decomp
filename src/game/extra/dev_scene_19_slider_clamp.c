@@ -1,5 +1,6 @@
 #include "game/w11_control.h"
 
+/* ARMCC extension (docs/rulings/2026-10-17-armcc-extensions.md): __forceinline. */
 static __forceinline float lower_bound(float value, float minimum)
 {
     return value > minimum ? value : minimum;
@@ -10,7 +11,7 @@ static __forceinline float upper_bound(float value, float maximum)
 }
 void func_001b3c0c(struct AnimationState *slider, int delta)
 {
-    if (slider->primary && slider->enabled) {
+    if (slider->slots[1] && slider->enabled) {
         slider->current += (float)delta;
         slider->current = lower_bound(slider->current, slider->lower);
         slider->current = upper_bound(slider->current, slider->upper);

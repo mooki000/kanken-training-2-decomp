@@ -11,7 +11,7 @@ extern const struct MountainPoint data_0023ed14[];
 extern const struct MountainPoint data_0023ed60[];
 extern const struct MountainPoint data_0023ede0[];
 
-void func_001af00c(struct Screen *screen, int mode, int current, int total)
+void func_001af00c(struct ProgressPanel *screen, int mode, int current, int total)
 {
     /* ORIGINAL BUG: screen->slots[1] is dereferenced without a null check. */
     struct ResourceEvent *event = screen->slots[1]->object;

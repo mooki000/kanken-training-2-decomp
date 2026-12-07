@@ -3,21 +3,21 @@
 
 struct FrameAdvance { float count; float speed; float step; };
 
-void func_00135908(struct AnimationObject *object, int index)
+void func_00135908(struct ResourceEvent *object, int index)
 {
-    struct SceneAnimationTrack *track = object->tracks[index];
+    struct DisplayBinding *track = object->bound.bindings[index];
     float frame;
     float length;
     struct FrameAdvance advance;
 
-    if (!track->resource)
+    if (!track->target)
         return;
     track->flags &= ~0x10u;
     if (!(track->flags & 1))
         return;
 
-    frame = track->resource->frame;
-    length = (float)func_001409c0(track->resource);
+    frame = track->target->value;
+    length = (float)func_001409c0(track->target);
     advance.count = (float)data_0023fdc8.current;
     advance.speed = track->speed;
     advance.step = advance.speed * bss_00495b30.nominalFrames;
@@ -33,18 +33,18 @@ void func_00135908(struct AnimationObject *object, int index)
     switch (track->mode) {
     case 1:
         if (advance.speed < 0.0f) {
-            if (frame < track->limit)
-                frame = track->limit;
+            if (frame < track->duration)
+                frame = track->duration;
         } else if (advance.speed > 0.0f) {
-            if (frame > track->limit)
-                frame = track->limit;
+            if (frame > track->duration)
+                frame = track->duration;
         }
         break;
     case 2:
         if (track->flags & 0x10)
-            frame = track->frame;
+            frame = track->value;
         break;
     }
-    track->frame = frame;
-    track->resource->frame = frame;
+    track->value = frame;
+    track->target->value = frame;
 }

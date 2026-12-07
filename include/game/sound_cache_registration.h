@@ -1,12 +1,16 @@
 #ifndef GAME_SOUND_CACHE_REGISTRATION_H
 #define GAME_SOUND_CACHE_REGISTRATION_H
 #include "game/functions.h"
+#include "game/input.h"
+#include "game/screen.h"
 
 struct SoundResourceCache {
-    unsigned char reserved00[0x50];
+    struct WidgetController controller;
+    struct WidgetSlot *slots[10];
+    struct InputSnapshot *inputs[7];
     unsigned enabled;
     int current;
-    unsigned reserved58;
+    int count;
     int previous;
 };
 #ifdef __cplusplus

@@ -1,6 +1,6 @@
 #include "game/stream_manager.h"
 
-unsigned int *func_00183854(struct StreamManager *manager, unsigned int count)
+void *func_00183854(struct StreamManager *manager, unsigned int count)
 {
     unsigned int *result = 0;
     if (manager->full)

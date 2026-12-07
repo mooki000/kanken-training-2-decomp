@@ -62,4 +62,19 @@ extern struct Result func_0012e7f8(unsigned *handle, const char *name);
 }
 #endif
 
+struct CfgServiceState {
+    unsigned char active;
+    unsigned char reserved01[3];
+    int references;
+};
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern struct CfgServiceState data_00243774;
+extern const struct CfgServiceDescriptor data_00220b64;
+#ifdef __cplusplus
+}
+#endif
+
 #endif

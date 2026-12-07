@@ -20,7 +20,10 @@ struct BankFile;
 struct SoundArchiveAddon;
 struct SoundLookupProvider;
 struct SoundBasicInfo;
-struct SoundArchiveWaveInfo;
+struct SoundArchiveWaveInfo {
+    unsigned file_id;
+    unsigned size;
+};
 
 
 
@@ -576,6 +579,32 @@ bool func_00140e14(const SoundArchiveReader *reader, unsigned file_id, ArchiveFi
 bool func_00138edc(const SoundArchive *archive, unsigned file_id, ArchiveFileLocation *out);
 bool func_00185884(const SoundArchive *archive, unsigned sound_id, SoundType3Info *out);
 bool func_00185b44(const SoundArchive *archive, unsigned sound_id, SoundType1Info *out);
+}
+#endif
+
+struct ResourceData {
+    unsigned char flags[4];
+    unsigned reserved04;
+    unsigned range_start;
+    unsigned range_end;
+    unsigned parameters[8];
+    struct WordPair first_reference;
+    unsigned short kind;
+    unsigned short reserved3a;
+    struct WordPair second_reference;
+    unsigned extended_start;
+    unsigned extended_end;
+};
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern unsigned func_001440ec(const struct ArchiveFile *file);
+extern int func_001839cc(void *loader, unsigned int file_id,
+                         void *buffer, unsigned int size, int offset, unsigned int block_size);
+extern bool func_001f2894(const struct ResourceBlock *block, const struct ArchiveFile *file);
+extern int func_001f28cc(const struct ResourceBlock *block, struct ResourceData *output);
+#ifdef __cplusplus
 }
 #endif
 

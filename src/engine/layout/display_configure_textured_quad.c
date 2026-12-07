@@ -1,14 +1,6 @@
 #include "game/material.h"
 #include "game/screen.h"
 
-extern void func_00167e08(struct BoundDisplayObject *object, int corner,
-                          unsigned char red, unsigned char green,
-                          unsigned char blue, unsigned char alpha);
-extern void func_00167cfc(struct ResourceEvent *object,
-                          float x, float y, float z,
-                          float scale_x, float scale_y,
-                          float rot_x, float rot_y);
-
 static void set_alignment(struct DisplayObject *widget,
                           int horizontal, int vertical)
 {

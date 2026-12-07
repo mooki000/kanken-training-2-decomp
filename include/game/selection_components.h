@@ -20,7 +20,8 @@ struct W19SelectionPanel {
     struct WidgetSlot *slots[25];
     struct InputSnapshot *inputs[12];
     int selected, hovered, previous_hovered, value;
-    unsigned reservedb0[2];
+    int archive_index;
+    int texture_slot;
     int enabled;
     int active;
 };

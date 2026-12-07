@@ -34,6 +34,13 @@ struct ChoiceDisplayHandle {
     void set_active(int enabled);
 #endif
 };
+struct PairHandle {
+    struct ResourceEvent *object;
+    unsigned reserved;
+#ifdef __cplusplus
+    PairHandle() : object(0) {}
+#endif
+};
 #ifdef __cplusplus
 struct MaskDimensions {
     int bits_per_word, word_count;
@@ -44,11 +51,6 @@ struct MaskDimensions {
         for (int i = 0; i < word_count; ++i)
             mask[i] = 0;
     }
-};
-struct PairHandle {
-    ResourceEvent *object;
-    unsigned reserved;
-    PairHandle() : object(0) {}
 };
 struct ScalarHandle {
     ResourceEvent *object;
@@ -66,7 +68,9 @@ struct HandleCollection : MaskDimensions {
 struct PairCollection : HandleCollection<PairHandle, 10> {
 #else
 struct PairCollection {
-    unsigned char reserved00[0x34];
+    int bits_per_word, word_count;
+    unsigned mask[1];
+    struct PairHandle *entries[10];
 #endif
     unsigned char active;
     unsigned char paused;

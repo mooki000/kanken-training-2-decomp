@@ -2,5 +2,5 @@
 
 struct RadarChart *func_00167cec(const struct RadarWidget *widget, int index)
 {
-    return widget->slots[index]->chart;
+    return widget->event.bound.bindings[index]->payload.chart;
 }

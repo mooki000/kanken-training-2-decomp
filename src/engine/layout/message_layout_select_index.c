@@ -1,8 +1,5 @@
 #include "game/messages.h"
 
-extern int func_00170c20(struct BoundDisplayObject *widget, int mode,
-                         const unsigned short *text, unsigned short *output, int reset);
-
 static void set_alignment(struct DisplayObject *object, signed char horizontal,
                           signed char vertical)
 {
@@ -22,22 +19,20 @@ static void set_alignment(struct DisplayObject *object, signed char horizontal,
     }
 }
 
-static void set_position(struct DisplayObject *object, float x, float y)
+static void set_position(struct BoundDisplayObject *object, float x, float y)
 {
-    struct DisplayObject *position;
     if (object == 0)
         return;
-    position = object;
-    position->position[0] = x;
-    position->position[1] = y;
-    switch (func_0017a9a0(object, 0)) {
+    object->base.position[0] = x;
+    object->base.position[1] = y;
+    switch (func_0017a9a0(&object->base, 0)) {
     case 5:
-        func_0015e684((struct BoundDisplayObject *)object, 0,
-                      position->position[0], position->position[1], position->position[2]);
+        func_0015e684(object, 0,
+                      object->base.position[0], object->base.position[1], object->base.position[2]);
         break;
     case 6:
-        func_00181700((struct BoundDisplayObject *)object,
-                      position->position[0], position->position[1], position->position[2]);
+        func_00181700(object,
+                      object->base.position[0], object->base.position[1], object->base.position[2]);
         break;
     }
 }
@@ -48,11 +43,11 @@ void func_001ad5a8(struct MessageLayout *layout, int index)
     if (entry == 0 || entry->object == 0)
         return;
     {
-        int length = func_00170c20((struct BoundDisplayObject *)entry->object, 1,
+        int length = func_00170c20(entry->object, 1,
                                    layout->text, entry->output, 1);
         entry->width = (entry->spacing + 4.0f) * length;
     }
-    set_alignment(entry->object, 1, -1);
+    set_alignment(&entry->object->bound.base, 1, -1);
     entry->x = 100.0f;
-    set_position(entry->object, entry->x + layout->x, entry->y + layout->y);
+    set_position(&entry->object->bound, entry->x + layout->x, entry->y + layout->y);
 }

@@ -8,10 +8,12 @@
 
 #ifdef __cplusplus
 extern "C" {
+#endif
 extern void func_0017433c(int channel, int duration);
 extern void func_00181b68(int index, int first, int second);
 extern void func_00172d48(int index);
-void func_00166700(RecordScene *state, int mode);
+extern void func_00166700(struct RecordScene *state, int mode);
+#ifdef __cplusplus
 }
 #endif
 
