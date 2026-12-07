@@ -1,0 +1,952 @@
+{
+  "schema_version": 1,
+  "checkpoint": "c030-phase1-rehome-r4",
+  "units": [
+    {
+      "source": "src/sdk/apt/func_002069ac.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002069ac"
+      ],
+      "author": "v9a01"
+    },
+    {
+      "source": "src/sdk/hid/func_00212518.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00212518"
+      ],
+      "author": "v9a04"
+    },
+    {
+      "source": "src/sdk/os/func_0021256c.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0021256c"
+      ],
+      "author": "v9a04"
+    },
+    {
+      "source": "src/sdk/fs/fs_file_try_write.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c4a8c"
+      ],
+      "author": "w22d"
+    },
+    {
+      "source": "src/sdk/fs/fs_aoc_state_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0020e32c"
+      ],
+      "author": "v9a02"
+    },
+    {
+      "source": "src/sdk/fs/fs_mount_context_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00214138"
+      ],
+      "author": "v9a06"
+    },
+    {
+      "source": "src/sdk/fs/fs_open_file_options.cpp",
+      "profile": "sdk",
+      "functions": [
+        "func_00112ae0"
+      ],
+      "author": "c011-integration"
+    },
+    {
+      "source": "src/sdk/fs/fs_service_description_open.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00112f10"
+      ],
+      "author": "c011-integration"
+    },
+    {
+      "source": "src/sdk/fs/fs_open_archive_options.cpp",
+      "profile": "sdk",
+      "functions": [
+        "func_001125ac"
+      ],
+      "author": "ResumeC011"
+    },
+    {
+      "source": "src/sdk/apt/apt_init_screen_capture_permission.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_00101714"
+      ],
+      "author": "c011-integration"
+    },
+    {
+      "source": "src/sdk/fs/fs_path_iterator_next.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001c5354"
+      ],
+      "author": "C012IntakeCodex census-20261021-r2"
+    },
+    {
+      "source": "src/sdk/fs/fs_romfs_find_directory.cpp",
+      "profile": "sdk",
+      "functions": [
+        "func_00164444"
+      ],
+      "author": "C012IntakeCodex round-three exact intake"
+    },
+    {
+      "source": "src/sdk/fs/fs_get_user_session.cpp",
+      "profile": "sdk",
+      "functions": [
+        "func_00192a7c"
+      ],
+      "author": "nm25"
+    },
+    {
+      "source": "src/sdk/font/nnfont_char_writer_print_glyph.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_00122280"
+      ],
+      "author": "r329"
+    },
+    {
+      "source": "src/sdk/fs/fs_mount_lookup_entry.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0018fa44"
+      ],
+      "author": "r305"
+    },
+    {
+      "source": "src/sdk/fs/fs_file_handle_set_priority.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c4af0"
+      ],
+      "author": "w13e"
+    },
+    {
+      "source": "src/sdk/fs/fs_service_object_close.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0010b92c"
+      ],
+      "author": "w14d"
+    },
+    {
+      "source": "src/sdk/fs/fs_service_object_get_result.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00192ae8"
+      ],
+      "author": "w14d"
+    },
+    {
+      "source": "src/sdk/fs/fs_file_session_set_size.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c4b74"
+      ],
+      "author": "c009-wave17"
+    },
+    {
+      "source": "src/sdk/fs/fs_file_session_get_size.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ef9d8"
+      ],
+      "author": "c009-wave17"
+    },
+    {
+      "source": "src/sdk/os/os_SlotBitOwner_dtor.cpp",
+      "profile": "sdk",
+      "functions": [
+        "func_001c51d0"
+      ],
+      "author": "w18i"
+    },
+    {
+      "source": "src/sdk/misc/func_001f5930.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001f5930"
+      ],
+      "author": "v9a01"
+    },
+    {
+      "source": "src/sdk/misc/func_002069c0.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002069c0"
+      ],
+      "author": "v9a01"
+    },
+    {
+      "source": "src/sdk/misc/func_002124ec.cpp",
+      "profile": "game",
+      "functions": [
+        "func_002124ec"
+      ],
+      "author": "v9a04"
+    },
+    {
+      "source": "src/sdk/misc/func_00212558.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00212558"
+      ],
+      "author": "v9a04"
+    },
+    {
+      "source": "src/sdk/misc/cfg_get_config_checked.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_0010c06c"
+      ],
+      "author": "r4013"
+    },
+    {
+      "source": "src/sdk/misc/ndm_suspend_default_daemons.cpp",
+      "profile": "sdk",
+      "functions": [
+        "func_0010c33c"
+      ],
+      "author": "w23c"
+    },
+    {
+      "source": "src/sdk/misc/ac_close_session_locked.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0012d478"
+      ],
+      "author": "r41214"
+    },
+    {
+      "source": "src/sdk/misc/ndm_initialize.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0012ef30"
+      ],
+      "author": "r41215"
+    },
+    {
+      "source": "src/sdk/snd/ndsp_cmd_set_aux_params.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001524ec",
+        "func_00152560"
+      ],
+      "author": "c011-integration"
+    },
+    {
+      "source": "src/sdk/misc/nim_aoc_copy_balance_prefix.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_00112bf8"
+      ],
+      "author": "c011-integration"
+    },
+    {
+      "source": "src/sdk/misc/err_session_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001f586c"
+      ],
+      "author": "nm85",
+      "reason": "Copy CtrHandle to the identical CtrHandle field type, use the exact void(void *) cleanup provider without a cast, and reuse shared registration/mutex interfaces."
+    },
+    {
+      "source": "src/sdk/misc/ac_finalize.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0010b804"
+      ],
+      "author": "r327"
+    },
+    {
+      "source": "src/sdk/snd/ndsp_worker_thread_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00148304"
+      ],
+      "author": "r310"
+    },
+    {
+      "source": "src/sdk/snd/ndsp_dual_handle_dtor.cpp",
+      "profile": "sdk",
+      "functions": [
+        "func_001c58d0"
+      ],
+      "author": "integrator-recheck41"
+    },
+    {
+      "source": "src/sdk/misc/ac_initialize.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0010b628"
+      ],
+      "author": "w14d"
+    },
+    {
+      "source": "src/sdk/misc/nim_aoc_get_balance.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00121e80"
+      ],
+      "author": "w14d"
+    },
+    {
+      "source": "src/sdk/snd/dsp_recv_data_is_ready.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00145e08"
+      ],
+      "author": "c009-wave18"
+    },
+    {
+      "source": "src/sdk/snd/dsp_set_semaphore_mask.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00145e84"
+      ],
+      "author": "c009-wave18"
+    },
+    {
+      "source": "src/sdk/snd/dsp_get_semaphore_event_handle.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00145eb0"
+      ],
+      "author": "c009-wave18"
+    },
+    {
+      "source": "src/sdk/snd/dsp_recv_data.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00146008"
+      ],
+      "author": "c009-wave18"
+    },
+    {
+      "source": "src/sdk/snd/dsp_set_semaphore.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00148014"
+      ],
+      "author": "c009-wave18"
+    },
+    {
+      "source": "src/engine/layout/display_pane_link_set_color.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0015e3f4"
+      ],
+      "author": "r4070"
+    },
+    {
+      "source": "src/engine/layout/text_resources_release.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0015f5e4"
+      ],
+      "author": "w22g"
+    },
+    {
+      "source": "src/engine/layout/pane_set_all_vertex_colors.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00167c34"
+      ],
+      "author": "r4077"
+    },
+    {
+      "source": "src/engine/archive/save_stream_seek_and_write.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0018ff34"
+      ],
+      "author": "w21b"
+    },
+    {
+      "source": "src/engine/graphics/drawing_system_swap_buffers.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0019f0c4"
+      ],
+      "author": "w23j"
+    },
+    {
+      "source": "src/engine/layout/layout_alignment_vertical.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0015e830"
+      ],
+      "author": "ResumeC011"
+    },
+    {
+      "source": "src/engine/graphics/gfx_shader_config_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00117684"
+      ],
+      "author": "c011-integration"
+    },
+    {
+      "source": "src/engine/layout/pane_index_list_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00164b34"
+      ],
+      "author": "c011-integration"
+    },
+    {
+      "source": "src/engine/audio/audio_manager_is_channel_active.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00170234"
+      ],
+      "author": "np017"
+    },
+    {
+      "source": "src/engine/layout/pane_find_child_by_name.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00167ee4"
+      ],
+      "author": "ResumeC011"
+    },
+    {
+      "source": "src/engine/layout/render_parameter_default_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00164ec0"
+      ],
+      "author": "w10i"
+    },
+    {
+      "source": "src/engine/layout/render_parameter_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00164ecc"
+      ],
+      "author": "w10i"
+    },
+    {
+      "source": "src/engine/layout/command_handle_a_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001721d8"
+      ],
+      "author": "w11a"
+    },
+    {
+      "source": "src/engine/layout/command_handle_b_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001748ac"
+      ],
+      "author": "w11a"
+    },
+    {
+      "source": "src/engine/layout/command_array_owner_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00174cb0"
+      ],
+      "author": "w11a"
+    },
+    {
+      "source": "src/engine/graphics/gfx_layout_draw_storage_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0010e17c"
+      ],
+      "author": "w14e"
+    },
+    {
+      "source": "src/engine/layout/item_page_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001677a4"
+      ],
+      "author": "w14f"
+    },
+    {
+      "source": "src/engine/layout/formatted_text_get_capacity.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001f15e0"
+      ],
+      "author": "w14g"
+    },
+    {
+      "source": "src/engine/graphics/renderer_pool_shutdown.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00104abc"
+      ],
+      "author": "c009-wave18"
+    },
+    {
+      "source": "src/engine/layout/control_triplet_clear.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001670a8"
+      ],
+      "author": "w18b"
+    },
+    {
+      "source": "src/engine/layout/control_triplet_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00170388"
+      ],
+      "author": "w18b"
+    },
+    {
+      "source": "src/engine/layout/motion_pair_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00170da0"
+      ],
+      "author": "w18b"
+    },
+    {
+      "source": "src/engine/layout/message_layout_set_widget_position.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ad6ec"
+      ],
+      "author": "w7h"
+    },
+    {
+      "source": "src/game/question/question_handwriting_set_overlay_alpha.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00168cec"
+      ],
+      "author": "C010DefDisplayCodex"
+    },
+    {
+      "source": "src/game/common/top_bg_apply_state.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0017a9b4"
+      ],
+      "author": "r330"
+    },
+    {
+      "source": "src/game/common/character_panel_set_controls_enabled.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b54ec"
+      ],
+      "author": "r4000"
+    },
+    {
+      "source": "src/game/common/choice_pane_activate.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b376c"
+      ],
+      "author": "c011-integration"
+    },
+    {
+      "source": "src/game/user/user_setup_action_state.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0016c0f8"
+      ],
+      "author": "c011-integration"
+    },
+    {
+      "source": "src/game/common/selection_cell_teardown.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001aced0"
+      ],
+      "author": "c011-integration"
+    },
+    {
+      "source": "src/game/common/character_panel_enable_controls.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00179724"
+      ],
+      "author": "L001"
+    }
+  ],
+  "moves": [
+    {
+      "function": "func_00101714",
+      "from": "src/checkpoint11/service_registration-r5.cpp",
+      "to": "src/sdk/apt/apt_init_screen_capture_permission.cpp"
+    },
+    {
+      "function": "func_00104abc",
+      "from": "src/wave18/func_00104abc.cpp",
+      "to": "src/engine/graphics/renderer_pool_shutdown.cpp"
+    },
+    {
+      "function": "func_0010b628",
+      "from": "src/wave14/func_0010b628.cpp",
+      "to": "src/sdk/misc/ac_initialize.cpp"
+    },
+    {
+      "function": "func_0010b804",
+      "from": "src/retries/func_0010b804.cpp",
+      "to": "src/sdk/misc/ac_finalize.cpp"
+    },
+    {
+      "function": "func_0010b92c",
+      "from": "src/wave14/func_0010b92c.cpp",
+      "to": "src/sdk/fs/fs_service_object_close.cpp"
+    },
+    {
+      "function": "func_0010c06c",
+      "from": "src/checkpoint10/func_0010c06c_pc_local.cpp",
+      "to": "src/sdk/misc/cfg_get_config_checked.cpp"
+    },
+    {
+      "function": "func_0010c33c",
+      "from": "src/checkpoint10/func_0010c33c.cpp",
+      "to": "src/sdk/misc/ndm_suspend_default_daemons.cpp"
+    },
+    {
+      "function": "func_0010e17c",
+      "from": "src/wave14/func_0010e17c.cpp",
+      "to": "src/engine/graphics/gfx_layout_draw_storage_ctor.cpp"
+    },
+    {
+      "function": "func_001125ac",
+      "from": "src/checkpoint11/service_open_options-r12.cpp",
+      "to": "src/sdk/fs/fs_open_archive_options.cpp"
+    },
+    {
+      "function": "func_00112ae0",
+      "from": "src/checkpoint11/file_open-r5.cpp",
+      "to": "src/sdk/fs/fs_open_file_options.cpp"
+    },
+    {
+      "function": "func_00112bf8",
+      "from": "src/checkpoint11/service_configuration_prefix-r9.cpp",
+      "to": "src/sdk/misc/nim_aoc_copy_balance_prefix.cpp"
+    },
+    {
+      "function": "func_00112f10",
+      "from": "src/checkpoint11/service_description_open-r9.cpp",
+      "to": "src/sdk/fs/fs_service_description_open.cpp"
+    },
+    {
+      "function": "func_00117684",
+      "from": "src/checkpoint11/func_00117684.cpp",
+      "to": "src/engine/graphics/gfx_shader_config_dtor.cpp"
+    },
+    {
+      "function": "func_00121e80",
+      "from": "src/wave14/func_00121e80.cpp",
+      "to": "src/sdk/misc/nim_aoc_get_balance.cpp"
+    },
+    {
+      "function": "func_00122280",
+      "from": "src/retries/func_00122280.cpp",
+      "to": "src/sdk/font/nnfont_char_writer_print_glyph.cpp"
+    },
+    {
+      "function": "func_0012d478",
+      "from": "src/checkpoint10/func_0012d478.cpp",
+      "to": "src/sdk/misc/ac_close_session_locked.cpp"
+    },
+    {
+      "function": "func_0012ef30",
+      "from": "src/checkpoint10/func_0012ef30.cpp",
+      "to": "src/sdk/misc/ndm_initialize.cpp"
+    },
+    {
+      "function": "func_00145e08",
+      "from": "src/wave18/func_00145e08.cpp",
+      "to": "src/sdk/snd/dsp_recv_data_is_ready.cpp"
+    },
+    {
+      "function": "func_00145e84",
+      "from": "src/wave18/func_00145e84.cpp",
+      "to": "src/sdk/snd/dsp_set_semaphore_mask.cpp"
+    },
+    {
+      "function": "func_00145eb0",
+      "from": "src/wave18/func_00145eb0.cpp",
+      "to": "src/sdk/snd/dsp_get_semaphore_event_handle.cpp"
+    },
+    {
+      "function": "func_00146008",
+      "from": "src/wave18/func_00146008.cpp",
+      "to": "src/sdk/snd/dsp_recv_data.cpp"
+    },
+    {
+      "function": "func_00148014",
+      "from": "src/wave18/func_00148014.cpp",
+      "to": "src/sdk/snd/dsp_set_semaphore.cpp"
+    },
+    {
+      "function": "func_00148304",
+      "from": "src/retries/func_00148304.cpp",
+      "to": "src/sdk/snd/ndsp_worker_thread_dtor.cpp"
+    },
+    {
+      "function": "func_001524ec",
+      "from": "src/checkpoint11/dsp_auxiliary-r5.cpp",
+      "to": "src/sdk/snd/ndsp_cmd_set_aux_params.cpp"
+    },
+    {
+      "function": "func_00152560",
+      "from": "src/checkpoint11/dsp_auxiliary-r5.cpp",
+      "to": "src/sdk/snd/ndsp_cmd_set_aux_params.cpp"
+    },
+    {
+      "function": "func_0015e3f4",
+      "from": "src/checkpoint10/func_0015e3f4.cpp",
+      "to": "src/engine/layout/display_pane_link_set_color.cpp"
+    },
+    {
+      "function": "func_0015e830",
+      "from": "src/checkpoint11/alignment_vertical-r15.cpp",
+      "to": "src/engine/layout/layout_alignment_vertical.cpp"
+    },
+    {
+      "function": "func_0015f5e4",
+      "from": "src/checkpoint10/func_0015f5e4.cpp",
+      "to": "src/engine/layout/text_resources_release.cpp"
+    },
+    {
+      "function": "func_00164444",
+      "from": "src/checkpoint12/intake-r29/final_func_00164444/func_00164444.cpp",
+      "to": "src/sdk/fs/fs_romfs_find_directory.cpp"
+    },
+    {
+      "function": "func_00164b34",
+      "from": "src/checkpoint11/func_00164b34.cpp",
+      "to": "src/engine/layout/pane_index_list_ctor.cpp"
+    },
+    {
+      "function": "func_00164ec0",
+      "from": "src/wave10/func_00164ec0.cpp",
+      "to": "src/engine/layout/render_parameter_default_ctor.cpp"
+    },
+    {
+      "function": "func_00164ecc",
+      "from": "src/wave10/func_00164ecc.cpp",
+      "to": "src/engine/layout/render_parameter_ctor.cpp"
+    },
+    {
+      "function": "func_001670a8",
+      "from": "src/wave18/func_001670a8.cpp",
+      "to": "src/engine/layout/control_triplet_clear.cpp"
+    },
+    {
+      "function": "func_001677a4",
+      "from": "src/wave14/func_001677a4.cpp",
+      "to": "src/engine/layout/item_page_init.cpp"
+    },
+    {
+      "function": "func_00167c34",
+      "from": "src/checkpoint10/func_00167c34.cpp",
+      "to": "src/engine/layout/pane_set_all_vertex_colors.cpp"
+    },
+    {
+      "function": "func_00167ee4",
+      "from": "src/checkpoint11/layout_find_child-r12.cpp",
+      "to": "src/engine/layout/pane_find_child_by_name.cpp"
+    },
+    {
+      "function": "func_00168cec",
+      "from": "src/checkpoint10/func_00168cec.cpp",
+      "to": "src/game/question/question_handwriting_set_overlay_alpha.cpp"
+    },
+    {
+      "function": "func_0016c0f8",
+      "from": "src/checkpoint11/func_0016c0f8.cpp",
+      "to": "src/game/user/user_setup_action_state.cpp"
+    },
+    {
+      "function": "func_00170234",
+      "from": "src/checkpoint11/intake-r7/np017/func_00170234.cpp",
+      "to": "src/engine/audio/audio_manager_is_channel_active.cpp"
+    },
+    {
+      "function": "func_00170388",
+      "from": "src/wave18/func_00170388.cpp",
+      "to": "src/engine/layout/control_triplet_ctor.cpp"
+    },
+    {
+      "function": "func_00170da0",
+      "from": "src/wave18/func_00170da0.cpp",
+      "to": "src/engine/layout/motion_pair_ctor.cpp"
+    },
+    {
+      "function": "func_001721d8",
+      "from": "src/wave11/func_001721d8.cpp",
+      "to": "src/engine/layout/command_handle_a_ctor.cpp"
+    },
+    {
+      "function": "func_001748ac",
+      "from": "src/wave11/func_001748ac.cpp",
+      "to": "src/engine/layout/command_handle_b_ctor.cpp"
+    },
+    {
+      "function": "func_00174cb0",
+      "from": "src/wave11/func_00174cb0.cpp",
+      "to": "src/engine/layout/command_array_owner_ctor.cpp"
+    },
+    {
+      "function": "func_00179724",
+      "from": "src/wave10/func_00179724.cpp",
+      "to": "src/game/common/character_panel_enable_controls.cpp"
+    },
+    {
+      "function": "func_0017a9b4",
+      "from": "src/checkpoint10/func_0017a9b4.cpp",
+      "to": "src/game/common/top_bg_apply_state.cpp"
+    },
+    {
+      "function": "func_0018fa44",
+      "from": "src/retries/func_0018fa44.cpp",
+      "to": "src/sdk/fs/fs_mount_lookup_entry.cpp"
+    },
+    {
+      "function": "func_0018ff34",
+      "from": "src/checkpoint10/func_0018ff34.cpp",
+      "to": "src/engine/archive/save_stream_seek_and_write.cpp"
+    },
+    {
+      "function": "func_00192a7c",
+      "from": "src/checkpoint14/service_handle.cpp",
+      "to": "src/sdk/fs/fs_get_user_session.cpp"
+    },
+    {
+      "function": "func_00192ae8",
+      "from": "src/wave14/func_00192ae8.cpp",
+      "to": "src/sdk/fs/fs_service_object_get_result.cpp"
+    },
+    {
+      "function": "func_0019f0c4",
+      "from": "src/checkpoint10/func_0019f0c4.cpp",
+      "to": "src/engine/graphics/drawing_system_swap_buffers.cpp"
+    },
+    {
+      "function": "func_001aced0",
+      "from": "src/checkpoint11/slot_teardown.cpp",
+      "to": "src/game/common/selection_cell_teardown.cpp"
+    },
+    {
+      "function": "func_001ad6ec",
+      "from": "src/wave7/func_001ad6ec.cpp",
+      "to": "src/engine/layout/message_layout_set_widget_position.cpp"
+    },
+    {
+      "function": "func_001b376c",
+      "from": "src/checkpoint11/choice_activation-r8.cpp",
+      "to": "src/game/common/choice_pane_activate.cpp"
+    },
+    {
+      "function": "func_001b54ec",
+      "from": "src/checkpoint10/func_001b54ec.cpp",
+      "to": "src/game/common/character_panel_set_controls_enabled.cpp"
+    },
+    {
+      "function": "func_001c4a8c",
+      "from": "src/checkpoint10/func_001c4a8c.cpp",
+      "to": "src/sdk/fs/fs_file_try_write.cpp"
+    },
+    {
+      "function": "func_001c4af0",
+      "from": "src/wave13/func_001c4af0.cpp",
+      "to": "src/sdk/fs/fs_file_handle_set_priority.cpp"
+    },
+    {
+      "function": "func_001c4b74",
+      "from": "src/wave17/func_001c4b74.cpp",
+      "to": "src/sdk/fs/fs_file_session_set_size.cpp"
+    },
+    {
+      "function": "func_001c51d0",
+      "from": "src/wave18/func_001c51d0.cpp",
+      "to": "src/sdk/os/os_SlotBitOwner_dtor.cpp"
+    },
+    {
+      "function": "func_001c5354",
+      "from": "src/checkpoint12/intake-r22/final_func_001c5354/func_001c5354.cpp",
+      "to": "src/sdk/fs/fs_path_iterator_next.cpp"
+    },
+    {
+      "function": "func_001c58d0",
+      "from": "src/sdk2/func_001c58d0.cpp",
+      "to": "src/sdk/snd/ndsp_dual_handle_dtor.cpp"
+    },
+    {
+      "function": "func_001ef9d8",
+      "from": "src/wave17/func_001ef9d8.cpp",
+      "to": "src/sdk/fs/fs_file_session_get_size.cpp"
+    },
+    {
+      "function": "func_001f15e0",
+      "from": "src/wave14/func_001f15e0.cpp",
+      "to": "src/engine/layout/formatted_text_get_capacity.cpp"
+    },
+    {
+      "function": "func_001f586c",
+      "from": "src/checkpoint15/func_001f586c.cpp",
+      "to": "src/sdk/misc/err_session_init.cpp"
+    },
+    {
+      "function": "func_001f5930",
+      "from": "src/checkpoint10/collect-r2/func_001f5930.cpp",
+      "to": "src/sdk/misc/func_001f5930.cpp"
+    },
+    {
+      "function": "func_002069ac",
+      "from": "src/checkpoint10/collect-r2/func_002069ac.cpp",
+      "to": "src/sdk/apt/func_002069ac.cpp"
+    },
+    {
+      "function": "func_002069c0",
+      "from": "src/checkpoint10/collect-r2/func_002069c0.cpp",
+      "to": "src/sdk/misc/func_002069c0.cpp"
+    },
+    {
+      "function": "func_0020e32c",
+      "from": "src/checkpoint10/func_0020e32c.cpp",
+      "to": "src/sdk/fs/fs_aoc_state_init.cpp"
+    },
+    {
+      "function": "func_002124ec",
+      "from": "src/checkpoint10/collect-r2/func_002124ec.cpp",
+      "to": "src/sdk/misc/func_002124ec.cpp"
+    },
+    {
+      "function": "func_00212518",
+      "from": "src/checkpoint10/collect-r2/func_00212518.cpp",
+      "to": "src/sdk/hid/func_00212518.cpp"
+    },
+    {
+      "function": "func_00212558",
+      "from": "src/checkpoint10/collect-r2/func_00212558.cpp",
+      "to": "src/sdk/misc/func_00212558.cpp"
+    },
+    {
+      "function": "func_0021256c",
+      "from": "src/checkpoint10/collect-r2/func_0021256c.cpp",
+      "to": "src/sdk/os/func_0021256c.cpp"
+    },
+    {
+      "function": "func_00214138",
+      "from": "src/checkpoint10/func_00214138.cpp",
+      "to": "src/sdk/fs/fs_mount_context_init.cpp"
+    }
+  ],
+  "description": "Phase 1 verbatim R100 semantic rehome of 72 spotless non-NW4C units (73 functions) in src/game, src/engine, and src/sdk plus 46 verified [INFERENCE] names."
+}

@@ -1046,6 +1046,11 @@
       "kind": "function",
       "evidence": "[INFERENCE] Enables CharacterPanel controller slots and clears disabled flag bit 0 (src/game/common/character_panel_enable_controls.cpp)."
     },
+    "CharacterPanel_SetControlsEnabled": {
+      "address": 1791212,
+      "kind": "function",
+      "evidence": "[INFERENCE] Updates enabled/disabled state across the 27 CharacterPanel widget slots via func_0016e7e0 (src/game/common/character_panel_set_controls_enabled.cpp)."
+    },
     "ChoicePane_Activate": {
       "address": 1783660,
       "kind": "function",
@@ -1689,11 +1694,6 @@
       "address": 1520464,
       "kind": "function",
       "evidence": "[INFERENCE] Shared Kanken Training 2 voice/SE feedback player dispatching BCSAR IDs 0x01000010/16777223/16777229/16777231 across game modes."
-    },
-    "GraphicsResourcePool_CreateTargets": {
-      "address": 1085332,
-      "kind": "function",
-      "evidence": "[INFERENCE] Creates render-target GraphicsResource entries in bss_0049da58 via func_001936a0 (src/engine/graphics/graphics_resource_pool_create_targets.cpp)."
     },
     "HIDUSER_GetIPCHandles": {
       "address": 1187112,
@@ -3029,11 +3029,6 @@
       "address": 1436580,
       "kind": "function",
       "evidence": "[INFERENCE] Releases all WidgetSlot ResourceEvents owned by WidgetController."
-    },
-    "WidgetController_SetEnabled": {
-      "address": 1791212,
-      "kind": "function",
-      "evidence": "[INFERENCE] Updates enabled/disabled flags across WidgetController widget slots (src/game/common/widget_controller_set_enabled.cpp)."
     },
     "WidgetController_SetSlotActive": {
       "address": 1501152,
