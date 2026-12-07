@@ -1,5 +1,5 @@
 #include "game/graphics_state.h"
-#include "game/wave2_pure_c_decls.h" 
+#include "game/wave2_pure_c_decls.h"
 
 int func_00122988(unsigned register_address, const void *source,
                   const void *mask, unsigned size)

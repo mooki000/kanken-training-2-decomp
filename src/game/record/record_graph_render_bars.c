@@ -2,7 +2,7 @@
 #include "game/screen.h"
 
 #include "game/category_progress.h"
-#include "game/wave2_pure_c_decls.h" 
+#include "game/wave2_pure_c_decls.h"
 
 static void create_bar(struct L044TrainingFrame *panel, int index)
 {

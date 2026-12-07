@@ -1,7 +1,7 @@
 #ifndef GAME_RADAR_H
 #define GAME_RADAR_H
 
-#include "game/screen.h" 
+#include "game/screen.h"
 
 union RadarFloatWord {
     float value;

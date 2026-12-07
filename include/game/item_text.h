@@ -2,7 +2,7 @@
 #define GAME_ITEM_TEXT_H
 
 struct ArchiveIndex;
-struct SoundArchiveInfo;
+struct ArchiveResourceTable;
 struct BankInstrumentInfo;
 struct ItemPage;
 struct ItemPageSet;
@@ -89,7 +89,7 @@ extern unsigned short *func_0015de60(unsigned short *destination, unsigned capac
                              const unsigned short *source, int count);
 extern int func_0016992c(int group, int index, int mask, int value);
 extern int func_001dd504(int group, int index, int variant);
-extern const unsigned *func_001f22ac(const struct SoundArchiveInfo *info);
+extern const unsigned *func_001f22ac(const struct ArchiveResourceTable *info);
 extern const struct W12cSoundDetail *func_001f23ec(const struct SoundRecord *record);
 extern const struct W12cSoundOption *func_001f22e0(const struct W12cSoundDetail *detail);
 extern bool func_001f23b8(const struct BankInstrumentInfo *info);

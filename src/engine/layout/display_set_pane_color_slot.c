@@ -8,6 +8,6 @@ void func_0015e9dc(struct BoundDisplayObject *object, int index,
     struct DisplayBinding *binding = object->bindings[index];
     struct DisplayPane *pane;
     binding->alpha = alpha;
-    pane = binding->action.holder->pane;
+    pane = binding->holder->pane;
     func_0017aa90(pane, binding->red, binding->green, binding->blue, alpha);
 }

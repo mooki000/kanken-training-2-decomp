@@ -6,10 +6,11 @@
  * byte-cursor MakeUniformDataSelf slot and cast-free command traversal declaration.
  * Modified 2026-12-07: reconcile all four BasePosition accessors
  * (GetBasePositionH/V, SetBasePositionH/V) to mask the low nibble (0x0f) and
- * preserve the high nibble (0xf0) for in-domain 0..2 alignment values
- * ([INFERENCE] target NW4C 3.7.5 layout evidenced by func_0015e830 and func_001803d0;
- * out-of-range inputs are not re-masked to preserve matching codegen), and add
- * SetVisibleRaw(int) compatibility helper for C int-typed active wrappers.
+ * preserve the high nibble (0xf0) when prior low nibble is in 0..8 and input
+ * value is in 0..2 ([INFERENCE] target NW4C 3.7.5 layout evidenced by
+ * func_0015e830 and func_001803d0; out-of-range inputs are not re-masked to
+ * preserve matching codegen), and add SetVisibleRaw(int) compatibility helper
+ * for C int-typed active wrappers.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #pragma once
@@ -104,9 +105,10 @@ public:
     void SetSize(const Size& value) { m_Size = value; }
 
     /* Target NW4C 3.7.5: low nibble (0x0f) holds the 3x3 horizontal/vertical base
-     * position while high nibble (0xf0) holds parent origin flags. Setters preserve
-     * the high nibble for valid 0..2 domain values (out-of-range inputs are not
-     * re-masked so matched original instructions in func_0015e830 are preserved). */
+     * position (0..8) while high nibble (0xf0) holds parent origin flags. Setters
+     * preserve the high nibble for valid 0..2 inputs when the prior low nibble is
+     * in 0..8 (out-of-range inputs are not re-masked so matched original
+     * instructions in func_0015e830 are preserved). */
     u8 GetBasePositionH() const { return internal::GetHorizontalPosition(m_BasePosition & 0x0f); }
     void SetBasePositionH(u32 val)
     {

@@ -117,10 +117,7 @@ struct DisplayBinding {
     unsigned char alpha, red, green, blue;  /* +0x10..+0x13 */
     int mode;                               /* +0x14 */
     float duration;                         /* +0x18 */
-    union {
-        void (*callback)(struct ResourceEvent *object, int index);
-        struct DisplayPaneHolder *holder;
-    } action;                               /* +0x1c */
+    struct DisplayPaneHolder *holder;       /* +0x1c */
     struct DisplayBindingTarget *target;    /* +0x20 */
     unsigned reserved24;                    /* +0x24 */
     union {

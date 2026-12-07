@@ -1,6 +1,6 @@
 #include "game/runtime.h"
 #include "game/screen.h"
-#include "game/wave2_pure_c_decls.h" 
+#include "game/wave2_pure_c_decls.h"
 
 void func_00186874(int screen, int index)
 {

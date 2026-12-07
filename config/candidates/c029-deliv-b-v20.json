@@ -264,15 +264,6 @@
       "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
     },
     {
-      "source": "src/engine/layout/animation_update_all.c",
-      "profile": "game",
-      "functions": [
-        "func_00141ab0"
-      ],
-      "author": "integrator13-deliv-b-rebased-v20",
-      "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
-    },
-    {
       "source": "src/engine/layout/display_create_colored_quad.c",
       "profile": "game",
       "functions": [
@@ -331,15 +322,6 @@
       "profile": "middleware",
       "functions": [
         "func_0017af20"
-      ],
-      "author": "integrator13-deliv-b-rebased-v20",
-      "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
-    },
-    {
-      "source": "src/nw4c/snd/snd_archive_get_wave_archive_ids.c",
-      "profile": "middleware",
-      "functions": [
-        "func_00140ecc"
       ],
       "author": "integrator13-deliv-b-rebased-v20",
       "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
