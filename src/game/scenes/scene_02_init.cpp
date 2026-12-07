@@ -51,7 +51,10 @@ void UserSelectScene::onInit()
         if (geometry) {
             float x, y;
             for (int i = 0; i < 5; ++i) {
-                func_00179030(controls, 5, i, &x, &y);
+                /* ORIGINAL BUG: x and y are uninitialized; func_00179030 returns without writing
+         * them when the selected group or child is null, leaving indeterminate or stale
+         * coordinates passed to func_0016bda4 ([INFERENCE] gameplay reachability unproved). */
+        func_00179030(controls, 5, i, &x, &y);
                 const wchar_t *name;
                 int level;
                 if (func_0016d000(i) == 0) {

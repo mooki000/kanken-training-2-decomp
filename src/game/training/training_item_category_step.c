@@ -1,3 +1,6 @@
+/* ORIGINAL BUG: data_0023ecf4 (allocated via non-throwing startup allocator) is passed
+ * unchecked to func_0017a4e8, which dereferences set->count unconditionally, and returned
+ * page/item pointers are dereferenced unchecked ([INFERENCE] reachability unproved). */
 #include "game/animation.h"
 #include "game/command_state.h"
 #include "game/input.h"

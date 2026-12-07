@@ -1,3 +1,6 @@
+/* ORIGINAL BUG: data_0023ecf4 (allocated via non-throwing startup allocator) is passed
+ * unchecked to func_0017a4e8, which dereferences set->count unconditionally, and returned
+ * page/item pointers are dereferenced unchecked ([INFERENCE] reachability unproved). */
 /* [INFERENCE] R1 removed-callee provenance: tier4_page_count, tier4_item_hint_id, tier4_panel_set_answer_id, and r41279_item_identifier are armlink-inlined and
  * removed candidate-only helpers under armlink5-inline-branchnop-v20; the
  * original inlined instructions do not independently prove historical helper
