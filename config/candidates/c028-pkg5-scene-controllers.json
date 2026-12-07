@@ -1,0 +1,810 @@
+{
+  "schema_version": 1,
+  "note": "pkg5 scene controllers (+79 new functions / +24,912 B), 2 game-profile moves, and single-symbol R1 helper splits under v20 + L1.",
+  "units": [
+    {
+      "source": "src/engine/scene/helpers/init_user_geometry.c",
+      "profile": "game",
+      "functions": [],
+      "author": "r003-r3-partB-remediation",
+      "reason": "Concrete typed R1 helper initialize_user_geometry(TransformTarget **) replacing void* func_00174480 (claude F05)"
+    },
+    {
+      "source": "src/engine/scene/helpers/release_choice_transient.c",
+      "profile": "game",
+      "functions": [],
+      "author": "r003-r3-partB-remediation",
+      "reason": "Concrete typed R1 helper release_choice_transient(QuestionChoiceTransient *) replacing void* func_00174480 (claude F05)"
+    },
+    {
+      "source": "src/game/common/item_pageset_set_content.c",
+      "profile": "game",
+      "functions": [],
+      "author": "scenes-tier4",
+      "reason": "Companion R1 8-byte scene accessor helper for Tier-4 scene units (inlined and removed by armlink)"
+    },
+    {
+      "source": "src/game/common/menu_row_accessors.c",
+      "profile": "game",
+      "functions": [],
+      "author": "scenes-tier4",
+      "reason": "Companion R1 8-byte scene accessor helper for Tier-4 scene units (inlined and removed by armlink)"
+    },
+    {
+      "source": "src/game/common/question_hint_accessor.c",
+      "profile": "game",
+      "functions": [],
+      "author": "scenes-tier4",
+      "reason": "Companion R1 8-byte item hint_id accessor split from question_item_accessors.c for scene_11_question_setup.cpp"
+    },
+    {
+      "source": "src/game/extra/name_edit_transition_update.c",
+      "profile": "game",
+      "functions": [
+        "func_001e42fc"
+      ],
+      "author": "phase2-wave-a-r008",
+      "reason": "Recovered held_contract (wave_a_new_held) under unified Wave A / r008 headers"
+    },
+    {
+      "source": "src/game/mykanken/mykanken_scroll_arrows_update.c",
+      "profile": "game",
+      "functions": [
+        "func_001a78a4"
+      ],
+      "author": "phase2-wave-a-r008",
+      "reason": "Recovered held_contract (wave_a_new_held) under unified Wave A / r008 headers"
+    },
+    {
+      "source": "src/game/question/question_handwriting_toggle_hint.c",
+      "profile": "game",
+      "functions": [
+        "func_001689c8"
+      ],
+      "author": "phase2-wave-a-r008",
+      "reason": "Recovered held_contract (wave_a_new_held) under unified Wave A / r008 headers"
+    },
+    {
+      "source": "src/game/scenes/scene_00_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e3ea4"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_00_enter_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e395c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_00_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e381c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_00_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e3af4"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_01_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e8714"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_01_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e8024"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_01_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e84ec"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_02_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bb8c0"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_02_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ba338"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_03_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c0d30"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_04_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b325c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_04_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b0978"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_05_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ec128"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_05_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ebe20"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_05_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ec074"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_06_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b7294"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_06_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b6ec4"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_06_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b6db4"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_06_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b6df4"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_06_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b7110"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_07_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a29f4"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_07_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a0200"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_07_scroll_arrows.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0016337c"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_08_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ab51c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_08_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a81e4"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_08_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a8224"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_08_sub_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a77d4"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_09_category_update.c",
+      "profile": "game",
+      "functions": [
+        "func_001a2e6c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_09_controller.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a2fc4"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_09_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a7420"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_09_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a407c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_09_sub_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a2d9c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_10_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001acb90"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_10_depart.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ab590"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_10_flow.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ab680"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_10_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ac040"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_10_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001acb04"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_11_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e3270"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_11_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e0a28"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_11_lesson_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001df028"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_11_question_setup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001686dc"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_12_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00162f78"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_12_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00161650"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_12_question_setup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0015f8f0"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_12_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00162f0c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_13_category_refresh.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ec1b8"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_13_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ef790"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_13_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ef704"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_14_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e5658"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_14_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e440c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_14_sub_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e3f38"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_15_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ba1d4"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_15_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b8ba0"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_15_sub_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b7fc0"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_16_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bd944"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_16_detail_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bbfc4"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_16_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bc538"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_16_sub_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bbc1c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_17_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001be104"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_17_enter.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bdd78"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_17_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bdc7c"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_17_mode_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bda14"
+      ],
+      "author": "scenes-tier4",
+      "reason": "Tier-4 native C++ SceneNN lifecycle/controller unit under single scene hierarchy (v18 + L1)"
+    },
+    {
+      "source": "src/game/scenes/scene_17_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001be0c0"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_18_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e744c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_18_enter_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e722c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_18_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7134"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_18_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7398"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_19_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7c4c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_19_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7564"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_19_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7bec"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_20_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7fb8"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_20_exit_impl.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7cb8"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_20_update.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001e7f0c"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/scenes/scene_departure_transition.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001dd638"
+      ],
+      "author": "wave-b-scenes",
+      "reason": "Native C++ ScreenResourceManager/SceneNN unit under single scene hierarchy (v18 U1 D0 removal)"
+    },
+    {
+      "source": "src/game/training/training_options_update.c",
+      "profile": "game",
+      "functions": [
+        "func_001b8238"
+      ],
+      "author": "phase2-wave-a-r008",
+      "reason": "Recovered held_contract (wave_a_new_held) under unified Wave A / r008 headers"
+    },
+    {
+      "source": "src/game/training/training_scroll_arrows_update.c",
+      "profile": "game",
+      "functions": [
+        "func_00171a98"
+      ],
+      "author": "phase2-wave-a-r008",
+      "reason": "Recovered held_contract (wave_a_new_held) under unified Wave A / r008 headers"
+    },
+    {
+      "source": "src/game/common/item_page_count_accessor.c",
+      "profile": "game",
+      "functions": [],
+      "author": "c028-pkg5-scene-controllers",
+      "reason": "Single-symbol split of tier4_page_count so isolated match.py closes with exact accepted companions"
+    },
+    {
+      "source": "src/game/common/panel_answer_id_setter.c",
+      "profile": "game",
+      "functions": [],
+      "author": "c028-pkg5-scene-controllers",
+      "reason": "Single-symbol split of tier4_panel_set_answer_id so isolated match.py closes with exact accepted companions"
+    },
+    {
+      "source": "src/models/func_001ed874/handle_panel_initializer.c",
+      "profile": "game",
+      "functions": [],
+      "author": "c028-pkg5-scene-controllers",
+      "reason": "Single-symbol split of initialize_handle_panel out of category_initializers.c for isolated match.py closure on scene_04_init.cpp and func_001ed874"
+    },
+    {
+      "source": "src/models/func_001ed874/selector_initializer.c",
+      "profile": "game",
+      "functions": [],
+      "author": "c028-pkg5-scene-controllers",
+      "reason": "Single-symbol split of initialize_selector out of category_initializers.c for isolated match.py closure on scene_08/10/17_init.cpp and func_001ed874"
+    },
+    {
+      "source": "src/game/common/item_controller_set_component_flag.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00177a84"
+      ],
+      "author": "c028-pkg5-scene-controllers",
+      "reason": "Aligned func_00177a84 onto W11jItemController* and moved from sdk onto game profile (matches 0x58/0x58 under game)"
+    },
+    {
+      "source": "src/game/common/character_panel_set_slot7.c",
+      "profile": "game",
+      "functions": [
+        "func_001794e8"
+      ],
+      "author": "c028-pkg5-scene-controllers",
+      "reason": "Aligned func_001794e8 onto CharacterPanel*, converted to C, and moved from sdk onto game profile (matches 0xd4/0xd4 under game)"
+    }
+  ],
+  "moves": [
+    {
+      "function": "func_00177a84",
+      "from": "src/checkpoint10/func_00177a84.cpp",
+      "to": "src/game/common/item_controller_set_component_flag.cpp"
+    },
+    {
+      "function": "func_001794e8",
+      "from": "src/checkpoint10/func_001794e8.cpp",
+      "to": "src/game/common/character_panel_set_slot7.c"
+    }
+  ]
+}
