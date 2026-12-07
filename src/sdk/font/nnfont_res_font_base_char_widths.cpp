@@ -5,11 +5,15 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-12-07: respelled as the address-named functions func_001f49b0 and
- * func_001f4a2c over the project FontResource/FontCodeMap/FontWidthBlock model with
- * file-local SCAN-map views; the map walk is a separate helper, the cached index is
- * kept in a local and FindGlyphIndex(c) is kept out of line (__declspec(noinline));
- * algorithm unchanged. GNU GPL version 3; see src/nw4c/LICENSE.txt and THIRD_PARTY.md.
+ * func_001f4a2c over the project FontResource/FontCodeMap/FontWidthBlock model; the
+ * SCAN map is read through the native nw::font::CMapInfoScan/CMapScanEntry of
+ * <nw/font/font_ResourceFormat.h>, as upstream FindGlyphIndex does; the map walk is a
+ * separate helper, the cached index is kept in a local and FindGlyphIndex(c) is kept
+ * out of line (__declspec(noinline)); algorithm unchanged. GNU GPL version 3; see
+ * src/nw4c/LICENSE.txt and THIRD_PARTY.md.
  */
+#include <preinclude.h>
+#include <nw/font/font_ResourceFormat.h>
 #include "game/font_resource.h"
 
 /* [INFERENCE] Second ResFontBase-shaped font copy: vtable cells 0x00224c58 and
@@ -19,17 +23,8 @@
  * inlined into GetCharWidths. The font object uses the shared FontResource model,
  * as the accepted NW4C twin does. */
 
-/* [INFERENCE] Serialized SCAN code-map entry: sorted character code and glyph index. */
-struct FontScanEntry {
-    unsigned short code;
-    unsigned short index;
-};
-/* [INFERENCE] SCAN map payload (the serialized table of a method-2 code map):
- * entry count followed by the sorted entries. */
-struct FontScanMap {
-    unsigned short count;
-    FontScanEntry entries[1];
-};
+/* The method-2 (SCAN) code-map payload is the native nw::font::CMapInfoScan: an entry
+ * count followed by sorted nw::font::CMapScanEntry {ccode, index} pairs. */
 
 static unsigned short find_glyph_index(const FontCodeMap *map, unsigned short code)
 {
@@ -44,14 +39,15 @@ static unsigned short find_glyph_index(const FontCodeMap *map, unsigned short co
         index = map->table()[code - map->first];
         break;
     case 2: {
-        const FontScanMap *scan = reinterpret_cast<const FontScanMap *>(map->table());
-        const FontScanEntry *first = &scan->entries[0];
-        const FontScanEntry *last = &scan->entries[scan->count - 1];
+        const nw::font::CMapInfoScan *scan =
+            reinterpret_cast<const nw::font::CMapInfoScan *>(map->table());
+        const nw::font::CMapScanEntry *first = &scan->GetEntries()[0];
+        const nw::font::CMapScanEntry *last = &scan->GetEntries()[scan->num - 1];
         while (first <= last) {
-            const FontScanEntry *middle = first + (last - first) / 2;
-            if (middle->code < code)
+            const nw::font::CMapScanEntry *middle = first + (last - first) / 2;
+            if (middle->ccode < code)
                 first = middle + 1;
-            else if (code < middle->code)
+            else if (code < middle->ccode)
                 last = middle - 1;
             else {
                 index = middle->index;

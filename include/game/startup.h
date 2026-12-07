@@ -84,8 +84,8 @@ extern struct RestorableState data_0023fdc8;
 /* C mutation procedure: its unspecified result MUST be discarded. */
 extern int func_001906b8(int suspended);
 extern void func_001906a8(void (*callback)(void));
-/* C registration procedures: unspecified results MUST be discarded. */
-extern int func_00190688(int index, ScheduledTaskCallback callback);
+/* C registration procedure: its unspecified result MUST be discarded
+ * (func_00190688 is declared once, in game/scheduler.h, included above). */
 extern int func_0019f338(int index, ScheduledTaskCallback callback, unsigned priority);
 extern void func_00195b6c(int mode, void (*initialize)(void), void (*callback)(void),
                           void (*complete)(void), void (*finish)(void));

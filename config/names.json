@@ -487,7 +487,7 @@
     },
     "ArchiveSiken_RequestEntry": {
       "address": 1514036,
-      "kind": "unmatched_function",
+      "kind": "function",
       "evidence": "[INFERENCE] Looks up exam archive entry in g_siken_archive_entries (0x23fce4) via func_00168670 and enqueues Archive 13 load via Archive_RequestLoadRange (0x181a4c)."
     },
     "ArchiveStreamWorker_Reset": {
@@ -2802,6 +2802,10 @@
       "address": 2354824,
       "evidence": "c011: retained guard-section relocation in the hash-bound whole-function MATCH of func_001b695c; scratch/integrator/c011/NAMES-PROVENANCE-r1.json. [INFERENCE] Native local-static identity."
     },
+    "_ZGVbss_00290cb8": {
+      "address": 2355132,
+      "evidence": "c039: guard of the native local static bss_00290cb8 in func_001aff94 (src/game/dictionary/dictionary_choice_collection.cpp): its pool word 0x001b0044 holds 0x0023efbc and is loaded at 0x001aff94, 0x001affa8 and 0x001b0030 (guard test, __cxa_guard_acquire argument, released guard); the whole-function MATCH retains this guard-section relocation. [INFERENCE] Native local-static identity."
+    },
     "_ZN10EventRoute8dispatchEP11RoutedEvent": {
       "address": 2051544,
       "evidence": "scratch/integrator/c008/match-pre-merge/func_001f4dd8/func_001f4dd8.result.json: native definition MATCH at the bound address; class name [INFERENCE]."
@@ -3877,6 +3881,14 @@
     "_ZN26SoundPreparationParametersC2EP21SoundArchiveAccessorsP17SoundFileProviderPK20SoundPreparationInfoPK18SoundFileReferencePK13SoundWaveInfo": {
       "address": 1934860,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r301/match/func_001d860c/final-middleware/func_001d860c.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
+    },
+    "_ZN26DictionaryChoiceCollectionD1Ev": {
+      "address": 1771084,
+      "evidence": "c039: destructor-registration pointer of the local static in func_001aff94: pool word 0x001b0054 = 0x001b064c, loaded into r1 at 0x001b0024 beside __dso_handle (r2, 0x001b0020) and the object (r0, 0x001b0028) for the erased static-destructor registration; the natural caller MATCH retains it. [INFERENCE] Descriptive class identity (ten-entry ChoiceDisplayHandle collection of the kanji/idiom dictionary scenes)."
+    },
+    "_ZN26DictionaryChoiceCollectionD2Ev": {
+      "address": 1771084,
+      "evidence": "c039: same-entry base-destructor alias of DictionaryChoiceCollection::~DictionaryChoiceCollection (0x001b064c), as for _ZN14PairCollectionD2Ev; the class has no virtual bases, so D1 and D2 share one body. [INFERENCE] Descriptive class identity."
     },
     "_ZN2nn2os19GetDeviceMemorySizeEv": {
       "address": 1691720,
@@ -6575,6 +6587,715 @@
       "address": 1586340,
       "kind": "function",
       "evidence": "[INFERENCE] c029-deliv-b-v20-r13: native nw::ut::FrameHeap::Destroy() (calls HeapBase::Finalize() at 0x001467e8 and returns this) matching 0x001834a4 (0x14/0x14)."
+    },
+    "AC_AddDenyApType": {
+      "address": 1303224,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x00240042 (AC:AddDenyApType) via svcSendSyncRequest (svc 0x32). AC:AddDenyApType (0x00240042) on g_ctr_ac_session; called by func_0013614c."
+    },
+    "AC_CreateDefaultConfig": {
+      "address": 1270512,
+      "kind": "function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x00010000 (AC:CreateDefaultConfig) via svcSendSyncRequest (svc 0x32). AC:CreateDefaultConfig (0x00010000) on g_ctr_ac_session; called by func_0012d424."
+    },
+    "AC_SetRequestEulaVersion": {
+      "address": 1303400,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x002D0082 (AC:SetRequestEulaVersion) via svcSendSyncRequest (svc 0x32). AC:SetRequestEulaVersion (0x002D0082) on g_ctr_ac_session; called by func_0013614c."
+    },
+    "AM_DeleteDLCContents": {
+      "address": 1234164,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x10040102 (AM:DeleteDLCContents) via svcSendSyncRequest (svc 0x32). AM:DeleteDLCContents (0x10040102) on g_ctr_am_session; called by func_0011f688."
+    },
+    "AM_ListDLCOrLicenseTicketInfos": {
+      "address": 1234560,
+      "kind": "function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x10070102 (AM:ListDLCOrLicenseTicketInfos) via svcSendSyncRequest (svc 0x32). AM:ListDLCOrLicenseTicketInfos (0x10070102) on g_ctr_am_session; called by func_0011f6c8."
+    },
+    "APT_AppletUtility": {
+      "address": 1277940,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x004B00C2 (APT:AppletUtility) via svcSendSyncRequest (svc 0x32). APT:AppletUtility (0x004B00C2) on g_ctr_apt_session; called by func_00185e94."
+    },
+    "APT_GetAppletInfo": {
+      "address": 1306620,
+      "kind": "function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x00060040 (APT:GetAppletInfo) via svcSendSyncRequest (svc 0x32). APT:GetAppletInfo (0x00060040) on g_ctr_apt_session; called by func_00137dbc."
+    },
+    "APT_GlanceParameter": {
+      "address": 1278244,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x000E0080 (APT:GlanceParameter) via svcSendSyncRequest (svc 0x32). APT:GlanceParameter (0x000E0080) on g_ctr_apt_session; called by func_0012ffa8."
+    },
+    "APT_ReceiveParameter": {
+      "address": 1278384,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x000D0080 (APT:ReceiveParameter) via svcSendSyncRequest (svc 0x32). APT:ReceiveParameter (0x000D0080) on g_ctr_apt_session; called by func_0012fc54, func_00130044."
+    },
+    "APT_SendParameter": {
+      "address": 1278064,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x000C0104 (APT:SendParameter) via svcSendSyncRequest (svc 0x32). APT:SendParameter (0x000C0104) on g_ctr_apt_session; called by func_00185fc0."
+    },
+    "AddOnContent_StartThread": {
+      "address": 1055832,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Initializes nim:aoc (CTR_NIM_AocInitialize) and ac:u (CTR_AC_Initialize), subscribes the srv notifications (func_0010ba4c/func_0010ba9c) and starts the add-on-content worker thread through CTR_OS_ThreadStart with entry func_00109a48 (pool literal); called by nnMain."
+    },
+    "AudioManager_StartLoaderThread": {
+      "address": 1062516,
+      "kind": "function",
+      "evidence": "[INFERENCE] Clears the AudioManager loader queue and flags, initializes its light event (func_0019df28) and starts AudioManager_LoaderThread (pool literal) through CTR_OS_ThreadStart, then sleeps 1 ms and marks the loader ready; called by nnMain (func_00100d74)."
+    },
+    "Audio_StartInitThread": {
+      "address": 1269632,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Starts the one-shot sound start-up thread: initializes a light event and calls CTR_OS_ThreadStart with entry Audio_InitSoundArchive (pool literal) on g_audio_manager storage; tail target of the boot task func_0012d328."
+    },
+    "BootTask_LoadArchiveTocs": {
+      "address": 1176488,
+      "kind": "function",
+      "evidence": "[INFERENCE] Task-scheduler step (credited in c039-small-wave-names, src/engine/archive/archive_toc_boot_step.c): on its first run it sets the wait flag and queues table-of-contents loads for archives 1 and 3-16 (15 ArchiveQueue_EnqueueTocLoad calls with per-archive counts, then ArchiveQueue_Commit); on later runs it installs func_0012d328 (pool literal) as the next step once ArchiveQueue_GetPendingCount returns 0."
+    },
+    "BootTask_StartAudioInit": {
+      "address": 1233704,
+      "kind": "function",
+      "evidence": "[INFERENCE] Task-scheduler step installed by func_0011f3a8 (pool literal): on its first run it sets the task's wait flag (TaskScheduler_SetWait) and starts the sound start-up thread through func_00135f80; on later runs it moves the task on to func_00135ae8 (TaskScheduler_SetCallback) once func_0011f4b4 returns 0."
+    },
+    "CTR_APT_CloseSessionAndUnlock": {
+      "address": 1698952,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Closes g_ctr_apt_session (svc 0x23 CloseHandle) and releases the APT lock mutex in data_00243030 (svc 0x14 ReleaseMutex), reporting failures via func_00192afc/func_0019dfbc; 33 call sites, the closing half of every APT IPC bracket."
+    },
+    "CTR_APT_GetSharedFont": {
+      "address": 1135032,
+      "kind": "function",
+      "evidence": "[INFERENCE] Brackets APT_GetSharedFont (0x00440000) with CTR_APT_LockAndOpenSession and CTR_APT_CloseSessionAndUnlock; only caller func_0010bf88 (shared font mapping)."
+    },
+    "CTR_APT_Initialize": {
+      "address": 1102032,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] APT start-up: opens the session (func_00115b0c), sends APT_GetLockHandle and APT_Initialize (catalogue call sites in this function), starts the notification thread through func_00115638 and records state in data_00242a28/data_00242a38; called by func_00101714 during boot."
+    },
+    "CTR_APT_LockAndOpenSession": {
+      "address": 1699064,
+      "kind": "function",
+      "evidence": "[INFERENCE] Waits on the APT lock mutex in data_00243030 (svc 0x24 WaitSynchronization1, infinite timeout), reports failure via func_0019dfbc, then tail-calls CTR_APT_OpenSession; 34 call sites, each bracketing one APT IPC call with func_0019ec88."
+    },
+    "CTR_APT_NotificationThread": {
+      "address": 1191948,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] APT notification/parameter thread entry (pool literal in func_00115638): waits on the notification and parameter events through CTR_SVC_WaitSynchronizationN, queries APT_InquireNotification inside the APT lock bracket and signals/clears events (svc 0x18/0x19)."
+    },
+    "CTR_APT_OpenSession": {
+      "address": 1137420,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Opens the APT session: CTR_SRV_GetServiceHandle with the service name selected at run time (pointer data_00243024; strings APT:S/APT:U/APT:A) into g_ctr_apt_session, checking the result; called by func_0010d0d0 and tail-called by func_0019ecf8."
+    },
+    "CTR_APT_StartNotificationThread": {
+      "address": 1136184,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Creates the APT events with CTR_SVC_CreateEvent and starts the APT notification thread through CTR_OS_ThreadStart with entry func_0012300c (pool literal); called by CTR_APT_Initialize (func_0010d0d0)."
+    },
+    "CTR_CFG_GetLanguage": {
+      "address": 1238668,
+      "kind": "function",
+      "evidence": "[INFERENCE] Reads CFG block 0x000A0002 (1 byte, system language) through CFG_GetConfigInfoBlk2, then checks it against CTR_CFG_GetRegion with per-region language masks and substitutes the region default when not allowed; only caller func_0011fa38."
+    },
+    "CTR_CRT_RunInitArray": {
+      "address": 1050796,
+      "evidence": "[INFERENCE] Thumb start-up routine called by BLX at 0x00100010, between nninitStartUp and CTR_CRT_CallStaticConstructors; it is the walker recorded in config/catalogue.json relative_pointer_tables for the .init_array 0x00235E38-0x002360B8 (160 self-relative entries)."
+    },
+    "CTR_ERR_ConnectAndThrow": {
+      "address": 1598100,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] err:f reporter: under a mutex, connects once to port 'err:f' (name pointer in data_0021ac34) via CTR_SVC_ConnectToPort, fills the process id via CTR_SVC_GetProcessId and sends ERR_Throw (0x00010800); closes the session afterwards; called by CTR_ERR_ThrowFatalErr, func_001219bc and func_00192afc."
+    },
+    "CTR_ERR_HandleFailedResult": {
+      "address": 1695676,
+      "kind": "function",
+      "evidence": "[INFERENCE] Handler for a failed nn::Result: takes the signed level from bits 27-31; when bit 0 of configuration-memory byte 0x1FF80014 or the flag data_00242d64 is set it returns for levels -7 and 1 and otherwise reports through func_001219bc; when neither is set it reports level -1 through func_001219bc and then panics via func_0019f568; 60 call sites."
+    },
+    "CTR_FS_FormatSaveData": {
+      "address": 1183296,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Wrapper that sends FSUSER_FormatSaveData (0x084C0242) through func_001212b4; called by SaveFsWorker_MountArchive and SaveFsWorker_ThreadMain (first run or broken save per the port's HLE notes)."
+    },
+    "CTR_FS_Initialize": {
+      "address": 1096076,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] nn::fs start-up: CTR_SRV_Initialize, then CTR_SRV_GetServiceHandle for 'fs:USER' (string at 0x0021B0D3) into the session globals data_00242c08/data_00242c0c that CTR_FS_GetUserSession reads, then FSUSER_SetPriority; called by nnMain (func_00100d74) and CTR_NIM_AocInitialize."
+    },
+    "CTR_GSP_FinalizeInterruptRelay": {
+      "address": 1243284,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Stops the relay thread (event signal svc 0x18, join svc 0x24, close svc 0x23), sends GSPGPU_UnregisterInterruptRelayQueue (0x00140000) and unmaps the shared block (func_0018f6c8); only caller CTR_GSP_Finalize."
+    },
+    "CTR_GSP_InitInterruptRelay": {
+      "address": 1242716,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Creates the GSP interrupt event (CTR_SVC_CreateEvent), registers it with GSPGPU_RegisterInterruptRelayQueue (0x00130042) and starts the relay thread through CTR_OS_ThreadStart with entry func_00137984 (pool literal); called by CTR_GSP_Initialize."
+    },
+    "CTR_GSP_Initialize": {
+      "address": 1189772,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] nn::gx GSP set-up: under the GSP mutex bss_004b4f6c (the one CTR_GSP_Lock takes) obtains the gsp::Gpu session (CTR_SRV_GetServiceHandle into g_ctr_gsp_state, the handle CTR_GSP_Finalize closes), sends GSPGPU_AcquireRight and initializes the interrupt relay (func_0012f65c)."
+    },
+    "CTR_GSP_InterruptRelayThread": {
+      "address": 1276292,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] GSP interrupt relay thread entry (pool literal in func_0012f65c): waits on the GSP event (svc 0x24), clears it (svc 0x19) and, under a mutex, signals the light events of the interrupts it finds (func_0019ea6c)."
+    },
+    "CTR_GX_EnqueueCommand": {
+      "address": 1584048,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Pushes one 0x20-byte GX command into the GSP shared-memory command queue (15 slots at +0x20, ring index from the header bytes), bumps the count with LDREX/STREX after a CP15 barrier and, when the queue was empty, sends GSPGPU_TriggerCmdReqQueue; called by the nngx transfer-command builders func_001375bc, func_001376fc, func_001377a4, func_00137870, func_00137adc."
+    },
+    "CTR_OS_CriticalSectionEnter": {
+      "address": 1271344,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Lock fast path: LDREX/STREX turns a positive counter negative (acquired) and returns; a non-positive counter falls through into the contended path func_00136658; called by CTR_OS_MutexLock, func_0018221c and func_0019ea6c."
+    },
+    "CTR_OS_CriticalSectionEnterContended": {
+      "address": 1271384,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Lock contended path entered by fall-through from func_00136630: counts a waiter (decrement) and sleeps in CTR_SVC_ArbitrateAddress (type 1) on data_00243128 until the counter turns positive, then takes it."
+    },
+    "CTR_OS_CriticalSectionInitialize": {
+      "address": 1238368,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Stores 1 (unlocked, no waiters) into a lock word with LDREX/STREX; called by CTR_OS_MutexInitialize and func_0019df28 for the lock embedded at +4."
+    },
+    "CTR_OS_CriticalSectionLeave": {
+      "address": 1581696,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Lock release: negates the counter with LDREX/STREX and, when waiters remain (value above 1), wakes one through CTR_SVC_ArbitrateAddress (signal, count 1); tail-called by func_0019ea6c."
+    },
+    "CTR_OS_InitializeAddressArbiter": {
+      "address": 1097304,
+      "kind": "function",
+      "evidence": "[INFERENCE] Creates the process address arbiter through CTR_SVC_CreateAddressArbiter (svc 0x21) and stores the handle in data_00243128, the handle every arbiter wait/signal loads; called by CTR_OS_Initialize."
+    },
+    "CTR_OS_LightEventClear": {
+      "address": 1581596,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] LightEvent clear: state 1 becomes -2 under the embedded lock at +4 (func_00136630), state 0 becomes -1; 8 call sites (ndsp command rings func_00152294/func_00153584, func_00101c58)."
+    },
+    "CTR_OS_LightEventInitialize": {
+      "address": 1695528,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] nn::os::LightEvent-style initializer: initializes the embedded lock at +4 to unlocked (func_0012e560) and stores state -2 (manual reset, second argument non-zero) or -1 (auto reset) with LDREX/STREX; 18 call sites (worker Start routines, AppletHooks_Init, SoundVoiceBase ctor)."
+    },
+    "CTR_OS_LightEventSignal": {
+      "address": 1698412,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] LightEvent signal: state -1 becomes 0 and wakes one waiter; state -2 becomes 1 under the embedded lock (func_00136630/func_00182280) and wakes all waiters (count -1) through CTR_SVC_ArbitrateAddress; 35 call sites (worker Stop/Commit paths)."
+    },
+    "CTR_OS_LightEventTryWait": {
+      "address": 1698836,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] LightEvent try-wait: returns 1 for state 1 or after consuming state 0 to -1 with LDREX/STREX, else 0, never blocking; 9 call sites including the APT thread func_0012300c."
+    },
+    "CTR_OS_LightEventWait": {
+      "address": 1662356,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] LightEvent wait: returns at once for state 1, consumes state 0 to -1 with LDREX/STREX, otherwise waits with CTR_SVC_ArbitrateAddress (type 1, value 0) on the arbiter in data_00243128; 17 call sites, among them ArchiveQueue_ThreadMain, ArchiveStreamWorker_ThreadMain, AudioManager_LoaderThread, EcdCopyWorker_ThreadMain and SaveFsWorker_ThreadMain."
+    },
+    "CTR_OS_ThreadEntryTrampoline": {
+      "address": 1233156,
+      "kind": "function",
+      "evidence": "[INFERENCE] Thread entry passed to svcCreateThread by func_0019dd50: runs per-thread set-up (func_00121364, func_001213b0, func_0012d0b8), invokes the start context's function, destroys the context, runs the termination callback and ends with CTR_SVC_ExitThread (func_0012d148)."
+    },
+    "CTR_OS_ThreadStart": {
+      "address": 1695056,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] nn::os thread start back end: builds the start context and creates the thread with CTR_SVC_CreateThread (svc 0x08) using the entry trampoline func_0012d104 (pool literal); 13 call sites including ArchiveQueue_Start, SaveFsWorker_Start, EcdCopyWorker_Start, ArchiveStreamWorker_Start."
+    },
+    "CTR_Panic": {
+      "address": 1701224,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Calls the one-shot hook stored in data_00242af8 (cleared before the call), then tail-calls CTR_SVC_Break (svc 0x3C) with reason 0; 152 call sites."
+    },
+    "CTR_SRV_Initialize": {
+      "address": 1699276,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] nn::srv initialization: under the mutex in bss_004b81c8, connects to port 'srv:' (string at 0x0021C640) through CTR_SVC_ConnectToPort, retrying after CTR_OS_SleepThread, then sends SRV_RegisterClient and keeps the session in g_ctr_srv_session; callers CTR_AC_Initialize, CTR_AM_Initialize, CTR_NDM_Initialize, CTR_NDSP_Initialize, func_0010b98c, func_001137c4, func_00113c0c, func_00121444 and others."
+    },
+    "CTR_SVC_ArbitrateAddress": {
+      "address": 1593608,
+      "evidence": "[INFERENCE] 24-byte ARM assembly wrapper whose only kernel call is svc 0x22 (ArbitrateAddress); 13 call sites in the lock and event routines (func_00136658, func_00195d94, func_0019ea6c, func_00182280, func_001863b0, func_00145d3c, func_00145da8 and others)."
+    },
+    "CTR_SVC_Break": {
+      "address": 1265276,
+      "evidence": "[INFERENCE] 8-byte ARM assembly wrapper whose only kernel call is svc 0x3C (Break); tail-called by the panic routine func_0019f568."
+    },
+    "CTR_SVC_ConnectToPort": {
+      "address": 1233132,
+      "evidence": "[INFERENCE] 24-byte ARM assembly wrapper whose only kernel call is svc 0x2D (ConnectToPort); callers func_0019edcc (port name 'srv:') and func_00186294 (port name 'err:f')."
+    },
+    "CTR_SVC_ControlMemory": {
+      "address": 1662168,
+      "evidence": "[INFERENCE] 36-byte ARM assembly wrapper whose only kernel call is svc 0x01 (ControlMemory); 6 call sites in the heap/device-memory set-up routines func_00106f00, func_0010bd7c and func_0019eef0."
+    },
+    "CTR_SVC_CreateAddressArbiter": {
+      "address": 1116596,
+      "evidence": "[INFERENCE] 24-byte ARM assembly wrapper whose only kernel call is svc 0x21 (CreateAddressArbiter); returns the new arbiter handle to func_0010be58, which stores it in data_00243128."
+    },
+    "CTR_SVC_CreateEvent": {
+      "address": 1636308,
+      "evidence": "[INFERENCE] 24-byte ARM assembly wrapper whose only kernel call is svc 0x17 (CreateEvent); call sites in func_00113640, func_00115638 (three), func_0011f534, func_0012f65c and func_00142838."
+    },
+    "CTR_SVC_CreateMemoryBlock": {
+      "address": 1332752,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] 28-byte ARM wrapper whose only kernel call is svc 0x1E (CreateMemoryBlock); only caller func_0014242c (library-applet memory)."
+    },
+    "CTR_SVC_CreateThread": {
+      "address": 1175304,
+      "evidence": "[INFERENCE] 36-byte ARM assembly wrapper whose only kernel call is svc 0x08 (CreateThread); only caller is the thread-start routine func_0019dd50."
+    },
+    "CTR_SVC_DuplicateHandle": {
+      "address": 1402288,
+      "evidence": "[INFERENCE] 24-byte ARM assembly wrapper whose only kernel call is svc 0x27 (DuplicateHandle); only caller is the static initializer __sti___17_func_00205320_cpp_bbfb87fb."
+    },
+    "CTR_SVC_ExitProcess": {
+      "address": 1052012,
+      "evidence": "[INFERENCE] 4-byte ARM assembly wrapper whose only instruction is svc 0x03 (ExitProcess); reached from the thunk func_00100d68 (src/sdk/svc/svc_exit_process_thunk.c) and from the startup entry's branch at 0x00100020 after nnMain returns."
+    },
+    "CTR_SVC_ExitThread": {
+      "address": 1233224,
+      "evidence": "[INFERENCE] 8-byte ARM assembly wrapper whose only kernel call is svc 0x09 (ExitThread); last call of the thread entry trampoline func_0012d104."
+    },
+    "CTR_SVC_GetProcessId": {
+      "address": 1233232,
+      "evidence": "[INFERENCE] 24-byte ARM assembly wrapper whose only kernel call is svc 0x35 (GetProcessId); only caller func_00186294 (err:f report)."
+    },
+    "CTR_SVC_GetProcessInfo": {
+      "address": 1175340,
+      "evidence": "[INFERENCE] 28-byte ARM assembly wrapper whose only kernel call is svc 0x2B (GetProcessInfo); only caller func_001135e8."
+    },
+    "CTR_SVC_QueryMemory": {
+      "address": 1116620,
+      "evidence": "[INFERENCE] 48-byte ARM assembly wrapper whose only kernel call is svc 0x02 (QueryMemory); called once from func_0010bef8 (nn::os start-up)."
+    },
+    "CTR_SVC_SleepThread": {
+      "address": 1175384,
+      "evidence": "[INFERENCE] 8-byte ARM assembly wrapper whose only kernel call is svc 0x0A (SleepThread); reached from the CTR_OS_SleepThread thunk at 0x0011EF54."
+    },
+    "CTR_SVC_WaitSynchronizationN": {
+      "address": 1233256,
+      "evidence": "[INFERENCE] 36-byte ARM assembly wrapper whose only kernel call is svc 0x25 (WaitSynchronizationN); only caller is the APT notification thread func_0012300c."
+    },
+    "CharacterPanel_MatchesItemAnswer": {
+      "address": 1790484,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Answer judge (panel, item): concatenates the characters of CharacterPanel answer cells 11-17 (empty cells skipped, func_00177bf4) and compares the result with each accepted answer of the MenuItem (TextTable_GetEntry, Utf16_Length, func_0016e5cc); mode-32 records accept a 3-unit answer whose first and last units equal those of the first accepted answer; only caller func_001df9d0 (call at 0x001DFA3C)."
+    },
+    "DSP_ReadPipeIfPossible": {
+      "address": 1355528,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x001000C0 (dsp::DSP:ReadPipeIfPossible) via svcSendSyncRequest (svc 0x32). dsp::DSP:ReadPipeIfPossible (0x001000C0) on a session handle supplied by the caller (no session global in the stub); called by func_00148040."
+    },
+    "Date_ToDayNumber": {
+      "address": 1585264,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Converts (year, month, day) to the number of days since 2000-01-01 with a March-based month and the 146097/1461 four-century/four-year cycle constants in its pool; callers func_001699b8, func_00136cdc, func_001c5630, func_001dc100, func_001dc580."
+    },
+    "DrawingInput_EncodePoint": {
+      "address": 1469592,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Appends one pen point to the W10DrawingInput stroke stream at +0x8DC as two bytes x7/y7 = (coord - pad origin) * 127 / pad size with bit 7 of x marking stroke continuation, clears that bit on pen-up and writes the FF FF terminator for negative coordinates or at the 1,023-point cap (pool constant 0x3FF); callers DrawingInput_RunRecognition and func_0016d038."
+    },
+    "DrawingInput_UpdateCapture": {
+      "address": 1495096,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Per-frame handwriting capture state machine on W10DrawingInput (states 1 armed, 2 pen down, 3 pen up with timer, 4 done): reads touch state from g_input_state, keeps points inside the pad rectangle (+0x8A0) at least 3.0 px apart (pool constant 0x40400000), encodes them with func_00166c98 and starts DrawingInput_RunRecognition when the pen-up timer (Animation_GetInterval) expires; 7 call sites in scene update routines (UserSetupScene_Update, func_001e30a0 and others)."
+    },
+    "EcdImage_UploadTexture": {
+      "address": 1572504,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Uploads an archive image into a GL texture held by g_texture_registry (glDeleteTextures/glActiveTexture calls; PICA format constants 0x6756-0x6761 and GL types 0x1401/0x8033/0x8034/0x8363 in its pool); its only callers are Archive_LoadEcdDictionaryImage and Archive_LoadEcdFontImage."
+    },
+    "ExamMetadata_FindCell": {
+      "address": 1471404,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Scans the cells from a start index for the first whose first record (func_00167330 logic inlined) has the requested category slot (+0x1C) and kind (+0x1D), -1 wildcards, after checking the header's per-kind table (+0x08); returns the cell or -1; callers func_001e612c and func_001e6624."
+    },
+    "ExamMetadata_GetCellFirstRecord": {
+      "address": 1471280,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Returns the first record index of an exam cell by summing the cell-table bytes before it (table at header +0x28, length at +0x06), -1 when out of range; callers func_001e612c and func_001e6624."
+    },
+    "ExamMetadata_GetCellQuestionCount": {
+      "address": 1471224,
+      "kind": "function",
+      "evidence": "[INFERENCE] For the selected level (index into g_siken_archive_entries) returns the byte count of one exam cell from the header's cell table (+0x28, length i16 at +0x06), 0 when out of range; callers func_001e612c and func_001e6624."
+    },
+    "FSFILE_OpenLinkFile": {
+      "address": 1855216,
+      "kind": "function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x080C0000 (FSFILE:OpenLinkFile) via svcSendSyncRequest (svc 0x32). FSFILE:OpenLinkFile (0x080C0000) on a session handle supplied by the caller (no session global in the stub); called by func_001c4b9c."
+    },
+    "FSFILE_Read": {
+      "address": 1855272,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x080200C2 (FSFILE:Read) via svcSendSyncRequest (svc 0x32). FSFILE:Read (0x080200C2) on a session handle supplied by the caller (no session global in the stub); called by func_001c4c4c."
+    },
+    "FSFILE_SetPriority": {
+      "address": 1855168,
+      "kind": "function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x080A0040 (FSFILE:SetPriority) via svcSendSyncRequest (svc 0x32). FSFILE:SetPriority (0x080A0040) on a session handle supplied by the caller (no session global in the stub); called by func_001c4bbc."
+    },
+    "FSFILE_Write": {
+      "address": 1855404,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x08030102 (FSFILE:Write) via svcSendSyncRequest (svc 0x32). FSFILE:Write (0x08030102) on a session handle supplied by the caller (no session global in the stub); called by func_001c4c8c."
+    },
+    "FSUSER_ControlArchive": {
+      "address": 1184328,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x080D0144 (FSUSER:ControlArchive) via svcSendSyncRequest (svc 0x32). FSUSER:ControlArchive (0x080D0144) on a session handle supplied by the caller (no session global in the stub); called by func_001131f8."
+    },
+    "FSUSER_FormatSaveData": {
+      "address": 1184436,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x084C0242 (FSUSER:FormatSaveData) via svcSendSyncRequest (svc 0x32). FSUSER:FormatSaveData (0x084C0242) on a session handle supplied by the caller (no session global in the stub); called by func_00120e40."
+    },
+    "FSUSER_OpenArchive": {
+      "address": 1304152,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x080C00C2 (FSUSER:OpenArchive) via svcSendSyncRequest (svc 0x32). FSUSER:OpenArchive (0x080C00C2) on a session handle supplied by the caller (no session global in the stub); called by func_0012e468, func_0013e3d8."
+    },
+    "FSUSER_OpenFile": {
+      "address": 1334472,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x080201C2 (FSUSER:OpenFile) via svcSendSyncRequest (svc 0x32). FSUSER:OpenFile (0x080201C2) on a session handle supplied by the caller (no session global in the stub); called by func_001422b8."
+    },
+    "FSUSER_OpenFileDirectly": {
+      "address": 1649116,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x08030204 (FSUSER:OpenFileDirectly) via svcSendSyncRequest (svc 0x32). FSUSER:OpenFileDirectly (0x08030204) on a session handle supplied by the caller (no session global in the stub); called by func_0010baec, func_001132a4, func_00121018, func_0012e0e0."
+    },
+    "GSPGPU_ImportDisplayCaptureInfo": {
+      "address": 1305924,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x00180000 (GSP::GPU:ImportDisplayCaptureInfo) via svcSendSyncRequest (svc 0x32). GSP::GPU:ImportDisplayCaptureInfo (0x00180000) on a session handle supplied by the caller (no session global in the stub); called by func_00137b84."
+    },
+    "GSPGPU_ReadHWRegs": {
+      "address": 1243560,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x00040080 (GSP::GPU:ReadHWRegs) via svcSendSyncRequest (svc 0x32). GSP::GPU:ReadHWRegs (0x00040080) on a session handle supplied by the caller (no session global in the stub); called by func_00122894."
+    },
+    "GSPGPU_RegisterInterruptRelayQueue": {
+      "address": 1277060,
+      "kind": "function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x00130042 (GSP::GPU:RegisterInterruptRelayQueue) via svcSendSyncRequest (svc 0x32). GSP::GPU:RegisterInterruptRelayQueue (0x00130042) on a session handle supplied by the caller (no session global in the stub); called by func_0012f65c."
+    },
+    "GSPGPU_WriteHWRegsWithMask": {
+      "address": 1243864,
+      "kind": "function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x00020084 (GSP::GPU:WriteHWRegsWithMask) via svcSendSyncRequest (svc 0x32). GSP::GPU:WriteHWRegsWithMask (0x00020084) on a session handle supplied by the caller (no session global in the stub); called by func_00122988."
+    },
+    "GameInput_Initialize": {
+      "address": 1060048,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Calls CTR_HID_Initialize, allocates the pad reader and configures it (nn_hid_PadReader_SetStickClamp), storing it in bss_00497574; called by nnMain."
+    },
+    "GameInput_ReadPad": {
+      "address": 1059420,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Per-frame pad sampling: CTR_HID_PadRead and nn_hid_PadReader_NormalizeStick on the reader stored in bss_00497574; called by nnMain's frame loop."
+    },
+    "GraphicsSystem_Initialize": {
+      "address": 1064072,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Graphics start-up called once by nnMain: nngx command-list set-up (nngxCmdlistParameteri, nngxStartCmdlist), display buffers through func_0019b988, glClearColor, and registers DrawingSystem_OnDisplayEvent (pool literal) on g_drawing_system."
+    },
+    "IdiomDictionary_SearchHeadword": {
+      "address": 1536508,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Idiom search by headword: collects every idiom whose headword contains the query (Utf16_FindSubstring) plus the variants from Dictionary_LookupVariants, each idiom once; callers func_001608b4, func_001bbc50, func_001df028."
+    },
+    "IdiomDictionary_SearchReading": {
+      "address": 1952496,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Idiom search by reading: collects every idiom whose reading contains the query (Utf16_FindSubstring; an empty query matches all) and adds the variants Dictionary_LookupVariants returns for it, each idiom once; only caller func_001bbc50."
+    },
+    "ItemPage_SetQuestionItem": {
+      "address": 1439548,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] If the index is below the page's item count (+0x0C), forwards the record fields to func_001eb3c8 for page->items[index] and stores the page kind at +0x07 while it is still -1; only caller QuestionBank_LoadRecordSet."
+    },
+    "MenuItem_LoadQuestionFields": {
+      "address": 2012104,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Fills a MenuItem from the question-record fields forwarded by func_0015f73c (page kind byte at +0x10, record mode byte at +0x11), frees its previous entry lists and strings (HeapManager_Free), splits four record strings into its TextEntryLists with func_00166b2c (three calls and a tail call) (the answer into tables[0] at +0x28) and copies two more strings into new heap buffers; only caller func_0015f73c."
+    },
+    "NIM_CalculateContentsRequiredSize": {
+      "address": 1274032,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x00240282 (NIM:CalculateContentsRequiredSize) via svcSendSyncRequest (svc 0x32). NIM:CalculateContentsRequiredSize (0x00240282) on g_ctr_nim_aoc_session; no direct caller in the catalogue."
+    },
+    "NIM_ListContentSetsEx": {
+      "address": 1273656,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x000902D0 (NIM:ListContentSetsEx) via svcSendSyncRequest (svc 0x32). NIM:ListContentSetsEx (0x000902D0) on g_ctr_nim_aoc_session; called by func_0012f050."
+    },
+    "PackedRecordSet_GetImageIndex": {
+      "address": 1537180,
+      "kind": "function",
+      "evidence": "[INFERENCE] Looks up a character with PackedRecordSet_Find and returns the u32 at +0x0C of its 20-byte record, or -1; func_001b8424 passes a result other than -1 as the entry argument of ArchiveFontImg_RequestEntry (calls 0x001B84E0 -> 0x001B84F4 and 0x001B87A4 -> 0x001B87B8); callers func_001608b4, func_001b8424, func_001df028."
+    },
+    "QuestionHandwritingScene_JudgeStep": {
+      "address": 1964496,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Handwriting-question result step: calls the judge func_001b5214 (0x001DFA3C), plays sound 0x0100001A or 0x0100001B (both pool literals) and records the result through func_001ddde4; only caller QuestionHandwritingScene_SubDispatch."
+    },
+    "QuestionHandwriting_ConfigureInput": {
+      "address": 1955972,
+      "kind": "function",
+      "evidence": "[INFERENCE] Per-question set-up: by the MenuItem kind selects the handwriting charset preset with DrawingInput_SetCharsetPreset (kinds 0,1,3,25 -> 1; 4 -> 2; 8-13,15,20-23 -> 0; 14 -> 6), kind 32 sets display mode 2, other kinds display mode 1 with an audio mode from the primary entry length; only caller func_001dfe88."
+    },
+    "QuestionHandwriting_RecordAnswerResult": {
+      "address": 1957348,
+      "kind": "function",
+      "evidence": "[INFERENCE] Records one handwriting answer: marks the record answered (func_001dc918) and, when right, correct (func_001dc744); in mode 1 updates the counters and removes (func_001dbfdc) or adds (func_001dbcec) the missed-question entry; right answers advance the course (func_001dbbd4); call sites in func_001df9d0."
+    },
+    "QuestionRecord_GetAnswer": {
+      "address": 1979384,
+      "kind": "function",
+      "evidence": "[INFERENCE] Question-record string accessor: for record index i of a RecordSet (36-byte records at set+8) returns the entry base plus the u32 offset at record +0x14 (answer text; spaces separate accepted alternatives), or NULL when the set or the offset is 0; only caller QuestionBank_LoadRecordSet."
+    },
+    "QuestionRecord_GetChoiceList": {
+      "address": 1979564,
+      "kind": "function",
+      "evidence": "[INFERENCE] Question-record string accessor: for record index i of a RecordSet (36-byte records at set+8) returns the entry base plus the u32 offset at record +0x08 (space-separated choice list), or NULL when the set or the offset is 0; only caller QuestionBank_LoadRecordSet."
+    },
+    "QuestionRecord_GetChoiceText": {
+      "address": 1979496,
+      "kind": "function",
+      "evidence": "[INFERENCE] Question-record string accessor: for record index i of a RecordSet (36-byte records at set+8) returns the entry base plus the u32 offset at record +0x04 (choice panel text, or the pool of candidate readings), or NULL when the set or the offset is 0; only caller QuestionBank_LoadRecordSet."
+    },
+    "QuestionRecord_GetImageIndex": {
+      "address": 1979536,
+      "kind": "function",
+      "evidence": "[INFERENCE] Question-record accessor returning the i32 at record +0x18, the ECD kanji-image index (archive 14), or -1 when no record table is bound; only caller QuestionBank_LoadRecordSet."
+    },
+    "QuestionRecord_GetKind": {
+      "address": 1472704,
+      "kind": "function",
+      "evidence": "[INFERENCE] Question-record accessor returning the signed byte at record +0x1D, the question kind (category); 8 call sites in deck building and record views (func_001e5dcc, func_001e5ec0, func_001e6624, func_001e6a14, func_001ed464 and the mykanken/record counters)."
+    },
+    "QuestionRecord_GetMode": {
+      "address": 1979356,
+      "kind": "function",
+      "evidence": "[INFERENCE] Question-record accessor returning the signed byte at record +0x1E (presentation mode, constant per category slot), 0 when no record table is bound; only caller QuestionBank_LoadRecordSet."
+    },
+    "QuestionRecord_GetPositionId": {
+      "address": 1979424,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Packs record bytes +0x20 (exam set), +0x21 (section, 1-based) and +0x22 (number, 1-based) into set<<11 | (section-1)<<6 | (number-1), or 0xFFFF when no record table is bound; only caller QuestionBank_LoadRecordSet."
+    },
+    "QuestionRecord_GetPrompt": {
+      "address": 1979684,
+      "kind": "function",
+      "evidence": "[INFERENCE] Question-record string accessor: for record index i of a RecordSet (36-byte records at set+8) returns the entry base plus the u32 offset at record +0x00 (prompt text (sentence or headword with markup)), or NULL when the set or the offset is 0; only caller QuestionBank_LoadRecordSet."
+    },
+    "QuestionRecord_GetTargetKanji": {
+      "address": 1979644,
+      "kind": "function",
+      "evidence": "[INFERENCE] Question-record string accessor: for record index i of a RecordSet (36-byte records at set+8) returns the entry base plus the u32 offset at record +0x0C (space-separated kanji the question tests), or NULL when the set or the offset is 0; only caller QuestionBank_LoadRecordSet."
+    },
+    "QuestionRecord_GetWord": {
+      "address": 1979604,
+      "kind": "function",
+      "evidence": "[INFERENCE] Question-record string accessor: for record index i of a RecordSet (36-byte records at set+8) returns the entry base plus the u32 offset at record +0x10 (whole word (for example the full four-character idiom)), or NULL when the set or the offset is 0; only caller QuestionBank_LoadRecordSet."
+    },
+    "SRV_GetServiceHandle": {
+      "address": 1188328,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK 11.5.2 IPC stub sending command header 0x00050100 (SRV:GetServiceHandle) via svcSendSyncRequest (svc 0x32). SRV:GetServiceHandle (0x00050100) on g_ctr_srv_session; called by CTR_SRV_GetServiceHandle."
+    },
+    "SaveRequest_Update": {
+      "address": 1316332,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Frame-tail save handler called by AppMainUpdate: submits pending save operations to the SaveFs worker with the import callback func_001456a4 and the export callbacks func_00145810/func_001457d4 (pool literals), polls SaveFsWorker_GetStatus and calls AppletHooks_SetSleepReasonEx."
+    },
+    "SharedFont_GetResourceAddress": {
+      "address": 1694724,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns the mapped shared-font block address (data_00242d88) plus 0x80, where the font resource starts, or 0 when unmapped; callers ArchiveFont_BindSlot, CTR_GX_GetPhysicalAddr, func_00101f64, func_00102074."
+    },
+    "SharedFont_GetState": {
+      "address": 1097688,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns the first word of the mapped shared-font block (its load state) from data_00242d88, or 3 when nothing is mapped; called by func_00102074 while it waits for the font."
+    },
+    "SharedFont_Map": {
+      "address": 1097608,
+      "kind": "function",
+      "evidence": "[INFERENCE] Gets the system shared-font memory block through CTR_APT_GetSharedFont (func_001151b8) and maps it with svc 0x1F (MapMemoryBlock), recording the address in data_00242d88; only caller FontSheet_Init."
+    },
+    "TextEntryList_SplitAtSpaces": {
+      "address": 1469228,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Splits a UTF-16 string at every U+0020 and U+3000 into a TextEntryList (i8 count, up to 32 heap-allocated entries), keeping empty pieces; 4 call sites, all in func_001eb3c8."
+    },
+    "UserSave_AddMissedQuestion": {
+      "address": 1948908,
+      "kind": "function",
+      "evidence": "[INFERENCE] Adds a record index to the missed-question list for (level, kind) at payload +0x25D8 (20 i16 entries, -1 = empty): ignores duplicates, fills the first empty entry or shifts the list and appends; only caller func_001ddde4 on a wrong answer."
+    },
+    "UserSave_AdvanceCourseProgress": {
+      "address": 1948628,
+      "kind": "function",
+      "evidence": "[INFERENCE] Advances a course of the working profile: mode 0 adds 1, mode 1 adds 20, mode 2 completes the stage of course 1; on reaching the stage threshold (table data_002181b4) moves to the next stage, after 5 stages to the next level (at most 11); callers Exam_SelectGradeController and func_001ddde4."
+    },
+    "UserSave_CountSelectionPairs": {
+      "address": 1951812,
+      "kind": "function",
+      "evidence": "[INFERENCE] Counts the filled pairs (both halves not -1) in one row of the working profile's primary (150) or secondary (50) selection table; caller Exam_MainController."
+    },
+    "UserSave_ExportSlot": {
+      "address": 1333264,
+      "kind": "function",
+      "evidence": "[INFERENCE] Save-write callback (pool literal in func_001415ec): copies the slot's 0xB740-byte payload (func_00181224) into the write buffer; selections 5-9 map to slots 0-4."
+    },
+    "UserSave_FindCalendarDay": {
+      "address": 1481144,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Returns today's study-calendar slot (180 8-byte entries at payload +0x6298): 0 when the working profile is not in use, else the entry whose day key (func_001910d4 date, func_00183070 key) matches, else the first empty entry (key 0), else the entry with the smallest key, storing today's key in a reused entry; callers UserSave_SelectActiveSlot and the five calendar markers."
+    },
+    "UserSave_GetCourseProgress": {
+      "address": 1948080,
+      "kind": "function",
+      "evidence": "[INFERENCE] Reads course 0 or 1 of the working profile (payload +0xB728: i8 level, i8 stage, i16 progress) into optional out-pointers; callers func_001ec1b8."
+    },
+    "UserSave_GetCurrentLevel": {
+      "address": 1950488,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns the i16 level identifier at payload +0x30 (-2 = none, the value func_00190e44 resets) (index -1 selects the working copy g_active_user_payload, other indices g_user_save_slots[index] (stride 0xB740)); caller UserSelectScene_Prepare."
+    },
+    "UserSave_GetExamHistoryEntry": {
+      "address": 1948364,
+      "kind": "function",
+      "evidence": "[INFERENCE] Reads the entry 'age' steps back in a level's 10-entry exam-history ring (payload +0xB338: current index, then status/kind/category/x/y) into optional out-pointers and returns its status; callers func_001c1190 and func_001ed05c."
+    },
+    "UserSave_GetName": {
+      "address": 1515528,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns the profile's UTF-16 name at payload +0 (index -1 selects the working copy g_active_user_payload, other indices g_user_save_slots[index], stride 0xB740); 11 call sites (AbilityIntroScene_Enter, ExamScene_Enter, MainMenuScene_Enter, MyKankenScene_Enter, RecordScene_Enter, TrainingScene_Enter and others)."
+    },
+    "UserSave_GetSelectionPair": {
+      "address": 1521480,
+      "kind": "function",
+      "evidence": "[INFERENCE] Reads an (i16, i16) pair from the working profile's primary [12][150] or secondary [12][50] selection table into optional out-pointers; callers Exam_MainController, Exam_SelectGradeController, func_001e612c, func_001e6df8."
+    },
+    "UserSave_GetSlot": {
+      "address": 1577508,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns the profile payload for a slot (index -1 selects the working copy g_active_user_payload, other indices g_user_save_slots[index] (stride 0xB740)); called by the save import/export callbacks func_001456a4, func_001457d4, func_00145810."
+    },
+    "UserSave_ImportSlot": {
+      "address": 1332900,
+      "kind": "function",
+      "evidence": "[INFERENCE] Save-read callback (pool literal in func_001415ec): maps selections 5-9 to slots 0-4, then resets the slot (func_00181250) when its reset argument is set, else copies the 0xB740-byte payload it is given into the slot (func_00181224, memcpy)."
+    },
+    "UserSave_IsSlotUsed": {
+      "address": 1495040,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns whether a profile slot is in use: payload word at +0x38 non-zero (index -1 selects the working copy g_active_user_payload, other indices g_user_save_slots[index] (stride 0xB740)); callers are the user-select scene routines (UserSelectScene_Prepare, UserSelectScene_Update and others)."
+    },
+    "UserSave_MarkCalendarAbilityCheck": {
+      "address": 1950212,
+      "kind": "function",
+      "evidence": "[INFERENCE] ORs flag 1 into today's study-calendar day (index from func_001699b8) of the working profile; only caller AbilityIntroScene_Prepare."
+    },
+    "UserSave_MarkCalendarExam": {
+      "address": 1950080,
+      "kind": "function",
+      "evidence": "[INFERENCE] ORs flag 2 into today's study-calendar day (index from func_001699b8) of the working profile; only caller ExamScene_Enter."
+    },
+    "UserSave_MarkCalendarMyKanken": {
+      "address": 1950168,
+      "kind": "function",
+      "evidence": "[INFERENCE] ORs flag 8 into today's study-calendar day (index from func_001699b8) of the working profile; only caller MyKankenScene_Enter."
+    },
+    "UserSave_MarkCalendarPractice": {
+      "address": 1951968,
+      "kind": "function",
+      "evidence": "[INFERENCE] ORs flag 16 into today's study-calendar day (index from func_001699b8) of the working profile; only caller Exam_SelectGradeController."
+    },
+    "UserSave_MarkCalendarTraining": {
+      "address": 1950124,
+      "kind": "function",
+      "evidence": "[INFERENCE] ORs flag 4 into today's study-calendar day (index from func_001699b8) of the working profile; only caller TrainingScene_Enter."
+    },
+    "UserSave_MarkQuestionAnswered": {
+      "address": 1952024,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets the 'answered' bit (bit 0 of the record's nibble, even index low) in the per-level result table at payload +0x6838; only caller func_001ddde4."
+    },
+    "UserSave_MarkQuestionCorrect": {
+      "address": 1951556,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets the 'answered correctly' bit (bit 1 of the record's nibble, even index low) in the per-level result table at payload +0x6838; only caller func_001ddde4 when the answer is right."
+    },
+    "UserSave_PushExamHistoryEntry": {
+      "address": 1948528,
+      "kind": "function",
+      "evidence": "[INFERENCE] Advances a level's exam-history ring index (wrapping at 10) and stores status 1 with category, x, y and kind; only caller Exam_SelectGradeController."
+    },
+    "UserSave_RemoveMissedQuestion": {
+      "address": 1949660,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Removes a record index from the missed-question list for (level, kind) at payload +0x25D8, shifting later entries down and filling the last with -1; only caller func_001ddde4 on a right answer."
+    },
+    "UserSave_ResetAndExportSlot": {
+      "address": 1333204,
+      "kind": "function",
+      "evidence": "[INFERENCE] Save-write callback (pool literal in func_001415ec): maps selections 5-9 to slots 0-4, resets the slot to defaults (func_00181250) and copies its 0xB740-byte payload (func_00181224) to the output."
+    },
+    "UserSave_ResetPayload": {
+      "address": 1642052,
+      "kind": "function",
+      "evidence": "[INFERENCE] Resets a 0xB740-byte profile payload: zero-fills it, then sets the level identifier -2 (+0x30), the settings half-word 0x7141 (+0x32) and byte +0x35 = 2, fills the selection pairs and missed-question lists with -1, clears the exam-history rings and sets both courses to level 1, stage 0; callers func_00181250, func_0010e818 and func_00181e44."
+    },
+    "UserSave_ResetSlot": {
+      "address": 1577552,
+      "kind": "function",
+      "evidence": "[INFERENCE] Resets a profile slot to defaults by tail-calling func_00190e44 on it (index -1 selects the working copy g_active_user_payload, other indices g_user_save_slots[index] (stride 0xB740)); callers UserSelectScene_Update and the import callbacks func_001456a4/func_001457d4."
+    },
+    "UserSave_SetName": {
+      "address": 1950296,
+      "kind": "function",
+      "evidence": "[INFERENCE] Copies a 10-unit UTF-16 name (20 bytes) into payload +0 (index -1 selects the working copy g_active_user_payload, other indices g_user_save_slots[index] (stride 0xB740)); callers func_001c09e8 and func_001e52a8 (name entry)."
+    },
+    "UserSave_SetSelectionPair": {
+      "address": 1472084,
+      "kind": "function",
+      "evidence": "[INFERENCE] Stores an (i16, i16) pair in the working profile's selection tables (primary [12][150] at +0x58 or secondary [12][50] at +0x1C78), ignoring out-of-range indices; caller func_001e612c (deck builder)."
+    },
+    "Utf16_AppendBounded": {
+      "address": 1539060,
+      "kind": "function",
+      "evidence": "[INFERENCE] Appends at most max_chars UTF-16 units of a source string to a destination whose capacity is given in bytes, always NUL-terminating; 9 call sites including the answer judge func_001b5214."
+    },
+    "Utf16_CompareN": {
+      "address": 1500620,
+      "kind": "function",
+      "evidence": "[INFERENCE] Compares at most n UTF-16 units of two strings, returning the difference of the first unequal units or 0; a branch into the compare loop entry at 0x0016E5DC of the shared loop at 0x0016E5D0; callers KanjiDictionary_SearchReadings and func_001b5214."
+    },
+    "glBlendFuncSeparate": {
+      "address": 1210688,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] DMP GLES2 glBlendFuncSeparate: glBlendFunc (0x00127934) copies its two factors into the alpha arguments and falls through here; reads the GL context g_dmp_gl_context and writes the blend state through __cb_current_command_buffer."
+    },
+    "nnMain": {
+      "address": 1052020,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] CTR-SDK application entry point: the startup entry at 0x00100000 calls it last (call at 0x0010001C, after nninitSystem, nninitStartUp and the static constructors) and then branches to the svc 0x03 ExitProcess wrapper at 0x00100D6C; it initializes applet hooks, fs, graphics, HID and the worker threads and runs the frame loop."
     }
   }
 }
