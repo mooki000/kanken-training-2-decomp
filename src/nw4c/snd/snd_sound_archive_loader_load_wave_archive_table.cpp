@@ -2,37 +2,26 @@
  * Adapted from ctrdecomp/NintendoWare4Ctr sources/libraries/snd/snd_SoundArchiveLoader.cpp
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
- * Modified 2026-12-06: isolated SoundArchiveLoader::LoadWaveArchiveTable (func_0014077c)
- * using canonical game/archive.h declarations without local extern blocks.
+ * Modified 2026-12-07: isolated native nw::snd::internal::SoundArchiveLoader::LoadWaveArchiveTable
+ * (0x0014077c) using the canonical native SoundArchiveLoader class from
+ * include/nw/snd/snd_SoundArchiveLoader.h (zero manual vtables or _ZTV definitions).
  * GNU GPL version 3; see src/nw4c/LICENSE.txt and THIRD_PARTY.md.
  */
-/* [INFERENCE] NW4C SoundArchiveLoader::LoadWaveArchiveTable: reads the CWAR
- * file header into a 32-byte-aligned stack buffer, allocates the individual
- * wave archive table in device memory, copies the table marker, initializes
- * the reader table, and registers the loaded file address. */
 #include <cstring>
 #include <preinclude.h>
 #include <stdint.h>
-#include <nw/snd/snd_SoundArchive.h>
+#include <nw/snd/snd_SoundArchiveLoader.h>
 #include <nw/snd/snd_SoundMemoryAllocatable.h>
 #include "game/archive.h"
 #include "game/functions.h"
 
+namespace nw {
+namespace snd {
+namespace internal {
+
 namespace {
 
 const u32 REQUIRED_SIZE_FOR_LOAD_WARC_FILE_HEADER = NW_ROUND_UP_32B(0x2c + 32);
-
-struct LoaderVTable {
-    unsigned int reserved00[2];
-    const void *(*set_file_address)(void *self, unsigned int file_id, const void *addr);
-    unsigned int reserved0c;
-    const void *(*get_file_address)(const void *self, unsigned int file_id);
-};
-
-struct LoaderView {
-    const LoaderVTable *vtable;
-    const nw::snd::SoundArchive *archive;
-};
 
 static inline bool is_device_memory(uintptr_t memory, u32 size)
 {
@@ -46,21 +35,21 @@ static inline bool is_device_memory(uintptr_t memory, u32 size)
 
 } // namespace
 
-extern "C" const void *func_0014077c(LoaderView *self,
-                                     nw::snd::SoundArchive::ItemId warcId,
-                                     nw::snd::SoundMemoryAllocatable *pAllocator,
-                                     size_t loadBlockSize)
+const void *SoundArchiveLoader::LoadWaveArchiveTable(
+    SoundArchive::ItemId warcId,
+    SoundMemoryAllocatable *pAllocator,
+    size_t loadBlockSize)
 {
-    nw::snd::SoundArchive::FileId fileId = self->archive->GetItemFileId(warcId);
-    const void *fileAddr = self->vtable->get_file_address(self, fileId);
+    SoundArchive::FileId fileId = m_pSoundArchive->GetItemFileId(warcId);
+    const void *fileAddr = GetFileAddressImpl(fileId);
     if (fileAddr != NULL) {
         return fileAddr;
     }
 
     u32 waveCount;
     {
-        nw::snd::SoundArchive::WaveArchiveInfo info;
-        if (!self->archive->ReadWaveArchiveInfo(warcId, &info)) {
+        SoundArchive::WaveArchiveInfo info;
+        if (!m_pSoundArchive->ReadWaveArchiveInfo(warcId, &info)) {
             return NULL;
         }
         if (info.waveCount == 0) {
@@ -74,7 +63,7 @@ extern "C" const void *func_0014077c(LoaderView *self,
         u8 rawHeaderBuf[REQUIRED_SIZE_FOR_LOAD_WARC_FILE_HEADER];
         void *headerBuf = (void *)(((uintptr_t)rawHeaderBuf + 31u) & ~31u);
 
-        if (func_001839cc(self, fileId, headerBuf, 0x2c, 0, loadBlockSize) != 0x2c) {
+        if (func_001839cc(this, fileId, headerBuf, 0x2c, 0, loadBlockSize) != 0x2c) {
             return NULL;
         }
 
@@ -92,7 +81,7 @@ extern "C" const void *func_0014077c(LoaderView *self,
         return NULL;
     }
 
-    if (func_001839cc(self, fileId, buffer, headerSize, 0, loadBlockSize) != static_cast<s32>(headerSize)) {
+    if (func_001839cc(this, fileId, buffer, headerSize, 0, loadBlockSize) != static_cast<s32>(headerSize)) {
         return NULL;
     }
 
@@ -104,6 +93,10 @@ extern "C" const void *func_0014077c(LoaderView *self,
     func_00183c84(&reader, static_cast<const struct ArchiveFile *>(buffer), 1);
     func_00140970(&reader);
 
-    self->vtable->set_file_address(self, fileId, buffer);
+    SetFileAddressToTable(fileId, buffer);
     return buffer;
 }
+
+} // namespace internal
+} // namespace snd
+} // namespace nw

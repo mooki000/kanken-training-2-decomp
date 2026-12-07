@@ -3197,6 +3197,10 @@
       "address": 1996188,
       "evidence": "[INFERENCE] Wave B: Scene 19 (DevStub19Scene) onInit (vtable slot[3])"
     },
+    "_ZN14DevStub19Scene7onEnterEv": {
+      "address": 1996616,
+      "evidence": "[INFERENCE] Scene 19 (DevStub19Scene) vtable 0x00223838 slot[2] onEnter."
+    },
     "_ZN14DevStub19Scene8onUpdateEv": {
       "address": 1997804,
       "evidence": "[INFERENCE] Wave B: Scene 19 (DevStub19Scene) onUpdate (vtable slot[4])"
@@ -3301,6 +3305,10 @@
       "address": 1827200,
       "evidence": "[INFERENCE] Wave B: Scene 03 (UserSetupScene) onExit (vtable slot[5])"
     },
+    "_ZN14UserSetupScene6onInitEv": {
+      "address": 1827400,
+      "evidence": "[INFERENCE] Scene 03 (UserSetupScene) vtable 0x0022374c slot[3] onInit."
+    },
     "_ZN14UserSetupSceneC1Ev": {
       "address": 1838384,
       "evidence": "[INFERENCE] Wave B: Scene 03 (UserSetupScene) C1 ctor"
@@ -3400,6 +3408,10 @@
     "_ZN15UserSelectScene6onInitEv": {
       "address": 1811256,
       "evidence": "[INFERENCE] Wave B: Scene 02 (UserSelectScene) onInit (vtable slot[3])"
+    },
+    "_ZN15UserSelectScene7onEnterEv": {
+      "address": 1811896,
+      "evidence": "[INFERENCE] Scene 02 (UserSelectScene) vtable 0x002236b8 slot[2] onEnter."
     },
     "_ZN15UserSelectSceneC1Ev": {
       "address": 1816768,
@@ -3556,6 +3568,10 @@
     "_ZN17AbilityIntroScene6onInitEv": {
       "address": 1753152,
       "evidence": "[INFERENCE] Wave B: Scene 10 (AbilityIntroScene) onInit (vtable slot[3])"
+    },
+    "_ZN17AbilityIntroScene7onEnterEv": {
+      "address": 1753600,
+      "evidence": "[INFERENCE] Scene 10 (AbilityIntroScene) vtable 0x002235c8 slot[2] onEnter."
     },
     "_ZN17AbilityIntroScene8onUpdateEv": {
       "address": 1755908,
@@ -4403,6 +4419,11 @@
     "_ZN2nw3snd8internal18SoundArchiveLoader19LoadWaveArchiveImplEjjPNS0_22SoundMemoryAllocatableEjj": {
       "address": 1249732,
       "evidence": "Original relocation destination at 0x001d4310 from located public snd_SoundArchiveLoader__d01f03425073 section; adjacent match.py receipt confirms the full unit."
+    },
+    "_ZN2nw3snd8internal18SoundArchiveLoader20LoadWaveArchiveTableEjPNS0_22SoundMemoryAllocatableEj": {
+      "address": 1312636,
+      "kind": "function",
+      "evidence": "c029-deliv-b-v20-r3: full-extent 0x188/0x188 byte match of native nw::snd::internal::SoundArchiveLoader::LoadWaveArchiveTable under middleware profile (ARMCC 4.1 b791 -O3 -Otime, v20/L1, 0 _ZTV/_ZTI/_ZTS definitions) using include/nw/snd/snd_SoundArchiveLoader.h; replaces manual LoaderView/LoaderVTable (codex-c029-r2-a/b F01)."
     },
     "_ZN2nw3snd8internal18SoundArchiveLoader37detail_LoadWaveArchiveByWaveSoundFileEPKviPNS0_22SoundMemoryAllocatableE": {
       "address": 1917596,
@@ -6379,22 +6400,6 @@
     "vtable_scene_20": {
       "address": 2242660,
       "evidence": "[INFERENCE] Virtual method table in .rodata installed on Scene 20 singleton g_scene_20 (bss_0028ff10) by its constructor in func_00203810."
-    },
-    "_ZN17AbilityIntroScene7onEnterEv": {
-      "address": 1753600,
-      "evidence": "[INFERENCE] Scene 10 (AbilityIntroScene) vtable 0x002235c8 slot[2] onEnter."
-    },
-    "_ZN15UserSelectScene7onEnterEv": {
-      "address": 1811896,
-      "evidence": "[INFERENCE] Scene 02 (UserSelectScene) vtable 0x002236b8 slot[2] onEnter."
-    },
-    "_ZN14DevStub19Scene7onEnterEv": {
-      "address": 1996616,
-      "evidence": "[INFERENCE] Scene 19 (DevStub19Scene) vtable 0x00223838 slot[2] onEnter."
-    },
-    "_ZN14UserSetupScene6onInitEv": {
-      "address": 1827400,
-      "evidence": "[INFERENCE] Scene 03 (UserSetupScene) vtable 0x0022374c slot[3] onInit."
     }
   }
 }

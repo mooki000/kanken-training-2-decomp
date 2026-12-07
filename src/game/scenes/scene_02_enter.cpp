@@ -70,12 +70,15 @@ void UserSelectScene::onEnter()
                 W11PositionCommand *p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand)));
                 W11PositionCommand *c4;
                 if (p) c4 = new (p) W11PositionCommand(44, 4, 0.0f, -193.0f, 0.6f, 0); else c4 = 0;
-                entry = func_00174cc8(owner, 5, 5,
-                    (p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand))), p ? new (p) W11PositionCommand(44, 0, 0.0f, 87.0f, 0.6f, 0) : p),
-                    (p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand))), p ? new (p) W11PositionCommand(44, 1, 0.0f, 17.0f, 0.6f, 0) : p),
-                    (p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand))), p ? new (p) W11PositionCommand(44, 2, 0.0f, -53.0f, 0.6f, 0) : p),
-                    (p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand))), p ? new (p) W11PositionCommand(44, 3, 0.0f, -123.0f, 0.6f, 0) : p),
-                    c4);
+                p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand)));
+                W11PositionCommand *c3 = p ? new (p) W11PositionCommand(44, 3, 0.0f, -123.0f, 0.6f, 0) : p;
+                p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand)));
+                W11PositionCommand *c2 = p ? new (p) W11PositionCommand(44, 2, 0.0f, -53.0f, 0.6f, 0) : p;
+                p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand)));
+                W11PositionCommand *c1 = p ? new (p) W11PositionCommand(44, 1, 0.0f, 17.0f, 0.6f, 0) : p;
+                p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand)));
+                W11PositionCommand *c0 = p ? new (p) W11PositionCommand(44, 0, 0.0f, 87.0f, 0.6f, 0) : p;
+                entry = func_00174cc8(owner, 5, 5, c0, c1, c2, c3, c4);
             }
             values[2] = entry;
         }

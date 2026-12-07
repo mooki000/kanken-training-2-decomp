@@ -23,6 +23,7 @@ void func_001702fc(struct ProgressPanel *panel, int index, int table_index)
         } else {
             z = 1.0f;
         }
-        slot->object = func_0017a818(table, layer, flag, 0.0f, 0.0f, z);
+        slot->object = func_0017a818((const struct ResourceDescriptor *)table,
+                                     layer, flag, 0.0f, 0.0f, z);
     }
 }

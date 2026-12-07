@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "note": "Combined Deliverable B (pkg_deliv_b_1..6): +51 credited functions (+22,656 B), +1 single-symbol R1 helper, 33 header updates, 32 revised existing units, 4 scene method names.",
+  "note": "Combined Deliverable B r3 (pkg_deliv_b_1..6 minus 3 deferred units): +48 credited functions, +1 single-symbol R1 helper, native SoundArchiveLoader::LoadWaveArchiveTable, typed ResourceDescriptor/NameTable interfaces, zero UB.",
   "units": [
     {
       "source": "src/game/common/scroll_widget_drag_update.c",
@@ -325,15 +325,6 @@
       "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
     },
     {
-      "source": "src/engine/scene/scene_component_001ae140_release.c",
-      "profile": "game",
-      "functions": [
-        "func_001ae140"
-      ],
-      "author": "integrator13-deliv-b-rebased-v20",
-      "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
-    },
-    {
       "source": "src/engine/scene/scene_component_001b41b8_release.c",
       "profile": "game",
       "functions": [
@@ -388,28 +379,10 @@
       "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
     },
     {
-      "source": "src/nw4c/snd/snd_basic_sound_shutdown.c",
-      "profile": "sdk",
-      "functions": [
-        "func_0016a3e0"
-      ],
-      "author": "integrator13-deliv-b-rebased-v20",
-      "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
-    },
-    {
       "source": "src/nw4c/snd/snd_lfo_get_value.c",
       "profile": "middleware",
       "functions": [
         "func_0017e6c8"
-      ],
-      "author": "integrator13-deliv-b-rebased-v20",
-      "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"
-    },
-    {
-      "source": "src/nw4c/snd/snd_seq_track_dtor.c",
-      "profile": "game",
-      "functions": [
-        "func_001d54b0"
       ],
       "author": "integrator13-deliv-b-rebased-v20",
       "reason": "Deliverable B Zero-Header Implementation Wave 2: 24 Engine/Audio/Layout/Scene/HWR/NW4C/SDK Pure-C Units + Local-Extern Cleanups"

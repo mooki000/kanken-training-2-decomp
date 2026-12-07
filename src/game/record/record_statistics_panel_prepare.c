@@ -51,7 +51,8 @@ void func_001ae2e4(struct W19SelectionPanel *panel)
     if (radar_slot != 0) {
         radar = func_001e5738(3, 73.0f, 0.0f, 4, 1, 23.0f, 1.1f);
         func_001705a8(radar, 81.0f / 255.0f, 212.0f / 255.0f, 204.0f / 255.0f, 0.0f);
-        radar_slot->object = &radar->event;
+        /* C99 6.7.2.1p13 null-preserving first-member pointer conversion (RadarWidget::event at +0x0). */
+        radar_slot->object = (struct ResourceEvent *)radar;
     }
 
     panel->selected = -1;

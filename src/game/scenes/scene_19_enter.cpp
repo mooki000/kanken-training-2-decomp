@@ -81,10 +81,13 @@ void DevStub19Scene::onEnter()
         ArrayOwner *entry = owner;
         if (owner) {
             W11PositionCommand *p;
-            entry = func_00174cc8(owner, 0, 3,
-                static_cast<W11BaseCommand *>((p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand))), p ? new (p) W11PositionCommand(0x7c, 0, 127.0f, 77.0f, 2.0f, 0) : p)),
-                static_cast<W11BaseCommand *>((p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand))), p ? new (p) W11PositionCommand(0x7d, 1, 127.0f, 12.0f, 2.0f, 0) : p)),
-                static_cast<W11BaseCommand *>((p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand))), p ? new (p) W11PositionCommand(0x7e, 2, 127.0f, -53.0f, 2.0f, 0) : p)));
+            p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand)));
+            W11BaseCommand *c2 = p ? new (p) W11PositionCommand(0x7e, 2, 127.0f, -53.0f, 2.0f, 0) : p;
+            p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand)));
+            W11BaseCommand *c1 = p ? new (p) W11PositionCommand(0x7d, 1, 127.0f, 12.0f, 2.0f, 0) : p;
+            p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand)));
+            W11BaseCommand *c0 = p ? new (p) W11PositionCommand(0x7c, 0, 127.0f, 77.0f, 2.0f, 0) : p;
+            entry = func_00174cc8(owner, 0, 3, c0, c1, c2);
         }
         values[0] = entry;
 
@@ -92,9 +95,11 @@ void DevStub19Scene::onEnter()
         entry = owner;
         if (owner) {
             W11PositionCommand *p;
-            entry = func_00174cc8(owner, 1, 2,
-                static_cast<W11BaseCommand *>((p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand))), p ? new (p) W11PositionCommand(0x7c, 0, 127.0f, 77.0f, 2.0f, 0) : p)),
-                static_cast<W11BaseCommand *>((p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand))), p ? new (p) W11PositionCommand(0x7e, 2, 127.0f, 12.0f, 2.0f, 0) : p)));
+            p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand)));
+            W11BaseCommand *c1 = p ? new (p) W11PositionCommand(0x7e, 2, 127.0f, 12.0f, 2.0f, 0) : p;
+            p = static_cast<W11PositionCommand *>(func_0019d788(sizeof(W11PositionCommand)));
+            W11BaseCommand *c0 = p ? new (p) W11PositionCommand(0x7c, 0, 127.0f, 77.0f, 2.0f, 0) : p;
+            entry = func_00174cc8(owner, 1, 2, c0, c1);
         }
         values[1] = entry;
 

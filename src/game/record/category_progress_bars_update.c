@@ -8,7 +8,8 @@ static __inline void update_bar_slot(struct L044TrainingFrame *frame, int slot_i
     if (frame->slots[slot_index] != 0) {
         float width = 2.23f;
         width *= (float)value;
-        func_001e5718(&frame->slots[slot_index]->object->bound,
+        /* C99 6.7.2.1p13 null-preserving first-member pointer conversion (ResourceEvent::bound at +0x0). */
+        func_001e5718((struct BoundDisplayObject *)frame->slots[slot_index]->object,
                       width, height);
     }
 }

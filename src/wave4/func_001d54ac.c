@@ -1,6 +1,6 @@
 /* [INFERENCE] Signature: Callee packet performs object cleanup, updates its vtable/member pointer and returns the unchanged object pointer. */
 
-#include "game/wave2_pure_c_decls.h"
+extern void * func_001d54b0(void *object);
 
 void * func_001d54ac(void *object)
 {

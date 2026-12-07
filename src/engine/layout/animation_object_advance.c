@@ -10,6 +10,7 @@ void func_00135908(struct ResourceEvent *object, int index)
     float length;
     struct FrameAdvance advance;
 
+    /* ORIGINAL BUG: object->bound.bindings[index] is dereferenced without a null check. */
     if (!track->target)
         return;
     track->flags &= ~0x10u;

@@ -13,7 +13,7 @@ void func_001b7e9c(struct MenuOptionGroup *options)
         if (handle != 0 && handle->object == 0) {
             const struct NameTable *table = bss_00290d28[i];
             struct ResourceEvent *object =
-                func_0017a818(table, 4, 0, 0.0f, 0.0f, z);
+                func_0017a818((const struct ResourceDescriptor *)table, 4, 0, 0.0f, 0.0f, z);
             /* ORIGINAL BUG: table (bss_00290d28[i]) is dereferenced without a null check,
              * and func_0017a818 return value is forwarded to func_0017a968 without a null check when table->count > 0. */
             if (table->count > 0)

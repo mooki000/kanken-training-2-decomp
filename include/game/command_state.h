@@ -21,14 +21,14 @@ struct TransformTarget;
 #ifdef __cplusplus
 extern "C" {
 #endif
-/* [INFERENCE] The wrappers forward sentinel-terminated descriptor pointer tables
- * (ResourceDescriptor or derived NameTable) to the common dispatcher. A negative
- * count selects its sentinel-limited scan; kind==0 reads only the 20-byte
- * ResourceDescriptor prefix. Wrappers ignore the result. */
+/* [INFERENCE] The wrappers forward sentinel-terminated NameTable pointer tables
+ * to the common dispatcher. A negative count selects its sentinel-limited scan.
+ * Descriptor category/identifier words are read; wrappers ignore the result. */
 extern void func_0017a7e4(const struct NameTable *const *table, int count,
                           int mode, unsigned flags);
-extern void func_0017a938(const void *table, int count, unsigned option);
-extern void func_001670ec(int operation, const void *table,
+extern void func_0017a938(const struct NameTable *const *table, int count,
+                          unsigned option);
+extern void func_001670ec(int operation, const struct NameTable *const *table,
                           int count, int selection, int transition, unsigned option);
 extern void *func_0019d788(unsigned size);
 extern struct ParameterValue *func_00172450(struct ParameterValue *parameter);

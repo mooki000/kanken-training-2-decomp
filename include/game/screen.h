@@ -331,11 +331,7 @@ struct ResourceDescriptor {
 };
 struct NameTableVTable;
 struct NameTable {
-    const struct NameTableVTable *vtable;
-    int kind;                               /* 0x04 */
-    int category;                           /* 0x08 */
-    int identifier;                         /* 0x0c */
-    const char *name;                       /* 0x10 */
+    struct ResourceDescriptor base;         /* 0x00..0x13 (vtable, kind, category, identifier, name) */
 #endif
     int count;                              /* 0x14 */
     const char **names;                     /* 0x18 */
@@ -442,8 +438,8 @@ extern unsigned data_0023ecdc;
 extern struct W8DisplaySet bss_00245364;
 extern struct W8DisplaySet *func_001eb0d0(struct W8DisplaySet *owner);
 extern struct W8DisplaySet *func_001eade0(void);
-/* [INFERENCE] Accepts either ResourceDescriptor or derived NameTable (kind==0 reads 0x14 B). */
-extern struct ResourceEvent *func_0017a818(const void *table,
+/* [INFERENCE] Accepts ResourceDescriptor or derived NameTable (kind==0 reads 0x14 B). */
+extern struct ResourceEvent *func_0017a818(const struct ResourceDescriptor *table,
     int screen, int active, float x, float y, float z);
 extern void func_00175ab8(struct W8DisplaySet *screen, int index,
                          int red, int green, int blue, int alpha);

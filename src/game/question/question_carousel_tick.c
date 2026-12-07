@@ -45,6 +45,10 @@ static void position_display(struct BoundDisplayObject *object, float x, float y
     }
 }
 
+/* [INFERENCE] Empty per-slot helper preserved for code-generation qualification:
+ * replacing this loop with `return 10;` or removing the slot load changes the
+ * emitted extent from 0x170 to 0x164 and mismatches; historical helper identity
+ * and outlining remain unproved (see docs/known-issues-c029-deliv-b-v20-r3.md). */
 static void tick_slot(struct WidgetSlot *slot)
 {
     (void)slot;

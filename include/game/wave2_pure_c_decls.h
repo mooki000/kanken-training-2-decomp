@@ -49,7 +49,6 @@ extern struct ResourceEvent *func_0016eea4(
 extern void func_00186884(struct DisplayObjectList *object);
 extern void func_001c3ac0(struct TransformTarget *const *screen, int index,
                           unsigned value, const unsigned short *text);
-extern void *func_001d54b0(void *object);
 
 /* [INFERENCE] Candidate-only 8-byte BoundDisplayObject::screen setter inlined and removed by armlink. */
 extern void set_radar_display_screen(struct BoundDisplayObject *object, int index,

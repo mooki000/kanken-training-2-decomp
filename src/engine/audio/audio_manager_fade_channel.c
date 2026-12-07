@@ -20,6 +20,8 @@ void func_0017433c(int channel, int duration)
         return;
     }
     rate = func_0017adb4();
+    /* ORIGINAL BUG: caller-supplied channel values other than -1 are not
+     * bounds-checked against bss_0029f540.channels[4]. */
     if (-1 != channel) {
         int next = 1 + channel;
         end = next;

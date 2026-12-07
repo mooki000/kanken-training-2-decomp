@@ -10,7 +10,8 @@ static void initialize_ability_icon_display(struct DisplayHandle *handle,
                                             float y)
 {
     struct NameTable *table = bss_00290e98[index];
-    struct ResourceEvent *object = func_0017a818(table, 4, 0, x, y, z);
+    struct ResourceEvent *object =
+        func_0017a818((const struct ResourceDescriptor *)table, 4, 0, x, y, z);
     /* ORIGINAL BUG: table (bss_00290e98[index]) is not null-checked before
      * table->count, and func_0017a818 may return NULL while func_0017a968 is
      * still called when table->count > 0. */

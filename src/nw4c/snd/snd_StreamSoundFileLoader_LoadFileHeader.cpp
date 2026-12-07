@@ -2,8 +2,13 @@
  * Adapted from ctrdecomp/NintendoWare4Ctr sources/libraries/snd/snd_StreamSoundFileLoader.cpp
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
- * Modified 2026-12-06: isolated StreamSoundFileLoader::LoadFileHeader (func_001d4554)
- * using real nw::io::FileStream and canonical game/archive.h contracts.
+ * Modified 2026-12-07: isolated func_001d4554 using real nw::io::FileStream and
+ * canonical game/archive.h contracts.
+ * [INFERENCE] Target NW4C 3.7.5 binary takes a 4-register ABI (StreamFileLoader *self,
+ * ResourceBlock *reader, void *buffer, unsigned int buffer_size), differing from the
+ * public NW4C 3.7.4 header (include/nw/snd/snd_StreamSoundFileLoader.h) which embeds
+ * m_Reader and takes (void *buffer, unsigned long size). Method identity and class
+ * ownership for func_001d4554 therefore remain inferred (see known-issues-c029-deliv-b-v20-r3.md).
  * GNU GPL version 3; see src/nw4c/LICENSE.txt and THIRD_PARTY.md.
  */
 #include <preinclude.h>
