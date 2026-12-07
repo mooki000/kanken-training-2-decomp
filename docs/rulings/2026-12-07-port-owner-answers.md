@@ -5,9 +5,10 @@
 1. **Target hardware:** the Microsoft Surface is **Windows x64**. Windows x86-64 is the first build
    target; AArch64 support in the recompiler stays but is not a priority.
 2. **System shared font:** the 3DS system font is Rodin NTLG (Fontworks). The owner may have a copy;
-   until it is located, the port's runtime stand-in built from an open font (Noto Sans CJK) remains
-   the default, with a user-supplied font file as the fidelity path. No font file is committed.
-3. **Save data:** the owner has no cartridge save. Test saves are produced by playing the game in a
+2. **System shared font:** the 3DS system font is Rodin NTLG (Fontworks). The owner supplied a copy of
+   FOT-Rodin Pro DB (same kanji design, standard Rodin kana); the port uses it locally as the default
+   font file for its runtime shared-font block. The open fallback (Noto Sans CJK) stays documented for
+   users without a copy. No font file is committed.
    reference emulator (and, if found, public save files are used for testing only, never committed).
 4. **Learning-hub prompts:** LearnHarness may put game content (questions, dictionary text) into its
    prompts, including prompts to remote model providers. Game content is still never committed to
