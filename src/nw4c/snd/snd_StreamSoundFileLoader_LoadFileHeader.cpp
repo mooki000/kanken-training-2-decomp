@@ -9,7 +9,7 @@
  * public NW4C 3.7.4 header (include/nw/snd/snd_StreamSoundFileLoader.h) which embeds
  * m_Reader and takes (void *buffer, unsigned long size). Method identity, class
  * ownership, and the unused 8-byte stack prefix preceding ResourceData (required for
- * matching stack layout) therefore remain inferred/qualified (see known-issues-c029-deliv-b-v20-r12.md).
+ * matching stack layout) therefore remain inferred/qualified (see known-issues-c029-deliv-b-v20-r13.md).
  * GNU GPL version 3; see src/nw4c/LICENSE.txt and THIRD_PARTY.md.
  */
 #include <preinclude.h>

@@ -435,23 +435,73 @@
         "func_0014ab30"
       ],
       "author": "w13c"
+    },
+    {
+      "source": "src/wave8/func_00125a5c.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00125a5c"
+      ],
+      "author": "w8b"
+    },
+    {
+      "source": "src/nw4c/snd/snd_func_00131504.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00131504"
+      ],
+      "author": "w8j"
+    },
+    {
+      "source": "src/nw4c/snd/snd_func_001855d8.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001855d8"
+      ],
+      "author": "w8b"
+    },
+    {
+      "source": "src/wave6/func_001467e4.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001467e4"
+      ],
+      "author": "w6b"
+    },
+    {
+      "source": "src/wave8/func_001834a4.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001834a4"
+      ],
+      "author": "w8j"
     }
   ],
   "moves": [
     {
-      "function": "func_0015e954",
-      "from": "src/engine/layout/display_pane_link_set_active.c",
-      "to": "src/engine/layout/display_pane_link_set_active.cpp"
+      "function": "func_00125a5c",
+      "from": "src/wave8/func_00125a5c.c",
+      "to": "src/wave8/func_00125a5c.cpp"
     },
     {
-      "function": "func_0015e698",
-      "from": "src/engine/layout/display_pane_link_set_position.c",
-      "to": "src/engine/layout/display_pane_link_set_position.cpp"
+      "function": "func_00131504",
+      "from": "src/nw4c/snd/snd_func_00131504.c",
+      "to": "src/nw4c/snd/snd_func_00131504.cpp"
     },
     {
-      "function": "func_0015e480",
-      "from": "src/engine/layout/display_pane_link_set_scale.c",
-      "to": "src/engine/layout/display_pane_link_set_scale.cpp"
+      "function": "func_001467e4",
+      "from": "src/wave6/func_001467e4.c",
+      "to": "src/wave6/func_001467e4.cpp"
+    },
+    {
+      "function": "func_0014aaf4",
+      "from": "src/wave13/func_0014aaf4.c",
+      "to": "src/wave13/func_0014aaf4.cpp"
+    },
+    {
+      "function": "func_0014ab30",
+      "from": "src/wave13/func_0014ab30.c",
+      "to": "src/wave13/func_0014ab30.cpp"
     },
     {
       "function": "func_0014d02c",
@@ -464,14 +514,29 @@
       "to": "src/engine/layout/layout_func_0014d254.cpp"
     },
     {
-      "function": "func_0014aaf4",
-      "from": "src/wave13/func_0014aaf4.c",
-      "to": "src/wave13/func_0014aaf4.cpp"
+      "function": "func_0015e480",
+      "from": "src/engine/layout/display_pane_link_set_scale.c",
+      "to": "src/engine/layout/display_pane_link_set_scale.cpp"
     },
     {
-      "function": "func_0014ab30",
-      "from": "src/wave13/func_0014ab30.c",
-      "to": "src/wave13/func_0014ab30.cpp"
+      "function": "func_0015e698",
+      "from": "src/engine/layout/display_pane_link_set_position.c",
+      "to": "src/engine/layout/display_pane_link_set_position.cpp"
+    },
+    {
+      "function": "func_0015e954",
+      "from": "src/engine/layout/display_pane_link_set_active.c",
+      "to": "src/engine/layout/display_pane_link_set_active.cpp"
+    },
+    {
+      "function": "func_001834a4",
+      "from": "src/wave8/func_001834a4.c",
+      "to": "src/wave8/func_001834a4.cpp"
+    },
+    {
+      "function": "func_001855d8",
+      "from": "src/nw4c/snd/snd_func_001855d8.c",
+      "to": "src/nw4c/snd/snd_func_001855d8.cpp"
     }
   ]
 }

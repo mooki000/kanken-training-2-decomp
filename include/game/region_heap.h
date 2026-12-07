@@ -1,6 +1,12 @@
 #ifndef GAME_REGION_HEAP_H
 #define GAME_REGION_HEAP_H
 
+#ifdef __cplusplus
+#include <preinclude.h>
+#include <nw/ut/ut_FrameHeap.h>
+#endif
+
+struct FrameHeap;
 struct HeapLink;
 struct HeapList;
 struct PoolLink;
@@ -20,28 +26,14 @@ struct RegionList {
     struct FreeLink *head;
 };
 
-/* The native FrameHeap state chain stores both allocation boundaries. */
-struct RegionBlock {
-    unsigned tag;
-    unsigned char *low;
-    unsigned char *high;
-    struct RegionBlock *previous;
-};
-struct RegionHeap {
-    const void *vtable;
-    struct PoolLink registration;
-    unsigned char *start;
-    unsigned char *end;
-    unsigned signature;
-    struct PoolList children;
-    unsigned options;
-    unsigned char *low;
-    unsigned char *high;
-    struct RegionBlock *blocks;
-};
-
+/* C++ uses native nw::ut::FrameHeap directly; C holds only an opaque pointer
+ * (zero C files define or dereference FrameHeap fields). */
 struct HeapStorage {
-    struct RegionHeap *heap;
+#ifdef __cplusplus
+    nw::ut::FrameHeap *heap;
+#else
+    struct FrameHeap *heap;
+#endif
     struct PoolList pending;
 #ifdef __cplusplus
     ~HeapStorage();
@@ -66,17 +58,16 @@ void frame_heap_release_unlock(void *heap);
 extern int func_00125a5c(struct HeapStorage *storage);
 extern int func_00116ce8(struct RegionHeapOwner *owner);
 extern void func_0017f4f4(struct FreeLink **head, struct FreeLink *node);
-extern int func_0013f110(struct RegionHeap *heap, unsigned tag);
-extern int func_0013f06c(struct RegionHeap *heap, unsigned tag);
+#ifdef __cplusplus
 /* Native FrameHeap::Free(int) and every recovered consumer discard r0.
- * The operation has no pointer result; the C view retains the full mode word. */
-extern void func_00146758(struct RegionHeap *heap, unsigned flags);
+ * The operation has no pointer result; the wrapper retains the full mode word. */
+extern void func_00146758(nw::ut::FrameHeap *heap, unsigned flags);
 /* [INFERENCE] The return-only hook's callers retain the heap owner input,
  * although erased v2 calls do not establish the original helper's identity. */
-extern void func_001467e4(struct RegionHeap *heap);
-extern void func_001467e8(struct RegionHeap *heap);
+extern void func_001467e4(nw::ut::FrameHeap *heap);
+extern nw::ut::FrameHeap *func_00148b08(void *memory, unsigned size, unsigned options);
+#endif
 extern void func_001834b8(struct HeapStorage *storage);
-extern struct RegionHeap *func_001834a4(struct RegionHeap *heap);
 extern int func_001855d8(struct HeapStorage *storage);
 /* Call sites 0x00125a7c and 0x00147644 consume r0; signed spelling [INFERENCE]. */
 extern int func_001855fc(struct HeapStorage *storage, int count);
@@ -96,13 +87,5 @@ struct HeapList {
     unsigned count;
     struct HeapLink root;
 };
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-extern struct RegionHeap *func_00148b08(void *memory, unsigned size, unsigned options);
-#ifdef __cplusplus
-}
-#endif
 
 #endif

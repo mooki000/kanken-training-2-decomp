@@ -6410,6 +6410,11 @@
       "address": 1364460,
       "kind": "function",
       "evidence": "[INFERENCE] c029-deliv-b-v20-r11: relocation target at 0x0014d1ec called by nw::lyt::Material::SetBlendMode in func_0014ab30."
+    },
+    "_ZN2nw2ut9FrameHeap7DestroyEv": {
+      "address": 1586340,
+      "kind": "function",
+      "evidence": "[INFERENCE] c029-deliv-b-v20-r13: native nw::ut::FrameHeap::Destroy() (calls HeapBase::Finalize() at 0x001467e8 and returns this) matching 0x001834a4 (0x14/0x14)."
     }
   }
 }
