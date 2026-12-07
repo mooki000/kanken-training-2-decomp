@@ -4,6 +4,6 @@
 
 void func_0016bf80(struct BoundDisplayObject *object, int index, float speed)
 {
-    struct DisplayAnimationSlot *slot = (struct DisplayAnimationSlot *)object->bindings[index];
+    struct DisplayBinding *slot = object->bindings[index];
     slot->speed = speed;
 }

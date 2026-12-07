@@ -6,7 +6,6 @@ struct DisplayPaneHolder;
 struct DisplayPane;
 struct Material;
 struct MaterialPair;
-struct MaterialVTable;
 struct MaterialWord;
 struct PaneColor;
 struct ResourceArray;
@@ -24,8 +23,10 @@ struct MaterialPair {
 
 struct MaterialWord { unsigned int value; };
 
+#ifndef __cplusplus
+/* C layout view of nw::lyt::Material (0x50 bytes, flags at +0x4d). */
 struct Material {
-    const struct MaterialVTable *vtable;
+    const void *vtable;
     unsigned char reserved04[0x28];
     unsigned int capacity;
     unsigned int count;
@@ -33,6 +34,7 @@ struct Material {
     unsigned char reserved38[0x15];
     unsigned char flags;
 };
+#endif
 
 struct DisplayPaneHolder {
     unsigned char reserved00[0x10];
@@ -65,12 +67,6 @@ struct PaneColor {
     unsigned char red, green, blue, alpha;
 };
 
-
-struct MaterialVTable {
-    void (*destroy)(struct Material *);
-    void (*destroy_delete)(struct Material *);
-};
-
 /* [INFERENCE] Fixed render-mode command descriptor, copied as 78 words. */
 struct RenderModeCommands {
     unsigned reserved00[0x2c];
@@ -81,19 +77,20 @@ struct RenderModeCommands {
 #ifdef __cplusplus
 extern "C" {
 #endif
+#ifndef __cplusplus
 extern struct Material *func_0017fd68(struct DisplayPane *pane);
 extern struct MaterialPair *func_0014d254(struct Material *material);
 extern struct MaterialWord *func_0014d1ec(struct Material *material);
+#else
+extern nw::lyt::Material *func_0017fe04(nw::lyt::Material *material);
+extern void func_0017fda4(struct DisplayPane *pane, nw::lyt::Material *material);
+extern void func_0014c5c4(struct DisplayPane *pane, nw::lyt::Material **material,
+                          int resource, int replace);
+#endif
 extern void func_0017aa90(struct DisplayPane *pane, unsigned char red,
                         unsigned char green, unsigned char blue,
                         unsigned char alpha);
 extern struct ResourceArray bss_002d5ea0;
-struct Material *func_0017fe04(struct Material *material);
-extern void func_0017fda4(struct DisplayPane *pane, struct Material *material);
-void func_0017fd0c(struct Material *material, unsigned char count);
-void func_0017fc7c(struct Material *material, unsigned char count);
-void func_0014c5c4(struct DisplayPane *pane, struct Material **material,
-                  int resource, int replace);
 extern unsigned char *data_00242fc8;
 extern struct RenderModeCommands data_002432b8;
 extern unsigned char *func_001846f8(unsigned char *destination,

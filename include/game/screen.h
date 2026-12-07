@@ -2,6 +2,11 @@
 #define GAME_SCREEN_H
 
 #include "game/matrix.h"
+#ifdef __cplusplus
+#include <preinclude.h>
+#include <nw/lyt/lyt_Pane.h>
+#include <nw/lyt/lyt_Material.h>
+#endif
 struct PairStorage;
 struct W10DrawingInput;
 struct Material;
@@ -16,8 +21,6 @@ struct ProgressPanel;
 /* Menu screen with widget slots (partial). Offsets are fixed by the original code. */
 
 #ifdef __cplusplus
-struct SurfaceTextState;
-namespace nw { namespace lyt { class Pane; } }
 extern "C" void func_00167c34(nw::lyt::Pane *pane, unsigned char red,
                               unsigned char green, unsigned char blue, unsigned char alpha);
 extern "C" {
@@ -34,7 +37,7 @@ struct DisplayObject {
 struct EventResource;
 struct ResourceEvent;
 
-struct DisplaySurface;
+struct DisplayPaneLink;
 struct LayoutContainer;
 struct LayoutPane;
 struct DisplayPart {
@@ -43,7 +46,7 @@ struct DisplayPart {
     unsigned char reserved14[8];
     struct LayoutContainer *container;
     unsigned char reserved20[8];
-    struct DisplaySurface *surface;
+    struct DisplayPaneLink *surface;
     unsigned char reserved2c[8];
     struct LayoutPane *pane;
 };
@@ -55,44 +58,84 @@ struct DisplayData {
 #endif
 };
 
-/* Canonical DisplayPane (+0xb6 text_alignment, +0xfc alignment, +0xfe dirty,
- * +0x13c material; unifies former PackedTextState and W19AlignmentState views). */
-struct DisplayPane {
+/* [INFERENCE] Canonical DisplayPane (+0x00..+0xd3 matches nw::lyt::Pane verbatim;
+ * target NW4C 3.7.5 text/alignment/material tail at +0xd4..+0x13f unifies former
+ * SurfaceTextState, PackedTextState, W19AlignmentState, and W11jPaneAlpha views
+ * with zero overlap; exact native TextBox/Picture subclass boundaries remain inferred). */
+struct DisplayPane
+#ifdef __cplusplus
+    : nw::lyt::Pane
+#endif
+{
+#ifndef __cplusplus
     const void *vtable;
     unsigned char reserved04[0x24];
-    float position[3];
-    float rotation[3];
-    float scale[2];
-    float size[2];
+    float position[3];                      /* 0x28 */
+    float rotation[3];                      /* 0x34 */
+    float scale[2];                         /* 0x40 */
+    float size[2];                          /* 0x48 */
     unsigned char reserved50[0x64];
     unsigned char alpha;                    /* 0xb4 */
     unsigned char reservedb5;               /* 0xb5 */
     unsigned char text_alignment;           /* 0xb6 */
     unsigned char flags;                    /* 0xb7 */
-    /* Alignment/dirty fields (+0xfc..+0xfe) and material (+0x13c), evidenced by
-     * direct pane/alignment/material clients with zero field overlap. */
-    unsigned char reservedb8[0x44];         /* 0xb8..0xfb */
+    unsigned char reservedb8[0x1c];         /* 0xb8..0xd3 */
+#else
+    using nw::lyt::Pane::m_BasePosition;
+#endif
+    unsigned reservedd4;                    /* 0xd4..0xd7 (4-byte aligned: outside Pane tail pad) */
+#ifdef __cplusplus
+    nw::ut::Color8 colors[2];               /* 0xd8..0xdf */
+    unsigned reservede0;                    /* 0xe0..0xe3 */
+    nw::lyt::Size text_size;                /* 0xe4..0xeb */
+#else
+    unsigned char colors[2][4];             /* 0xd8..0xdf */
+    unsigned reservede0;                    /* 0xe0..0xe3 */
+    float text_size[2];                     /* 0xe4..0xeb */
+#endif
+    float line_spacing;                     /* 0xec..0xef */
+    float character_spacing;                /* 0xf0..0xf3 */
+    unsigned char reservedf4[8];            /* 0xf4..0xfb */
     unsigned char alignment;                /* 0xfc */
     unsigned char reservedfd;               /* 0xfd */
     unsigned char dirty;                    /* 0xfe */
     unsigned char reservedff[0x3d];         /* 0xff..0x13b */
+#ifdef __cplusplus
+    nw::lyt::Material *material;            /* 0x13c */
+
+    void set_text_color(unsigned index, nw::ut::Color8 value) { colors[index] = value; }
+    bool update_dirty(bool changed) { dirty |= changed; return changed; }
+    void set_text_size(const nw::lyt::Size &value)
+    {
+        if (update_dirty(!(text_size == value)))
+            text_size = value;
+    }
+    void set_character_spacing(float value)
+    {
+        if (update_dirty(character_spacing != value))
+            character_spacing = value;
+    }
+    void set_line_spacing(float value)
+    {
+        if (update_dirty(line_spacing != value))
+            line_spacing = value;
+    }
+    void set_rotation_clear_flags(float x, float y, float z)
+    {
+        m_Rotate.x = x;
+        m_Rotate.y = y;
+        m_Rotate.z = z;
+        m_Flag &= 0xcf;
+    }
+#else
     struct Material *material;              /* 0x13c */
+#endif
 };
 
 struct DisplayPaneLink {
     unsigned char reserved00[8];
     struct DisplayPane *pane;
 };
-
-#ifdef __cplusplus
-/* [INFERENCE] Application wrapper and target-version text-field prefix.
- * Native TextBox color offsets agree, but its dirty-bit protocol differs;
- * do not equate the complete classes or reinterpret their pointers. */
-struct DisplaySurface {
-    unsigned char reserved00[8];
-    struct SurfaceTextState *text;
-};
-#endif
 
 struct DisplayBindingTarget {
     unsigned char reserved00[0x0c];
@@ -101,8 +144,8 @@ struct DisplayBindingTarget {
 };
 /* [INFERENCE] Unified per-slot binding record (shared across layout, animation,
  * color/texture, text surface, and custom radar draw objects; unifies former
- * ColoredDisplayBinding and TextureDisplayBinding views from material.h).
- * Payload member selected by DisplayObject::types[0]: 4=chart, 5=surface, 6=link,
+ * ColoredDisplayBinding, TextureDisplayBinding, and DisplayAnimationSlot views).
+ * Payload member selected by DisplayObject::types[0]: 4=chart, 5/6=link,
  * texture-mode bindings use texture_mode/texture_resource/material. */
 struct DisplayBinding {
     unsigned reserved00;
@@ -120,14 +163,17 @@ struct DisplayBinding {
     unsigned reserved24;                    /* +0x24 */
     union {
         struct DisplayPaneLink *link;
-        struct DisplaySurface *surface;
         struct RadarChart *chart;
         int texture_mode;
     } payload;                              /* +0x28 */
     int texture_resource;                   /* +0x2c */
     unsigned reserved30;                    /* +0x30 */
     struct DisplayPane *pane;               /* +0x34 */
+#ifdef __cplusplus
+    nw::lyt::Material **material;           /* +0x38 */
+#else
     struct Material **material;             /* +0x38 */
+#endif
 };
 
 /* Evidenced by func_00135268 (0xcc pool stride), func_0018663c (init), and
@@ -431,7 +477,7 @@ extern void func_0017a71c(struct TopBgPanel *screen, int index, int enabled);
 extern void func_001b54ec(struct CharacterPanel *controller, int enabled);
 extern void func_001b54e8(struct CharacterPanel *controller, int enabled);
 extern void func_001b5a28(struct CharacterPanel *controller, int enabled);
-extern void func_0015e3f4(struct DisplaySurface *surface, unsigned char red,
+extern void func_0015e3f4(struct DisplayPaneLink *surface, unsigned char red,
                         unsigned char green, unsigned char blue, unsigned char alpha);
 extern int func_0019efd0(void);
 extern void func_001b6c90(struct MenuOptionGroup *options);
@@ -493,14 +539,14 @@ extern void func_00181620(struct BoundDisplayObject *object, unsigned char red,
                           unsigned char green, unsigned char blue, unsigned char alpha);
 extern void func_0015e948(struct DisplayObject *object, int active);
 extern void func_0015e954(struct DisplayPaneLink *link, int active);
-extern void func_0015e4a8(struct DisplaySurface *surface, float character_spacing, float line_spacing);
-extern void func_0015e634(struct DisplaySurface *surface, float width, float height);
-extern void func_0015e5d4(struct DisplaySurface *surface, float x, float y, float z);
-extern void func_0015e3f4(struct DisplaySurface *surface, unsigned char red,
+extern void func_0015e4a8(struct DisplayPaneLink *surface, float character_spacing, float line_spacing);
+extern void func_0015e634(struct DisplayPaneLink *surface, float width, float height);
+extern void func_0015e5d4(struct DisplayPaneLink *surface, float x, float y, float z);
+extern void func_0015e3f4(struct DisplayPaneLink *surface, unsigned char red,
                           unsigned char green, unsigned char blue, unsigned char alpha);
-extern void func_0015e534(struct DisplaySurface *surface, unsigned char red,
+extern void func_0015e534(struct DisplayPaneLink *surface, unsigned char red,
                           unsigned char green, unsigned char blue, unsigned char alpha);
-extern void func_0015e57c(struct DisplaySurface *surface, unsigned char red,
+extern void func_0015e57c(struct DisplayPaneLink *surface, unsigned char red,
                           unsigned char green, unsigned char blue, unsigned char alpha);
 extern void func_00180358(struct DisplayObject *object, int first, int second);
 extern void func_00180388(struct DisplayObject *object, unsigned char alignment);

@@ -23,8 +23,8 @@ void func_0015e830(DisplayPaneLink *alignment, unsigned value)
     if (update_dirty(state, position_component(state->alignment, 1) != value))
         state->alignment = replace_position(state->alignment, value, 1);
     state = alignment->pane;
-    unsigned char text = state->text_alignment;
+    unsigned char text = state->m_BasePosition;
     unsigned char low = text & 0x0f;
     unsigned high = text & 0xf0;
-    state->text_alignment = high | replace_position(low, value, 1);
+    state->m_BasePosition = high | replace_position(low, value, 1);
 }

@@ -4,7 +4,7 @@ static __inline void set_part_bottom(struct DisplayBinding *binding, unsigned ch
                                      unsigned char green, unsigned char blue,
                                      unsigned char alpha)
 {
-    func_0015e534(binding->payload.surface, red, green, blue, alpha);
+    func_0015e534(binding->payload.link, red, green, blue, alpha);
 }
 
 void func_0016fff8(struct BoundDisplayObject *object, unsigned char red,

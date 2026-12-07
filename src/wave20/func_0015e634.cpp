@@ -3,7 +3,7 @@
 #include "game/screen.h"
 
 
-extern "C" void func_0015e634(DisplaySurface *surface, float width, float height)
+extern "C" void func_0015e634(DisplayPaneLink *surface, float width, float height)
 {
-    surface->text->set_size(SurfaceSize(width, height));
+    surface->pane->set_text_size(nw::lyt::Size(width, height));
 }

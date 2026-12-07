@@ -3,20 +3,20 @@
 #include "game/text_renderer.h"
 
 
-static __inline void set_top(struct DisplaySurface *surface, unsigned char red,
+static __inline void set_top(struct DisplayPaneLink *surface, unsigned char red,
                              unsigned char green, unsigned char blue, unsigned char alpha)
 {
-    surface->text->SetTextColor(0, nw::ut::Color8(red, green, blue, alpha));
+    surface->pane->set_text_color(0, nw::ut::Color8(red, green, blue, alpha));
 }
 
-static __inline void set_bottom(struct DisplaySurface *surface, unsigned char red,
+static __inline void set_bottom(struct DisplayPaneLink *surface, unsigned char red,
                                 unsigned char green, unsigned char blue, unsigned char alpha)
 {
-    surface->text->SetTextColor(1, nw::ut::Color8(red, green, blue, alpha));
+    surface->pane->set_text_color(1, nw::ut::Color8(red, green, blue, alpha));
 }
 
 
-void func_0015e3f4(DisplaySurface *surface, unsigned char red,
+void func_0015e3f4(DisplayPaneLink *surface, unsigned char red,
                   unsigned char green, unsigned char blue, unsigned char alpha)
 {
     set_top(surface, red, green, blue, alpha);

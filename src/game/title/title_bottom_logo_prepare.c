@@ -15,9 +15,10 @@ void func_001b7e9c(struct MenuOptionGroup *options)
             struct ResourceEvent *object =
                 func_0017a818((const struct ResourceDescriptor *)table, 4, 0, 0.0f, 0.0f, z);
             /* ORIGINAL BUG: table (bss_00290d28[i]) is dereferenced without a null check,
-             * and func_0017a818 return value is forwarded to func_0017a968 without a null check when table->count > 0. */
+             * and func_0017a818 return value is forwarded to func_0017a968 without a null check when table->count > 0.
+             * C99 6.7.2.1p13 null-preserving first-member conversions avoid null-base member UB. */
             if (table->count > 0)
-                func_0017a968(&object->bound.base, table, 0, 1);
+                func_0017a968((struct DisplayObject *)(struct BoundDisplayObject *)object, table, 0, 1);
             handle->object = object;
         }
     }

@@ -4253,6 +4253,11 @@
       "address": 1899860,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-middleware/sources/libraries/lyt/lyt_Material.json; complete CLI confirmation is adjacent."
     },
+    "_ZN2nw3lyt8Material17SetTexCoordGenNumEh": {
+      "address": 1571964,
+      "kind": "function",
+      "evidence": "[INFERENCE] c029-deliv-b-v20-r5: relocation target at 0x0017fc7c called immediately after nw::lyt::Material::SetTexMapNum(0) (0x0017fd0c) in func_00181100 (0xb8/0xb8 native nw::lyt::Pane/Material match using include/nw/lyt/lyt_Material.h)."
+    },
     "_ZN2nw3lyt8internal11TexCoordAry4FreeEv": {
       "address": 1485428,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Common.json; full-unit match receipt is beside this overlay."

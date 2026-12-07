@@ -5,7 +5,7 @@
 
 void func_001810e4(struct BoundDisplayObject *object, int index)
 {
-    struct DisplayAnimationSlot *slot = (struct DisplayAnimationSlot *)object->bindings[index];
-    slot->playback_state = 2;
+    struct DisplayBinding *slot = object->bindings[index];
+    slot->payload.texture_mode = 2;
     func_00181100(object, -1, 0);
 }
