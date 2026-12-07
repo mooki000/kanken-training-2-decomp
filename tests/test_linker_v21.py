@@ -281,15 +281,19 @@ class PcDerivedTargetTest(unittest.TestCase):
         self.assertEqual(context([MOV_R1_7, STORE, 0xE28F1000, LOAD_SLOT, BX_R1, *tail], site=4), "consistent")
 
     def test_a_literal_inside_this_callers_code_is_refused(self):
-        # ldr r1, [pc, #4] loads the pool word at +0x14; a target outside the caller is an ordinary tail call.
-        words = [MOV_R1_7, STORE, 0xE59F1004, BX_R1, BX_LR]
-        for target, expected in ((BASE + 0x10, "unresolved_control_flow"), (BASE + 0x1000, "consistent")):
-            with self.subTest(target=target):
-                instructions = decode(words)
-                result = inplace.arm_call_abi_context(
-                    instructions, BASE + 4, {R0, R1}, inplace.cs_arm.ARM_CC_AL, None, None, {BASE + 0x14: target},
-                    bounded_switches=True, indirect_tail_calls=True, switch_index_extensions=True)
-                self.assertEqual(result, expected)
+        # Forward: ldr r1, [pc, #4] at +8 loads the pool word at +0x14. Backward: b skips the pool
+        # word at +0xc and ldr r1, [pc, #-12] at +0x10 loads it. A target outside the caller is an
+        # ordinary tail call.
+        forward = [MOV_R1_7, STORE, 0xE59F1004, BX_R1, BX_LR], BASE + 0x14, BASE + 0x10
+        backward = [MOV_R1_7, STORE, 0xEA000000, 0, 0xE51F100C, BX_R1, BX_LR], BASE + 0xC, BASE + 0x18
+        for case, (words, literal, inside) in (("forward", forward), ("backward", backward)):
+            instructions = {address: insn for address, insn in decode(words).items() if address != literal}
+            for target, expected in ((inside, "unresolved_control_flow"), (BASE + 0x1000, "consistent")):
+                with self.subTest(case, target=target):
+                    result = inplace.arm_call_abi_context(
+                        instructions, BASE + 4, {R0, R1}, inplace.cs_arm.ARM_CC_AL, None, None, {literal: target},
+                        bounded_switches=True, indirect_tail_calls=True, switch_index_extensions=True)
+                    self.assertEqual(result, expected)
 
 
 class IndirectTailCallLinkTest(unittest.TestCase):

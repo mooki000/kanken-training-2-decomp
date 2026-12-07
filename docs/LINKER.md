@@ -1163,9 +1163,11 @@ runs every other selectable model on the public T1 and T2 consumer fixtures).
    the union), a register is PC-derived after a data-processing instruction (including `ADR`
    and `MOV`) whose Rn or register operand is PC or a PC-derived register, or after
    `LDR rd, [pc, #±imm]` whose literal word in this caller's own pool lies inside its decoded
-   code range. Any other write, and the call clobber, clears it. A candidate whose rN may be
-   PC-derived stays `unknown`: such a BX is an in-function computed jump, not an exit. The
-   property does not flow through stack spills or loads through other bases.
+   code range. Any other write clears it, and so does a call (BL/BLX or removed-call site) for
+   r0–r3, r12 and lr. A candidate whose rN may be PC-derived stays `unknown`: such a BX is an
+   in-function computed jump, not an exit. The property does not flow through memory (stack
+   spills, VFP or LDM round trips, loads through other bases), and only immediate-offset PC
+   literals present in the supplied pool are read.
 5. **Effect.** A proven candidate has flow `tail_call` and **no successor edge**. The incoming
    provenance walk is unchanged (an exit is never a predecessor). The outgoing clobber walk still
    checks the BX's own register read against r1–r3/r12 (a clobbered target is `reads_arguments`)
@@ -1200,13 +1202,18 @@ runs every other selectable model on the public T1 and T2 consumer fixtures).
 
 - **Exit target and contract.** T1 does not identify the BX target or prove that it lies
   outside this function. Item 4 refuses only targets provably derived from the PC in
-  registers. An in-function address reaching rN through memory (a spilled register or a table
-  of code addresses loaded through another base) is not detected. `BX r4`–`BX r11` holding the
-  caller's own entry value, with lr intact, is accepted: it leaves with a restored frame but
-  transfers to a caller-supplied value, not a compiler tail call. T1 does not check the tail
-  exit's implicit argument reads (r0–r3 at the BX). As for ordinary calls, reviewers retain the
-  existing "implicit arguments at later calls or tail exits" obligation for every affected R1
-  caller.
+  registers. These shapes are still accepted: a register-offset PC load
+  (`ldr r1, [pc, r0, lsl #2]; bx r1`, a table in the caller's own code); `ldr rN, [pc, #±imm]`
+  whose word is not in the supplied pool; a PC-derived value spilled to the stack (or moved
+  through VFP or LDM) and reloaded; and a table of code addresses loaded through another base.
+  None occurs in the current catalogue (claude-v21-b r2 re-review, `pc_loads.py`): there is no
+  register-offset PC load into a general register, every immediate PC literal lies in its
+  owner's pool, and no proven exit's target comes from a PC-based load. `BX r4`–`BX r11`
+  holding the caller's own entry value, with lr intact, is accepted: it leaves with a restored
+  frame but transfers to a caller-supplied value, not a compiler tail call. T1 does not check
+  the tail exit's implicit argument reads (r0–r3 at the BX). As for ordinary calls, reviewers
+  retain the existing "implicit arguments at later calls or tail exits" obligation for every
+  affected R1 caller.
 - **Callees.** Across every BL/BLX and every removed-call site, T1 assumes the AAPCS: the
   callee returns, and preserves SP, r4–r11 and s16–s31. No callee is analysed.
 - **Entry coverage.** Only paths from catalogued entries are analysed, as for the whole R1
@@ -1246,17 +1253,18 @@ straddling, doubleword and register-offset SP stores invalidating saved words; b
 destination readings (`vadd.f32 s17`, `vadd.f64 d8` with only s16 restored); `VLDR`/`VLDM`
 through r0 and core-to-VFP `VMOV`; `LDM` through r0; shifted versus plain `MOV`; and a call
 clobbering s0 while s16's saved value passes through it.
-`PcDerivedTargetTest` covers `ADD`/`SUB rN, pc`, a `MOV` copy, one conditional path and an
-own-code literal, plus a literal outside the caller and a later load as positives. T2 tests
+`PcDerivedTargetTest` covers `ADD`/`SUB rN, pc`, a `MOV` copy, one conditional path and own-code
+literals at positive and negative PC offsets, plus literals outside the caller and a later load
+as positives. T2 tests
 cover class/encoding admission, the every-decoder-ID refusal policy, all four identity bounds at
 LO/LS edges, rotated/conditional/other-source refusals, chained extensions in both orders,
 table recovery under v21 only, and an unmodeled `SXTAH` still refusing. Public
 `InPlaceLinker.link` consumers link both shapes only under v21 and refuse them under every
 other selectable model.
 
-Mutation check (`scratch/linker-v21/mutate_r2.py`, 42 single-pattern source mutants, covering
-every mutant either review reported plus the r2 PC-derived rule): all 42 are killed, each by the
-test(s) named for its guard.
+Mutation check (`scratch/linker-v21/mutate_r2.py`, 43 single-pattern source mutants, covering
+every mutant either review reported, the r2 PC-derived rule and the r3 literal-offset sign):
+all 43 are killed, each by the test(s) named for its guard.
 
 Measured on 2026-12-07 at base `0f61a0b71` (counts and addresses only):
 

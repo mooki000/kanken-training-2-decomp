@@ -735,9 +735,10 @@ A credited caller may use R1 only when all the following conditions hold:
    what holds either way. A register is PC-derived, on any path, after a data-processing
    instruction whose Rn or register operand is PC or a PC-derived register, or after
    `LDR rd, [pc, #±imm]` whose literal word in the caller's own pool lies in its decoded code;
-   any other write clears it. The outgoing clobber walk still checks the BX's own register
-   read, then ends that path as at a call. Conditional BX, `BX sp`/`BX pc` and every unproven
-   candidate remain unknown and refuse.
+   any other write clears it, and calls and removed-call sites clear it for r0–r3, r12 and lr.
+   The outgoing clobber walk still checks the BX's own register read, then ends that path as
+   at a call. Conditional BX, `BX sp`/`BX pc` and every unproven candidate remain unknown and
+   refuse.
 
    **T2 — extended switch indexes.** The effect allowlist also admits A1 non-accumulating
    `SXTB`/`SXTH`/`UXTB`/`UXTH` (condition field not `0b1111`, Rn field `0b1111`, bits 9:8
@@ -752,9 +753,12 @@ A credited caller may use R1 only when all the following conditions hold:
    No current catalogue table has an index extension in its guard window.
 
    T1/T2 do not prove: the BX target or that it lies outside the caller (an in-function
-   address reaching rN through memory is not detected, and `BX r4`–`BX r11` holding the
-   caller's entry value with lr intact is accepted); the tail exit's implicit argument reads;
-   that callees return and preserve SP, r4–r11 and s16–s31 (assumed per the AAPCS at every
+   address reaching rN otherwise is not detected: a register-offset PC load such as
+   `ldr r1, [pc, r0, lsl #2]; bx r1`, a PC literal whose word is outside the supplied pool, a
+   PC-derived value spilled to the stack, or moved through VFP or LDM, and reloaded, or a code
+   address loaded through another base; and `BX r4`–`BX r11` holding the caller's entry value
+   with lr intact is accepted); the tail exit's implicit argument reads; that callees return
+   and preserve SP, r4–r11 and s16–s31 (assumed per the AAPCS at every
    call and removed-call site); paths that do not start at a catalogued entry (exception
    landing pads, jumps from other functions into shared code); the absence of saved-word
    aliasing through non-SP pointers or callees; or any historical helper identity. Reviewers
