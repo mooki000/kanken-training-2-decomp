@@ -4425,11 +4425,6 @@
       "address": 1249732,
       "evidence": "Original relocation destination at 0x001d4310 from located public snd_SoundArchiveLoader__d01f03425073 section; adjacent match.py receipt confirms the full unit."
     },
-    "_ZN2nw3snd8internal18SoundArchiveLoader20LoadWaveArchiveTableEjPNS0_22SoundMemoryAllocatableEj": {
-      "address": 1312636,
-      "kind": "function",
-      "evidence": "[INFERENCE] c029-deliv-b-v20-r4: full-extent 0x188/0x188 byte match of native nw::snd::internal::SoundArchiveLoader::LoadWaveArchiveTable under middleware profile (ARMCC 4.1 b791 -O3 -Otime, v20/L1, 0 _ZTV/_ZTI/_ZTS definitions) using include/nw/snd/snd_SoundArchiveLoader.h; target 3.7.5 historical spelling inferred from public 3.7.4 declaration and matching vtable slots."
-    },
     "_ZN2nw3snd8internal18SoundArchiveLoader37detail_LoadWaveArchiveByWaveSoundFileEPKviPNS0_22SoundMemoryAllocatableE": {
       "address": 1917596,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-middleware/sources/libraries/snd/snd_SoundArchiveLoader.json; complete CLI confirmation is adjacent."

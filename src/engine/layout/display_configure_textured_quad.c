@@ -62,7 +62,7 @@ void func_001e5b30(struct ResourceEvent *object, int texture_id,
     func_0014d000(&object->bound, &coords);
     set_alignment(&object->bound.base, 0, 0);
     set_quad_color(object, 255, 255, 255, 255);
-    func_0018271c(object, 255);
+    func_0018271c(&object->bound, 255);
     func_00167cfc(object, x, y, z, 1.0f, 1.0f, 0.0f, 0.0f);
     set_display_active(object, active);
 }

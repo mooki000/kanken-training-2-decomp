@@ -4,8 +4,10 @@
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-20: normalize standalone includes and recover the target's
  * byte-cursor MakeUniformDataSelf slot and cast-free command traversal declaration.
- * Modified 2026-12-07: update SetBasePositionV to preserve the high nibble (0xf0)
- * of m_BasePosition ([INFERENCE] target NW4C 3.7.5 layout in func_0015e830).
+ * Modified 2026-12-07: reconcile all four BasePosition accessors
+ * (GetBasePositionH/V, SetBasePositionH/V) to mask the low nibble (0x0f) and
+ * preserve the high nibble (0xf0) of m_BasePosition ([INFERENCE] target NW4C
+ * 3.7.5 layout evidenced by func_0015e830 and func_001803d0).
  * GNU GPL version 3; see LICENSE.txt.
  */
 #pragma once
@@ -99,11 +101,18 @@ public:
     const Size& GetSize() const { return m_Size; }
     void SetSize(const Size& value) { m_Size = value; }
 
-    u8 GetBasePositionH() const { return internal::GetHorizontalPosition(m_BasePosition); }
-    void SetBasePositionH(u8 val) { internal::SetHorizontalPosition(&m_BasePosition, val); }
+    /* Target NW4C 3.7.5: low nibble (0x0f) holds the 3x3 horizontal/vertical base
+     * position while high nibble (0xf0) preserves parent origin flags. */
+    u8 GetBasePositionH() const { return internal::GetHorizontalPosition(m_BasePosition & 0x0f); }
+    void SetBasePositionH(u32 val)
+    {
+        u8 text = m_BasePosition;
+        u8 low = text & 0x0f;
+        u32 high = text & 0xf0;
+        m_BasePosition = static_cast<u8>(high | ((low / HORIZONTALPOSITION_MAX) * HORIZONTALPOSITION_MAX + val));
+    }
 
-    u8 GetBasePositionV() const { return internal::GetVerticalPosition(m_BasePosition); }
-    /* Target NW4C 3.7.5: high nibble of m_BasePosition preserves parent origin (0xf0). */
+    u8 GetBasePositionV() const { return internal::GetVerticalPosition(m_BasePosition & 0x0f); }
     static inline u32 replace_v(const u8 &position, u32 value)
     {
         return position % 3 + value * 3;

@@ -601,9 +601,6 @@ extern bool func_001f2894(const struct ResourceBlock *block, const struct Archiv
 extern int func_001f28cc(const struct ResourceBlock *block, struct ResourceData *output);
 #ifdef __cplusplus
 }
-namespace nw { namespace snd { namespace internal { class SoundArchiveLoader; } } }
-extern "C" int func_001839cc(nw::snd::internal::SoundArchiveLoader *loader, unsigned int file_id,
-                             void *buffer, unsigned int size, int offset, unsigned int block_size);
 #endif
 
 #endif

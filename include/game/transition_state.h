@@ -1,10 +1,10 @@
 #ifndef GAME_TRANSITION_STATE_H
 #define GAME_TRANSITION_STATE_H
 
-struct DisplayObject;
+struct BoundDisplayObject;
 struct TransitionDisplayLink {
     unsigned reserved00;
-    struct DisplayObject *object;
+    struct BoundDisplayObject *object;
 };
 /* The resetter indexes 0x24-byte records; the fade reader selects their
  * +0x1c previous values at absolute offsets +0x1c and +0x40. */

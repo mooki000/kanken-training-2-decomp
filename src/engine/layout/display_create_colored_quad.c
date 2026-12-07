@@ -56,7 +56,7 @@ struct ResourceEvent *func_0016eea4(
         set_origin_2d(&object->bound, width, height);
         set_alignment(&object->bound.base, 0, 0);
         set_quad_color(object, red, green, blue, alpha);
-        func_0018271c(object, 255);
+        func_0018271c(&object->bound, 255);
         func_001815a8(&object->bound, layer, kind);
         func_00167cfc(object, x, y, z, 1.0f, 1.0f, 0.0f, 0.0f);
         set_display_active(object, active);

@@ -75,15 +75,6 @@
       "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
     },
     {
-      "source": "src/game/record/radar_chart_create.c",
-      "profile": "game",
-      "functions": [
-        "func_001e5738"
-      ],
-      "author": "integrator13-deliv-b-rebased-v20",
-      "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
-    },
-    {
       "source": "src/game/record/radar_widget_init_buffers.c",
       "profile": "game",
       "functions": [
@@ -201,13 +192,6 @@
       "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
     },
     {
-      "source": "src/models/func_001e5738/radar_display_screen.c",
-      "profile": "game",
-      "functions": [],
-      "author": "integrator13-deliv-b-rebased-v20",
-      "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
-    },
-    {
       "source": "src/nw4c/gfx/gfx_ResTextureMapper_Setup.cpp",
       "profile": "game",
       "functions": [
@@ -221,15 +205,6 @@
       "profile": "middleware",
       "functions": [
         "func_001d4554"
-      ],
-      "author": "integrator13-deliv-b-rebased-v20",
-      "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"
-    },
-    {
-      "source": "src/nw4c/snd/snd_sound_archive_loader_load_wave_archive_table.cpp",
-      "profile": "middleware",
-      "functions": [
-        "func_0014077c"
       ],
       "author": "integrator13-deliv-b-rebased-v20",
       "reason": "Deliverable B Zero-Header Implementation Wave 1: 9 C++ Units (+4 Native Scene Methods, +4 NW4C, +1 SDK CFG) + 18 Game/Record/Scroll/User Pure-C Units (+func_001702fc) + R1 Helper"

@@ -47,10 +47,9 @@ actual owner/provider families are quarantined under
 `scratch/integrator/c012/r4/held-sources/`, with their per-file notices intact;
 they are not adopted library implementations or new library/data credit.
 
-The three NW4C C++ units introduced in `c029-deliv-b-v20-r4`
-(`src/nw4c/gfx/gfx_ResTextureMapper_Setup.cpp`,
-`src/nw4c/snd/snd_StreamSoundFileLoader_LoadFileHeader.cpp`, and
-`src/nw4c/snd/snd_sound_archive_loader_load_wave_archive_table.cpp`) adapt the
+The two NW4C C++ units introduced in `c029-deliv-b-v20-r8`
+(`src/nw4c/gfx/gfx_ResTextureMapper_Setup.cpp` and
+`src/nw4c/snd/snd_StreamSoundFileLoader_LoadFileHeader.cpp`) adapt the
 same pinned `ctrdecomp/NintendoWare4Ctr` commit
 (`15ddb5632db5a6f0d2f46e3827fc78df468684bd`, `GPL-3.0-only`). Each retains its
 per-file SPDX license identifier, verified upstream path, and modification

@@ -23,6 +23,8 @@ extern "C" void func_00181100(BoundDisplayObject *object, int resource, int repl
         material->SetUserAllocated();
         func_0017fda4(pane, *slot);
     }
+    /* ORIGINAL BUG: Pane::GetMaterial() returns null when GetMaterialNum() == 0;
+     * dereferenced without a null check. */
     binding->pane->GetMaterial()->SetTexMapNum(0);
     binding->pane->GetMaterial()->SetTexCoordGenNum(0);
 }
