@@ -2,7 +2,11 @@
  * NintendoWare4Ctr contributors; upstream include/nw/lyt/lyt_TextBox.h
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
- * Modified 2026-10-17: public header unchanged except standalone relative include paths
+ * Modified 2026-10-17: standalone relative include paths.
+ * Modified 2026-12-07: adapt TextBox tail flags to target NW4C 3.7.5 layout
+ * (m_TextAlignment at +0xfd, byte m_IsPTDirty at +0xfe, m_pMaterial unchanged
+ * at +0x100; [INFERENCE] verified by func_0015e4a8, func_0015e634, func_0015e830)
+ * and widen SetTextPositionV to u32.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #pragma once
@@ -104,17 +108,17 @@ public:
     }
 
     VerticalPosition GetTextPositionV() const { return internal::GetVerticalPosition(this->m_TextPosition); }
-    void SetTextPositionV(VerticalPosition val)
+    void SetTextPositionV(u32 val)
     {
-        if (UpdatePTDirty(GetTextPositionV() != val))
-            internal::SetVerticalPosition(&m_TextPosition, u8(val));
+        if (UpdatePTDirty(static_cast<u32>(GetTextPositionV()) != val))
+            internal::SetVerticalPosition(&m_TextPosition, val);
     }
 
-    TextAlignment GetTextAlignment() const { return static_cast<TextAlignment>(m_Bits.textAlignment); }
+    TextAlignment GetTextAlignment() const { return static_cast<TextAlignment>(m_TextAlignment); }
     void SetTextAlignment(TextAlignment val)
     {
         if (UpdatePTDirty(GetTextAlignment() != val))
-            m_Bits.textAlignment = val;
+            m_TextAlignment = static_cast<u8>(val);
     }
 
     TagProcessor* GetTagProcessor() const { return m_pTagProcessor; }
@@ -161,13 +165,13 @@ protected:
 
     bool UpdatePTDirty(bool isChanged)
     {
-        m_Bits.isPTDirty |= isChanged ? 1 : 0;
+        m_IsPTDirty |= isChanged ? 1 : 0;
         return isChanged;
     }
 
     void UpdateDrawCharDataImpl(Drawer* pDrawer)
     {
-        if (m_Bits.isPTDirty || (!m_pDispStringBuf->IsGeneratedCommand() && pDrawer))
+        if (m_IsPTDirty || (!m_pDispStringBuf->IsGeneratedCommand() && pDrawer))
             SetupDrawCharData(pDrawer);
     }
 
@@ -186,12 +190,11 @@ private:
     u16                     m_TextLen;
     u8                      m_TextPosition;
 
-    struct Bits
-    {
-        u8 textAlignment : 2;
-        u8 isPTDirty     : 1;
-    };
-    Bits m_Bits;
+    /* Target NW4C 3.7.5 layout: m_TextAlignment sits at +0xfd and m_IsPTDirty
+     * sits at +0xfe as a byte flag (m_pMaterial remains 4-byte aligned at +0x100;
+     * verified by func_0015e4a8, func_0015e634, func_0015e830). */
+    u8                      m_TextAlignment;
+    u8                      m_IsPTDirty;
     Material* m_pMaterial;
     font::DispStringBuffer* m_pDispStringBuf;
 };

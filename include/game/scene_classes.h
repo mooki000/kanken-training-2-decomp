@@ -2,6 +2,7 @@
 #define GAME_SCENE_CLASSES_H
 
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 #include "game/resource_runtime.h"
 
@@ -14,7 +15,7 @@ struct L041PromptTable;
 struct Tu441SecondaryController;
 
 struct UserProfileDraft {
-    unsigned short name[24];           /* +0x00..+0x2f */
+    wchar_t name[24];                  /* +0x00..+0x2f */
     unsigned short reserved30;         /* +0x30 */
     unsigned short code;               /* +0x32 */
     unsigned char flag34;              /* +0x34 */

@@ -18,32 +18,31 @@ const struct ArchiveIdList *func_00140ecc(const struct ArchiveIndex *index,
 {
     switch (resource_id >> 24) {
     case 1: {
-        const struct SoundRecord *record = func_0018341c(
-            (const struct SoundArchiveInfo *)index->table, resource_id);
+        const struct SoundRecord *record = func_0018341c(index->table, resource_id);
+        /* ORIGINAL BUG: func_0018341c returns null when the low 24-bit sound index is
+         * out of range; passed unchecked to func_001833ec (SoundInfo::GetSoundType). */
         if (func_001833ec(record) == 3) {
             unsigned i = 0;
             goto check_group;
             do {
                 /* ORIGINAL BUG: func_00182760 return value is dereferenced without a null check. */
                 const struct SoundRangeRecord *range = func_00182760(
-                    (const struct SoundArchiveInfo *)index->table, i | 0x02000000);
+                    index->table, i | 0x02000000);
                 if (range->first_id <= resource_id && resource_id <= range->last_id)
                     return get_group_wave_archives(range);
                 ++i;
             check_group:
                 ;
-            } while (i < func_0014417c((const struct SoundArchiveInfo *)index->table)->count);
+            } while (i < func_0014417c(index->table)->count);
         }
         return 0;
     }
     case 2: {
-        const struct SoundRangeRecord *range = func_00182760(
-            (const struct SoundArchiveInfo *)index->table, resource_id);
+        const struct SoundRangeRecord *range = func_00182760(index->table, resource_id);
         return get_group_wave_archives(range);
     }
     case 3: {
-        const struct SoundBankArchiveInfo *bank = func_001409cc(
-            (const struct SoundArchiveInfo *)index->table, resource_id);
+        const struct SoundBankArchiveInfo *bank = func_001409cc(index->table, resource_id);
         /* ORIGINAL BUG: func_001409cc return value is dereferenced without a null check. */
         return (const struct ArchiveIdList *)((const unsigned char *)bank + bank->wave_archive_ids.offset);
     }

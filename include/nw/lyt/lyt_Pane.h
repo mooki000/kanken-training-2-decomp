@@ -4,6 +4,8 @@
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-20: normalize standalone includes and recover the target's
  * byte-cursor MakeUniformDataSelf slot and cast-free command traversal declaration.
+ * Modified 2026-12-07: update SetBasePositionV to preserve the high nibble (0xf0)
+ * of m_BasePosition ([INFERENCE] target NW4C 3.7.5 layout in func_0015e830).
  * GNU GPL version 3; see LICENSE.txt.
  */
 #pragma once
@@ -101,7 +103,18 @@ public:
     void SetBasePositionH(u8 val) { internal::SetHorizontalPosition(&m_BasePosition, val); }
 
     u8 GetBasePositionV() const { return internal::GetVerticalPosition(m_BasePosition); }
-    void SetBasePositionV(u8 val) { internal::SetVerticalPosition(&m_BasePosition, val); }
+    /* Target NW4C 3.7.5: high nibble of m_BasePosition preserves parent origin (0xf0). */
+    static inline u32 replace_v(const u8 &position, u32 value)
+    {
+        return position % 3 + value * 3;
+    }
+    void SetBasePositionV(u32 val)
+    {
+        u8 text = m_BasePosition;
+        u8 low = text & 0x0f;
+        u32 high = text & 0xf0;
+        m_BasePosition = static_cast<u8>(high | replace_v(low, val));
+    }
 
     const math::MTX34& GetMtx() const { return m_Mtx; }
     void SetMtx(const math::MTX34& mtx)

@@ -4,7 +4,7 @@
 #include "game/matrix.h"
 #ifdef __cplusplus
 #include <preinclude.h>
-#include <nw/lyt/lyt_Pane.h>
+#include <nw/lyt/lyt_TextBox.h>
 #include <nw/lyt/lyt_Material.h>
 #endif
 struct PairStorage;
@@ -58,10 +58,10 @@ struct DisplayData {
 #endif
 };
 
-/* [INFERENCE] Canonical DisplayPane (+0x00..+0xd3 matches nw::lyt::Pane verbatim;
- * target NW4C 3.7.5 text/alignment/material tail at +0xd4..+0x13f unifies former
- * SurfaceTextState, PackedTextState, W19AlignmentState, and W11jPaneAlpha views
- * with zero overlap; exact native TextBox/Picture subclass boundaries remain inferred). */
+/* [INFERENCE] Target NW4C 3.7.5 material-bearing pane layout (+0x00..+0xd3
+ * matches nw::lyt::Pane verbatim; material pointer sits at +0x13c rather than
+ * NW4C 3.7.4 Picture +0x138, matching DisplayVertexPane::vertices at +0x150).
+ * Distinct from nw::lyt::TextBox (used by DisplayPaneLink). */
 struct DisplayPane
 #ifdef __cplusplus
     : nw::lyt::Pane
@@ -80,61 +80,41 @@ struct DisplayPane
     unsigned char text_alignment;           /* 0xb6 */
     unsigned char flags;                    /* 0xb7 */
     unsigned char reservedb8[0x1c];         /* 0xb8..0xd3 */
-#else
-    using nw::lyt::Pane::m_BasePosition;
 #endif
     unsigned reservedd4;                    /* 0xd4..0xd7 (4-byte aligned: outside Pane tail pad) */
-#ifdef __cplusplus
-    nw::ut::Color8 colors[2];               /* 0xd8..0xdf */
-    unsigned reservede0;                    /* 0xe0..0xe3 */
-    nw::lyt::Size text_size;                /* 0xe4..0xeb */
-#else
-    unsigned char colors[2][4];             /* 0xd8..0xdf */
-    unsigned reservede0;                    /* 0xe0..0xe3 */
-    float text_size[2];                     /* 0xe4..0xeb */
-#endif
-    float line_spacing;                     /* 0xec..0xef */
-    float character_spacing;                /* 0xf0..0xf3 */
-    unsigned char reservedf4[8];            /* 0xf4..0xfb */
-    unsigned char alignment;                /* 0xfc */
-    unsigned char reservedfd;               /* 0xfd */
-    unsigned char dirty;                    /* 0xfe */
-    unsigned char reservedff[0x3d];         /* 0xff..0x13b */
+    unsigned char reservedd8[0x64];         /* 0xd8..0x13b */
 #ifdef __cplusplus
     nw::lyt::Material *material;            /* 0x13c */
-
-    void set_text_color(unsigned index, nw::ut::Color8 value) { colors[index] = value; }
-    bool update_dirty(bool changed) { dirty |= changed; return changed; }
-    void set_text_size(const nw::lyt::Size &value)
-    {
-        if (update_dirty(!(text_size == value)))
-            text_size = value;
-    }
-    void set_character_spacing(float value)
-    {
-        if (update_dirty(character_spacing != value))
-            character_spacing = value;
-    }
-    void set_line_spacing(float value)
-    {
-        if (update_dirty(line_spacing != value))
-            line_spacing = value;
-    }
-    void set_rotation_clear_flags(float x, float y, float z)
-    {
-        m_Rotate.x = x;
-        m_Rotate.y = y;
-        m_Rotate.z = z;
-        m_Flag &= 0xcf;
-    }
 #else
     struct Material *material;              /* 0x13c */
 #endif
 };
 
+#ifndef __cplusplus
+/* C base-pane view matching nw::lyt::Pane (+0x00..+0xd3) without subclass tail fields. */
+struct LayoutPane {
+    const void *vtable;
+    unsigned char reserved04[0x24];
+    float position[3];                      /* 0x28 */
+    float rotation[3];                      /* 0x34 */
+    float scale[2];                         /* 0x40 */
+    float size[2];                          /* 0x48 */
+    unsigned char reserved50[0x64];
+    unsigned char alpha;                    /* 0xb4 */
+    unsigned char reservedb5;               /* 0xb5 */
+    unsigned char text_alignment;           /* 0xb6 */
+    unsigned char flags;                    /* 0xb7 */
+    unsigned char reservedb8[0x1c];         /* 0xb8..0xd3 */
+};
+#endif
+
 struct DisplayPaneLink {
     unsigned char reserved00[8];
-    struct DisplayPane *pane;
+#ifdef __cplusplus
+    nw::lyt::TextBox *pane;
+#else
+    struct LayoutPane *pane;
+#endif
 };
 
 struct DisplayBindingTarget {

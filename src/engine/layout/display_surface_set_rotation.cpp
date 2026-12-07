@@ -4,5 +4,5 @@
 
 extern "C" void func_0015e5d4(DisplayPaneLink *surface, float x, float y, float z)
 {
-    surface->pane->set_rotation_clear_flags(x, y, z);
+    surface->pane->SetRotate(nw::math::VEC3(x, y, z));
 }

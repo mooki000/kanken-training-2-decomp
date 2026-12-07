@@ -6,13 +6,13 @@
 static __inline void set_top(struct DisplayPaneLink *surface, unsigned char red,
                              unsigned char green, unsigned char blue, unsigned char alpha)
 {
-    surface->pane->set_text_color(0, nw::ut::Color8(red, green, blue, alpha));
+    surface->pane->SetTextColor(nw::lyt::TEXTCOLOR_TOP, nw::ut::Color8(red, green, blue, alpha));
 }
 
 static __inline void set_bottom(struct DisplayPaneLink *surface, unsigned char red,
                                 unsigned char green, unsigned char blue, unsigned char alpha)
 {
-    surface->pane->set_text_color(1, nw::ut::Color8(red, green, blue, alpha));
+    surface->pane->SetTextColor(nw::lyt::TEXTCOLOR_BOTTOM, nw::ut::Color8(red, green, blue, alpha));
 }
 
 

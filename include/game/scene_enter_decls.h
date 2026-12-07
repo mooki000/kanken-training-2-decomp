@@ -1,6 +1,7 @@
 #ifndef GAME_SCENE_ENTER_DECLS_H
 #define GAME_SCENE_ENTER_DECLS_H
 
+#include <stddef.h>
 #include "game/command_state.h"
 #include "game/deferred_callback.h"
 #include "game/display_groups.h"
@@ -31,7 +32,7 @@ extern void func_00172034(struct PairCollection *ctrl, struct W11HandleA *const 
 extern void func_001c38ac(struct AssetSlot **slots);
 extern void func_001c4340(struct AssetSlot **slots);
 extern struct ResourceEvent *func_0017060c(
-    const unsigned short *text, unsigned short *buffer,
+    const wchar_t *text, unsigned short *buffer,
     unsigned char r, unsigned char g, unsigned char b, unsigned char a,
     int align_h, int align_v, int layer, int flag1, int flag2,
     float font_w, float font_h, float box_w, float box_h,

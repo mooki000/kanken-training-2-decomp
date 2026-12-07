@@ -83,7 +83,7 @@ void UserSetupScene::onInit()
         first_asset = obj;
     }
     {
-        const unsigned short *cursor_str = (const unsigned short *)L"_";
+        const wchar_t *cursor_str = L"_";
         struct ResourceEvent *obj = func_0017060c(
             cursor_str, cursor_text_buf,
             0xa0, 0xa0, 0xa0, 0xff,
