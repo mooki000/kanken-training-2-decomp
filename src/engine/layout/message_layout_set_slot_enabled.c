@@ -24,5 +24,5 @@ void func_00170dc0(struct MessageLayout *layout, int index, int enabled)
     struct MessageEntry *entry = layout->entries[index];
 
     if (entry != 0 && entry->object != 0)
-        set_active(entry->object, enabled);
+        set_active(&entry->object->bound.base, enabled);
 }
