@@ -741,15 +741,15 @@
       "kind": "function",
       "evidence": "[INFERENCE] nn::cfg::Finalize closing cfg:u handle data_00243054."
     },
-    "CTR_CFG_GetHardwareInfoChecked": {
-      "address": 1097836,
-      "kind": "function",
-      "evidence": "[INFERENCE] Queries CFG HardwareInfo block and invokes fatal handler func_0019d6c4 on error (src/sdk/misc/cfg_get_config_checked.cpp)."
-    },
     "CTR_CFG_GetRegion": {
       "address": 1271900,
       "kind": "function",
       "evidence": "[INFERENCE] nn::cfg::GetRegion wrapper calling CFG:SecureInfoGetRegion (func_0013e734)."
+    },
+    "CTR_CFG_HasHardwareInfoFlag": {
+      "address": 1097836,
+      "kind": "function",
+      "evidence": "[INFERENCE] Queries HardwareInfo via func_00121764, invokes fatal handler func_0019d6c4 on error, and returns whether (info.flags & 0x100u) != 0 (src/sdk/misc/cfg_get_config_checked.cpp)."
     },
     "CTR_CRT_CallStaticConstructors": {
       "address": 1054268,
@@ -836,25 +836,10 @@
       "kind": "function",
       "evidence": "[INFERENCE] nn::fnd::HeapBase::FindContainHeap walking IntrusiveList."
     },
-    "CTR_FS_AocState_StaticInit": {
-      "address": 2155308,
-      "kind": "function",
-      "evidence": "[INFERENCE] Constructs initial error Result(0xe7e3ffff) in bss_0049f000.result at startup (src/sdk/fs/fs_aoc_state_init.cpp)."
-    },
     "CTR_FS_FileHandle_SetPriority": {
       "address": 1854192,
       "kind": "function",
       "evidence": "[INFERENCE] Returns 0xe0e046bc on null FileHandleObject, otherwise forwards set_priority(priority) (src/sdk/fs/fs_file_handle_set_priority.cpp)."
-    },
-    "CTR_FS_FileSession_GetSize": {
-      "address": 2030040,
-      "kind": "function",
-      "evidence": "[INFERENCE] Acquires file session handle via func_0016bd7c and queries file size via FSFILE_GetSize (func_001c500c) (src/sdk/fs/fs_file_session_get_size.cpp)."
-    },
-    "CTR_FS_FileSession_SetSize": {
-      "address": 1854324,
-      "kind": "function",
-      "evidence": "[INFERENCE] Acquires file session handle via func_0016bd7c and sets file size via FSFILE_SetSize (func_001c5044) (src/sdk/fs/fs_file_session_set_size.cpp)."
     },
     "CTR_FS_File_TryWrite": {
       "address": 1854092,
@@ -891,11 +876,6 @@
       "kind": "function",
       "evidence": "[INFERENCE] Advances PathIterator over '/'-delimited UTF-16 path components, returning 0xe0e046c8 only when a slash-terminated component has length >= 256 (src/sdk/fs/fs_path_iterator_next.cpp)."
     },
-    "CTR_FS_RomFs_FindDirectory": {
-      "address": 1459268,
-      "kind": "function",
-      "evidence": "[INFERENCE] Searches RomLookupTable directory records via func_001644d0 (src/sdk/fs/fs_romfs_find_directory.cpp)."
-    },
     "CTR_FS_ServiceDescription_Open": {
       "address": 1126160,
       "kind": "function",
@@ -904,7 +884,7 @@
     "CTR_FS_ServiceObject_Close": {
       "address": 1095980,
       "kind": "function",
-      "evidence": "[INFERENCE] Verifies ServiceObject state via func_00192ae8, closes via func_00112de0, and resets state (src/sdk/fs/fs_service_object_close.cpp)."
+      "evidence": "[INFERENCE] Validates ServiceObject status via func_00192ae8, closes via func_00112de0, and conditionally updates/resets object state via func_00192ab0 based on the returned ServiceResult (src/sdk/fs/fs_service_object_close.cpp)."
     },
     "CTR_FS_ServiceObject_GetResult": {
       "address": 1649384,
@@ -1444,6 +1424,11 @@
       "address": 1700036,
       "kind": "function",
       "evidence": "[INFERENCE] Swaps/transfers next ready buffer on g_drawing_system (0x2d3dd0)."
+    },
+    "DualHandleState_Destroy": {
+      "address": 1857744,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets DualHandleState::state = -1 and destroys both ScopedKernelHandle members via svcCloseHandle (src/sdk/os/dual_handle_state_dtor.cpp)."
     },
     "ERR_Throw": {
       "address": 1240148,
@@ -2669,6 +2654,16 @@
       "address": 1756880,
       "kind": "function",
       "evidence": "[INFERENCE] Releases ResourceEvent handles on two four-byte selection cells via func_00183208 (src/game/common/selection_cell_teardown.cpp)."
+    },
+    "ServiceRuntimeErrorState_StaticInit": {
+      "address": 2155308,
+      "kind": "function",
+      "evidence": "[INFERENCE] Placement-constructs initial error Result(0xe7e3ffffu) in bss_0049f000.result at startup (src/sdk/misc/service_runtime_error_state_init.cpp)."
+    },
+    "ServiceWorkers_Destroy": {
+      "address": 1344260,
+      "kind": "function",
+      "evidence": "[INFERENCE] Destroys both auxiliary and main ThreadHandle members on ServiceWorkers via join and svcCloseHandle (src/sdk/os/service_workers_dtor.cpp)."
     },
     "ShaderConfig_Destroy": {
       "address": 1144452,
@@ -6353,21 +6348,6 @@
       "kind": "function",
       "evidence": "[INFERENCE] CTR-SDK nn::hid::CTR::PadReader::SetStickClamp forwarding to AnalogStickClamper::SetStickClamp (0x1139e4)."
     },
-    "nn_snd_DspCmd_SetAuxParamsA": {
-      "address": 1385708,
-      "kind": "function",
-      "evidence": "[INFERENCE] Updates DSP AudioDspParameterBlock auxiliary parameters (variant A) (src/sdk/snd/ndsp_cmd_set_aux_params.cpp)."
-    },
-    "nn_snd_DspCmd_SetAuxParamsB": {
-      "address": 1385824,
-      "kind": "function",
-      "evidence": "[INFERENCE] Updates DSP AudioDspParameterBlock auxiliary parameters (variant B) (src/sdk/snd/ndsp_cmd_set_aux_params.cpp)."
-    },
-    "nn_snd_DualHandleState_dtor": {
-      "address": 1857744,
-      "kind": "function",
-      "evidence": "[INFERENCE] Sets DualHandleState::state = -1 and destroys both ScopedKernelHandle members (src/sdk/snd/ndsp_dual_handle_dtor.cpp)."
-    },
     "nn_snd_Voice_AppendWaveBuffer": {
       "address": 1857940,
       "kind": "function",
@@ -6387,11 +6367,6 @@
       "address": 1394156,
       "kind": "function",
       "evidence": "[INFERENCE] CTR-SDK nn::snd::Voice::SetInterpolationType forwarder to VoiceImpl (0x1545f4)."
-    },
-    "nn_snd_WorkerThread_dtor": {
-      "address": 1344260,
-      "kind": "function",
-      "evidence": "[INFERENCE] Joins ServiceWorkers ThreadHandle via func_0019df84 and closes kernel handle via svcCloseHandle (src/sdk/snd/ndsp_worker_thread_dtor.cpp)."
     },
     "nngxActiveDisplay": {
       "address": 1663252,
