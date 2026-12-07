@@ -396,3 +396,35 @@ provider-adoption checkpoint); all MATCH under the authors' overlays and names.
   with the accepted definition (`src/wave15/func_00180d10.c`, unit-local `union DriverContext *` receiver);
   reconciling needs a shared declaration over that accepted unit.
 - `func_00151724` (244 B): MATCHes only under the unadopted `armlink5-inline-branchnop-v21`.
+
+## Post-review corrections (integrator, after finalize as seq 30)
+
+Both reviews (`claude-c036-a`, `claude-c036-b`) passed with qualifications and no blocker/major. These
+document corrections answer their minor findings and notes; no source, header or ledger changed.
+
+- **Additional output-shaping spellings (qualifications):**
+  - `func_001e5194` (`src/game/scenes/scene_14_update.cpp`): the inverted branch nesting in
+    `set_display_color` (`else if (type != 5) { if (type == 6) … } else …`) is required for the match;
+    the switch form of the accepted `scene_03_init.cpp` helper and flat `else if` orders mismatch
+    (claude-c036-a F01, claude-c036-b F01).
+  - `func_001a40bc` (`src/game/scenes/scene_09_init.cpp`): the static inline `init_phases` helper and its
+    block-local `int layer = 1` are required (either change makes the function 4 B short); the earlier
+    "same structure as `scene_08_init.cpp`" sentence is wrong (claude-c036-a F02, claude-c036-b F03).
+  - `func_001e489c` (`src/game/scenes/scene_14_enter.cpp`): besides the declared mixed null checks and
+    explicit placement new, building each `ParameterValue` with raw `::operator new` plus a field store
+    (instead of `ParameterSelection(N)`, as accepted `scene_10_enter.cpp` also does) is required; the
+    header-inlined `__forceinline` placement `W11BaseCommand::operator new(size_t, void *)` belongs in the
+    ARMCC extension inventory (claude-c036-a F05, claude-c036-b F04).
+  - `func_00140970`: `GetWaveFileCount` written `inline` only shapes output (otherwise an extra
+    uncredited function is emitted) (claude-c036-b F05).
+- **Profiles:** `func_001e5194` also matches under `middleware`; `game` is kept as the plausible profile
+  for a scene unit by its accepted neighbours. Every other new unit matches only under its ledger profile
+  (claude-c036-b F02).
+- **Held-residue pointer:** `func_001e489c`'s residue entry points to the contract-waves record
+  (`contract-waves/WAVES.json#/stable_residue_candidates/42`, private), not to the scene-native
+  classification cited above; reviewer claude-c036-a found no remaining contract conflict in the body
+  ([INFERENCE]: the private record was not available to either reviewer) (claude-c036-a F04, claude-c036-b F09).
+- **Base:** the stage commit was replayed onto finalized seq 29, not onto unfinalized `42a1374d9`
+  (claude-c036-b F09). Sizes and totals are unaffected.
+- **Names:** stale `unmatched_function` labels on the three newly credited scene addresses are cleaned
+  up in the next checkpoint (claude-c036-b F10).

@@ -2,6 +2,14 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-07 — wave 2 authors `c036-wave2-authors` accepted (seq 30 — 3,142 functions / 416.8 KB live)
+
+**Accepted:** **3,142 / 4,545 functions (`69.13%`) / 416,808 / 1,120,082 B (`37.21%`)** through seq 30 (`c036-wave2-authors`, `+8` brand-new functions / `+4,404 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).
+- **What landed:** the first functions authored in this Claude-integrator period: `NameEditScene::onEnter` (2,296 B) and `onUpdate`, `TrainingScene::onInit`, the question-handwriting refresh step, native `nw::snd::WaveArchiveFileReader::InitializeFileTable`, the memory-block arena unlink, user-select slot assets, and the AM list-DLC-ticket-infos IPC wrapper.
+- **Reviews & known issues:** `claude-c036-a` and `claude-c036-b` both `PASS_WITH_QUALIFICATIONS`, 0 blockers/majors; their minor documentation findings are answered in the "Post-review corrections" section of `docs/known-issues-c036-wave2-authors.md`.
+- **Readability:** rehomed `2,157 / 3,075` units (`70.15%`), descriptive filenames `72.62%`, semantic names `985 / 4,545` (`21.67%`).
+- **Next:** `c037-snd-native-providers` (12 accepted C `nw::snd`/`nn::os` providers rewritten as native C++, unlocking blocked sound functions) and `c038-wave3-authors` (fresh matches incl. `UserSetupScene::onEnter`, save-worker name corrections, seq 29 minor fixes).
+
 ## 2026-12-07 — stockpile wave 1 `c035-stockpile-wave1-r2` accepted (seq 29 — 3,134 functions / 412.4 KB live); gates v1.23 adopted
 
 **Accepted:** **3,134 / 4,545 functions (`68.95%`) / 412,404 / 1,120,082 B (`36.82%`)** through seq 29 (`c035-stockpile-wave1-r2`, `+34` brand-new functions / `+9,880 B`, 2 moves, byte-identical `code.bin` and ExeFS `.code`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).
