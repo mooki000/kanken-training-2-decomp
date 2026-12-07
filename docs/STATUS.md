@@ -2,6 +2,28 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-07 — Phase 2 wave 4 HWR/SDK/audio `c031-wave4-hwr-misc-r3` accepted (seq 28 — 3,100 functions / 402.5 KB live)
+
+**Accepted:** **3,100 / 4,545 functions (`68.21%`) / 402,524 / 1,120,082 B (`35.94%`)** through seq 28 (`c031-wave4-hwr-misc-r3`, `+7` brand-new functions / `+2,444 B`, byte-identical `code.bin` and ExeFS `.code`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`, Gates v1.22).
+- **What landed in seq 28 (`c031-wave4-hwr-misc-r3`):**
+  - **PUX HWR 2.0.1 unblock (`+4` fns / `+1,832 B`):** `func_0014db64`, `func_00156f74`, `func_0015c9a4`, `func_0017d214`; retired overlapping `struct HwrContext` completely onto 20 non-overlapping `.data` globals (`0x00243834..0x0024385f`) in `src/hwr/hwr_collect_candidates.c`, retired `src/wave17/func_00156f04.c`, unified `bss_004bfd0c` as `struct HwrPoint[128]`, made `struct HwrStroke` C/C++-uniform (`points[256]`), and updated `g_hwr_context` in `config/names.json`.
+  - **APT / OS / Audio (`+3` fns / `+612 B`):** `func_00146590` (`src/sdk/apt/apt_register_callback_node.cpp`), `func_00106f00` (`src/sdk/os/os_setup_device_memory_and_heap.c`), and `func_0012d1d8` (`src/engine/audio/audio_manager_release_tags.c`, unifying `TaskRuntime::tags[64]` in `include/game/task_runtime.h`).
+  - **Reviews & known issues:** Both independent blind reviews passed with `0` blockers, `0` majors, and `0` minors (`codex-c031-r3-a` & `codex-c031-r3-b`, `PASS_WITH_QUALIFICATIONS`). Known issues: `docs/known-issues-c031-wave4-hwr-misc-r3.md`.
+- **Progress summary for seq 21–27 (since seq 20 at `2,883` fns / `338,704 B` = `30.24%`):**
+  - **seq 21 (`c021-pkg2-bound-display-contracts-r5`, 2026-12-06):** `2,883 / 4,545` (`63.43%`), `338,704 B` (`30.24%`) — `BoundDisplayObject` contract unification (`v6 + L1`).
+  - **seq 22 (`c022-zero-header-wave1-r3`, 2026-12-06):** `2,932 / 4,545` (`64.51%`), `348,808 B` (`31.14%`) — `+49` fns / `+10,104 B` (`v6 + L1`).
+  - **seq 23 (`c023-zero-header-wave2-r5`, 2026-12-06):** `2,943 / 4,545` (`64.75%`), `349,980 B` (`31.25%`) — `+11` fns / `+1,172 B` (`v6 + L1`).
+  - **seq 24 (`c025-w4-zero-hdr-r4`, 2026-12-06):** `2,956 / 4,545` (`65.04%`), `352,108 B` (`31.44%`) — `+13` fns / `+2,128 B` (`v6 + L1`).
+  - **seq 25 (`c027-atomic-scene-v20-r6`, 2026-12-07):** `2,974 / 4,545` (`65.43%`), `355,740 B` (`31.76%`) — `+18` fns / `+3,632 B`, first live adoption of `armlink5-inline-branchnop-v20` (`21/21` U1 destructors).
+  - **seq 26 (`c028-pkg5-scene-controllers-r5`, 2026-12-07):** `3,053 / 4,545` (`67.17%`), `380,652 B` (`33.98%`) — `+79` fns / `+24,912 B` (crossed 3,000 functions live).
+  - **seq 27 (`c029-deliv-b-v20-r15`, 2026-12-07):** `3,093 / 4,545` (`68.05%`), `400,080 B` (`35.72%`) — `+40` fns / `+19,428 B` (crossed 400 KB live; retired synthetic `DisplayPaneBase`/`DisplaySurface`/`MaterialVTable`/C `Material`/`RegionHeap`/`PromptGuard`/`ControllerGuard`, unified `DisplayPaneLink::pane` onto `nw::lyt::TextBox *`, `Material` onto `nw::lyt::Material`, and `HeapStorage::heap` onto `nw::ut::FrameHeap *`, adapting `include/nw/lyt/{lyt_Common,lyt_Pane,lyt_TextBox}.h` to NW4C 3.7.5).
+  - **Deferred pure-rehome audit (`c030-phase1-rehome`..`r6`):** Retained immutable prepare/review audit trail in `accept/c030-phase1-rehome*`; moves reverted cleanly back to Seq 27 paths before Seq 28 so legacy C-vs-NW4C-C++ shadow-type, partially opaque `*VTable`, and static-destructor contracts can be reconciled in dedicated cleanup passes.
+- **Readability metrics (`tools/readability_report.py` at seq 28):**
+  - Rehomed into `src/{sdk,nw4c,hwr,engine,game}/`: **2,116 / 3,031 units (`69.81%`)** (`2,179` functions / `328,016 B`).
+  - Descriptive filenames: **2,189 / 3,031 units (`72.22%`)**.
+  - Semantic names (creditable): **972 / 4,545 (`21.39%`)** (`859 / 3,100` matched = `27.71%`; `15/199` non-C; `190` data/BSS; `config/names.json` = `1,433` entries); `8` subsystem doc pages.
+- **Next:** Reconcile and land the remaining unpackaged/deferred Phase 2 stockpile (`103` deduplicated functions / `33,596 B` across `harvest-packager-c022`, `nw4c-gh-rebased`, deferred `c029`/`c031` items, and `fresh-*` workers), continue Phase 2 matching toward 100%, and land legacy C++/NW4C Phase 1 rehoming alongside type/header cleanup.
+
 ## 2026-12-06 — Phase 1+2 `r008` descriptors + `func_001f59b8` `c020-parta-r008-f1f59b8-r2` accepted (seq 20)
 
 **Accepted:** **2,883 / 4,545 functions (`63.43%`) / 338,704 / 1,120,082 B (`30.24%`)** through seq 20 (`c020-parta-r008-f1f59b8-r2`, `+2` brand-new functions / `+9,196 B` = `+0.82%` + `47` moves rehoming `116.9 KB`, byte-identical `code.bin` and ExeFS `.code`, `armlink5-inline-branchnop-v6` + `anonymous-string-records-v1`, Gates v1.22).
