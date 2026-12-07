@@ -234,8 +234,8 @@ public:
     bool IsVisible() const { return internal::TestBit(m_Flag, PANEFLAG_VISIBLE); }
     void SetVisible(bool bVisible) { internal::SetBit(&m_Flag, PANEFLAG_VISIBLE, bVisible); }
     /* [INFERENCE] Compatibility setter for existing C int-typed active wrappers
-     * (func_0015e948/func_0015e954); ORIGINAL BUG under int signature: values
-     * outside {0, 1} are ORed into m_Flag without masking to bit 0. */
+     * (func_0015e948/func_0015e954). ORIGINAL BUG: under the preserved int active
+     * signature, values outside {0, 1} are ORed into m_Flag without masking to bit 0. */
     void SetVisibleRaw(int active) { m_Flag = static_cast<u8>((m_Flag & 0xfe) | active); }
 
     virtual void CalculateMtx(const DrawInfo& drawInfo);

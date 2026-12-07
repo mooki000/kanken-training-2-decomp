@@ -20,7 +20,7 @@ void func_0016fa58(struct MainMenuScene *screen, int enabled)
 {
     int i;
     int start, end;
-    void *panel = screen->base.optional_panel;
+    struct R41169OptionalPanel *panel = screen->base.optional_panel;
     func_001b472c(panel, enabled == 0 ? 12 : 15);
     for (i = 0; i < 16; ++i) {
         enable_control(screen, i, 0);

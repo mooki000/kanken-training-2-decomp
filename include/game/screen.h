@@ -536,7 +536,8 @@ extern struct BoundDisplayObject *data_0024224c;
 extern struct BoundDisplayObject *data_00242250;
 extern void func_0018695c(struct BoundDisplayObject *object,
                           struct BoundDisplayObject **head, int primary);
-extern void func_001eafa0(void *screen, int index, const unsigned short *text);
+extern void func_001eafa0(struct W8DisplaySet *display, int index, const unsigned short *text);
+extern void func_001eafa4(struct W8DisplaySet *display, int index, const unsigned short *text);
 extern void func_00167e08(struct BoundDisplayObject *object, int corner,
                           unsigned char red, unsigned char green,
                           unsigned char blue, unsigned char alpha);

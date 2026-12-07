@@ -170,7 +170,7 @@ struct SoundRecord {
 
 struct ArchiveFileReference {
     unsigned type;
-    unsigned offset;
+    int offset;
 };
 
 struct ArchiveFileDirectory {
@@ -241,7 +241,7 @@ struct SoundArchiveInfo {
     unsigned reserved10;
     int third_table_offset;
     unsigned reserved18;
-    unsigned wave_archive_table_offset;
+    int wave_archive_table_offset;
     unsigned reserved20;
     unsigned stream_table_offset;
     unsigned reserved28;
