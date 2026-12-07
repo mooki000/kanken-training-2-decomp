@@ -92,7 +92,7 @@ struct DisplayPane
 
 #ifndef __cplusplus
 /* C base-pane view matching nw::lyt::Pane (+0x00..+0xd3) without subclass tail fields. */
-struct LayoutPane {
+struct DisplayPaneBase {
     const void *vtable;
     unsigned char reserved04[0x24];
     float position[3];                      /* 0x28 */
@@ -113,7 +113,7 @@ struct DisplayPaneLink {
 #ifdef __cplusplus
     nw::lyt::TextBox *pane;
 #else
-    struct LayoutPane *pane;
+    struct DisplayPaneBase *pane;
 #endif
 };
 
