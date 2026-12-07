@@ -77,6 +77,8 @@ extern struct AnimationState *func_001b44e8(struct AnimationState *state);
 extern void func_001b3c64(struct AnimationState *state);
 extern void func_001b0600(struct W11ControlScreen *screen);
 extern void func_0016d394(struct W11ControlScreen *rows);
+/* [INFERENCE] Candidate-only 8-byte W11ControlScreen getter inlined and removed by armlink. */
+extern int tier4_menu_row_selected(const struct W11ControlScreen *rows);
 extern void func_001b0188(struct W11ControlScreen *screen);
 extern void func_0016d554(struct W11ControlScreen *screen, int state);
 extern void func_001741f8(struct W11jVisualOwner *owner, int index, float x, float y);
@@ -106,6 +108,7 @@ extern void func_001729e4(struct PairCollection *group);
 extern void func_001758e4(struct W11jItemController *controller);
 extern int func_00177564(const struct W11jItemController *views, int index);
 extern void func_001779ec(struct W11jItemController *views, int index, int kind, int enabled);
+extern void func_00177a84(struct W11jItemController *views, int index, int kind, int enabled);
 extern void func_00177adc(struct W11jItemController *views, int index, int enabled);
 extern int func_00177b3c(const struct W11jItemController *views, int index);
 extern int func_00177b70(const struct W11jItemController *views, int index);

@@ -138,6 +138,8 @@ struct QuestionChoiceTransient;
 /* [INFERENCE] Candidate-only empty component/resource helpers inlined and removed by armlink. */
 extern void release_deferred_list20(struct PackedRecordSet *list);
 extern void release_deferred_list16(struct W11TextResource *list);
+extern void initialize_user_geometry(struct TransformTarget **geometry);
+extern void release_choice_transient(struct QuestionChoiceTransient *transient);
 extern void func_00176e24(struct ScreenResourceManager *manager);
 extern void func_001dd638(struct ScreenResourceManager *screen);
 extern void func_001eaed8(struct W8DisplaySet *screen);

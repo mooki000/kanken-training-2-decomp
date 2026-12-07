@@ -26,10 +26,13 @@ extern void func_0016e798(struct CharacterPanel *panel, int value);
 /* [INFERENCE] Possible erased minimum setter; no historical helper identity is proved. */
 void set_character_panel_minimum(struct CharacterPanel *panel, int minimum);
 extern void func_001b5a34(struct CharacterPanel *panel, int mode);
+extern void func_001794e8(struct CharacterPanel *panel, int index);
 extern void func_0017939c(struct CharacterPanel *panel, int enabled);
 extern void func_00168f40(struct CharacterPanel *panel, int value);
 extern void func_001b5114(struct CharacterPanel *panel);
 extern struct CharacterPanel *func_001b63ec(struct CharacterPanel *panel);
+/* [INFERENCE] Candidate-only 8-byte CharacterPanel setter inlined and removed by armlink. */
+extern void tier4_panel_set_answer_id(struct CharacterPanel *panel, int id);
 #ifdef __cplusplus
 }
 #endif

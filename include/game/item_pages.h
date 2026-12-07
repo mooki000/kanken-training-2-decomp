@@ -72,6 +72,10 @@ extern void func_0015f5e4(struct ItemPage *page);
 extern void func_0015f890(struct ItemPage *page);
 /* [INFERENCE] Armlink-inlined empty base-destruction identity remains unknown. */
 extern struct ItemPage *completeTextResourceDestruction(struct ItemPage *page);
+/* [INFERENCE] Candidate-only 8-byte page/item accessors inlined and removed by armlink. */
+extern int tier4_page_count(const struct ItemPage *page);
+extern int tier4_item_hint_id(const struct MenuItem *item);
+extern void tier4_pageset_set_content(struct ItemPageSet *set, struct RecordSet *content);
 #ifdef __cplusplus
 }
 #endif
