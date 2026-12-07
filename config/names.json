@@ -1221,6 +1221,11 @@
       "kind": "function",
       "evidence": "[INFERENCE] Sets Z-depth on display layer object and enqueues onto screen display list."
     },
+    "DisplayPaneLink_SetColor": {
+      "address": 1434612,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets top (0) and bottom (1) text colors on DisplayPaneLink::pane (nw::lyt::TextBox *) (src/engine/layout/display_pane_link_set_color.cpp)."
+    },
     "DisplayQueue_Dequeue": {
       "address": 1663992,
       "kind": "function",
@@ -1260,11 +1265,6 @@
       "address": 1544544,
       "kind": "function",
       "evidence": "[INFERENCE] Sets (x, y) scale on W8DisplaySet->handles[index]."
-    },
-    "DisplaySurface_SetColor": {
-      "address": 1434612,
-      "kind": "function",
-      "evidence": "[INFERENCE] Sets both top (0) and bottom (1) text colors on DisplaySurface::text (src/engine/layout/display_surface_set_color.cpp)."
     },
     "Display_ApplyNameTable": {
       "address": 1550696,
@@ -6492,71 +6492,6 @@
       "kind": "function",
       "evidence": "[INFERENCE] CTR-SDK nninitSystem startup routine called by entry func_00100000 invoking nn::os init (func_0010bed4) and nn::srv init (func_0019edcc)."
     },
-    "nw_gfx_RenderContext_ResetMaterialHash": {
-      "address": 1645716,
-      "kind": "function",
-      "evidence": "[INFERENCE] Invalidates nw::gfx::RenderContext::MaterialHash entries matching flags mask (src/nw4c/gfx/gfx_RenderContext_ResetMaterialHash.cpp)."
-    },
-    "nw_gfx_ResLookupTable_CleanupEntryA": {
-      "address": 1862196,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C ResLookupTable cleanup helper entry A in gfx_ResLookupTableSet_Cleanup.cpp (src/nw4c/gfx/gfx_ResLookupTableSet_Cleanup.cpp)."
-    },
-    "nw_gfx_ResLookupTable_CleanupEntryB": {
-      "address": 1867536,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C ResLookupTable cleanup helper entry B in gfx_ResLookupTableSet_Cleanup.cpp (src/nw4c/gfx/gfx_ResLookupTableSet_Cleanup.cpp)."
-    },
-    "nw_gfx_ResReferenceTexture_Cleanup": {
-      "address": 1870212,
-      "kind": "function",
-      "evidence": "[INFERENCE] Clears ResReferenceTexture::toTargetTexture pointer (src/nw4c/gfx/gfx_ResReferenceTexture_Cleanup.cpp)."
-    },
-    "nw_gfx_ResTextureMapper_CleanupTexture": {
-      "address": 1870620,
-      "kind": "function",
-      "evidence": "[INFERENCE] Cleans up valid ResTexture bound to ResTextureMapper (src/nw4c/gfx/gfx_ResTextureMapper_CleanupTexture.cpp)."
-    },
-    "nw_gfx_ResTextureMapper_ReferResTexture": {
-      "address": 1865768,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C gfx::res::ResTextureMapper::ReferResTexture adapted from gfx_ResTextureMapper.cpp (src/nw4c/gfx/gfx_ResTextureMapper_ReferResTexture.cpp)."
-    },
-    "nw_gfx_ResTexture_NoopCleanup": {
-      "address": 1870224,
-      "kind": "function",
-      "evidence": "[INFERENCE] Empty no-op ResTexture cleanup slot (src/nw4c/gfx/gfx_ResTexture_NoopCleanup.cpp)."
-    },
-    "nw_lyt_DrawCommandState_Prepare": {
-      "address": 1944824,
-      "kind": "function",
-      "evidence": "[INFERENCE] Initializes DrawCommandState mode/kind/flags and emits setup commands via func_0016b27c and func_001dad48 (src/nw4c/lyt/lyt_draw_command_state_prepare.c)."
-    },
-    "nw_lyt_Material_AppendAnimBinding": {
-      "address": 1899932,
-      "kind": "function",
-      "evidence": "[INFERENCE] Inserts AnimationBinding::link at tail of AnimationMaterial::animations PoolList (src/nw4c/lyt/lyt_material_append_anim_binding.c)."
-    },
-    "nw_lyt_Material_GetTexCoordGenAry": {
-      "address": 2037404,
-      "kind": "function",
-      "evidence": "[INFERENCE] Computes TexCoordGen array pointer from PackedResource::capacity and data (src/nw4c/lyt/lyt_Material_GetTexCoordGenAry.cpp)."
-    },
-    "nw_lyt_Material_SetColorSlot": {
-      "address": 1896908,
-      "kind": "function",
-      "evidence": "[INFERENCE] Writes four-channel LayoutColor into LayoutColors140::colors[index] (src/nw4c/lyt/lyt_material_set_color_slot.c)."
-    },
-    "nw_lyt_Pane_AppendAnimBinding": {
-      "address": 1890564,
-      "kind": "function",
-      "evidence": "[INFERENCE] Inserts AnimationBinding::link at tail of AnimationPane::animations PoolList (src/nw4c/lyt/lyt_pane_append_anim_binding.c)."
-    },
-    "nw_snd_AuxBus_AppendEffect": {
-      "address": 1377648,
-      "kind": "function",
-      "evidence": "[INFERENCE] Stops active aux ramp, resets channel gain to 1.0f, registers aux callback if empty, and appends AuxEffectNode (src/nw4c/snd/snd_aux_effect_bus_append.c)."
-    },
     "nw_snd_InitLfoWaveTable": {
       "address": 1340536,
       "kind": "function",
@@ -6587,95 +6522,15 @@
       "kind": "function",
       "evidence": "[INFERENCE] NW4C nw::snd LFO triangle waveform callback installed by 0x147478."
     },
-    "nw_snd_MmlSeqTrack_Close": {
-      "address": 1564396,
-      "kind": "function",
-      "evidence": "[INFERENCE] Closes NW4C sequence AnimationTrack, stops active AudioVoice nodes, frees voices, and clears active (src/nw4c/snd/snd_mml_seq_track_close.c)."
-    },
-    "nw_snd_MmlSeqTrack_FreeAllChannel": {
-      "address": 1920184,
-      "kind": "function",
-      "evidence": "[INFERENCE] Releases all AudioVoice nodes in AnimationTrack::activity.voices via func_0017dae0 (src/nw4c/snd/snd_mml_seq_track_free_all_channels.c)."
-    },
-    "nw_snd_MmlSeqTrack_SetSeqData": {
-      "address": 1565400,
-      "kind": "function",
-      "evidence": "[INFERENCE] Sets sequence track begin and end pointers (begin, begin + size) (src/nw4c/snd/snd_mml_seq_track_set_data.c)."
-    },
-    "nw_snd_ObjectManager_UnlinkEntry": {
-      "address": 1566260,
-      "kind": "function",
-      "evidence": "[INFERENCE] Removes RegistryEntry::link from ObjectManager::active PoolList via func_0018d868 (src/nw4c/snd/snd_object_manager_unlink_entry.c)."
-    },
-    "nw_snd_Operation_StopAndUnlink": {
-      "address": 1924112,
-      "kind": "function",
-      "evidence": "[INFERENCE] Marks Operation::stopping = 1, unlinks manager_entry if linked, and clears running (src/nw4c/snd/snd_operation_stop_and_unlink.c)."
-    },
-    "nw_snd_OptionTable_ReadBit": {
-      "address": 1583004,
-      "kind": "function",
-      "evidence": "[INFERENCE] Counts set option bits up to bit in serialized parameter word table and reads value if present (src/nw4c/snd/snd_option_table_read_bit.cpp)."
-    },
-    "nw_snd_PackedRecord_ReadAligned": {
-      "address": 2041884,
-      "kind": "function",
-      "evidence": "[INFERENCE] Seeks stream to base + stride * index, reads 0x100 bytes into 32-byte aligned buffer, copies to output (src/nw4c/snd/snd_packed_record_read_aligned.cpp)."
-    },
-    "nw_snd_PlayerBaseState_Reset": {
-      "address": 1482856,
-      "kind": "function",
-      "evidence": "[INFERENCE] Resets NW4C sound BaseState flags, scale_x/scale_y (1.0f), float fields, and level (255) (src/nw4c/snd/snd_player_base_state_reset.c)."
-    },
     "nw_snd_PrefetchFile_GetPrefetchDataBlock": {
       "address": 1392424,
       "kind": "function",
       "evidence": "[INFERENCE] NW4C nw::snd::internal PrefetchFile lookup of PFD block 0x4004."
     },
-    "nw_snd_SequenceSoundFileReader_Init": {
-      "address": 1565416,
-      "kind": "function",
-      "evidence": "[INFERENCE] Validates 'CSEQ' (0x51455343) signature/version and resolves SequenceReader data and label blocks (src/nw4c/snd/snd_SequenceSoundFileReader_Init.c)."
-    },
-    "nw_snd_SoundArchiveFileReader_GetFileOffset": {
-      "address": 1314260,
-      "kind": "function",
-      "evidence": "[INFERENCE] Computes file block offset + header + GetOffsetFromFileBlockBody(index) (src/nw4c/snd/snd_archive_reader_get_file_offset.cpp)."
-    },
-    "nw_snd_SoundArchiveFileReader_GetItemFileId": {
-      "address": 1313288,
-      "kind": "function",
-      "evidence": "[INFERENCE] Forwards ArchiveIndex::table item file-id lookup; called directly by nw::snd::SoundArchive::GetItemFileId (0x0018d514) (src/nw4c/snd/snd_SoundArchiveFileReader_GetItemFileId.c)."
-    },
-    "nw_snd_SoundArchiveHeader_Parse": {
-      "address": 1339476,
-      "kind": "function",
-      "evidence": "[INFERENCE] Validates 'CSAR' (0x52415343) header signature and copies SoundArchiveHeader (src/nw4c/snd/snd_sound_archive_header_parse.cpp)."
-    },
-    "nw_snd_SoundArchiveReader_GetFileLocation": {
-      "address": 1314324,
-      "kind": "function",
-      "evidence": "[INFERENCE] Resolves internal offset/size or external path from SoundArchiveReader::info reference (src/nw4c/snd/snd_SoundArchiveReader_GetFileLocation.c)."
-    },
-    "nw_snd_SoundArchiveReader_GetSoundType": {
-      "address": 1251624,
-      "kind": "function",
-      "evidence": "[INFERENCE] Looks up SoundRecord via func_0018341c and returns sound type via func_001833ec (src/nw4c/snd/snd_SoundArchiveReader_GetSoundType.c)."
-    },
-    "nw_snd_SoundArchive_ReadSoundInfo": {
-      "address": 1595612,
-      "kind": "function",
-      "evidence": "[INFERENCE] Calls func_0013923c(archive->reader, id, out) and optional archive->addon->read_sound (src/nw4c/snd/snd_archive_read_sound_info.cpp)."
-    },
     "nw_snd_SoundHandle_DetachSound": {
       "address": 1639996,
       "kind": "function",
       "evidence": "[INFERENCE] NW4C nw::snd::SoundHandle::DetachSound clearing primary/secondary back-pointers on BasicSound."
-    },
-    "nw_snd_SoundInstance_UnlinkSelection": {
-      "address": 1912048,
-      "kind": "function",
-      "evidence": "[INFERENCE] Erases SoundInstance::selection_link from PoolList and calls func_001d2d14 (src/nw4c/snd/snd_sound_instance_unlink_selection.c)."
     },
     "nw_snd_StreamSoundFile_GetRegionBlockOffset": {
       "address": 2039628,
@@ -6691,81 +6546,6 @@
       "address": 2039484,
       "kind": "function",
       "evidence": "[INFERENCE] NW4C 3.7.5 StreamSoundFile::FileHeader check for SEEK block 0x4001 (method absent from earlier curated snd_StreamSoundFile.h)."
-    },
-    "nw_snd_StreamSoundPlayer_DecodeTask_Execute": {
-      "address": 1927360,
-      "kind": "function",
-      "evidence": "[INFERENCE] Allocates and dispatches AudioDecodeEvent on StreamManager (src/nw4c/snd/snd_StreamSoundPlayer_DecodeTask_Execute.cpp)."
-    },
-    "nw_snd_TimedCounters_StepBase": {
-      "address": 1911784,
-      "kind": "function",
-      "evidence": "[INFERENCE] Advances first, second, and third TimedCounter fields on ExtendedTimedState up to their limits (src/nw4c/snd/snd_timed_counters_step_base.c)."
-    },
-    "nw_snd_TimedCounters_StepChannels": {
-      "address": 1912808,
-      "kind": "function",
-      "evidence": "[INFERENCE] Calls func_001d2be8 and steps each enabled channel TimedCounter (bits 0..3) on ExtendedTimedState (src/nw4c/snd/snd_timed_counters_step_channels.c)."
-    },
-    "nw_snd_Track_SetChildrenEnabled": {
-      "address": 1920244,
-      "kind": "function",
-      "evidence": "[INFERENCE] Walks SoundTrack::children toggling enabled state and notifying func_0016a27c (src/nw4c/snd/snd_track_set_children_enabled.cpp)."
-    },
-    "nw_snd_Util_CalcLpfFreq": {
-      "address": 1375764,
-      "kind": "function",
-      "evidence": "[INFERENCE] Clamps normalized cutoff input to [0.0, 1.0] and returns frequency 80..16000 Hz from lookup table data_0021dfcc (src/nw4c/snd/snd_Util_ScaleLookup.cpp)."
-    },
-    "nw_snd_Util_CalcPitchRatio": {
-      "address": 1375916,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C snd_Util pitch-to-ratio lookup helper (int pitch -> float) (src/nw4c/snd/snd_Util_ScaleLookup.cpp)."
-    },
-    "nw_snd_Util_CalcVolumeRatio": {
-      "address": 1376216,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C snd_Util float scale lookup helper (float -> float) (src/nw4c/snd/snd_Util_ScaleLookup.cpp)."
-    },
-    "nw_snd_VoiceGroup_ReleaseChannels": {
-      "address": 1586512,
-      "kind": "function",
-      "evidence": "[INFERENCE] Releases active channels in AudioVoiceGroup via func_001829d0 and returns group to manager (src/nw4c/snd/snd_voice_group_release_channels.cpp)."
-    },
-    "nw_snd_VoiceGroup_Stop": {
-      "address": 1586616,
-      "kind": "function",
-      "evidence": "[INFERENCE] Disables active AudioVoiceGroup channels via func_001526b4 and clears group flags (src/nw4c/snd/snd_voice_group_stop.cpp)."
-    },
-    "nw_snd_VoiceNoteOnCallback_NoteOn": {
-      "address": 2047568,
-      "kind": "function",
-      "evidence": "[INFERENCE] Forwards note-on callback (state, key, velocity, value, enabled) to func_001d4ea8 (src/nw4c/snd/snd_voice_note_on_callback.cpp)."
-    },
-    "nw_snd_Voice_SetBiquadFilter": {
-      "address": 1376444,
-      "kind": "function",
-      "evidence": "[INFERENCE] Clamps biquad factor to [0.0f, 1.0f] with nw::ut::Clamp, updates type/factor, and sets dirty |= 0x20 (src/nw4c/snd/snd_Voice_SetBiquadFilter.cpp)."
-    },
-    "nw_snd_WaveFileReader_Init": {
-      "address": 1916024,
-      "kind": "function",
-      "evidence": "[INFERENCE] Validates 'CWAV' (0x56415743) header/version and 'INFO'/'DATA' blocks to initialize SoundWaveReader (src/nw4c/snd/snd_WaveFileReader_Init.c)."
-    },
-    "nw_snd_WaveSoundFileReader_ReadSoundInfo": {
-      "address": 2041600,
-      "kind": "function",
-      "evidence": "[INFERENCE] Reads WaveSoundParameters (pitch, sends, envelope, optional fields) from WaveSoundReader (src/nw4c/snd/snd_WaveSoundFileReader_ReadSoundInfo.c)."
-    },
-    "nw_ut_HeapBase_RootListStaticInit": {
-      "address": 2155408,
-      "kind": "function",
-      "evidence": "[INFERENCE] Placement-constructs nw::ut::internal::g_RootList HeapList at startup (src/nw4c/ut/ut_HeapBase_RootListInit.cpp)."
-    },
-    "nw_ut_ObjectPool_PushBack": {
-      "address": 1642820,
-      "kind": "function",
-      "evidence": "[INFERENCE] Inserts PoolLink at tail sentinel of ObjectPool::active via func_00191154 (src/nw4c/ut/ut_object_pool_push_back.c)."
     },
     "startup_constructors_begin": {
       "address": 2318520,
