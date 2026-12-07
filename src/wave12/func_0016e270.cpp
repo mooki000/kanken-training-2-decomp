@@ -9,7 +9,8 @@
 
 extern "C" PromptManager *func_0016e270(void)
 {
-    if (!(data_0023eff8.initialized & 1) && func_00191c80(&data_0023eff8.word)) {
+    if (!(*reinterpret_cast<const volatile unsigned char *>(&data_0023eff8) & 1) &&
+        func_00191c80(&data_0023eff8)) {
         PromptManager *manager = &data_0023effc;
         if (manager->handles[0] == 0) {
             PromptObjects *objects = static_cast<PromptObjects *>(
@@ -24,7 +25,7 @@ extern "C" PromptManager *func_0016e270(void)
          * identity is erased. It neither stores nor invokes this callback. */
         register_prompt_manager_cleanup(manager, func_001c1970, func_00100000);
         /* [INFERENCE] callee identity: inlined by armlink */
-        func_00215ec4(&data_0023eff8.word);
+        func_00215ec4(&data_0023eff8);
     }
     return &data_0023effc;
 }

@@ -34,6 +34,8 @@ void func_001af00c(struct ProgressPanel *screen, int mode, int current, int tota
             point = &data_0023ede0[(int)(ratio * 41.0f)];
             break;
         }
+        /* ORIGINAL BUG: bss_0024716c[5] comes from the non-throwing tagged allocator
+         * and is forwarded unchecked to func_0017a968 (which dereferences table->base.kind). */
         func_0017a968(&bound->base, bss_0024716c[5], 0, 0);
         x = point->x;
         y = point->y;

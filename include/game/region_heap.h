@@ -52,9 +52,15 @@ struct RegionHeapOwner {
 #ifdef __cplusplus
 extern "C" {
 #endif
-/* [INFERENCE] Candidate-only release hooks; no historical identity/address is proved. */
-void frame_heap_release_lock(void *heap);
-void frame_heap_release_unlock(void *heap);
+/* [INFERENCE] Candidate-only release hooks; no historical identity/address is proved.
+ * C uses opaque incomplete struct FrameHeap *; C++ passes native nw::ut::FrameHeap *. */
+#ifdef __cplusplus
+void frame_heap_release_lock(nw::ut::FrameHeap *heap);
+void frame_heap_release_unlock(nw::ut::FrameHeap *heap);
+#else
+void frame_heap_release_lock(struct FrameHeap *heap);
+void frame_heap_release_unlock(struct FrameHeap *heap);
+#endif
 extern int func_00125a5c(struct HeapStorage *storage);
 extern int func_00116ce8(struct RegionHeapOwner *owner);
 extern void func_0017f4f4(struct FreeLink **head, struct FreeLink *node);

@@ -11,6 +11,8 @@ void func_001af154(struct ProgressPanel *screen, int current, int total)
     struct BoundDisplayObject *bound = event != 0 ? &event->bound : 0;
     if (bound && total != 0) {
         int percentage = (int)((float)current / (float)total * 100.0f);
+        /* ORIGINAL BUG: bss_0024716c[10] comes from the non-throwing tagged allocator
+         * and is forwarded unchecked to func_0017a968 (which dereferences table->base.kind). */
         func_0017a968(&bound->base, bss_0024716c[10], 0, 0);
         func_0015eac8(&bound->base, 0, (float)percentage);
         func_0015ea60(bound, 0, 0);

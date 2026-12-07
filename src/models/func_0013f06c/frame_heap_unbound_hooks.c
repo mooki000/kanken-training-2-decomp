@@ -2,14 +2,14 @@
 
 /* [INFERENCE] Empty release-mode heap hooks were inlined by armlink and
  * removed by --remove. The original sites establish neither identity nor
- * original address. The heap pointer is forwarded by the caller; neither
- * candidate hook accesses it. These are natural, unbound C definitions. */
-void frame_heap_release_lock(void *heap)
+ * original address. The opaque FrameHeap pointer (nw::ut::FrameHeap * in C++)
+ * is forwarded by the caller; neither candidate hook accesses it. */
+void frame_heap_release_lock(struct FrameHeap *heap)
 {
     (void)heap;
 }
 
-void frame_heap_release_unlock(void *heap)
+void frame_heap_release_unlock(struct FrameHeap *heap)
 {
     (void)heap;
 }
