@@ -1,3 +1,7 @@
+/* [INFERENCE] R1 removed-callee provenance: tier4_page_count, tier4_item_hint_id, tier4_panel_set_answer_id, and r41279_item_identifier are armlink-inlined and
+ * removed candidate-only helpers under armlink5-inline-branchnop-v20; the
+ * original inlined instructions do not independently prove historical helper
+ * identities or translation-unit boundaries. */
 #include "game/character_panel.h"
 #include "game/item_pages.h"
 #include "game/item_text.h"

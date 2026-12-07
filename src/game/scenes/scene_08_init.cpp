@@ -1,3 +1,5 @@
+/* ORIGINAL BUG: data_0023ecf4 is allocated with a non-throwing tagged allocator at
+ * startup and dereferenced here without a null check ([INFERENCE] failure reachability unproved). */
 #include "game/controller_transitions.h"
 #include "game/drawing.h"
 #include "game/item_pages.h"
