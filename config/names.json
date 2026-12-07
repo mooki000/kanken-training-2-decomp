@@ -3957,6 +3957,16 @@
       "address": 1306896,
       "evidence": "Original relocation destination at 0x00125a68 in relocation-masked located _ZN2nw3snd8internal9FrameHeap9SaveStateEv; complete source confirmation is recorded in match/snd_FrameHeap/snd_FrameHeap.result.json."
     },
+    "_ZN2nw3gfx13FragmentLight10InitializeEPNS_2os10IAllocatorE": {
+      "address": 1859148,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::gfx::FragmentLight::Initialize(IAllocator*): Initialize cell (address point + 0x24) of the FragmentLight vtable at address point 0x00223e3c, whose next cell 0x001c5ea0 is the accepted native FragmentLight direction-inheritance provider (src/checkpoint10/func_001c5ea0_inherit.cpp); the TransformNode vtable holds the bound TransformNode::Initialize (0x001c65ac) in the same cell. Native unit src/nw4c/gfx/gfx_FragmentLight_Initialize.cpp reproduces it."
+    },
+    "_ZN2nw3gfx13FragmentLight19CreateOriginalValueEPNS_2os10IAllocatorE": {
+      "address": 1859440,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::gfx::FragmentLight::CreateOriginalValue(IAllocator*): second direct call of FragmentLight::Initialize (0x001c5e4c), after TransformNode::Initialize; no source-level provider is credited here."
+    },
     "_ZN2nw3gfx13FragmentLight23DestroyResFragmentLightEPNS_2os10IAllocatorEPNS0_3res20ResFragmentLightDataE": {
       "address": 1139452,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/gfx/gfx_FragmentLight.json; complete CLI confirmation is adjacent."
@@ -4065,9 +4075,29 @@
       "address": 1280784,
       "evidence": "Original relocation destination at 0x00130ce4 from located public gfx_ResGraphicsFile section; adjacent match.py receipt confirms the full unit."
     },
+    "_ZN2nw3gfx5Light15CreateAnimGroupEPNS_2os10IAllocatorE": {
+      "address": 1871376,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::gfx::Light::CreateAnimGroup(IAllocator*): third direct call of FragmentLight::Initialize (0x001c5e4c), inherited from the Light base; no source-level provider is credited here."
+    },
     "_ZN2nw3gfx5Light20DestroyOriginalValueEv": {
       "address": 1871956,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/gfx/gfx_Light.json; complete CLI confirmation is adjacent."
+    },
+    "_ZN2nw3gfx6Camera10InitializeEPNS_2os10IAllocatorE": {
+      "address": 1872840,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::gfx::Camera::Initialize(IAllocator*): Initialize cell (address point + 0x24) of the vtable at address point 0x00224068 (the same cell holds TransformNode::Initialize 0x001c65ac in the TransformNode vtable); its TransformNode::Initialize / failure return / two unconditional calls shape is the upstream Camera::Initialize. Native unit src/nw4c/gfx/gfx_Camera_Initialize.cpp reproduces it."
+    },
+    "_ZN2nw3gfx6Camera13StoreOriginalEPNS_2os10IAllocatorE": {
+      "address": 1872912,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::gfx::Camera::StoreOriginal(IAllocator*): second direct call of Camera::Initialize (0x001c93c8); no source-level provider is credited here."
+    },
+    "_ZN2nw3gfx6Camera15CreateAnimGroupEPNS_2os10IAllocatorE": {
+      "address": 1873604,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::gfx::Camera::CreateAnimGroup(IAllocator*): third direct call of Camera::Initialize (0x001c93c8); no source-level provider is credited here."
     },
     "_ZN2nw3gfx9SceneNode10InitializeEPNS_2os10IAllocatorE": {
       "address": 1880564,
@@ -4121,9 +4151,24 @@
       "address": 1323800,
       "evidence": "Original relocation destination at 0x00140560 in relocation-masked located _ZN2nw3lyt19ArcResourceAccessorC1Ev; complete source confirmation is recorded in match/lyt_ArcResourceAccessor/lyt_ArcResourceAccessor.result.json."
     },
+    "_ZN2nw3lyt16TextureContainer13RegistTextureEPKcRKNS0_11TextureInfoE": {
+      "address": 1885084,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::lyt::TextureContainer::RegistTexture(const char*, const TextureInfo&): direct-call destination of the GetTexture providers 0x001cceb8/0x001cd008 after a failed FindTextureByName (0x001cc444) and a successful LoadTexture; no source-level provider is credited here."
+    },
+    "_ZN2nw3lyt16TextureContainer17FindTextureByNameEPKc": {
+      "address": 1885252,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::lyt::TextureContainer::FindTextureByName(const char*): native unit src/nw4c/lyt/lyt_TextureContainer_FindTextureByName.cpp reproduces 0x001cc444 (strcmp walk of the TextureRefLink list returning a TextureInfo by value); its direct callers 0x001cceb8/0x001cd008 are the ArcResourceAccessor/MultiArcResourceAccessor GetTexture vtable cells."
+    },
     "_ZN2nw3lyt18AnimTransformBasic11SetResourceEPKNS0_3res14AnimationBlockEPNS0_16ResourceAccessorE": {
       "address": 1885472,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Animation.json; full-unit match receipt is beside this overlay."
+    },
+    "_ZN2nw3lyt19ArcResourceAccessor10GetTextureEPKc": {
+      "address": 1887928,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::lyt::ArcResourceAccessor::GetTexture(const char*): GetTexture cell (address point + 0x0c) of the original ArcResourceAccessor vtable (_ZTVN2nw3lyt19ArcResourceAccessorE, address point 0x00224128), between the bound GetFont (0x001ccf78) and inherited LoadTexture (0x001cc24c) cells; native unit src/nw4c/lyt/lyt_ArcResourceAccessor_GetTexture.cpp reproduces it."
     },
     "_ZN2nw3lyt19ArcResourceAccessor11GetResourceEjPKcPj": {
       "address": 1888032,
@@ -4212,6 +4257,11 @@
     "_ZN2nw3lyt6Layout18UnbindAllAnimationEv": {
       "address": 1894568,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Layout.json; full-unit match receipt is beside this overlay."
+    },
+    "_ZN2nw3lyt6Layout19CreateAnimTransformERKNS0_12AnimResourceEPNS0_16ResourceAccessorE": {
+      "address": 1894644,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::lyt::Layout::CreateAnimTransform(const AnimResource&, ResourceAccessor*): the original Layout vtable (_ZTVN2nw3lyt6LayoutE, address point 0x0022421c) holds 0x001ce8f4 in the cell after the CreateAnimTransform(const void*, ResourceAccessor*) slot, matching the declaration order of include/nw/lyt/lyt_Layout.h; native unit src/nw4c/lyt/lyt_Layout_CreateAnimTransform_res.cpp reproduces it."
     },
     "_ZN2nw3lyt6Layout7AnimateEj": {
       "address": 1895564,
@@ -4669,6 +4719,11 @@
       "address": 2036868,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-game/sources/libraries/lyt/lyt_TextBox.json; full-unit match receipt is beside this overlay."
     },
+    "_ZNK2nw3lyt8Material14GetTevStageAryEv": {
+      "address": 2037264,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::lyt::Material::GetTevStageAry() const: m_pMem (+0x34) plus the texMap*sizeof(TexMap) + texSRT*sizeof(TexSRT) + texCoordGen*sizeof(TexCoordGen) + alpComp*sizeof(AlphaCompare) + blendMode*sizeof(BlendMode) chain over m_MemCap (+0x2c), one blendMode term beyond the bound const GetBlendModePtr (0x001f165c); native unit src/nw4c/lyt/lyt_Material_GetTevStageAry.cpp reproduces it."
+    },
     "_ZNK2nw3lyt8Material15GetBlendModePtrEv": {
       "address": 2037340,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r4065/match/func_001f165c/a01_middleware/func_001f165c_native_offset_chain.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
@@ -4953,6 +5008,11 @@
     "_ZTVN2nw3gfx13ShaderProgramE": {
       "address": 2244224,
       "evidence": "Original relocation destination at 0x001167e8 from located public gfx_ShaderProgram section; adjacent match.py receipt confirms the full unit."
+    },
+    "_ZTVN2nw3lyt16ResourceAccessorE": {
+      "address": 2244820,
+      "kind": "data",
+      "evidence": "[INFERENCE] External vtable reference stored by native nw::lyt::ResourceAccessor::ResourceAccessor() (0x00143318); the ARM C++ ABI header (offset-to-top, null typeinfo) precedes the installed address point data_002240dc, whose LoadTexture/LoadFont cells are 0x001cc24c/0x001cc2e8 (_ZN2nw3lyt16ResourceAccessor8LoadFontEPKc). Not emitted by the constructor TU."
     },
     "_ZTVN2nw3lyt19ArcResourceAccessorE": {
       "address": 2244896,

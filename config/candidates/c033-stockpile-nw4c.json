@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "checkpoint": "c033-stockpile-nw4c",
+  "description": "Land 8 brand-new Phase 2 NW4C functions (+764 B) as native C++ against include/nw: lyt ResourceAccessor base constructor, Layout::CreateAnimTransform(const AnimResource&, ResourceAccessor*), TextureContainer::FindTextureByName, ArcResourceAccessor::GetTexture and Material::GetTevStageAry() const; gfx FragmentLight::Initialize, Camera::Initialize and the ResTextureMapper SetupTexture helper (replacing the stale unledgered src/checkpoint10/func_001c7760.cpp). One header revision: nw::lyt::TextureInfo::m_Format widened to the target's 32-bit word.",
+  "units": [
+    {
+      "source": "src/nw4c/lyt/lyt_ResourceAccessor_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00143318"
+      ],
+      "author": "PackNw4c",
+      "reason": "Native nw::lyt::ResourceAccessor::ResourceAccessor() base constructor (C2) storing the external _ZTVN2nw3lyt16ResourceAccessorE address point; replaces the scratch C vtable-word stand-in (native rewrite of the fresh-leaf-and-big-nw4c scratch claim)"
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Layout_CreateAnimTransform_res.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001ce8f4"
+      ],
+      "author": "PackNw4c",
+      "reason": "Native nw::lyt::Layout::CreateAnimTransform(const AnimResource&, ResourceAccessor*) Layout vtable provider (native rewrite of the fresh-64-116-sweep scratch claim)"
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_TextureContainer_FindTextureByName.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001cc444"
+      ],
+      "author": "PackNw4c",
+      "reason": "Native nw::lyt::TextureContainer::FindTextureByName over the canonical TextureRefLink list; replaces the scratch unit-local TextureInfo/TextureContainer stand-ins (native rewrite of the nm-engine-game scratch claim)"
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_ArcResourceAccessor_GetTexture.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001cceb8"
+      ],
+      "author": "PackNw4c",
+      "reason": "Native nw::lyt::ArcResourceAccessor::GetTexture; replaces the scratch TextureInfo20/explicit-vtable stand-ins (codex-c022 F02) (native rewrite of the fresh-64-116-sweep scratch claim)"
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Material_GetTevStageAry.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001f1610"
+      ],
+      "author": "PackNw4c",
+      "reason": "Native nw::lyt::Material::GetTevStageAry() const offset chain; replaces the scratch EncodedLayout C view and its __schedule_barrier steering (native rewrite of the nm-engine-game scratch claim)"
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResTextureMapper_SetupTexture.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c7760"
+      ],
+      "author": "PackNw4c",
+      "reason": "Upstream ResTextureMapper SetupTexture helper as the address-named func_001c7760 declared in game/texture_mapper.h (callee of accepted func_001c8a40) (native rewrite of the fresh-168-252-sweep scratch claim)"
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_FragmentLight_Initialize.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c5e4c"
+      ],
+      "author": "PackNw4c",
+      "reason": "Native nw::gfx::FragmentLight::Initialize FragmentLight vtable provider; replaces the scratch void*/local-GfxResult stand-in (native rewrite of the fresh-64-116-sweep scratch claim)"
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_Camera_Initialize.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c93c8"
+      ],
+      "author": "PackNw4c",
+      "reason": "Native nw::gfx::Camera::Initialize Camera vtable provider; replaces the scratch void*/local-GfxResult stand-in (native rewrite of the fresh-64-116-sweep scratch claim)"
+    }
+  ]
+}
