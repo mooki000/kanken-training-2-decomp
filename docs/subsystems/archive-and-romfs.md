@@ -36,7 +36,7 @@ Immediately preceding the table, `0x23FD80` points to an embedded `darc` archive
   - `2`: archive offset-table (TOC) load from `data_0023fd84[archive_id]` into `data_0024225c`;
   - `3`: cached slice load `[offset(first), offset(last + 1))` looked up via `func_0018269c`, stored in `data_00242264` via `func_001851f0` with reference counting;
   - `4`: fence / completion marker.
-- **`func_001971a0` (`src/engine/archive/archive_get_entry_data.c`):** resolves cached archive data pointers for consumers (`func_00181520` layout binding, `func_00181aac` font sheets, `func_00176c6c` `ECD` kanji images).
+- **`func_001971a0` (`src/wave9/func_0018269c.c`):** resolves cached archive data pointers for consumers (`func_00181520` layout binding, `func_00181aac` font sheets, `func_00176c6c` `ECD` kanji images).
 
 ## `ECD` kanji image loader (`0x176C6C`)
 

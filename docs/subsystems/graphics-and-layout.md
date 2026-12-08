@@ -15,12 +15,12 @@ Covers PICA200/GLES2 rendering setup, shader binaries, `DisplayObject` / `nw::ly
 
 | Address | Current file | Behavior (`[INFERENCE]` where unnamed) |
 |---|---|---|
-| `0x1826FC` | `src/engine/layout/display_set_pane_visible.c` | Sets `pane->flags` bit 0 (pane visibility) on `BoundDisplayObject` (called from `AppMainUpdate` curtains & 27+ units) |
+| `0x1826FC` | `src/wave6/func_001826fc.c` | Sets `pane->flags` bit 0 (pane visibility) on `BoundDisplayObject` (called from `AppMainUpdate` curtains & 27+ units) |
 | `0x18271C` | accepted / curtain alpha | Sets pane alpha byte (0–255) on fade curtains in `AppMainUpdate` (`0x13DB7C`) |
-| `0x195A08` | `src/engine/layout/display_update_slot_flag.c` | Clears (`0`), sets (`1`), or toggles (`2`) flag bit 1 on `FlagDisplayObject` slot (24+ units) |
+| `0x195A08` | `src/wave6/func_00195a08.c` | Clears (`0`), sets (`1`), or toggles (`2`) flag bit 1 on `FlagDisplayObject` slot (24+ units) |
 | `0x17A9A0` | `src/wave2/func_0017a9a0.c` | Reads `DisplayObject::types[index]` (33+ units) |
 | `0x17A968` | `src/wave2/func_0017a968.c` | Looks up `NameTable::names[index]` (`kind == 1`) and invokes `func_00195900` (22+ units) |
-| `0x15E948` | `src/engine/layout/display_set_link_active.c` | Propagates active flag along linked `BoundDisplayObject` (`func_0015e954`, 23+ units) |
+| `0x15E948` | `src/wave6/func_0015e948.c` | Propagates active flag along linked `BoundDisplayObject` (`func_0015e954`, 23+ units) |
 | `0x181520` | `0x181520` | Resolves archive entry via `func_001971a0` and binds layout/animation groups via `func_00196e14` |
 | `0x145928`, `0x1458B8`, `0x181AAC` | `src/checkpoint10/`, `src/wave9/` | Load and select the shared font texture sheets from `arcAppCmnDat.bin` (`bss_002d3d60`) |
 

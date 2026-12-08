@@ -1905,7 +1905,7 @@ historical helper identity, and neither revision executes armlink.
 
   | Function | Source | Bytes | Original call sites |
   |---|---|---:|---:|
-  | `func_00105084` | `src/engine/graphics/allocation_record_table_free_records_on_exit.c` | 64 | 1 |
+  | `func_00105084` | `src/pilot/loop_resources.c` | 64 | 1 |
   | `func_0010d604` | `src/pilot/game_heap.cpp` | 64 | 1 |
   | `func_0011e928` | `src/wave1/func_0011e928.c` | 72 | 1 |
   | `func_0018fdd4` | `src/wave1/func_0018fdd4.cpp` | 40 | 1 |
