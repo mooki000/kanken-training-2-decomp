@@ -2358,13 +2358,8 @@ class UnreferencedDestructorModelTest(unittest.TestCase):
                 self.assertEqual(getattr(selected, key), value)
         self.assertTrue(selected.unreferenced_destructors)
         for model in inplace.LINKER_MODELS:
-            if model in (self.MODEL, "armlink5-inline-branchnop-v10", "armlink5-inline-branchnop-v11",
-                         "armlink5-inline-branchnop-v12", "armlink5-inline-branchnop-v13",
-                         "armlink5-inline-branchnop-v14", "armlink5-inline-branchnop-v15",
-                         "armlink5-inline-branchnop-v16", "armlink5-inline-branchnop-v17",
-                         "armlink5-inline-branchnop-v18", "armlink5-inline-branchnop-v20",
-                         "armlink5-inline-branchnop-v21"):
-                continue
+            if model == self.MODEL:
+                break  # The registry is ordered by model introduction.
             self.assertFalse(inplace.linker_model(model).unreferenced_destructors)
             obj, mem, catalogue, names = self.fixture()
             linker = self.linker(mem, catalogue, names, model)

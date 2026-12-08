@@ -130,6 +130,8 @@ class Context:
                 "toolchain_lock_sha256": sha256(ROOT / "toolchain.lock.json"),
                 "harness_sha256": {path: sha256(ROOT / path) for path in HARNESS},
             }
+            if self.model.witnessed_vfe:
+                self.decision_inputs["harness_sha256"]["tools/vfe.py"] = sha256(ROOT / "tools/vfe.py")
 
     def __repr__(self) -> str:
         return f"Context(functions={len(self.functions)})"
@@ -168,6 +170,8 @@ class Context:
         self.removed_special_members, self.section_rewrites = [], []
         provenance = ({"input_kind": "object" if compiled_object else "ambiguous"}
                       if getattr(self.model, "single_object_u1", False) else {})
+        if self.model.witnessed_vfe:
+            provenance["vfe_annotations"] = True
         obj = inplace.ObjectFile(obj_path, **provenance)
         if extra_objects:
             obj = inplace.ObjectFile.combine([obj, *(inplace.ObjectFile(path, **provenance) for path in extra_objects)])
@@ -264,7 +268,7 @@ def run(source: Path, profile: toolchain.Profile, catalogue_path: Path, out_dir:
     for callee in ctx.removed_callees:
         print(f"REMOVED  {', '.join(callee['symbols'])} ({callee['size']} bytes; {callee['section']})")
     for member in ctx.removed_special_members:
-        print(f"REMOVED  {', '.join(member['symbols'])} ({member['size']} bytes; U1 {member['section']})")
+        print(f"REMOVED  {', '.join(member['symbols'])} ({member['size']} bytes; {member.get('action', 'U1')} {member['section']})")
     record = {
         "source": source.as_posix(), "source_sha256": sha256(source), "profile": profile.name,
         "compiler": profile.compiler, "compiler_sha256": sha256(toolchain.armcc_exe(profile.compiler)),

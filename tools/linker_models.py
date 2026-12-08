@@ -4,7 +4,12 @@
 verify checkpoint selections, and `accept.py verify` must run in CI without capstone.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+
+# Full-build receipt inputs, shared with the CI verifier without importing the linker.
+BUILD_HARNESS = ("tools/build.py", "tools/inplace.py", "tools/linker_models.py", "tools/image.py",
+                 "tools/toolchain.py", "tools/ctrfmt.py", "tools/denominator.py", "tools/match.py")
+V22_BUILD_HARNESS = (*BUILD_HARNESS, "tools/vfe.py")
 
 
 @dataclass(frozen=True)
@@ -35,6 +40,8 @@ class LinkerModel:
     nonallocated_comdat_signatures: bool = False  # v20: deduplicate identical unreferenced non-allocated COMDAT member symbols (e.g., .debug_frame)
     indirect_tail_calls: bool = False  # v21: frame-proven unconditional `bx rN` exits in R1 caller CFGs
     switch_index_extensions: bool = False  # v21: modeled SXTB/SXTH/UXTB/UXTH effects and exact-range index identity
+    witnessed_vfe: bool = False  # direct T3 proof, foreign vetoes and aggregate witness readback
+    arithmetic_nzcv: bool = False  # R1-F1: complete A32 arithmetic definition, not a partial flag kill
 
 
 LINKER_MODELS = {m.name: m for m in (
@@ -111,6 +118,9 @@ LINKER_MODELS = {m.name: m for m in (
                 complete_group_declarations=True, nonallocated_comdat_signatures=True,
                 indirect_tail_calls=True, switch_index_extensions=True),
 )}
+_v22 = replace(LINKER_MODELS["armlink5-inline-branchnop-v21"], name="armlink5-inline-branchnop-v22",
+               witnessed_vfe=True, arithmetic_nzcv=True)
+LINKER_MODELS[_v22.name] = _v22
 DEFAULT_LINKER_MODEL = "armlink5-inline-branchnop-v2"
 # Names recorded by earlier artifacts whose rules are withdrawn: never run again (docs/LINKER.md).
 RETIRED_LINKER_MODELS = {

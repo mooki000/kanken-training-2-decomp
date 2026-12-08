@@ -35,13 +35,13 @@ import ctrfmt  # noqa: E402
 import denominator  # noqa: E402
 import image as image_mod  # noqa: E402
 import inplace  # noqa: E402
+import linker_models  # noqa: E402
 import match as matcher  # noqa: E402
 import toolchain  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 MATCHES = ROOT / "config/matches.json"
-HARNESS = ("tools/build.py", "tools/inplace.py", "tools/linker_models.py", "tools/image.py",
-           "tools/toolchain.py", "tools/ctrfmt.py", "tools/denominator.py", "tools/match.py")
+HARNESS = linker_models.BUILD_HARNESS
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -118,6 +118,59 @@ def check_u1_group_closure(objects: list, units: list[dict], plans: list[dict], 
     checker._check_destructor_group_copies(original_combined, affected)
 
 
+def check_t3_composition(objects, plans):
+    """A foreign original input may veto a direct T3 proof, never complete one."""
+    for owner, (original, plan) in enumerate(zip(objects, plans)):
+        actions = plan["t3_actions"]
+        if not actions:
+            continue
+        removed = plan["t3_removed"]
+        protected = removed | {a[k] for a in actions for k in ("table_section", "witness_section")}
+        groups = {original.sections[i].comdat for i in protected} - {None}
+        erased = {s.name for s in original.symbols if s.shndx in removed and s.name
+                  and s.bind in ("STB_GLOBAL", "STB_WEAK")}
+        kept = {s.name for s in original.symbols if s.shndx in protected - removed and s.name
+                and s.bind in ("STB_GLOBAL", "STB_WEAK")}
+        # Dependencies assumed external by RTTI/unwind recognition must stay external.
+        external = {r.symbol.name for i in removed for r in original.sections[i].relocs
+                    if r.symbol.shndx == "SHN_UNDEF" and r.symbol.name}
+        for other, foreign in enumerate(objects):
+            if owner == other:
+                continue
+            if getattr(foreign, "vfe_external_roots", None) != () or foreign.symbol_table_issues:
+                raise BuildError("foreign linker directive or ELF entry prevents T3")
+            if any(g.signature in groups for g in foreign.group_declarations):
+                raise BuildError("foreign COMDAT declaration overlaps a T3 proof")
+            for s in foreign.symbols:
+                supplies_external = s.name in external and s.shndx != "SHN_UNDEF"
+                if not supplies_external and s.bind == "STB_LOCAL" and s.shndx != "SHN_UNDEF":
+                    continue
+                if supplies_external or s.name in erased or s.name in kept:
+                    raise BuildError(f"foreign reference or definition {s.name!r} vetoes T3")
+
+
+def t3_witnesses(plan, by_input_index, linked, owner, image):
+    """Recheck both original section identities after aggregation; an equal foreign copy is not a witness."""
+    rows = {}
+    for a in plan["t3_actions"]:
+        for role, index, address, size in (
+            ("vtable", a["table_section"], a["vtable_address"], a["table_bytes"]),
+            ("destructor", a["witness_section"], a["witness_address"], a["witness_size"]),
+        ):
+            if (role, index) in rows:
+                continue
+            pair = linked.get(by_input_index.get((owner, index)))
+            if pair is None or pair[0].base != address or len(pair[1]) != size:
+                raise BuildError(f"T3 {role} does not match its full original owner, address and extent")
+            original = image.read(address, size)
+            if pair[1] != original:
+                raise BuildError(f"T3 {role} does not match original bytes")
+            rows[role, index] = {"role": role, "section_index": index, "address": address, "size": size,
+                                 "status": "match", "sha256": sha256_bytes(pair[1]),
+                                 "original_sha256": sha256_bytes(original)}
+    return list(rows.values())
+
+
 def prepare_unit_objects(objects: list, units: list[dict], image, functions: dict, resolver,
                          model, literal_model: str) -> tuple[list, list[dict]]:
     """V16 decides U1 only on each own direct unit, then applies composition vetoes."""
@@ -141,6 +194,8 @@ def prepare_unit_objects(objects: list, units: list[dict], image, functions: dic
         plans.append({"source": unit["source"], "removed": removed,
                       "members": local.removed_special_members,
                       "actions": [rewrite.record() for rewrite in local.rewrites]})
+        if model.witnessed_vfe:
+            plans[-1].update(t3_actions=local.t3_members, t3_removed=local.t3_removed)
     defined_names = {symbol.name for obj in objects for symbol in obj.defined_symbols()}
     for owner, (original, plan) in enumerate(zip(objects, plans)):
         if not plan["removed"]:
@@ -167,6 +222,8 @@ def prepare_unit_objects(objects: list, units: list[dict], image, functions: dic
                     raise BuildError("per-unit U1 personality marker has a supplied ledger definition")
     if model.closed_u1_composition:
         check_u1_group_closure(objects, units, plans, image, functions, resolver, model, literal_model)
+    if model.witnessed_vfe:
+        check_t3_composition(objects, plans)
     return prepared, plans
 
 
@@ -236,6 +293,8 @@ def build(name: str, matches_path: Path = MATCHES, fresh: bool = False, jobs: in
     definitions: dict[str, str] = {}  # global (non-COMDAT) definition name -> defining unit
     function_definitions: dict[int, str] = {}  # credited stable identity -> emitted defining unit
     provenance = {"input_kind": "object"} if linker.model.single_object_u1 else {}
+    if linker.model.witnessed_vfe:
+        provenance["vfe_annotations"] = True
     objects = [inplace.ObjectFile(unit_object_path(out, unit["source"], linker.model.closed_u1_composition), **provenance)
                for unit in matches["units"]]
     # Inspect the original objects before combining/linking can coalesce COMDAT copies. Removing
@@ -269,6 +328,8 @@ def build(name: str, matches_path: Path = MATCHES, fresh: bool = False, jobs: in
     all_linked = linker.link(combined)
     if linker.model.per_unit_u1 and linker.removed_special_members:
         raise BuildError("aggregate linking must not decide U1")
+    if linker.model.witnessed_vfe:
+        by_input = {pair: index for index, pair in combined.section_input_indices.items()}
     units = []
     for owner, unit in enumerate(matches["units"]):
         src = ROOT / unit["source"]
@@ -340,6 +401,10 @@ def build(name: str, matches_path: Path = MATCHES, fresh: bool = False, jobs: in
                 "removed_special_members": plans[owner]["members"],
                 "linker_section_rewrites": plans[owner]["actions"]}
                if linker.model.per_unit_u1 else {}),
+            **({"t3_authorization_count": len(plans[owner]["t3_actions"]),
+                "t3_actions": plans[owner]["t3_actions"],
+                "t3_witness_comparisons": t3_witnesses(plans[owner], by_input, all_linked, owner, image)}
+               if linker.model.witnessed_vfe else {}),
             **({
                 "removed_special_members": [row for row in linker.removed_special_members
                                             if combined.section_owners[row["section_index"]] == owner],
@@ -388,7 +453,9 @@ def build(name: str, matches_path: Path = MATCHES, fresh: bool = False, jobs: in
             "profiles_sha256": sha256_file(toolchain.PROFILES),
             "toolchain_lock_sha256": sha256_file(ROOT / "toolchain.lock.json"),
             "exheader_sha256": sha256_file(ROOT / "orig/exheader.bin"),
-            "harness_sha256": {p: sha256_file(ROOT / p) for p in HARNESS},
+            "harness_sha256": {p: sha256_file(ROOT / p) for p in
+                               (linker_models.V22_BUILD_HARNESS if linker.model.witnessed_vfe else HARNESS)},
+            **({"t3_stage": "direct-proof-foreign-veto-aggregate-readback"} if linker.model.witnessed_vfe else {}),
             "linker_model": linker.model.name,
             "literal_model": linker.literal_model,
             "compilers": {c: sha256_file(toolchain.armcc_exe(c)) for c in used},

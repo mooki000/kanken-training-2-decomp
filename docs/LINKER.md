@@ -29,12 +29,10 @@ full suite 1,214 tests / 0 failed modules) admits **`armlink5-inline-branchnop-v
 (v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols in
 checked non-allocated `GRP_COMDAT` member sections, carried by per-symbol object identity
 without altering frozen models). Defaults remain `v2`/`none`, and aggregation never authorizes U1.
-The **draft `armlink5-inline-branchnop-v21`** (v20 plus exactly rules T1 and T2 below: frame-proven
-indirect `BX rN` exits and modeled `SXTB`/`SXTH`/`UXTB`/`UXTH` switch-index effects in R1's
-original-code CFG) is selectable for author-loop measurement only. Its proposed gates **v1.23
-are pending, not adopted**: no checkpoint may select v21 until the v1.23 adoption sequence in
-`docs/GATES.md` completes and is recorded. `tools/accept.py` does not enforce this; the
-recorded adoption sequence is the only barrier.
+Frozen gates **v1.23** adopted `armlink5-inline-branchnop-v21` (T1/T2; adoption `38bd57cf4`).
+**Proposed, not adopted:** `armlink5-inline-branchnop-v22` adds T3 and the separate R1-F1 correction below.
+The v1.24 sequencing in `docs/GATES.md` is binding: no checkpoint may select v22 before
+recorded adoption. Selection defaults and historical builds are unchanged.
 Original model: ArmlinkInline, 2026-10-16; removed-callee extension: LinkerRemovedCallee, 2026-10-17.
 
 The public toolchain has armcc but no armlink, so the original link step cannot be rerun. The
@@ -96,6 +94,7 @@ The older v3 review fixes below preceded its adoption. V4 never changes v3's fro
 | `armlink5-inline-branchnop-v19` (`1cecd2e13`) | **retired**, never adopted | nested `ObjectFile.combine()` collided `UNALLOCATED_` keys and reused declined 2026-10-25 Thumb `v19` label; sealed FAIL in `scratch/review/linker-v19/{claude,codex}/SEAL.json` |
 | `armlink5-inline-branchnop-v20` | frozen opt-in, adopted gates v1.22 (`51a18362a`) | v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols defined in non-allocated members of checked `GRP_COMDAT` groups (`sh_size % 4 == 0`, `sh_flags == 0`, `sh_addr == 0`, zero or power-of-two `sh_addralign`, `sh_entsize == 4`, `sh_link == .symtab`, non-empty signature, group header preceding all members, member `sh_addr == 0` and zero or power-of-two `sh_addralign`, no outside `sh_link`/`SHF_INFO_LINK`/flagged-`SHT_REL`/`SHT_RELA` `sh_info`, unflagged `SHT_REL` `sh_info` tolerated, same `(group_signature, section_name, sh_type, sh_flags)`, e.g. ARMCC 4.1/5.04 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` inside COMDAT group `__ARM_common_memcpy4_5`), tracked by per-symbol object identity; allocated relocations targeting any non-allocated group member refuse |
 | `armlink5-inline-branchnop-v21` | frozen opt-in, adopted gates v1.23 (2026-12-07; sealed `2fc99f3cb`, replayed as `f41e3bfb7`) | v20 verbatim plus T1 (an unconditional `BX r0`–`BX r12` whose every incoming path restores SP, r4–r11, s16–s31 and the entry return address in lr or the target register, and whose target is not PC-derived on any path, is a tail exit, not a successor edge) and T2 (`SXTB`/`SXTH`/`UXTB`/`UXTH` modeled effects; an unrotated same-register extension of a switch index only within its identity range); see "Frame-proven indirect exits and extended switch indexes (v21)" |
+| `armlink5-inline-branchnop-v22` | proposal only, gates v1.24 pending | v21 plus T3 (absent primary destructor with full ownership, foreign vetoes and aggregate readback); R1-F1 (prove a complete arithmetic NZCV overwrite after a removed call) |
 
 ## Function-entry alias identity (introduced in v6, inherited by v8–v20)
 
@@ -1106,7 +1105,7 @@ Activation of v1.22 follows `### V20 adoption sequencing` in `docs/GATES.md` (in
 cross-family approval of implementation and exact gate text, Main's full suite, and recording
 between checkpoints). This proposal grants no credit and does not itself activate v20.
 
-## Frame-proven indirect exits and extended switch indexes (v21; proposed gates v1.23, pending)
+## Frame-proven indirect exits and extended switch indexes (v21; adopted gates v1.23)
 
 Under every model through v20, R1's original-code CFG (`arm_call_abi_context`) refuses the
 whole caller (`unresolved_control_flow`) when any reachable instruction's flow is `unknown`.
@@ -1124,7 +1123,7 @@ other workers' manifests):
   table from resolving (Exam_SelectGradeController `func_00163770`: two `SXTH` outside any guard
   window).
 
-Only **`armlink5-inline-branchnop-v21`** enables `indirect_tail_calls` and
+**`armlink5-inline-branchnop-v21`** (and its successor v22) enables `indirect_tail_calls` and
 `switch_index_extensions`. It inherits every v20 R1, L1, U1 and COMDAT rule verbatim; both new
 rules apply only inside R1's call-context CFG (with v4's `bounded_switches`) and change no
 rewrite, placement, byte comparison or removal rule. `strict-v1` through `v20` call the same
@@ -2193,4 +2192,44 @@ unused declarations or other compiler steering. `tests/test_literal_pools.py` co
 case, simultaneous v3 callee removal and fail-closed boundaries without private inputs;
 `tests/test_build.py` covers combined-build attribution and independent option/receipt fields.
 Without `--literal-model`, every branch model retains its existing common-section placement rule.
+
+## T3: virtual function elimination (v22; proposed gates v1.24)
+
+See [the normative T3 conditions and review requirements](GATES.md#t3--absent-virtual-destructor-in-a-primary-table-v22-only-proposed-v124).
+[`--vfemode`](https://support.arm.com/documentation/dui0474/m/linker-command-line-options/--vfemode-mode)
+and the [Arm Compiler 5 guide](https://support.arm.com/documentation/dui0474/m/linker-optimization-features/elimination-of-unused-virtual-functions)
+explain why a compiler can emit an unused virtual function and RTTI that the final linker
+does not retain. They do not recover the retail option or identify a dead slot.
+
+Unlike U1 the candidate contains an allocated reference: the precise destructor cell. Unlike
+a blanket zero-pointer exception this is a relocation/section projection, attempted only
+after ordinary placement and R1 (including F1) fail. The independent table and surviving destructor bindings, full-span
+comparisons, receiver vptr installation, object reference closure and exhaustive absence test
+must **all** succeed. RTTI uses a separate all-or-nothing descriptor/name proof; merely finding
+a zero header is not sufficient. Ambiguous body, missing base, additional use, second null virtual,
+unsupported slot/metadata, or foreign reference/copy vetoes. Ordinary U1 checks are unchanged.
+
+The owning input carries `T3_vfe` with its local indices; only that input may propose it.
+`tools/build.py` checks all original inputs before aggregate coalescing and fresh-reads the
+complete table and destructor from the same owner after relocation. `t3_actions`,
+`t3_authorization_count` and `t3_witness_comparisons` are required per unit (including zeros).
+The two separately named, uncached full builds must agree on the compiler inputs of all units,
+the decisions and their readbacks. Physical object paths and path-bearing ELF/dependency
+manifest hashes are bound separately in each receipt.
+`tests/test_linker_v22.py` covers a native RenderContext D1, wrong slot, a plausible retained
+body, additional references, RTTI, foreign COMDAT ownership and wrong-owner/tampered readbacks.
+No original binary payload or new game binding is included in the rule or the test.
+
+## R1-F1: arithmetic NZCV after a removed accessor call (v22; proposed gates v1.24)
+
+Capstone can mark an ordinary flag-setting subtraction `update_flags=True` but omit CPSR
+from its write list. The old single-register liveness test then rejects a later signed
+conditional branch even if every path just computed its condition from the returned value.
+The corrected test uses both the validated A32 encoding and the decoder indication, for
+arithmetic that defines **all** NZCV. It never promotes every `update_flags` instruction to
+a full overwrite: predication, carry inputs (including RRX), and partially defined flags
+remain live until proved otherwise. This changes R1's data-flow proof only, never T3.
+The `func_001b5214` regression is the typed character-panel answer checker with two signed-byte
+getters; its count-getter site is at +0x78. A private v22 replay matched its entire 352-byte
+extent; the native RenderContext D1 separately matched 360 bytes with T3. Neither is credit.
 

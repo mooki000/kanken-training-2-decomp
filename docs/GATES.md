@@ -1,6 +1,10 @@
 # Gate design — frozen v1.23 (2026-12-07)
 
 Revisions:
+- **v1.24 proposal — not adopted:** opt-in `armlink5-inline-branchnop-v22` = frozen v21 plus
+  **T3** and the separate **R1-F1** NZCV data-flow correction below. T3 can remove one provably
+  absent primary virtual destructor and its exclusive RTTI/own-unwind closure. Every remaining
+  byte still needs ordinary placement and comparison. No default, selection or credit changes.
 - **v1.23** (2026-12-07, adopted on top of frozen v1.22 between seq 28 and the next finalized
   checkpoint; implementation `2fc99f3cb`, replayed on `main` as `f2b15bccd`..`f41e3bfb7` with
   identical tool, test and doc content; sealed independent approvals of `2fc99f3cb`:
@@ -425,6 +429,16 @@ Defaults remain `armlink5-inline-branchnop-v2` / literal `none`.
 This text and its implementation review perform no adoption and grant no checkpoint,
 function, helper, metadata, data or denominator credit. Private MATCHes, bounded comparisons,
 focused tests and author audits cannot substitute for the recorded activation sequence.
+
+### V22 adoption sequencing (proposed v1.24, pending)
+
+Do not select v22 in a checkpoint until two independent sealed reviews of the exact committed
+implementation, tests and gates text pass under the existing reviewer/family rules, Main's
+integrated suite passes, and v1.24 is recorded **between** closed checkpoints. The drafts and
+private author comparisons are not adoption evidence. A premature prepare must be discarded;
+never upgrade an in-flight prepare. Previously frozen models and receipts are not reinterpreted.
+A selection change reopens all affected R1, L1 and U1 owners as before and every credited
+function in a T3-owning unit, with its headers and evidence. A removed body earns no credit.
 
 ## Author loop (no gate, private)
 
@@ -1332,6 +1346,85 @@ virtual-call consumers, not mangling/null cells alone. Preserve every existing m
 source/typed-contract/ABI obligation; affected R1 callers still require their precise
 visible [INFERENCE] notes and explicit QUALIFIED provenance rows. This text grants no
 credit and does not itself activate v18 or v20.
+
+### R1-F1 — complete arithmetic NZCV definition after a removed call (v22 only)
+
+In the original-code CFG's successor walk, the flag register covers **all** of NZCV. A32
+`SUBS` can have decoder `update_flags` set with no CPSR entry in `regs_access().writes`.
+For supported ordinary ADD/SUB/RSB/CMP/CMN encodings require both the actual S bit and
+`update_flags` before treating NZCV as defined. A write must be unconditional on that path.
+Check all inputs first: conditional execution, carry-consuming arithmetic, and an RRX operand
+read incoming flags. Logical and multiply-with-S instructions do not establish the whole
+register. A flag definition on just one incoming path does not discharge the other path.
+No change to argument definitions, replacement instruction, helper identity/shape, CFG,
+historical versions or byte comparison. Inspect the actual read/definition order under G6.
+The typed two-getter `func_001b5214` (352 bytes) is the motivating owner, not a special case.
+
+### T3 — absent virtual destructor in a primary table (v22 only; proposed v1.24)
+
+**Authorization.** First try ordinary placement with no T3 (including R1-F1). Otherwise,
+on one fresh compiler object (not a combined object, archive or explicit placement override),
+admit one primary table
+and **one** otherwise-live `R_ARM_ABS32` destructor relocation in a retail null cell. Remove the
+relocation, leaving its existing zero word; omit its *entire* sole-function section. Never patch
+the surviving instructions, invent a definition, choose an address from the null, or copy image
+bytes into the candidate. The following conditions are conjunctive:
+
+1. Complete v20 symbol, group and section provenance; independently bound `_ZTV` in read-only
+   image storage; table symbol owns the whole aligned, read-only COMDAT. Its `.arm_vfe_header`
+   and same-group `.arm_vfe_vtableinfo` identify that exact table and its size in words. Only
+   the observed 56-byte single-base producer form with table, derived/base/derived identities is
+   decoded; unknown encodings are refused. Offset to top is zero, every remaining word has
+   one zero-addend `ABS32`, no holes, secondary tables
+   or interior targets. Exactly one same-class adjacent D1/D0 pair has exactly one surviving
+   entry. Every other virtual pointer must match a separate bound callable; no second null
+   virtual slot. Number slots from the address point at table+8, not the ELF symbol.
+2. Independent binding, ISA and full catalogue extent of the surviving destructor agree. Its
+   original ARM entry prefix loads a candidate-relocated literal for this table+8 and stores it
+   at offset zero of the still-unmodified `this` register; no branch, conditional instruction
+   or intervening register clobber can supply the evidence. Recompare its complete section,
+   including literals, **and** the complete transformed table with retail.
+3. The removed member is an unbound whole A32 function section with verified mapping, no other
+   entry/alias except an exact D2 alias of D1, no roots and no other allocated use (including
+   headers, dependency-only sections, interior references, address-taking, and dead-to-dead
+   edges not explicitly allowed below). Reject any possible aligned placement in **the entire
+   executable mapping, including its page padding**, not merely known starts, callers or
+   symbolized functions. Compare only
+   invariant words; wildcard PC-dependent instructions, calls and unresolved relocation fields.
+   A zero-addend unconditional A32 tail branch to a bound ARM entry permits both ordinary B
+   and the v21 branch-to-next NOP. If any placement survives, refuse. This proves no surviving
+   instance of *this compiled body under the model*, not the historical identity or absence of
+   an arbitrarily different compilation. Lack of direct xrefs alone is never sufficient.
+4. A null RTTI header is a **separate proof**, never evidence that RTTI is normally zero: require
+   the exact class `_ZTI`, exclusive whole COMDAT descriptors of class/single-public-base ABI shape,
+   exact ABI vptr/addend, corresponding `_ZTS` and acyclic fully supplied base chain. Every
+   exact encoded NUL-terminated type name must be absent from the whole image. No independent
+   binding, retained use or foreign owner; reject shared, external-base, VMI, malformed,
+   cyclic, partially live or unrecognized closures. A nonnull header must match its own binding.
+   Only a v18-validated own-unwind companion, closed RTTI edges, the proved slot/header, and
+   structural nonallocated compiler/debug evidence may reference an erased entity. No other
+   allocated use, root, incomplete affected COMDAT or unexplained nonallocated reference.
+5. **Composition is veto-only.** Authorize on the fresh original owning object and preserve its
+   section identities. Before coalescing, inspect every other original input; reject overlapping
+   affected COMDAT declarations, foreign references/definitions of the erased entities or
+   either witness, or a foreign definition expected to stay external by the proof. The aggregate
+   can never grant T3. Recompare both witnesses at their exact *owner/input-section*, address
+   and complete extent after ordinary aggregate relocation; an equal copy elsewhere cannot help.
+
+**G4/G6.** Bind the compiler/profile/headers, names, image, catalogue and harness including
+`tools/vfe.py`; report per-unit counts (including zero), section removals, slot/index, zeroed
+offsets, vptr writer, text-search evidence, RTTI and unwind closures and the two independent
+aggregate comparisons with sizes and original/output hashes. Two fresh full receipts must agree
+on these proofs; bounded/private receipts do not qualify. Independently re-derive table bounds,
+class ownership, actual calls, original bindings (not circular slot guesses), unused function
+and RTTI evidence, foreign vetoes and both readbacks. Retain all ordinary source/ABI/credit checks.
+Reject steering declarations. No table, RTTI, metadata, erased function or data credit follows.
+
+**Primary source and limit.** The [Arm Compiler 5 armlink User Guide, `--vfemode=mode`](https://support.arm.com/documentation/dui0474/m/linker-command-line-options/--vfemode-mode)
+and [Elimination of unused virtual functions](https://support.arm.com/documentation/dui0474/m/linker-optimization-features/elimination-of-unused-virtual-functions)
+describe compiler VFE information and whole-section elimination of unused virtual functions and
+RTTI. `force_no_rtti` is not a reason to remove virtual functions. The manual does not identify
+this title's command line or prove a particular zero cell: T3 is the narrower image-tested model.
 
 ## Primary sources and review qualifications
 

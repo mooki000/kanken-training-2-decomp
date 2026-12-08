@@ -279,9 +279,10 @@ class NonallocatedComdatSignaturesV20Test(unittest.TestCase):
                 self.assertEqual(getattr(v20, key), value)
         self.assertFalse(v18.nonallocated_comdat_signatures)
         self.assertTrue(v20.nonallocated_comdat_signatures)
-        self.assertTrue(all(not m.nonallocated_comdat_signatures
-                            for name, m in inplace.LINKER_MODELS.items()
-                            if name not in (MODEL, "armlink5-inline-branchnop-v21")))
+        for name, policy in inplace.LINKER_MODELS.items():
+            if name == MODEL:
+                break
+            self.assertFalse(policy.nonallocated_comdat_signatures, name)
         self.assertNotIn("armlink5-inline-branchnop-v19", inplace.LINKER_MODELS)
         self.assertIn("armlink5-inline-branchnop-v19", inplace.RETIRED_LINKER_MODELS)
         self.assertEqual(inplace.DEFAULT_LINKER_MODEL, "armlink5-inline-branchnop-v2")

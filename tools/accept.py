@@ -279,7 +279,8 @@ def model_use_summary(receipt: dict) -> dict:
         pools = unit.get("literal_rebindings", [])
         removed = unit.get("removed_callees", [])
         special = unit.get("removed_special_members", [])
-        if callers or pools or removed or special:
+        t3 = unit.get("t3_actions", [])
+        if callers or pools or removed or special or t3:
             uses[unit["source"]] = {
                 "r1_callers": callers,
                 "l1_functions": sorted(unit.get("functions", [])) if pools else [],
@@ -288,8 +289,78 @@ def model_use_summary(receipt: dict) -> dict:
                 **({"u1_functions": sorted(unit.get("functions", [])),
                     "removed_special_members": special,
                     "linker_section_rewrites": unit.get("linker_section_rewrites", [])} if special else {}),
+                **({"t3_functions": sorted(unit.get("functions", [])), "t3_actions": t3} if t3 else {}),
             }
     return uses
+
+
+def t3_identity(receipt: dict) -> tuple:
+    """The same compiler inputs, foreign units, direct decisions and aggregate readbacks.
+
+    The raw ELF and .d file embed the distinct build directory. Both must have their
+    own valid digests; comparing those two digests across builds is not reproducible.
+    """
+    stable = ("source", "source_sha256", "headers_sha256", "profile", "flags", "compiler", "functions")
+    return receipt["inputs"], [
+        (tuple(u[k] for k in stable), [{k: v for k, v in a.items() if k != "object"} for a in u["t3_actions"]],
+         u["t3_witness_comparisons"]) for u in receipt["units"]]
+
+
+def t3_unit_valid(unit: dict, digest) -> bool:
+    """Validate receipt structure and one-to-one correspondence, not the ELF proof itself."""
+    count = unit.get("t3_authorization_count")
+    actions, comparisons = unit.get("t3_actions"), unit.get("t3_witness_comparisons")
+    if (type(count) is not int or count not in (0, 1) or not isinstance(actions, list)
+            or not isinstance(comparisons, list) or len(actions) != count or len(comparisons) != 2 * count):
+        return False
+    if not count:
+        return True
+    a, = actions
+    if not isinstance(a, dict) or not isinstance(a.get("absence"), dict) or not isinstance(a.get("writer"), dict):
+        return False
+    positive = ("size", "section_index", "table_section", "table_bytes", "vtable_address",
+                "witness_section", "witness_size", "witness_address", "slot_offset")
+    if (a.get("unit") != unit["source"] or a.get("input_kind") != "object" or a.get("action") != "T3_vfe"
+            or not all(type(a.get(k)) is int and a[k] > 0 for k in positive)
+            or not isinstance(a.get("object"), str) or not a["object"]
+            or not isinstance(a.get("vtable"), str) or not a["vtable"].startswith("_ZTV")
+            or not isinstance(a.get("symbols"), list) or not a["symbols"]
+            or not all(isinstance(s, str) and s for s in a["symbols"])
+            or not isinstance(a.get("section"), str) or not a["section"].startswith("i.")
+            or a["section"][2:] not in a["symbols"]
+            or not 8 <= a["slot_offset"] < a["table_bytes"] or a["slot_offset"] % 4
+            or a.get("slot_index") != (a["slot_offset"] - 8) // 4
+            or a["absence"].get("possible_placements") != 0 or a["absence"].get("alignment") != 4
+            or not all(type(a["absence"].get(k)) is int and a["absence"][k] > 0
+                       for k in ("text_size", "instruction_prefix", "text_address"))
+            or not all(type(a["absence"].get(k)) is int and a["absence"][k] >= 0
+                       for k in ("fixed_words", "bound_tail_fields"))
+            or not 0 < a["absence"]["fixed_words"] + a["absence"]["bound_tail_fields"]
+                       <= a["absence"]["instruction_prefix"] // 4
+            or not a["absence"]["instruction_prefix"] <= a["size"] <= a["absence"]["text_size"]
+            or a["writer"].get("receiver_offset") != 0 or not all(
+                type(a["writer"].get(k)) is int and a["witness_address"] <= a["writer"][k]
+                < a["witness_address"] + a["witness_size"] for k in ("load", "store", "literal"))
+            or not a["writer"]["load"] < a["writer"]["store"]
+            or not isinstance(a.get("rtti_sections"), list) or not isinstance(a.get("unwind_sections"), list)
+            or a.get("zeroed_offsets") != ([4] if a["rtti_sections"] else []) + [a["slot_offset"]]):
+        return False
+    indices = [a["section_index"], a["table_section"], a["witness_section"]]
+    for row in a["rtti_sections"] + a["unwind_sections"]:
+        if (not isinstance(row, dict) or type(row.get("index")) is not int or row["index"] <= 0
+                or type(row.get("size")) is not int or row["size"] <= 0 or not isinstance(row.get("section"), str)):
+            return False
+        indices.append(row["index"])
+    if len(indices) != len(set(indices)):
+        return False
+    for row, role, index, address, size in zip(comparisons, ("vtable", "destructor"),
+            (a["table_section"], a["witness_section"]), (a["vtable_address"], a["witness_address"]),
+            (a["table_bytes"], a["witness_size"])):
+        if (not isinstance(row, dict) or (row.get("role"), row.get("section_index"), row.get("address"),
+                row.get("size"), row.get("status")) != (role, index, address, size, "match")
+                or not digest(row.get("sha256")) or row["sha256"] != row.get("original_sha256")):
+            return False
+    return True
 
 
 def build_receipt_scope_valid(receipt: dict, model: str, *, allow_legacy_full: bool = False) -> bool:
@@ -353,6 +424,13 @@ def build_receipt_scope_valid(receipt: dict, model: str, *, allow_legacy_full: b
             functions_seen.update(unit["functions"])
     if not legacy and len(functions_seen) != credited["functions"]:
         return False
+    if linker_models.LINKER_MODELS[model].witnessed_vfe:
+        if (legacy or inputs.get("t3_stage") != "direct-proof-foreign-veto-aggregate-readback"
+                or not digest(inputs.get("names_sha256")) or not digest(inputs.get("resolver_sha256"))
+                or not all(digest(inputs["harness_sha256"].get(path))
+                           for path in linker_models.V22_BUILD_HARNESS)
+                or not all(unit.get("cache_hit") is False and t3_unit_valid(unit, digest) for unit in units)):
+            return False
     if not linker_models.LINKER_MODELS[model].per_unit_u1:
         return True
     if inputs.get("u1_stage") != "per-unit-direct-before-aggregation":
@@ -447,6 +525,7 @@ def verify_selection(out: Path, record: dict, *, required: bool = False) -> bool
         raise AcceptError(f"{out.name}: prepared models differ from the frozen selection")
     if len(builds) != 2:
         raise AcceptError(f"{out.name}: need two selected fresh-build receipts")
+    first_t3 = None
     for suffix, summary in zip(("a", "b"), builds):
         receipt_path = out / "receipts" / f"{out.name}-{suffix}.json"
         if not receipt_path.is_file() or sha256_file(receipt_path) != summary.get("receipt_sha256"):
@@ -461,6 +540,13 @@ def verify_selection(out: Path, record: dict, *, required: bool = False) -> bool
             raise AcceptError(f"{out.name}: build {suffix} models differ from the frozen selection")
         if not build_receipt_scope_valid(receipt, selection["linker_model"], allow_legacy_full=legacy_scope):
             raise AcceptError(f"{out.name}: build {suffix} lacks its required full per-unit U1 receipt")
+        if linker_models.LINKER_MODELS[selection["linker_model"]].witnessed_vfe:
+            if receipt.get("name") != f"{out.name}-{suffix}":
+                raise AcceptError("T3 requires two separately named fresh builds")
+            t3 = t3_identity(receipt)
+            if first_t3 is not None and first_t3 != t3:
+                raise AcceptError("fresh builds disagree on the per-unit T3 proof or witness")
+            first_t3 = t3
     if not builds[0].get("outputs") or builds[0]["outputs"] != builds[1].get("outputs"):
         raise AcceptError(f"{out.name}: selected build outputs differ")
     return True
@@ -534,9 +620,11 @@ def prepare(name: str, candidates_path: Path, allow_unchecked_cpp: bool = False,
     model_reviews = {
         fn: {"source": source, "rules": [
             rule for rule, functions in (("R1", use["r1_callers"]), ("L1", use["l1_functions"]),
-                                         ("U1", use.get("u1_functions", []))) if fn in functions]}
+                                         ("U1", use.get("u1_functions", [])),
+                                         ("T3", use.get("t3_functions", []))) if fn in functions]}
         for source, use in model_uses.items() if model_changes
-        for fn in sorted(set(use["r1_callers"]) | set(use["l1_functions"]) | set(use.get("u1_functions", [])))
+        for fn in sorted(set(use["r1_callers"]) | set(use["l1_functions"])
+                         | set(use.get("u1_functions", [])) | set(use.get("t3_functions", [])))
     }
     changed_units = set(candidates_sources) | set(revised_units)
     linker_rewrites, dependency_reviews = linker_review_summary(
@@ -548,6 +636,11 @@ def prepare(name: str, candidates_path: Path, allow_unchecked_cpp: bool = False,
         and builds[0].get("inputs", {}).get("linker_model") == builds[1].get("inputs", {}).get("linker_model")
         and builds[0].get("inputs", {}).get("literal_model", "none")
         == builds[1].get("inputs", {}).get("literal_model", "none"),
+        **({"t3_proofs_identical": all(build_receipt_scope_valid(b, linker_model)
+                                       and b.get("name") == f"{name}-{suffix}"
+                                       for suffix, b in zip(("a", "b"), builds))
+            and t3_identity(builds[0]) == t3_identity(builds[1])}
+           if linker_models.LINKER_MODELS[linker_model].witnessed_vfe else {}),
         "models_selected": all(
             all(b.get("inputs", {}).get(key) == value for key, value in selection.items()) for b in builds),
         "build_scope_valid": all(build_receipt_scope_valid(b, selection["linker_model"]) for b in builds),

@@ -65,8 +65,9 @@ class V21RegistrationTest(unittest.TestCase):
                 self.assertEqual(getattr(selected, key), value, key)
         self.assertTrue(selected.indirect_tail_calls and selected.switch_index_extensions)
         for name, policy in inplace.LINKER_MODELS.items():
-            if name != MODEL:
-                self.assertFalse(policy.indirect_tail_calls or policy.switch_index_extensions, name)
+            if name == MODEL:
+                break  # Later successors inherit these flags.
+            self.assertFalse(policy.indirect_tail_calls or policy.switch_index_extensions, name)
         self.assertEqual(inplace.DEFAULT_LINKER_MODEL, "armlink5-inline-branchnop-v2")
         self.assertEqual(inplace.DEFAULT_LITERAL_MODEL, "none")
 
@@ -78,7 +79,7 @@ class IndirectTailCallContextTest(unittest.TestCase):
         words = tail_call_words()
         self.assertEqual(context(words), "consistent")
         for model in inplace.LINKER_MODELS:
-            if model != MODEL and inplace.linker_model(model).removed_inline:
+            if not inplace.linker_model(model).indirect_tail_calls and inplace.linker_model(model).removed_inline:
                 with self.subTest(model=model):
                     self.assertEqual(context(words, model=model), "unresolved_control_flow")
 
@@ -333,7 +334,7 @@ class IndirectTailCallLinkTest(unittest.TestCase):
         self.assertEqual([(row.rule, row.target) for row in linker.rewrites], [("inline_insn", None)])
         self.assertEqual([row["section"] for row in linker.removed_callees], ["i.set_field18"])
         for model, policy in inplace.LINKER_MODELS.items():
-            if model != MODEL:
+            if not policy.indirect_tail_calls:
                 refused = self.fixture(tail_call_words())
                 with self.subTest(model=model), self.assertRaisesRegex(
                         inplace.LinkError, "still referenced" if policy.removed_inline else "unresolved symbol"):
@@ -452,7 +453,7 @@ class SwitchIndexExtensionTest(unittest.TestCase):
                 self.assertEqual(linked[1][1], fixture.original)
                 self.assertEqual([(row.rule, row.target) for row in linker.rewrites], [("inline_insn", None)])
                 for model, policy in inplace.LINKER_MODELS.items():
-                    if model != MODEL and policy.removed_inline:
+                    if not policy.switch_index_extensions and policy.removed_inline:
                         refused = model_test.fixture(form, window=(0xE6EF2072,))
                         refused.object = parsed(refused.object)
                         model_test.assert_refused(refused, model)
