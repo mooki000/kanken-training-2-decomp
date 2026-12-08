@@ -14,3 +14,9 @@ workers and reviewed here are cross-family; units authored by Opus subagents are
 permitted by the conditional cross-family clause (`2026-10-17-reviewer-model-family.md`).
 
 **Unchanged:** single-writer integrator, serialized heavy jobs, immutable records, frozen gates (v1.22).
+
+**Amendment (user, 2026-12-07, later the same day):** the integrator stays `anthropic/claude-opus-5-5`.
+New author, packager and scout subagents run on `openai-codex/gpt-6.2-astra` at `xhigh` thinking (the
+user judged it stronger at decompilation). Blind reviewers stay `anthropic/claude-opus-5-5` at `xhigh`, so
+units written by Astra subagents are reviewed cross-family (`2026-10-17-reviewer-model-family.md`);
+review records keep `"family": "anthropic"`. The cap of 10 concurrent subagents is unchanged.
