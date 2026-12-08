@@ -522,7 +522,7 @@
     },
     "Archive_GetEntryData": {
       "address": 1667488,
-      "evidence": "[INFERENCE] Resolves loaded data pointer for an archive entry (or embedded darc via data_0023fd80); called by Display_BindLayoutFromArchive, font loaders, and Archive_LoadEcdFontImage (src/wave9/func_0018269c.c)."
+      "evidence": "[INFERENCE] Resolves loaded data pointer for an archive entry (or embedded darc via data_0023fd80); called by Display_BindLayoutFromArchive, font loaders, and Archive_LoadEcdFontImage (src/engine/archive/archive_get_entry_data.c)."
     },
     "Archive_InitCacheTable": {
       "address": 1061600,
@@ -560,11 +560,11 @@
     },
     "Archive_LookupCacheEntry": {
       "address": 1593840,
-      "evidence": "[INFERENCE] Looks up or finds a free slot in archive slice cache table data_00242264 (src/wave9/func_0018269c.c; called by Archive_ProcessQueue)."
+      "evidence": "[INFERENCE] Looks up or finds a free slot in archive slice cache table data_00242264 (src/engine/archive/archive_get_entry_data.c; called by Archive_ProcessQueue)."
     },
     "Archive_LookupEntryOffset": {
       "address": 1582748,
-      "evidence": "[INFERENCE] Looks up byte offset of entry index in archive id's TOC table data_0024225c (src/wave9/func_0018269c.c; called by Archive_ProcessQueue)."
+      "evidence": "[INFERENCE] Looks up byte offset of entry index in archive id's TOC table data_0024225c (src/engine/archive/archive_get_entry_data.c; called by Archive_ProcessQueue)."
     },
     "Archive_ProcessQueue": {
       "address": 1638572,
@@ -1130,7 +1130,7 @@
     },
     "Display_SetLinkActive": {
       "address": 1435976,
-      "evidence": "[INFERENCE] Forwards active flag to BoundDisplayObject's linked object via func_0015e954 (src/wave6/func_0015e948.c; 23 referencing units)."
+      "evidence": "[INFERENCE] Forwards active flag to BoundDisplayObject's linked object via func_0015e954 (src/engine/layout/display_set_link_active.c; 23 referencing units)."
     },
     "Display_SetPaneAlpha": {
       "address": 1582876,
@@ -1139,7 +1139,7 @@
     },
     "Display_SetPaneVisible": {
       "address": 1582844,
-      "evidence": "[INFERENCE] Sets visibility flag bit 0 on BoundDisplayObject's primary nw::lyt pane (src/wave6/func_001826fc.c; called by AppMainUpdate fade curtains and 27 units)."
+      "evidence": "[INFERENCE] Sets visibility flag bit 0 on BoundDisplayObject's primary nw::lyt pane (src/engine/layout/display_set_pane_visible.c; called by AppMainUpdate fade curtains and 27 units)."
     },
     "Display_SetPosition": {
       "address": 1578688,
@@ -1183,7 +1183,7 @@
     },
     "Display_UpdateSlotFlag": {
       "address": 1661448,
-      "evidence": "[INFERENCE] Clears (0), sets (1), or toggles (2) bit 1 on FlagDisplayObject slot flags (src/wave6/func_00195a08.c; 24 referencing units)."
+      "evidence": "[INFERENCE] Clears (0), sets (1), or toggles (2) bit 1 on FlagDisplayObject slot flags (src/engine/layout/display_update_slot_flag.c; 24 referencing units)."
     },
     "DrawingInput_BeginSession": {
       "address": 1498052,
@@ -2535,10 +2535,10 @@
       "kind": "function",
       "evidence": "[INFERENCE] Sets task[index].binding.wait in g_task_scheduler (0x495c8c)."
     },
-    "TextTable_GetEntry": {
+    "MenuItem_GetTable0Entry": {
       "address": 1544672,
       "kind": "function",
-      "evidence": "[INFERENCE] Looks up UTF-16 string by index in TextTable."
+      "evidence": "[INFERENCE] Returns item->tables[0].entries[index] when 0 <= index < tables[0].count, else NULL; renamed from TextTable_GetEntry in c040-names-rehome-r3 (one prefix per receiver type; parallel to MenuItem_GetTable1Entry/GetTable2Entry)."
     },
     "TextureRegistry_Allocate": {
       "address": 1068996,
@@ -2640,15 +2640,15 @@
       "kind": "function",
       "evidence": "[INFERENCE] Updates TouchMotion drag tracking state and history reference."
     },
-    "TouchGroup_EnableReset": {
+    "W6ListController_EnablePreserveSelectedAndResetItems": {
       "address": 1505584,
       "kind": "function",
-      "evidence": "[INFERENCE] Enables InputGroup, samples TouchPointer, and resets item states."
+      "evidence": "[INFERENCE] Sets preserve_selected = 1 on lists[index] (when it has items), samples its pointer via TouchPointer_Sample and clears every item's countdown, value and flags 0x6; renamed from TouchGroup_EnableReset in c040-names-rehome-r3 (one prefix per receiver type; the name states both effects)."
     },
-    "TouchGroup_IsActive": {
+    "W6ListController_IsListMoving": {
       "address": 1544148,
       "kind": "function",
-      "evidence": "[INFERENCE] Queries whether InputGroup[index] mode is active."
+      "evidence": "[INFERENCE] Returns 1 when lists[index] exists and its motion has not stopped (func_0016ec14 on motion.mode returns 0), else 0; renamed from TouchGroup_IsActive in c040-names-rehome-r3 (one prefix per receiver type)."
     },
     "TouchPointer_Sample": {
       "address": 1508376,
@@ -2735,10 +2735,10 @@
       "kind": "unmatched_function",
       "evidence": "[INFERENCE] Scene 2 (User profile select (Usr_Bg_Up_01, Usr_Bg_Lo_00; transitions to Scene 3 or 13)) vtable 0x2236b8 slot04 (Update)."
     },
-    "UserSettings_SetWritingMode": {
+    "UserSave_SetWritingMode": {
       "address": 1506464,
       "kind": "function",
-      "evidence": "[INFERENCE] Updates writing-speed mode in g_active_user_save (0x280af0) and forwards speed scale to DrawingInput singleton."
+      "evidence": "[INFERENCE] Updates writing-speed mode in g_active_user_save (0x280af0) and forwards speed scale to DrawingInput singleton; renamed from UserSettings_SetWritingMode in c040-names-rehome-r3 (one prefix per receiver: the active user save, parallel to UserSave_GetWritingMode)."
     },
     "UserSetupScene_Dtor": {
       "address": 1838420,
@@ -2780,15 +2780,15 @@
       "kind": "function",
       "evidence": "[INFERENCE] Computes NUL-terminated UTF-16 string length (6+ callers)."
     },
-    "WidgetController_Destroy": {
+    "TopBgPanel_Dtor": {
       "address": 1436580,
       "kind": "function",
-      "evidence": "[INFERENCE] Releases all WidgetSlot ResourceEvents owned by WidgetController."
+      "evidence": "[INFERENCE] Destructor body: releases all WidgetSlot ResourceEvents owned by the TopBgPanel and returns it; renamed from WidgetController_Destroy in c040-names-rehome-r3 (one prefix per receiver type, _Dtor style)."
     },
-    "WidgetController_SetSlotActive": {
+    "CharacterPanel_SetSlotActive": {
       "address": 1501152,
       "kind": "function",
-      "evidence": "[INFERENCE] Sets active/visibility state on WidgetController slot[index] (8+ callers)."
+      "evidence": "[INFERENCE] Sets or clears state flag 0x4 (set when disabled) on CharacterPanel slots[index] and sets its display active by type; renamed from WidgetController_SetSlotActive in c040-names-rehome-r3 (one prefix per receiver type)."
     },
     "_ZGVZ16matrix34IdentityvE14identity_value": {
       "address": 2373880,
@@ -9028,7 +9028,7 @@
     "CharacterPanel_MatchesItemAnswer": {
       "address": 1790484,
       "kind": "unmatched_function",
-      "evidence": "[INFERENCE] Answer judge (panel, item): concatenates the characters of CharacterPanel answer cells 11-17 (empty cells skipped, func_00177bf4) and compares the result with each accepted answer of the MenuItem (TextTable_GetEntry, Utf16_Length, func_0016e5cc); mode-32 records accept a 3-unit answer whose first and last units equal those of the first accepted answer; only caller func_001df9d0 (call at 0x001DFA3C)."
+      "evidence": "[INFERENCE] Answer judge (panel, item): concatenates the characters of CharacterPanel answer cells 11-17 (empty cells skipped, func_00177bf4) and compares the result with each accepted answer of the MenuItem (MenuItem_GetTable0Entry, Utf16_Length, func_0016e5cc); mode-32 records accept a 3-unit answer whose first and last units equal those of the first accepted answer; only caller func_001df9d0 (call at 0x001DFA3C)."
     },
     "DSP_ReadPipeIfPossible": {
       "address": 1355528,
@@ -9434,6 +9434,1711 @@
       "address": 1052020,
       "kind": "unmatched_function",
       "evidence": "[INFERENCE] CTR-SDK application entry point: the startup entry at 0x00100000 calls it last (call at 0x0010001C, after nninitSystem, nninitStartUp and the static constructors) and then branches to the svc 0x03 ExitProcess wrapper at 0x00100D6C; it initializes applet hooks, fs, graphics, HID and the worker threads and runs the frame loop."
+    },
+    "AbilityDetourScene_RefreshModeDisplay": {
+      "address": 1492316,
+      "kind": "function",
+      "evidence": "[INFERENCE] Run on mode changes: clears list 0's selection (func_00178e98), passes -1 to func_00171000(objects) when previous_modes[0] was 1 or 2, then for mode 1 or 2 applies handle-panel entry 27 or 28 (func_00173d8c) and object 8 or 9 (func_00171000); 3 call sites (func_001bda14, func_001bdb70, +1); src/game/ability/ability_detour_position_icons.c."
+    },
+    "AbilityDetourScene_UpdateMode": {
+      "address": 1825300,
+      "kind": "function",
+      "evidence": "[INFERENCE] Advances scene->elapsed in modes 1/2, calls func_00170fc4 at 45.0f, and on func_0017710c(controls,0)==0 moves mode 1->2 or mode 2->0; 1 call site (_ZN18AbilityDetourScene11onSubUpdateEv); src/game/scenes/scene_17_mode_update.cpp."
+    },
+    "AbilityDetourScene_UpdateTransition": {
+      "address": 1825648,
+      "kind": "function",
+      "evidence": "[INFERENCE] Curtain transition after a mode change: mode 3 closes curtain 7 (func_00181b68(7, 1, 1)); mode 4 waits for TransitionCurtain_IsActive(7) == 0, calls AbilityDetourScene_RefreshModeDisplay and reopens the curtain; mode 5 waits again, then zeroes stack_index; previous_modes saved on each step; 1 call site (_ZN18AbilityDetourScene11onSubUpdateEv); src/game/scenes/scene_17_ability_detour_step.c."
+    },
+    "AbilityIntroScene_UpdateFlowStep": {
+      "address": 1750656,
+      "kind": "function",
+      "evidence": "[INFERENCE] Steps scene->modes[stack_index]: ticks elapsed and fires timed object events in modes 2-9, advances on control input, cycles records entries down to mode 15; 1 call site (_ZN17AbilityIntroScene11onSubUpdateEv); src/game/scenes/scene_10_flow.cpp."
+    },
+    "AllocationRecordTable_AllocateRecords": {
+      "address": 1117912,
+      "kind": "function",
+      "evidence": "[INFERENCE] For each of the 8 AllocationRecordTable records at bss_0049cb24 stores func_0019d798(1, 4, count * 8) in .allocation and count in .count; 2 call sites (Engine_EnterSuspendMode, Engine_EnterMainMode); src/engine/graphics/render_queue_pool_allocate.c."
+    },
+    "AllocationRecordTable_FreeRecords": {
+      "address": 1233640,
+      "kind": "function",
+      "evidence": "[INFERENCE] Frees each non-null allocation of the 8 AllocationRecordTable records at bss_0049cb24 via HeapManager_Free and zeroes its allocation and count; byte-identical twin of AllocationRecordTable_FreeRecordsOnExit; 2 call sites (Engine_WaitAndShutdown, Engine_TeardownPools); src/engine/graphics/render_queue_pool_teardown.c."
+    },
+    "AllocationRecordTable_FreeRecordsOnExit": {
+      "address": 1069188,
+      "kind": "function",
+      "evidence": "[INFERENCE] Frees each non-null allocation of the 8 AllocationRecordTable records at bss_0049cb24 via HeapManager_Free and zeroes its allocation and count; called only from nnMain's exit sequence; byte-identical twin of AllocationRecordTable_FreeRecords; 1 call site (nnMain); src/engine/graphics/allocation_record_table_free_records_on_exit.c."
+    },
+    "AnimationState_AddToCurrent": {
+      "address": 1784844,
+      "kind": "function",
+      "evidence": "[INFERENCE] When slots[1] is set and the state is enabled, adds delta to current, clamps it to [lower, upper] and repositions the bar via AnimationState_SetBarPosition; called from DevStub19Scene::onSubUpdate; 1 call site (_ZN14DevStub19Scene11onSubUpdateEv); src/game/extra/dev_scene_19_slider_clamp.c."
+    },
+    "AnimationState_GetBoundState": {
+      "address": 1548816,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns 0 if state->finish==state->start, 2 if state->current==state->lower, 3 if state->current==state->upper, else 1; 20 call sites (func_001608b4, func_001b8424, +15); src/engine/scene/scene_animation_get_bound_state.c."
+    },
+    "AnimationState_ReleaseResources": {
+      "address": 1786296,
+      "kind": "function",
+      "evidence": "[INFERENCE] Releases slot assets, passes a temp name table built from controller mask bits to Archive_ReleaseDescriptorTable, zeroes masks, calls MotionState_Release, sets disabled=1; 1 call site (Scene_ReleaseComponents); src/engine/scene/scene_component_001b41b8_release.c."
+    },
+    "AnimationState_SetBarPosition": {
+      "address": 1503880,
+      "kind": "function",
+      "evidence": "[INFERENCE] Moves the bar sprites (slots[2], and slots[3] when present, guarded by slots[1]) to (76 - value, 109), then sets the drag-touch rectangle to (76 - bar_length - value, 96, bar_length, 26) and marks it active; 5 call sites (func_0017a258, func_001b3c0c, +3); src/engine/scene/scroll_bar_set_offset.c."
+    },
+    "AnimationState_SetEnabled": {
+      "address": 1498664,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls func_0016f208(state, slot, enabled) for slots 0,2 (plus 1,3 if state->has_secondary), then sets state->disabled = !enabled; 10 call sites (QuestionHandwriting_MainController, IdiomDictionary_MainController, +4); src/game/dictionary/dictionary_control_set_slot.c."
+    },
+    "AnimationState_UpdateNextTouch": {
+      "address": 1785604,
+      "kind": "function",
+      "evidence": "[INFERENCE] Polls next_touch when enabled with bit 2 clear; anim 2 if d==3 and button 0x200000, anim 0 if d==1; may round current up a step, capped at upper; 1 call site (func_001b4310); src/game/common/scroll_widget_next_update.c."
+    },
+    "AnimationState_UpdatePrevTouch": {
+      "address": 1785948,
+      "kind": "function",
+      "evidence": "[INFERENCE] Gets drag state from state->prev_touch; drag 3 with button 0x200000 applies anim 1 and snaps state->current to a lower step multiple (min 0); drag 1 applies anim 0; 1 call site (func_001b4310); src/game/common/scroll_widget_prev_update.c."
+    },
+    "AppControl_TickSuspendCountdown": {
+      "address": 1318004,
+      "kind": "function",
+      "evidence": "[INFERENCE] If suspended==1, runs and clears callback if non-null, binds tasks[0] to func_0010433c with wait 0, returns 1; else decrements nonzero suspended, returns 0; 1 call site (func_001415e8); src/engine/system/scheduler_tick_suspend.c."
+    },
+    "AppSelection_GetAttempts": {
+      "address": 1950032,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns the attempts field of the global app selection state (g_app_selection_state at bss_0028c1f0); 2 call sites (func_001a2fc4, QuestionHandwriting_RecordAnswerResult); src/game/common/app_selection_get_attempts.c."
+    },
+    "AppSelection_GetCategory": {
+      "address": 1524804,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns the category field of the global app selection state g_app_selection_state (bss_0028c1f0); 18 call sites (func_001a2fc4, Exam_SelectGradeController, +5); src/game/common/app_selection_get_category.c."
+    },
+    "AppSelection_GetPrevious": {
+      "address": 1521184,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns the 'previous' field of the global app selection state g_app_selection_state (bss_0028c1f0); 10 call sites (Exam_SelectGradeController, Exam_MainController, +5); src/game/common/app_selection_get_previous.c."
+    },
+    "AppSelection_GetSuccesses": {
+      "address": 1950048,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns the successes field of the global app selection state (g_app_selection_state); 2 call sites (func_001a2fc4, QuestionHandwriting_RecordAnswerResult); src/game/common/app_selection_get_successes.c."
+    },
+    "AppSelection_SetCategory": {
+      "address": 1519720,
+      "kind": "function",
+      "evidence": "[INFERENCE] Writes the given int to g_app_selection_state.category (bss_0028c1f0); 8 call sites (Exam_SelectGradeController, func_001a3978, +4); src/game/common/app_selection_set_category.c."
+    },
+    "AppSelection_SetPrevious": {
+      "address": 1519580,
+      "kind": "function",
+      "evidence": "[INFERENCE] Writes the argument into the previous field of the global app selection state (g_app_selection_state); 9 call sites (Exam_SelectGradeController, func_001ab680, +4); src/game/common/app_selection_set_previous.c."
+    },
+    "AppSelection_SetSelection": {
+      "address": 1519704,
+      "kind": "function",
+      "evidence": "[INFERENCE] Stores the given int into the selection field of the global app selection state (g_app_selection_state); 12 call sites (Exam_SelectGradeController, func_001a3978, +6); src/game/common/app_selection_set_selection.c."
+    },
+    "AppSelection_SetSuccesses": {
+      "address": 1950256,
+      "kind": "function",
+      "evidence": "[INFERENCE] Stores the given value into the successes field of the global app selection state (g_app_selection_state); 2 call sites (QuestionHandwriting_RecordAnswerResult, _ZN24QuestionHandwritingScene6onInitEv); src/game/common/app_selection_set_successes.c."
+    },
+    "ArchiveJiten_GetEntryAttributes": {
+      "address": 1952724,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns (const unsigned short *)((char *)resource->entries + entries[index].attributes_offset), or NULL if entries is null or the offset is zero; 1 call site (func_00177198); src/engine/layout/text_resource_get_entry_alt.c."
+    },
+    "ArchiveJiten_IsSecondaryPending": {
+      "address": 1953468,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns true when the PackedRecordSet's state is 1, the state ArchiveJiten_RequestSecondary sets and ArchiveJiten_PollSecondary waits on before loading the records (then state 2); 2 call sites (func_001608b4, func_001df028); src/game/question/question_is_first_state_active.c."
+    },
+    "ArchiveSiken_IsEntryPending": {
+      "address": 1519400,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns true when the RecordSet's state is 1, the state ArchiveSiken_CommitRequest sets and ArchiveSiken_PollDeferredEntry waits on before loading the records; 7 call sites (func_001a7b54, Exam_SelectGradeController, +4); src/game/common/common_is_kind_one.c."
+    },
+    "ArrayOwner_Ctor": {
+      "address": 1526960,
+      "kind": "function",
+      "evidence": "[INFERENCE] Constructor body: sets index to -1, count and elements to 0, returns object; called from the scene Enter functions; 17 call sites (QuestionChoiceScene_Enter, ExamScene_Enter, +15); src/engine/layout/array_owner_ctor.cpp."
+    },
+    "ArrayOwner_Dtor": {
+      "address": 1525944,
+      "kind": "function",
+      "evidence": "[INFERENCE] Destructor body: when elements is set destroys the array via the runtime helper func_00100c80(elements, func_001ef880), frees it via func_001ef888 (HeapManager_Free) and zeroes elements; returns owner; 17 call sites (QuestionChoiceScene_Enter, ExamScene_Enter, +15); src/engine/layout/layout_command_state_001748b8.c."
+    },
+    "AttributeCursor_GetRecordChildCount": {
+      "address": 1206260,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns cursor->record->child_count, the child count of the record the AttributeCursor points to; 1 call site (func_00111af4); src/engine/system/resource_pub_attr_cursor_get.c."
+    },
+    "AudioManager_StopChannel": {
+      "address": 1524540,
+      "kind": "function",
+      "evidence": "[INFERENCE] If active, for slots 0-3 (channel -1) or given slot with resource!=-1, sets resource=-1 then calls func_00183f24(object, (int)(duration/rate)) if object nonzero; 23 call sites (MainMenuScene_Update, CreditsScene_Update, +19); src/engine/audio/audio_manager_fade_channel.c."
+    },
+    "CTR_DSP_ConvertProcessAddressFromDspDram": {
+      "address": 1343636,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets *output to ~0u, calls func_0014af70(data_00242afc.session, value, output) if session is nonzero, and returns Result 0xC8A0A7F8 regardless; 2 call sites (func_001462e0); src/sdk/snd/dsp_convert_process_address_from_dsp_dram.cpp."
+    },
+    "CTR_DSP_GetSemaphoreEventHandle": {
+      "address": 1334960,
+      "kind": "function",
+      "evidence": "[INFERENCE] Tail-calls DSP_GetSemaphoreEventHandle(session, output) if data_00242afc.session is non-null, else returns Result 0xC8A0A7F8; 1 call site (func_00142838); src/sdk/snd/dsp_get_semaphore_event_handle.cpp."
+    },
+    "CTR_DSP_RecvData": {
+      "address": 1335304,
+      "kind": "function",
+      "evidence": "[INFERENCE] Forwards to DSP_RecvData(data_00242afc.session, id, value) when the session is set, else returns 0xC8A0A7F8; 1 call site (func_0013e894); src/sdk/snd/dsp_recv_data.cpp."
+    },
+    "CTR_DSP_RecvDataIsReady": {
+      "address": 1334792,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns func_001480d4(data_00242afc.session, id, value) when the session is nonzero, else returns error 0xC8A0A7F8; 1 call site (func_0013e894); src/sdk/snd/dsp_recv_data_is_ready.cpp."
+    },
+    "CTR_DSP_SetSemaphore": {
+      "address": 1343508,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns DSP_SetSemaphore(session, flags) if data_00242afc.session is non-null, else 0xC8A0A7F8; 2 call sites (func_001462e0); src/sdk/snd/dsp_set_semaphore.cpp."
+    },
+    "CTR_DSP_SetSemaphoreMask": {
+      "address": 1334916,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls DSP_SetSemaphoreMask with the 16-bit flags if g_ctr_dsp_state.session is set and returns its result, else returns 0xC8A0A7F8; 1 call site (func_00142838); src/sdk/snd/dsp_set_semaphore_mask.cpp."
+    },
+    "CTR_DSP_WriteProcessPipe": {
+      "address": 1334844,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls DSP_WriteProcessPipe(session, command, buffer, size) if data_00242afc.session is non-null, else returns 0xC8A0A7F8; 2 call sites (func_0013e894, func_001462e0); src/sdk/snd/dsp_write_process_pipe.cpp."
+    },
+    "CTR_ERR_ThrowFatalResult": {
+      "address": 1649404,
+      "kind": "function",
+      "evidence": "[INFERENCE] Unless result level (signed bits 27-31) is 1 or -7, fills global FatalErrorInfo (version 0xF2AD, result, address) and passes it to CTR_ERR_ConnectAndThrow; 30 call sites (func_001151e4, CTR_APT_OpenSession, +22); src/sdk/misc/err_throw_fatal_result.c."
+    },
+    "CTR_FS_IsSdmcDetected": {
+      "address": 1183416,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls FSUSER_IsSdmcDetected on the FS user session handle, passes failures to CTR_ERR_ThrowFatalErr, and returns the detected flag, which has no default value; 1 call site (func_0019e57c); src/sdk/fs/fs_is_sdmc_detected.cpp."
+    },
+    "CharacterPanel_ApplySlotNameTable": {
+      "address": 1500128,
+      "kind": "function",
+      "evidence": "[INFERENCE] Applies bss_00246f4c[index] and value to screen->slots[index]'s display via func_0017a968, then calls slot->set_active(1); returns early if slot or its object is null; 4 call sites (func_00179724, func_001b6098); src/game/common/character_panel_apply_slot_name_table.cpp."
+    },
+    "CharacterPanel_DeactivateModeSlots": {
+      "address": 1793500,
+      "kind": "function",
+      "evidence": "[INFERENCE] Deactivates mode slots 8 and 9 via CharacterPanel_SetSlotActive(…, 0), then clears the state bit 0x2 CharacterPanel_SelectModeSlot sets in each slot that has an object; 2 call sites (func_00168d14, QuestionChoice_TextController); src/game/question/question_widget_clear_lock.c."
+    },
+    "CharacterPanel_GetCharacter": {
+      "address": 1499196,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns text[0] of character slot index + 11 when that slot has an object and state flag 0x10, else 0; 11 call sites (func_001b9f18, func_001bd68c, +5); src/game/common/character_panel_get_entry.c."
+    },
+    "CharacterPanel_IsModeSlotAnimationPlaying": {
+      "address": 1793160,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns Display_IsAnimationPlaying(…, 0) for mode slot 8 when primary is set, else slot 9 (the slots CharacterPanel_SelectModeSlot shows); 0 if the slot or its object is null; 1 call site (QuestionHandwritingScene_JudgeStep); src/game/question/question_handwriting_panel_state.c."
+    },
+    "CharacterPanel_PlaceSlotAtRow": {
+      "address": 1793216,
+      "kind": "function",
+      "evidence": "[INFERENCE] Positions panel->slots[slot_index] object at bss_00246f7c placement x (negated if func_00179148()==0), y - row*33, updates it by type, then calls set_active(obj, 1); 2 call sites (func_0016dc50, func_001b6098); src/game/common/character_panel_position_slot.cpp."
+    },
+    "CharacterPanel_SelectAndSetCharacter": {
+      "address": 1500700,
+      "kind": "function",
+      "evidence": "[INFERENCE] Clamps selected to [minimum, character_count - 1], stores it in panel->selected and writes character into slot selected + 11 via func_0016e648; 7 call sites (func_001dfe88, QuestionChoice_TextController, +3); src/game/common/character_panel_set_char.c."
+    },
+    "CharacterPanel_SelectModeSlot": {
+      "address": 1547868,
+      "kind": "function",
+      "evidence": "[INFERENCE] Maps mode 0/1 to slot 8/9 and sets primary, calls func_001b5b60, ORs 0x2 into slot state flags if set, then calls CharacterPanel_SetSlotActive(self, slot, 1); 3 call sites (QuestionHandwritingScene_JudgeStep, QuestionChoice_TextController); src/game/question/choice_panel_select_mode_slot.c."
+    },
+    "CharacterPanel_SetIndicator": {
+      "address": 1501080,
+      "kind": "function",
+      "evidence": "[INFERENCE] Updates indicator slot 10: deactivates it via CharacterPanel_SetSlotActive when (unsigned)value >= 3, applies value via func_001b5b60, then activates it; 4 call sites (func_0016d600, func_0016dae8); src/game/common/character_panel_set_indicator.cpp."
+    },
+    "CharacterPanel_SetSelectedIndex": {
+      "address": 1498192,
+      "kind": "function",
+      "evidence": "[INFERENCE] Clamps index to [controller->minimum, character_count-1], calls func_001b5cc0(controller, 4, index), stores it in controller->selected and returns it; 13 call sites (func_001dfe88, func_001b9f18, +6); src/game/common/character_panel_get_char.c."
+    },
+    "CharacterPanel_SetSlot7Active": {
+      "address": 1792552,
+      "kind": "function",
+      "evidence": "[INFERENCE] Tail-calls CharacterPanel_SetSlotActive(panel, 7, enabled); 2 call sites (IdiomDictionary_MainController, KanjiDictionary_MainController); src/game/dictionary/dictionary_widget_set_active.c."
+    },
+    "CharacterPanel_SetSlot7State": {
+      "address": 1545448,
+      "kind": "function",
+      "evidence": "[INFERENCE] Remaps index 2->1 if slots[7] flag 0x08, sets/clears flags 0x08 by index, passes index to func_0017a968, then dispatches on func_0017a9a0 result 3/5/6; 5 call sites (func_0015f8f0, QuestionHandwriting_InputController, +3); src/game/common/character_panel_set_slot7.c."
+    },
+    "CharacterPanel_SetSlots19To26Active": {
+      "address": 1478416,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls CharacterPanel_SetSlotActive(panel, index, enabled) for slots 19 through 26 in order; 4 call sites (QuestionHandwriting_InputController, QuestionHandwritingScene_JudgeStep); src/game/question/question_handwriting_set_pad_buttons.c."
+    },
+    "CharacterPanel_SetSlotsActive": {
+      "address": 1791212,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls func_0016e7e0(screen, i, 0) for slots 0-26 when disabled; otherwise sets slots to 1 based on per-slot state.flags masks 1/2/16, skipping 10; no catalogued call site; src/game/common/character_panel_set_slots_active.cpp."
+    },
+    "CharacterPanel_SetTextAndMaskedLines": {
+      "address": 1478464,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets slot 0x13 to text, then for each text line writes a masked copy (U+25A1 for kanji, 'N' otherwise) to slots 0x14-0x1A via func_0016e47c, filling the remaining slots with U+3000; 5 call sites (QuestionHandwriting_InputController, QuestionHandwritingScene_JudgeStep, +1); src/game/question/handwriting_build_hint_boxes.c."
+    },
+    "CharacterPanel_UpdateSlot7FlagAndZ": {
+      "address": 1545188,
+      "kind": "function",
+      "evidence": "[INFERENCE] Clears/sets slot 7 state.flags bit 0 by active, sets bound position[2] to 2.7f or 0.6f, then re-applies position via func_00181700/func_0015e684; 20 call sites (func_001dfe88, func_00160694, +10); src/game/question/question_queued_display_position.c."
+    },
+    "CharacterPanel_UpdateSlot9FlagBit0": {
+      "address": 1545116,
+      "kind": "function",
+      "evidence": "[INFERENCE] If owner->slots[9] and its object are non-null, clears bit 0 of state.flags when enabled is nonzero and sets it when enabled is zero; 6 call sites (func_00160694, func_001608b4, +2); src/game/question/question_choice_binding_flags.c."
+    },
+    "ChoiceCollection_ApplyEntryNameTable": {
+      "address": 1801372,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls func_0017a968(obj?&obj->bound.base:0, labels[index-0x31], value, 0) for non-null entries[index]; 0x31/0x32 pass 1, only if active and selected != value; 2 call sites (func_001b7530); src/game/question/question_screen_apply_label_anim.c."
+    },
+    "ChoiceCollection_DeactivateAllChoices": {
+      "address": 1799576,
+      "kind": "function",
+      "evidence": "[INFERENCE] For each choice index below screen->count, deactivates its four entries (ids index+1, +0x0D, +0x19, +0x25) via func_0016e1d0(screen, id, 0); 1 call site (func_001ddfb4); src/game/question/question_screen_hide_all.c."
+    },
+    "ChoiceCollection_Dtor": {
+      "address": 1801464,
+      "kind": "function",
+      "evidence": "[INFERENCE] Destructor body whose address is stored by the component getter func_001b7360: for each of the 55 non-null entries releases its object via ResourceEvent_Release, clears it, frees the entry via Engine_DeleteWrapper and nulls it; returns controller; address stored by func_001b7360; src/game/common/selection_collections_destroy.cpp."
+    },
+    "ChoiceCollection_SetSelected": {
+      "address": 1799204,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets screen->selected, calls func_0016e1d0(screen, id, 0) for ids index+1/+0x0d/+0x19/+0x25, then passes 1 per entry by selection, or only id 0x25 if mode==3; 2 call sites (func_0015f8f0, func_001ddfb4); src/game/question/question_screen_clear_selections.c."
+    },
+    "ChoiceGrid_ActivateEntryObjects": {
+      "address": 1783660,
+      "kind": "function",
+      "evidence": "[INFERENCE] Activates entry's non-null slot objects (flag-gated slots 2-4) by type, then sets remaining=400.0f, selected=-1, state=2, result=-1; 2 call sites (func_001b38c4); src/game/common/choice_grid_activate_entry_objects.cpp."
+    },
+    "DictionaryControl_HandleColumnTouch": {
+      "address": 1769864,
+      "kind": "function",
+      "evidence": "[INFERENCE] On touch (flag 0x200000), finds the column 0-4 hit (x 58+41*col, y 30-193), sets screen->selection = 4-col, then calls func_0016ff08(screen, 6, ...); 1 call site (func_001b0600); src/game/dictionary/dictionary_control_touch_hit.c."
+    },
+    "DictionaryControl_SetEnabled": {
+      "address": 1498384,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls func_0016ff68(screen,i,0) for i=0..9 if !enabled; else (screen,i,1) for 0,1,4 plus layout 0/1 extras and func_0016ff08; sets screen->active; 4 call sites (IdiomDictionary_MainController, KanjiDictionary_MainController); src/game/dictionary/dictionary_control_set_all.c."
+    },
+    "DictionaryControl_SetSlotActive": {
+      "address": 1507176,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets screen->slots[index] enabled flag (label_index=-1 when disabled) and forwards it to the bound display object by type (3/5/6 handlers); 16 call sites (func_0016d554, func_0016dd10); src/game/dictionary/dictionary_control_set_active.c."
+    },
+    "DictionaryControl_SetSlotPosition": {
+      "address": 1507080,
+      "kind": "function",
+      "evidence": "[INFERENCE] Writes x and y into slots[index]'s display object position, then re-applies it by type: 5 Display_SetPosition3D, 6 Display_SetRotation (which receives the x/y/z position); 6 call sites (func_0016dd10, func_001b02a4, +2); src/game/dictionary/dictionary_control_set_pos.c."
+    },
+    "DisplayLayer_InitPool": {
+      "address": 1073368,
+      "kind": "function",
+      "evidence": "[INFERENCE] Zeroes the initialized, active, pending and count fields of bss_0049cbd0; called once, from nnMain; 1 call site (nnMain); src/engine/layout/display_layer_pool_init.c."
+    },
+    "DisplayObjectList_Clear": {
+      "address": 1599620,
+      "kind": "function",
+      "evidence": "[INFERENCE] Walks object->head list, clearing queued and unlinking queued nodes with base.types[0] of 5 or 6, then sets object->head to NULL; no-op if head is NULL; 3 call sites (func_00135c74, func_00197220); src/engine/layout/display_layer_clear_group.c."
+    },
+    "DisplayQueue_EnableCounter": {
+      "address": 1698636,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets the enabled field of the global display queue counter (g_display_queue_counter) to 1; 2 call sites (func_00101784, SaveRequest_Update); src/engine/layout/display_queue_counter_enable.c."
+    },
+    "DisplayQueue_SetCounter": {
+      "address": 1085964,
+      "kind": "function",
+      "evidence": "[INFERENCE] Stores the argument into g_display_queue_counter.counter (bss_00495c70.counter); called from Engine_StartupInit; 1 call site (Engine_StartupInit); src/engine/layout/display_queue_counter_set.c."
+    },
+    "DisplayQueue_SetCounterModeOne": {
+      "address": 1091604,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets the mode field of the DisplayQueueCounter at bss_00495c70 to 1; only call site is Engine_StartupInit; 1 call site (Engine_StartupInit); src/engine/layout/display_queue_counter_set_mode.c."
+    },
+    "DisplaySet_GetInstance": {
+      "address": 2010592,
+      "kind": "function",
+      "evidence": "[INFERENCE] Lazily fills null bss_00245364.handles[0..31] with new W8DisplayHandle under guard data_0023ecdc, then returns &bss_00245364; 1 call site (SceneBase_InitComponents); src/wave18/func_001eade0.cpp."
+    },
+    "DisplaySet_ResetHandles": {
+      "address": 2010840,
+      "kind": "function",
+      "evidence": "[INFERENCE] Releases each non-null screen->handles[0..31] object, then resets slot: passes text and its size to func_0019df08, colors 255, position 0.0f, scale 1.0f, object 0; 1 call site (Scene_ReleaseComponents); src/engine/scene/scene_func_001eaed8.c."
+    },
+    "DisplaySet_SetPositionX": {
+      "address": 1544496,
+      "kind": "function",
+      "evidence": "[INFERENCE] Tail-calls DisplaySet_SetPosition with x, keeping screen->handles[index]'s position.y if the handle is non-null, else passing the given y; 4 call sites (func_00168a4c, func_0017775c); src/engine/layout/display_set_set_x.c."
+    },
+    "DisplaySet_SetPositionY": {
+      "address": 2011012,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets y via DisplaySet_SetPosition(screen, index, x, y), keeping screen->handles[index]'s position.x if the handle exists, else using y as x; 2 call sites (func_0015fc3c, func_001dda24); src/engine/layout/display_set_set_y.c."
+    },
+    "Display_AttachToLayer": {
+      "address": 1578408,
+      "kind": "function",
+      "evidence": "[INFERENCE] Stores screen and index in the object and, unless it is already queued, inserts it into the func_00196cb8(screen, index) layer list before the first node whose position[2] is not smaller, then marks it queued; 9 call sites (AppBootInit, DrawingInput_InitDisplays, +5); src/engine/layout/display_attach_to_screen_layer.c."
+    },
+    "Display_GetBindingFontSize": {
+      "address": 1435120,
+      "kind": "function",
+      "evidence": "[INFERENCE] Reads the font size of bindings[index]'s text pane into *width and *height via func_0015e60c (copies the TextBox m_FontSize pair at +0xe4); 2 call sites (func_00170c20); src/engine/layout/display_alignment_get_bounds.c."
+    },
+    "Display_ResetAnimationSlot": {
+      "address": 1436328,
+      "kind": "function",
+      "evidence": "[INFERENCE] Resets object->slots[index] by setting its state to 0 and its progress to 0.0f; 2 call sites (func_001c2e98, func_001ebb14); src/engine/layout/display_reset_animation_slot.c."
+    },
+    "Display_SetBindingAlpha": {
+      "address": 1436124,
+      "kind": "function",
+      "evidence": "[INFERENCE] Stores alpha in object->bindings[index]->alpha, then calls func_0017aa90(holder->pane, red, green, blue, alpha) for that binding; 1 call site (func_001ebb14); src/engine/layout/display_set_pane_color_slot.c."
+    },
+    "Display_SetBindingDuration": {
+      "address": 1504564,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets object->bindings[index].mode to 2 when duration is -1.0f; otherwise stores duration in binding->duration and sets mode to 1; 4 call sites (TransitionScene_Activate, func_0016f608, +2); src/engine/layout/display_set_animation_duration.c."
+    },
+    "Display_SetBindingSpeed": {
+      "address": 1490816,
+      "kind": "function",
+      "evidence": "[INFERENCE] Writes the float argument into the speed field of the binding at object->bindings[index]; 4 call sites (func_0016fcdc, func_001c32f4); src/engine/layout/display_set_animation_speed.c."
+    },
+    "Display_SetBindingTextureMode2AndUnbind": {
+      "address": 1577188,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets bindings[index]'s texture_mode to 2, then binds texture -1 via func_00181100(object, -1, 0); 3 call sites (AppBootInit, func_0016eea4); src/engine/layout/display_unbind_texture_slot.c."
+    },
+    "Display_SetBindingTextureMode3": {
+      "address": 1573892,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets object->bindings[index]->payload.texture_mode to the constant 3; 4 call sites (DrawingInput_InitDisplays, func_00170a20, +1); src/engine/layout/display_bind_texture_slot.c."
+    },
+    "Display_SetBindingValue": {
+      "address": 1436360,
+      "kind": "function",
+      "evidence": "[INFERENCE] Looks up bindings[index] on the bound display object and writes the float value to both the binding's value field and its target's value field; 2 call sites (func_001af154, func_001ebb14); src/engine/layout/display_set_animation_frame.c."
+    },
+    "Display_SetPaneLinkVisible": {
+      "address": 1435988,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls SetVisibleRaw(active) on the pane pointed to by link->pane; no catalogued call site; src/engine/layout/display_pane_link_set_active.cpp."
+    },
+    "Display_SetPaneTextAndBasePositionV": {
+      "address": 1435696,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls alignment->pane->SetTextPositionV(value), then alignment->pane->SetBasePositionV(value), passing the same value to both; no catalogued call site; src/engine/layout/display_set_pane_text_and_base_position_v.cpp."
+    },
+    "Display_SetPartAlpha": {
+      "address": 1436012,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets object->parts[index]->alpha, then calls func_0015e3f4 with the part's surface, its red/green/blue values and the new alpha; 1 call site (func_001eb95c); src/engine/layout/display_data_set_part_alpha.c."
+    },
+    "Display_SetPartFontSize": {
+      "address": 1435172,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets the font size of parts[index]'s text pane to (x, y) via func_0015e634 (TextBox::SetFontSize); 3 call sites (func_0017060c, func_001eb95c); src/engine/layout/display_data_set_part_size.c."
+    },
+    "Display_SetSizeTruncatedWidth": {
+      "address": 1988376,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls Display_SetSize with integer-truncated width and unchanged height when the object is non-null, then returns the object; 1 call site (func_001c134c); src/engine/layout/display_set_origin_2d.c."
+    },
+    "Display_SetTexCoords": {
+      "address": 1363968,
+      "kind": "function",
+      "evidence": "[INFERENCE] On bindings[0]'s picture pane sets one texture-coordinate set (func_0014e504(pane, 1)) and writes coordinates as set 0 via func_0014d02c, which also marks the material texture dirty; 6 call sites (DrawingInput_InitDisplays, func_00170a20, +2); src/engine/layout/display_set_tex_coords.c."
+    },
+    "Display_SetTextSpacing": {
+      "address": 1434792,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets character spacing then line spacing on the DisplayPaneLink's pane via SetCharSpace and SetLineSpace; no catalogued call site; src/engine/layout/display_set_text_spacing.cpp."
+    },
+    "Display_SetTextTopColor": {
+      "address": 1507348,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets the top text colour of bindings[0]'s text pane to (red, green, blue, alpha) via func_0015e57c (TextBox::SetTextColor(TEXTCOLOR_TOP)); 16 call sites (UserSetupScene_Update, func_001c3d14, +9); src/engine/layout/display_data_set_bottom_color.c."
+    },
+    "Display_UpdateBindingFlag": {
+      "address": 1436256,
+      "kind": "function",
+      "evidence": "[INFERENCE] Clears, sets, or toggles bit 0 of bindings[index]->flags for operation 0, 1, or 2; does nothing for any other operation; 1 call site (func_001af154); src/engine/layout/display_update_flag_slot_ex.c."
+    },
+    "DrawingInput_GetInstance": {
+      "address": 1579508,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls func_0014992c(&bss_0028c860) once under a guard on data_0023ee98, passes its result to register_drawing_input_cleanup, returns &bss_0028c860; 8 call sites (AppBootInit, UserSave_SetWritingMode, +6); src/wave18/func_001819f4.c."
+    },
+    "Engine_InstallMainModeCallbacks": {
+      "address": 1116712,
+      "kind": "function",
+      "evidence": "[INFERENCE] Main-mode entry callback (address stored by Engine_EnterMainMode): unsuspends AppControl, reads AppControl_GetOption, installs Engine_TeardownPools as the AppControl callback and BootTask_LoadArchiveTocs as the current scheduler task's callback; address stored by Engine_EnterMainMode; src/engine/system/engine_schedule_main_task.c."
+    },
+    "Engine_InstallSuspendModeCallbacks": {
+      "address": 1116668,
+      "kind": "function",
+      "evidence": "[INFERENCE] Suspend-mode entry callback (address stored by Engine_EnterSuspendMode): unsuspends AppControl, installs Engine_WaitAndShutdown as the AppControl callback and func_0011f234 as task 16's scheduler callback; address stored by Engine_EnterSuspendMode; src/engine/system/engine_schedule_suspend_task.c."
+    },
+    "ExamResultIconSlots_ReleaseResources": {
+      "address": 1838940,
+      "kind": "function",
+      "evidence": "[INFERENCE] Exam scene exit/destructor helper: releases the object of each non-null slots[0..2] PairHandle via ResourceEvent_Release and zeroes the handle, then releases descriptor table bss_00290e60 (Knt_Icon_Up_Adv/Suc/Fal NameTables) via Archive_ReleaseDescriptorTable(-1, 0); 2 call sites (ExamScene_Exit, ExamScene_Dtor); src/game/exam/exam_result_icons_release.c."
+    },
+    "ExamScene_RequestNewIconDescriptorTable": {
+      "address": 1842628,
+      "kind": "function",
+      "evidence": "[INFERENCE] Ignores its panel argument and tail-calls Archive_RequestDescriptorTable(data_0023efdc, -1, 3, 128) for the Knt_Icon_Lo_New_00 NameTable; called from ExamScene_Enter; 1 call site (ExamScene_Enter); src/game/exam/exam_scene_request_new_icon_descriptor_table.cpp."
+    },
+    "ExamScene_SelectResourceAndApplyNumberFields": {
+      "address": 1520308,
+      "kind": "function",
+      "evidence": "[INFERENCE] Selects state->resource on base.selector; unless it is 19 or 24, applies the position and value of each of first/second that isn't -1 to base.numbers; 3 call sites (Exam_SelectGradeController, Exam_MainController); src/game/exam/exam_restore_panel_state.c."
+    },
+    "ExamScene_SetNewIconActive": {
+      "address": 1842796,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets slots[index]'s display active by type (3 Display_UpdateSlotFlag, 6 Display_SetPaneVisible, 5 Display_SetLinkActive) and, when it has an object, applies frame 0 of data_0023efdc[index] (the Knt_Icon_Lo_New_00 NameTable) if that table has entries; then marks the registration enabled; 2 call sites (func_00173d90, func_001c1ddc); src/game/exam/exam_new_badge_apply_state.c."
+    },
+    "ExamScene_UpdateGradeOptionDisplay": {
+      "address": 1455240,
+      "kind": "function",
+      "evidence": "[INFERENCE] Picks the selected option, sets the selector state from mode/flags, then positions numbers widget 3 at (x, 96.0f) and shows the selection; 2 call sites (Exam_SelectGradeController, Exam_MainController); src/game/exam/exam_grade_option_update.c."
+    },
+    "Exam_ClearSelectionFlag": {
+      "address": 1759944,
+      "kind": "function",
+      "evidence": "[INFERENCE] Clears bit selected_index in owner->flags via owner->flags &= ~(1u << selected_index); only caller listed is Exam_SelectGradeController; 1 call site (Exam_SelectGradeController); src/game/exam/exam_selection_clear_bit.c."
+    },
+    "Exam_GetSelectedId": {
+      "address": 1759860,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns -1 when owner->selection is -1, otherwise returns owner->identifier; 2 call sites (Exam_SelectGradeController, Exam_MainController); src/game/exam/exam_selection_get_id.c."
+    },
+    "FileHandle_Release": {
+      "address": 1658200,
+      "kind": "function",
+      "evidence": "[INFERENCE] When handle->object or handle->reserved is nonzero, releases the handle via func_0018fdd4 (calls the object's vtable release) and zeroes both words; 9 call sites (func_001085ac, func_00109808, +3); src/wave17/func_00194d58.cpp."
+    },
+    "GraphicsResources_CreateResources": {
+      "address": 1085332,
+      "kind": "function",
+      "evidence": "[INFERENCE] Zeroes bss_0049da58.resources[0..2], then fills each slot in order with createResource(GraphicsDescription()); 1 call site (func_00104a28); src/large/func_00108f94.cpp."
+    },
+    "GraphicsResources_FreeBuffer": {
+      "address": 1268312,
+      "kind": "function",
+      "evidence": "[INFERENCE] Frees the GraphicsResources buffer array bss_0049da58.buffers via HeapManager_Free when non-null and zeroes its buffer, count and capacity; 2 call sites (func_00135450, Engine_TeardownPools); src/engine/graphics/graphics_resource_pool_release.c."
+    },
+    "GraphicsResources_Init": {
+      "address": 1073292,
+      "kind": "function",
+      "evidence": "[INFERENCE] Zeroes buffers.buffer, renderer and field14-field24 of the GraphicsResources global bss_0049da58; called once from nnMain's initialization sequence; 1 call site (nnMain); src/engine/graphics/graphics_resource_pool_init.c."
+    },
+    "HeapArena_Finalize": {
+      "address": 1695016,
+      "kind": "function",
+      "evidence": "[INFERENCE] If the arena's heap signature is nonzero, finalizes the heap via func_00121bc4 (the expanded-heap finalize thunk) and zeroes the signature; 13 call sites (_ZN11HeapManagerD1Ev, func_00101edc); src/engine/system/heap_arena_finalize.cpp."
+    },
+    "Hwr_ScoreBucketStrokeSplit": {
+      "address": 1561108,
+      "kind": "function",
+      "evidence": "[INFERENCE] Scans stroke split points k, recursively scores both child ranges, and keeps the lowest averaged split score (+10 if func_001576d4 returns 0), starting at 0x7f; 13 call sites (func_0017d214, Hwr_RunRecognitionMatch); src/hwr/hwr_score_bucket_stroke_split.c."
+    },
+    "IdentifierRegistry_Remove": {
+      "address": 1701144,
+      "kind": "function",
+      "evidence": "[INFERENCE] Unlinks the node with a matching identifier from registry->sentinel's list, zeroes its identifier/next/reserved04, decrements count; else calls func_0019f568; 2 call sites (func_00108f24, func_001176e0); src/engine/system/sys_func_0019f518.c."
+    },
+    "IdiomDictionaryScene_RefreshPage": {
+      "address": 1493488,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets page number, toggles control 6 states by page bounds, fills 5 display rows from screen->indices or data_001bc29c, and remaps item_index onto this page; 3 call sites (func_001bbfc4, func_001bbc50); src/game/scenes/idiom_dictionary_scene_refresh_page.c."
+    },
+    "IdiomDictionaryScene_SetInputMode": {
+      "address": 1497832,
+      "kind": "function",
+      "evidence": "[INFERENCE] Stores mode in screen->input_mode, sets count to 7 (mode 0) or 4 (mode 1), zeroes selected if reset, then calls func_001780c4 twice and func_0016dbc4; 5 call sites (func_001bc2a0, func_001bbdd4, +1); src/game/scenes/idiom_dictionary_scene_set_input_mode.c."
+    },
+    "IdiomDictionaryScene_ShowCurrentItem": {
+      "address": 1493760,
+      "kind": "function",
+      "evidence": "[INFERENCE] When items exist and item_index < item_count, shows the text of indices[item_index] in the message layout (MessageLayout_SetResourceText), sizes the scroll animation to its height and 260.0f, and updates the rows from AnimationState_GetBoundState; 5 call sites (func_001bbfc4, func_001bbc50); src/game/dictionary/idiom_dict_selection_display.c."
+    },
+    "IdiomDictionaryScene_UpdateOptionsMenu": {
+      "address": 1818068,
+      "kind": "function",
+      "evidence": "[INFERENCE] Steps screen->states[screen->mode]: 11 goes to 12; 12 reads control group 4 (group 5 if -1), goes to 13 if func_0017710c(controls,3)==0; 13 swaps modes; 1 call site (IdiomDictionaryScene_SubDispatch); src/game/scenes/idiom_dictionary_scene_update_options_menu.cpp."
+    },
+    "IdiomDictionaryScene_UpdatePagedSelectionStates": {
+      "address": 1818564,
+      "kind": "function",
+      "evidence": "[INFERENCE] Steps paged selection states 6-10: turns page with control 6 between 0 and last_page, sets item_index from the selected row plus page*5, resets mode on state 10; 1 call site (IdiomDictionaryScene_SubDispatch); src/game/scenes/scene_16_detail_update.cpp."
+    },
+    "ItemPageSet_Clear": {
+      "address": 1519440,
+      "kind": "function",
+      "evidence": "[INFERENCE] Destroys each non-null list->pages[i] via vtable->destroy, calls func_0019e08c(list->pages), then zeroes count/pages/content/kind/metrics, sets variant/identifier to -1; 6 call sites (func_001ab680, Exam_SelectGradeController, +3); src/checkpoint10/func_00172f50.cpp."
+    },
+    "ItemPageSet_Configure": {
+      "address": 1513972,
+      "kind": "function",
+      "evidence": "[INFERENCE] Stores kind, index, category (group byte) and func_001dc390(format) as variant, then calls func_00171a34(state->content, category, index, enabled); 6 call sites (func_001ab680, Exam_SelectGradeController, +3); src/game/common/question_pageset_configure.c."
+    },
+    "ItemPageSet_CountSetFlags": {
+      "address": 1989856,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sums ItemPage_CountSetFlags over the non-null pages among set->count; 0 when pages is null; 2 call sites (func_001642ec, MyKanken_MainController); src/game/common/question_pageset_sum_counts.c."
+    },
+    "ItemPageSet_GetPage": {
+      "address": 1549544,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns set->pages[index], or NULL when set->count is 0 or set->pages is NULL; index is not bounds-checked; 55 call sites (func_001608b4, func_001df028, +31); src/game/question/question_pageset_get_page.c."
+    },
+    "ItemPageSet_GetPatternItemTotal": {
+      "address": 1955064,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns func_001dd504(set->group, index, set->variant): for pattern `index` of question category set->group it sums values[variant][0] * values[variant][1] over the items whose kinds are that pattern's members [callee uncredited, read from the image]; 2 call sites (Exam_SelectGradeController, Exam_MainController); src/game/exam/exam_item_text_lookup_thunk.c."
+    },
+    "ItemPageSet_Init": {
+      "address": 1472608,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets set->count, allocates set->pages via func_00193110, then fills each slot with a func_0019d788 ItemPage allocation, initialized by func_0015f84c if non-null; 6 call sites (func_001e5ec0, func_001e612c, +4); src/game/common/item_page_set_init.cpp."
+    },
+    "ItemPageSet_Populate": {
+      "address": 1994232,
+      "kind": "function",
+      "evidence": "[INFERENCE] For page slots below set->count with non-null pages, adds each page with item_count/limit from set->group, accumulates metric8, fills its items via func_001676bc; 1 call site (QuestionSession_DispatchDeckBuilder); src/game/common/item_page_set_populate.c."
+    },
+    "ItemPage_CountSetFlags": {
+      "address": 1439468,
+      "kind": "function",
+      "evidence": "[INFERENCE] Counts and returns how many of the first page->count entries in page->flags are nonzero; 2 call sites (func_00173078, func_001e5ce0); src/checkpoint10/func_0015f6ec.c."
+    },
+    "ItemPage_Init": {
+      "address": 1472420,
+      "kind": "function",
+      "evidence": "[INFERENCE] Stores group/count/kind, allocates objects/values/flags arrays, then per slot builds a MenuItem (null if alloc fails), zeroed 8-ushort buffer, flag 0; 6 call sites (func_001e5ec0, func_001e612c, +4); src/game/question/item_page_init.cpp."
+    },
+    "ItemPage_Release": {
+      "address": 1439204,
+      "kind": "function",
+      "evidence": "[INFERENCE] Deletes page objects, frees values and flags arrays via func_0019e08c when count > 0, then resets group/kind/configured/cached_kind to -1 and other fields to 0; 1 call site (func_0015f890); src/checkpoint10/func_0015f5e4.cpp."
+    },
+    "ItemPage_SetCell": {
+      "address": 1439524,
+      "kind": "function",
+      "evidence": "[INFERENCE] Stores value as unsigned short into table->values[index][column] when that row pointer is non-null; 1 call site (QuestionHandwriting_RecordAnswerResult); src/game/question/question_page_set_cell.c."
+    },
+    "ItemPage_SetFlags": {
+      "address": 1439808,
+      "kind": "function",
+      "evidence": "[INFERENCE] Writes the byte flags into table->flags[index] of the ItemPage struct; 1 call site (QuestionHandwriting_RecordAnswerResult); src/game/question/question_page_set_flags.c."
+    },
+    "ItemPage_SumLimitForSetFlags": {
+      "address": 1439152,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sums resource->limit once for each byte in resource->flags[0..count) that equals 1; returns 0 when count is not positive; 2 call sites (func_001743d8, func_001e5d38); src/game/exam/exam_page_total_items.c."
+    },
+    "JoinedHandleOwner14_Dtor": {
+      "address": 1798920,
+      "kind": "function",
+      "evidence": "[INFERENCE] Destructor body whose address is stored by func_001f5488: passes &completion to func_0019df84, then closes completion.handle via svcCloseHandle when nonzero and zeroes it; returns object; address stored by func_001f5488; src/engine/system/joined_handle_owner14_dtor.cpp."
+    },
+    "JoinedHandleOwner18_Dtor": {
+      "address": 1817176,
+      "kind": "function",
+      "evidence": "[INFERENCE] Destructor body whose address is stored by func_001f5218: passes &completion to func_0019df84, then closes completion.handle via svcCloseHandle when nonzero and zeroes it; returns object; address stored by func_001f5218; src/engine/system/joined_handle_owner18_dtor.cpp."
+    },
+    "KanjiDictionaryScene_SetInputMode": {
+      "address": 1496576,
+      "kind": "function",
+      "evidence": "[INFERENCE] Stores mode in screen->mode, sets character_limit to 7 (mode 0) or 1 (mode 1), optionally resets selected, then starts DrawingInput_BeginSession; 5 call sites (func_001b8908, func_001b8238, +1); src/game/scenes/kanji_dictionary_scene_set_input_mode.c."
+    },
+    "KanjiDictionaryScene_UpdateOptionsMenu": {
+      "address": 1802808,
+      "kind": "function",
+      "evidence": "[INFERENCE] Runs options-menu state machine on screen->states[screen->layer]: opens (12->13), handles control selections (13->14), closes and swaps layer/previous_layer (14); 1 call site (KanjiDictionaryScene_SubDispatch); src/game/training/training_options_update.c."
+    },
+    "Layout_CreateFormattedText": {
+      "address": 1432444,
+      "kind": "function",
+      "evidence": "[INFERENCE] Allocates capacity*2 buffer, formats varargs via func_0010083c, forwards to func_0015d798 with screen/x/y/z/color, frees buffer, returns result; 1 call site (func_0015e0c8); src/engine/layout/formatted_text_create.c."
+    },
+    "Layout_SetParameterColorRgba": {
+      "address": 1549592,
+      "kind": "function",
+      "evidence": "[INFERENCE] Packs red/green/blue/alpha into a byte-reversed word in (*block)->colors[0].word, then calls func_0017a558 on the object; 4 call sites (func_001afa6c); src/checkpoint10/collect-r2/func_0017a518.cpp."
+    },
+    "MainMenuScene_ApplySettingsControls": {
+      "address": 1771172,
+      "kind": "function",
+      "evidence": "[INFERENCE] Scans settings controls 5-15 and dispatches the first set value to its handler; indices 8 and 15 set screen->base.index to 14, 6 or 4; 1 call site (MainMenuScene_Update); src/game/menu/main_menu_settings_apply.c."
+    },
+    "MainMenuScene_RefreshOptionControls": {
+      "address": 1505880,
+      "kind": "function",
+      "evidence": "[INFERENCE] Disables all 16 controls, enables 15 plus 10-14 or 5-9 based on enabled, and applies getter values (inverted for 10-13) via func_001e9818 when not -1; 3 call sites (func_001b06a4, MainMenuScene_Update); src/game/menu/settings_screen_refresh_controls.c."
+    },
+    "Matrix34_GetIdentity": {
+      "address": 1652256,
+      "kind": "function",
+      "evidence": "[INFERENCE] Lazily initializes bss_004e3224 as a 3x4 identity matrix (1.0f at elements 0,5,10, else 0.0f) under a static guard, then returns &bss_004e3224; 13 call sites (func_00124170, func_001247a0, +5); src/sdk/math/matrix34_get_identity.c."
+    },
+    "Mem_ZeroBytes": {
+      "address": 1695496,
+      "kind": "function",
+      "evidence": "[INFERENCE] Zeroes size bytes at destination one byte at a time and returns destination; writes nothing when size is 0; 24 call sites (AddOnContent_StartThread, _ZN16TimestampBuffersC1Ev, +12); src/engine/system/sys_func_0019df08.c."
+    },
+    "MenuCalendar_InitNameTables": {
+      "address": 2176920,
+      "kind": "function",
+      "evidence": "[INFERENCE] Fills bss_00290d8c[0..6] with new NameTables (Cmn_Win_Up_A_00 ... Mnu_Cal_Csr_00, Mnu_Cal_Day_00 plus 31 day strings); slot 6 default-constructed; no catalogued call site; src/game/menu/descriptors_calendar_days.cpp."
+    },
+    "MenuCalendar_IsLeapYearBool": {
+      "address": 1434256,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls MenuCalendar_IsLeapYear(year) and normalises the result to a boolean: returns 1 if nonzero, else 0; 1 call site (func_001c229c); src/game/menu/menu_calendar_is_leap_year_wrapper.c."
+    },
+    "MenuItem_GetActionPair": {
+      "address": 1537856,
+      "kind": "function",
+      "evidence": "[INFERENCE] Copies metadata->action_first to *first and metadata->action_second to *second, skipping either output pointer that is NULL; 4 call sites (func_001608b4, func_00161240, +2); src/game/question/question_item_get_metrics.c."
+    },
+    "MenuItem_GetTable1Entry": {
+      "address": 1544028,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns item->tables[1].entries[index] as const unsigned short * when 0 <= index < item->tables[1].count, else NULL; 6 call sites (func_001dfe88, func_0015feb4, +3); src/game/question/menu_item_get_table1_entry.c."
+    },
+    "MenuItem_GetTable2Count": {
+      "address": 2012808,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns item->tables[2].count, the count field of the third entry in the item's tables array; 2 call sites (func_00168e80, func_001790a8); src/game/question/question_item_alt_text_count.c."
+    },
+    "MenuItem_GetTable2Entry": {
+      "address": 2012820,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns item->tables[2].entries[index] when 0 <= index < item->tables[2].count, else NULL; 2 call sites (func_00168e80, func_001790a8); src/game/question/menu_item_get_table2_entry.c."
+    },
+    "MenuItem_GetTable3FirstEntry": {
+      "address": 1544336,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns item->tables[3].entries[0] when tables[3].count > 0, else NULL; 4 call sites (func_0015fae4, func_001608b4, +2); src/game/question/question_item_get_link_text.c."
+    },
+    "MenuOptionGroup_CreateBottomDisplays": {
+      "address": 1801884,
+      "kind": "function",
+      "evidence": "[INFERENCE] For each non-null handles[i] (i < 4) lacking an object creates one via func_0017a818(bss_00290d28[i], 4, 0, 0, 0, 2.0f), applies frame 0 when the table has entries and stores it; called from the title Prepare functions; 2 call sites (TitleSplashScene_Prepare, TitleScreenScene_Prepare); src/game/title/title_bottom_logo_prepare.c."
+    },
+    "MenuOptionGroup_CreateTopDisplays": {
+      "address": 1797264,
+      "kind": "function",
+      "evidence": "[INFERENCE] For each non-null handles[i] (i < 6) lacking an object creates one via func_0017a818(bss_00290d54[i], 3, 0, 0, 0, 2.0f), applies frame 0 when the table has entries and stores it; called from the title Prepare functions; 2 call sites (TitleSplashScene_Prepare, TitleScreenScene_Prepare); src/game/title/menu_option_group_create_top_displays.cpp."
+    },
+    "MenuOptionGroup_ReleaseBottomResources": {
+      "address": 1476032,
+      "kind": "function",
+      "evidence": "[INFERENCE] Title scenes' exit/destructor helper for the bottom-screen option group: for handles[0..3] (the group's handle array) releases each non-null object via ResourceEvent_Release and clears it, then releases descriptor table bss_00290d28 (Ttl_*_Lo_* NameTables) via Archive_ReleaseDescriptorTable(-1, 0); 4 call sites (TitleSplashScene_Exit, TitleSplashScene_Dtor, +2); src/game/title/menu_option_group_release_bottom_resources.cpp."
+    },
+    "MenuOptionGroup_ReleaseTopResources": {
+      "address": 1476120,
+      "kind": "function",
+      "evidence": "[INFERENCE] Title scenes' exit/destructor helper for the top-screen option group: for handles[0..5] releases each non-null object via ResourceEvent_Release and clears it, then releases descriptor table bss_00290d54 (Ttl_*_Up_* NameTables) via Archive_ReleaseDescriptorTable(-1, 0); 4 call sites (TitleSplashScene_Exit, TitleSplashScene_Dtor, +2); src/game/title/menu_option_group_release_top_resources.cpp."
+    },
+    "MenuOptionGroup_RequestTopDescriptorTable": {
+      "address": 1797420,
+      "kind": "function",
+      "evidence": "[INFERENCE] Ignores its MenuOptionGroup argument and tail-calls Archive_RequestDescriptorTable(bss_00290d54, -1, 3, 0x80) for the top-screen title option NameTables; called from the title splash and title screen Enter; 2 call sites (TitleSplashScene_Enter, _ZN16TitleScreenScene7onEnterEv); src/game/title/title_top_logo_load.c."
+    },
+    "MenuOptionGroup_SelectBottomOption": {
+      "address": 1474428,
+      "kind": "function",
+      "evidence": "[INFERENCE] Deactivates the four bottom-screen option displays by type (3/5/6), then reactivates the one at selection when 0 <= selection < 4, applying its bss_00290d28 frame; 3 call sites (TitleSplashScene_Update, TitleScreenScene_Update); src/game/title/title_bottom_logo_select.c."
+    },
+    "MenuOptionGroup_SelectTopOption": {
+      "address": 1474840,
+      "kind": "function",
+      "evidence": "[INFERENCE] Deactivates the six top-screen option displays by type (3/6/5), then reactivates the one at selection when 0 <= selection < 6, applying its bss_00290d54 frame; 3 call sites (TitleSplashScene_Update, TitleScreenScene_Update); src/game/title/title_top_logo_select.c."
+    },
+    "MessageLayout_Clear": {
+      "address": 1537312,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets both text pairs to U+3000 via MessageLayout_SetPairText, then hides entry 1 via MessageLayout_SetEntryEnabled(layout, 1, 0); 7 call sites (func_001608b4, func_001df028, +1); src/engine/layout/message_layout_clear.c."
+    },
+    "MessageLayout_GetScaledLines": {
+      "address": 1549348,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns state->lines multiplied by 24.0f as a float; 13 call sites (func_001608b4, func_001b8424, +8); src/engine/layout/message_layout_get_width.c."
+    },
+    "MessageLayout_LayoutEntryText": {
+      "address": 1758632,
+      "kind": "function",
+      "evidence": "[INFERENCE] Lays out layout->entries[index] text: sets width from (spacing+4)*func_00170c20 result, alignment, x=100, then positions bound at entry+layout offsets; 1 call site (MessageLayout_SetPairText); src/engine/layout/message_layout_select_index.c."
+    },
+    "MessageLayout_SetCharLabel": {
+      "address": 1536852,
+      "kind": "function",
+      "evidence": "[INFERENCE] Skips zero character; else calls func_00181aac(2), builds text {'\\n',0x3000,0x3000,'H',character,'H',0}, passes it to func_0017a43c, then func_00170dc0(layout,1,1); 3 call sites (func_001608b4, func_001b8424, +1); src/engine/layout/message_layout_set_char.c."
+    },
+    "MessageLayout_SetEnabled": {
+      "address": 1538948,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets layout->activity_state 2->1 if enabled, 1->2 if not, then calls func_00170dc0(layout, 2, enabled) when the state is nonzero; 9 call sites (func_001608b4, func_001df028, +3); src/engine/layout/message_layout_set_visible.c."
+    },
+    "MessageLayout_SetEntry2AnimationPos": {
+      "address": 1758956,
+      "kind": "function",
+      "evidence": "[INFERENCE] Copies position.x/y into animation_x/animation_y of layout->entries[2] when that entry exists and has a non-null object; 2 call sites (func_00169018, func_001799b4); src/engine/layout/message_layout_set_entry2_animation_pos.cpp."
+    },
+    "MessageLayout_SetEntry2TextAlignment": {
+      "address": 1758928,
+      "kind": "function",
+      "evidence": "[INFERENCE] Gets layout->entries[2] and, if the entry and its object exist, tail-calls Display_SetTextAlignment on &object->bound.base with both int arguments; 2 call sites (func_00169018, func_001799b4); src/engine/layout/message_layout_set_range.c."
+    },
+    "MessageLayout_SetEntryEnabled": {
+      "address": 1510848,
+      "kind": "function",
+      "evidence": "[INFERENCE] If entries[index] and its object exist, sets the object active by type: 3 Display_UpdateSlotFlag, 6 Display_SetPaneVisible, 5 Display_SetLinkActive; 6 call sites (MessageLayout_SetPackedRecord, func_00177354, +3); src/engine/layout/message_layout_set_slot_enabled.c."
+    },
+    "MessageLayout_SetPosition": {
+      "address": 1537432,
+      "kind": "function",
+      "evidence": "[INFERENCE] Writes the x and y float arguments into the MessageLayout's x and y fields; 12 call sites (func_001608b4, func_001df028, +7); src/engine/layout/message_layout_set_position.c."
+    },
+    "MessageLayout_SetResourceText": {
+      "address": 1536408,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls func_0017a43c(display, data_002276bc, 0, 0) if index == -1, else passes the resource's text and attributes for index to func_0017a43c; 4 call sites (func_001608b4, func_0016cb00, +2); src/engine/layout/message_layout_set_resource_text.c."
+    },
+    "MotionState_EvaluateValue": {
+      "address": 1501300,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns 0.0 if state/keys null, else single key value, lerps current/adjacent key by blend (key_flags 1), tail-calls func_001dc96c (flags 2), or steps; 6 call sites (func_0017457c, func_001b4310, +3); src/engine/layout/motion_state_evaluate.c."
+    },
+    "MyKankenScene_GetSelectionPlusOne": {
+      "address": 1513708,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns AppSelection_GetSelection()+1 for selections 0..11, ignoring the screen argument; out-of-range selections yield an uninitialized result; 11 call sites (MyKanken_MainController, func_001a7b54, +3); src/game/common/selection_screen_mode_switch.c."
+    },
+    "MyKankenScene_SelectDisplayForKind": {
+      "address": 1733780,
+      "kind": "function",
+      "evidence": "[INFERENCE] Picks kind from the first list item with value 1 or from func_00178144(), then calls func_00174210(screen->base.selector, ID), ID 73+kind for kinds 0-27; 2 call sites (MyKanken_MainController, func_001a7b54); src/game/mykanken/mykanken_selection_populate.c."
+    },
+    "MyKankenScene_StartFadeOut": {
+      "address": 1511944,
+      "kind": "function",
+      "evidence": "[INFERENCE] Starts the exit fade: records the next-scene index, zeroes phases[mode], fades out audio channel 0 over 60 x frame-rate frames (AudioManager_StopChannel), starts curtain 7 closing (func_00181b68(7, 1, 1)) and defers CallbackTarget::onExit via Scene_SetDeferredCallback; 5 call sites (func_001a7b54); src/game/menu/my_kanken_fade_out_start.cpp."
+    },
+    "MyKankenScene_UpdateDisplayForSelection": {
+      "address": 1735164,
+      "kind": "function",
+      "evidence": "[INFERENCE] Gets selection via func_001795bc() or a 0-11 control scan, sets selector id 68/70/71/72; for non -1, positions numbers at y=96 and updates them with it; 2 call sites (MyKanken_MainController, func_001a7b54); src/game/mykanken/mykanken_category_view_update.c."
+    },
+    "MyKankenScene_UpdateScrollControls": {
+      "address": 1734820,
+      "kind": "function",
+      "evidence": "[INFERENCE] In phases 3/4 reads the scrolled list's x (W6ListController_GetListPosition) and shows or hides lists 15 (shown while x > 0) and 16 (shown while x < maximum: 1056.0f or (item count - 1) * 96.0f) via func_00179600 when W6ListController_IsListVisible disagrees; 2 call sites (MyKanken_MainController, _ZN13MyKankenScene8onUpdateEv); src/game/mykanken/mykanken_scroll_arrows_update.c."
+    },
+    "NameEditScene_UpdateInput": {
+      "address": 1987240,
+      "kind": "function",
+      "evidence": "[INFERENCE] Handles name-entry input: deletes last char or writes 0x3000, stores phase-2 input chars (max 10), refreshes display, sets cursor x from text_length, y -20; 1 call site (NameEditScene_SubDispatch); src/game/extra/name_edit_input_update.c."
+    },
+    "NameEditScene_UpdateTransition": {
+      "address": 1983228,
+      "kind": "function",
+      "evidence": "[INFERENCE] Advances state->phases[state->mode] 2->3->4: calls func_001770cc(controls,i,0) for i 0-5, func_00181b68(7,1,1), then waits on func_00177124(7) to be zero; 1 call site (NameEditScene_SubDispatch); src/game/extra/name_edit_transition_update.c."
+    },
+    "NameEditScene_UpdateUIForPhase1": {
+      "address": 1982524,
+      "kind": "function",
+      "evidence": "[INFERENCE] Tears down phase-1 UI if previous_phases[0]==1; if phases[0]==1, sets up text, stores text_length, positions cursor object and activates display_object; 2 call sites (func_001e42fc, NameEditScene_Prepare); src/game/extra/name_edit_update_cursor.c."
+    },
+    "Notification_Post": {
+      "address": 1431264,
+      "kind": "function",
+      "evidence": "[INFERENCE] Stores value in global bss_00290cac.value and sets pending=1, enabled=1, acknowledged=0; 2 call sites (UserSave_CommitActiveSlot, TitleSplashScene_Update); src/engine/system/sys_func_0015d6e0.c."
+    },
+    "OwnerIdentifierRegistry_Remove": {
+      "address": 1144652,
+      "kind": "function",
+      "evidence": "[INFERENCE] Unlinks the node matching identifier from registry's list, zeroes its fields, decrements registry->count and returns it; calls CTR_Panic if not found; 1 call site (func_00108f24); src/engine/system/sys_func_0011774c.c."
+    },
+    "PackageView_GetFilePathLength": {
+      "address": 1650976,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns view->file->path_length, the stored path length of the package file the PackageView points to; 3 call sites (func_00109a48, func_0010b200, +1); src/engine/system/resource_pub_package_view_reset.c."
+    },
+    "PackedRecordSet_GetFlag": {
+      "address": 1953548,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns records[index].flag for the index from PackedRecordSet_Find(list, value), or 0 if list->records is null or the index is negative; 1 call site (MessageLayout_SetPackedRecord); src/engine/layout/packed_record_set_get_flag.c."
+    },
+    "ParameterRecord_Ctor": {
+      "address": 1528072,
+      "kind": "function",
+      "evidence": "[INFERENCE] Constructor body: sets kind to -1 and returns record; called from the scene Enter functions; 11 call sites (QuestionChoiceScene_Enter, ExamScene_Enter, +9); src/engine/layout/layout_command_state_00175108.c."
+    },
+    "ParameterRecord_Init": {
+      "address": 1528084,
+      "kind": "function",
+      "evidence": "[INFERENCE] Stores kind, first, second, third and x, y, z into the ParameterRecord and returns it; 133 call sites in scene Enter functions; 133 call sites (RecordScene_Enter, ExamScene_Enter, +9); src/engine/layout/layout_command_state_00175114.c."
+    },
+    "ParameterValue_Ctor": {
+      "address": 1517032,
+      "kind": "function",
+      "evidence": "[INFERENCE] Constructor body: sets value to -1 and returns parameter; called from the scene Enter functions; 10 call sites (ExamScene_Enter, TrainingScene_Enter, +8); src/engine/layout/layout_command_state_001725e8.c."
+    },
+    "ProgressPanel_CreateSlotObject": {
+      "address": 1508092,
+      "kind": "function",
+      "evidence": "[INFERENCE] If slots[index] exists with null object, sets slot->table from bss_0024716c[table_index] and object via func_0017a818 with index-dependent layer/z; 3 call sites (func_001665a4, func_00170298, +1); src/game/record/record_mountain_slot_create.c."
+    },
+    "ProgressPanel_ReleaseResources": {
+      "address": 1764144,
+      "kind": "function",
+      "evidence": "[INFERENCE] Releases and resets slots 0-3, collects descriptors for set mask bits, calls Archive_ReleaseDescriptorTable if any were found, then clears controller.masks; 1 call site (Scene_ReleaseComponents); src/game/record/record_mountain_release.c."
+    },
+    "ProgressPanel_SetAllSlotsEnabled": {
+      "address": 1765976,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets each non-null object of slots[0..3] active by type: 3 Display_UpdateSlotFlag, 6 Display_SetPaneVisible, 5 Display_SetLinkActive; 1 call site (func_001ec1b8); src/engine/layout/screen_set_four_slots_active.c."
+    },
+    "ProgressPanel_SetPercentage": {
+      "address": 1765716,
+      "kind": "function",
+      "evidence": "[INFERENCE] Shows current/total as a percentage on slot 3: applies frame 0 of bss_0024716c[10], writes (int)(current / total * 100) as binding 0's value, clears binding flag bit 0, moves it to (1, 21) by type and enables slot 3 via ProgressPanel_SetSlotEnabled; 2 call sites (func_001ec1b8, func_001ec890); src/game/record/record_mountain_set_progress.c."
+    },
+    "ProgressPanel_SetSlotEnabled": {
+      "address": 1507764,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets controller->slots[index]'s object active by type: 3 Display_UpdateSlotFlag, 5 Display_SetLinkActive, 6 Display_SetPaneVisible; 5 call sites (func_00166408, func_001665a4, +3); src/engine/layout/widget_controller_set_slot_enabled.c."
+    },
+    "PromptManager_IsAnimationFinished": {
+      "address": 1841444,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns 0 while handles[0]->objects[0] is playing (Display_IsAnimationPlaying, checked only when data_0023f004[0] has entries), else 1; 1 call site (CreditsScene_Update); src/game/extra/credits_panel_is_finished.c."
+    },
+    "PromptManager_ReleaseResources": {
+      "address": 1840640,
+      "kind": "function",
+      "evidence": "[INFERENCE] Credits scene exit/destructor helper: when handles[0] is set releases its two objects via ResourceEvent_Release and clears them, then releases descriptor table data_0023f004 via Archive_ReleaseDescriptorTable(-1, 0); 2 call sites (CreditsScene_Exit, CreditsScene_Dtor); src/game/extra/prompt_manager_release_resources.cpp."
+    },
+    "PromptManager_RequestDescriptorTable": {
+      "address": 1840872,
+      "kind": "function",
+      "evidence": "[INFERENCE] Ignores its PromptManager argument and tail-calls Archive_RequestDescriptorTable(data_0023f004, -1, 3, 128), the table PromptManager_ReleaseResources releases; called from CreditsScene_Enter; 1 call site (CreditsScene_Enter); src/game/extra/prompt_manager_request_descriptor_table.cpp."
+    },
+    "PromptManager_ResetPrompt": {
+      "address": 1841044,
+      "kind": "function",
+      "evidence": "[INFERENCE] Applies frame 0 of data_0023f004[0] to handles[0]->objects[1] when both exist and the table has entries, then sets delay to 8.0f (PromptManager_TickDelay counts it down); 1 call site (CreditsScene_Update); src/game/extra/credits_panel_reset.c."
+    },
+    "PromptManager_TickDelay": {
+      "address": 1840896,
+      "kind": "function",
+      "evidence": "[INFERENCE] Decrements positive manager->delay by Animation_GetInterval()*0.001f; on expiry clamps to 0 and may apply data_0023f004[0] name table to handles[0] event; 1 call site (CreditsScene_Update); src/game/extra/prompt_manager_tick_delay.cpp."
+    },
+    "QuestionBank_FindCategoryItemIndex": {
+      "address": 1954724,
+      "kind": "function",
+      "evidence": "[INFERENCE] Scans g_question_category_config[category] items for the first whose kind equals the kind argument; returns its index, or -1 if none match; 2 call sites (MyKanken_MainController, func_00177bcc); src/game/common/category_config_find_kind.c."
+    },
+    "QuestionBank_FindCategoryMemberSelection": {
+      "address": 1471888,
+      "kind": "function",
+      "evidence": "[INFERENCE] Finds category in bss_00290120 config table and returns the selection value of the first group whose member list contains member, else -1; 7 call sites (func_001e6a14, func_001e612c, +4); src/game/common/category_config_find_member.c."
+    },
+    "QuestionBank_GetCategoryItemLimit": {
+      "address": 1954892,
+      "kind": "function",
+      "evidence": "[INFERENCE] Finds the item whose kind matches in bss_00290120[category] and returns items[i].values[mode][1], which ItemPageSet_Populate stores as the page limit; an absent kind reads one entry past the table; 2 call sites (func_001e612c, func_001e6df8); src/game/common/category_config_find_mode.c."
+    },
+    "QuestionBank_ResetCategoryConfig": {
+      "address": 1641920,
+      "kind": "function",
+      "evidence": "[INFERENCE] Resets bss_00290120[category]: sets identifier, patterns 0-8 to selection -1/value 0/0xFF details, and items 0-11 to kind -1 with zeroed values; 12 call sites (QuestionBank_InitCategories); src/game/common/category_config_finalize.c."
+    },
+    "QuestionBank_SetCategoryItemKinds": {
+      "address": 1641832,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets bss_00290120[category].count to count, then fills items[i].kind from count variadic int args with no check against the 12-item capacity; 12 call sites (QuestionBank_InitCategories); src/checkpoint15/recon-small/category_variadic.c."
+    },
+    "QuestionBank_SetCategoryItemValues": {
+      "address": 1641244,
+      "kind": "function",
+      "evidence": "[INFERENCE] Finds the first of the 12 items of bss_00290120[category] whose kind matches and stores two per-mode value pairs: values[0] = (a, b), values[1] = (c, d); readers multiply values[mode][0] by values[mode][1] (func_001dd504) and use [1] as the page limit, so this is not a rectangle; 119 call sites (QuestionBank_InitCategories); src/game/common/category_config_add_rect.c."
+    },
+    "QuestionBank_SetCategoryPatternMembers": {
+      "address": 1641500,
+      "kind": "function",
+      "evidence": "[INFERENCE] Finds first of patterns 0-8 in bss_00290120[category] with selection == kind, sets value = count and fills details.members[0..count) from variadic ints unchecked; 85 call sites (QuestionBank_InitCategories); src/game/common/question_bank_set_category_pattern_members.c."
+    },
+    "QuestionChoiceScene_ApplyControlFlags": {
+      "address": 1442456,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets control group 1 flags 0-3 via func_001780c4 from screen->selection, page, page_count and item versus func_001c6af4(page) count; 1 call site (func_00161240); src/wave6/func_00160298.c."
+    },
+    "QuestionChoiceScene_BuildItemText": {
+      "address": 1544360,
+      "kind": "function",
+      "evidence": "[INFERENCE] Gets page/item via func_0017a4e8/func_0017a49c, calls func_0015de60 on &state->text[i] with func_001eb694(item,i) per index, zero-terminates, returns state->text; 5 call sites (func_001608b4, func_0017775c); src/game/question/question_format_primary_text.c."
+    },
+    "QuestionChoiceScene_StepItem": {
+      "address": 1442236,
+      "kind": "function",
+      "evidence": "[INFERENCE] Adds step to state->item unless at first/last page boundary (returns 0); on overflow/underflow calls func_00178e9c(state, +/-1, 1), else returns 1; 2 call sites (func_00161240); src/wave20/func_001601bc.c."
+    },
+    "QuestionChoiceScene_StepPage": {
+      "address": 1543836,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns 0 if step<0 on first page or step>0 on last; else adds step to state->page, sets state->item to 0 (last entry if select_item and step<0), returns 1; 4 call sites (func_001601bc, func_00161240); src/game/question/question_choice_compute_page.c."
+    },
+    "QuestionChoiceScene_UpdateModesFromItem": {
+      "address": 1440484,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets display_mode/audio_mode from the current item's kind in data_0023ecf4, sets side (11/12) and has_link, then calls func_00179068(controls, 2, audio_mode != 0); 1 call site (func_00161240); src/game/question/question_choice_load_prompt.c."
+    },
+    "QuestionHandwritingScene_ApplyOptionSelections": {
+      "address": 1955528,
+      "kind": "function",
+      "evidence": "[INFERENCE] Reads control selections at indices 4-7 and stops at the first one not equal to -1, then calls that index's handler (e.g. func_0016fccc, func_0016fca0) for in-range values; 1 call site (QuestionHandwritingScene_SubDispatch); src/game/question/question_handwriting_options_apply.c."
+    },
+    "QuestionHandwritingScene_BuildItemText": {
+      "address": 1478272,
+      "kind": "function",
+      "evidence": "[INFERENCE] Looks up page and item from state, copies each of item's func_001eb694 entries into state->text via func_0015de60, zero-terminates, returns state->text; 5 call sites (func_001df028, func_00168a4c); src/game/question/question_format_alternate_text.c."
+    },
+    "QuestionHandwritingScene_InitEntryTable": {
+      "address": 1978448,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls state->set_entry for slots 0-7 with 1,5,9,0x12,0x19,0x1b,0x27,0x2a, zeroing state->current before the last call and state->phase after it; 1 call site (_ZN24QuestionHandwritingScene6onInitEv); src/game/scenes/question_handwriting_scene_init_entry_table.cpp."
+    },
+    "QuestionHandwritingScene_RefreshItem": {
+      "address": 1478824,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets message to item hint text, updates animation/indicators from it; if enabled, sets numbers when free_mode==1 and lays out layer-8 name rows if audio_mode; 3 call sites (func_00168dd0, func_001df028, +1); src/game/question/question_handwriting_refresh_item.c."
+    },
+    "QuestionHandwritingScene_StepItemCategory": {
+      "address": 1965232,
+      "kind": "function",
+      "evidence": "[INFERENCE] Steps the screen state machine: loads the item's r41279_item_category into screen->kind, waits about 1s or for button 0x200000, then switches to layer 1/state 5; 1 call site (QuestionHandwritingScene_SubDispatch); src/game/training/training_item_category_step.c."
+    },
+    "QuestionHandwritingScene_UpdateAnswerInput": {
+      "address": 1978528,
+      "kind": "function",
+      "evidence": "[INFERENCE] Dispatches on control input to exit (state 17) or drive the handwriting drawing_state machine, storing recognized chars at answer_index via func_0016e61c; 1 call site (func_001dfe88); src/game/training/question_handwriting_input_step.c."
+    },
+    "QuestionHandwritingScene_UpdateLessonStates": {
+      "address": 1962024,
+      "kind": "function",
+      "evidence": "[INFERENCE] Switches on state->states[state->current] to update selected_part/showing_link, call finish_lesson_audio, set_lesson_state, and change_layer(state, 4, 0x15); 1 call site (QuestionHandwritingScene_SubDispatch); src/game/scenes/scene_11_lesson_update.cpp."
+    },
+    "QuestionScrollbar_InitNameTables": {
+      "address": 2155440,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets data_0023ecc4[0] to new NameTable(12, 51, \"Qst_Scb_00\", 3, ...Off/L_On/R_On names) and data_0023ecc4[1] to a default NameTable; no catalogued call site; src/game/question/descriptors_scrollbar.cpp."
+    },
+    "QuestionTable_IsRecordEnabled": {
+      "address": 1471196,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns table->records[index].enabled, or 0 when table->records is null; 8 call sites (func_001e612c, func_001e6624); src/game/common/question_table_get_record.c."
+    },
+    "RadarWidget_GetChart": {
+      "address": 1473772,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns the chart pointer from the payload of widget->event.bound.bindings[index]; 11 call sites (func_001e5738, func_001e5978, +7); src/game/record/radar_widget_get_chart.c."
+    },
+    "RadarWidget_GetVertexPosition": {
+      "address": 1988868,
+      "kind": "function",
+      "evidence": "[INFERENCE] Writes x=2+coordinates[(index+1)*3]*104 and y=coordinates[(index+1)*3+1]*104 from func_00167cec(widget,0) chart (0 if null) to non-null outputs; 1 call site (func_001adcf4); src/game/record/radar_chart_get_vertex.c."
+    },
+    "RadarWidget_InitChartBuffers": {
+      "address": 1989152,
+      "kind": "function",
+      "evidence": "[INFERENCE] Gets chart via func_00167cec(widget, index), then creates and binds buffers[0] (0x8892, size 0x1D0) and buffers[1] (0x8893, size 0x22) with usage 0x88E4; address stored by func_001e5738; src/game/record/radar_widget_init_buffers.c."
+    },
+    "RadarWidget_ReleaseChartBuffers": {
+      "address": 1989076,
+      "kind": "function",
+      "evidence": "[INFERENCE] Counterpart of RadarWidget_InitChartBuffers: gets the chart via func_00167cec(widget, index) without a null check, and for each nonzero chart->buffers[0..1] calls func_00191740(1, &buffer) and zeroes it; address stored by func_001e5738; src/game/record/radar_widget_draw.c."
+    },
+    "RadarWidget_SetColor": {
+      "address": 1508776,
+      "kind": "function",
+      "evidence": "[INFERENCE] Gets chart via func_00167cec(widget,0), sets its alpha if non-NULL, then writes red/green/blue plus chart alpha into all 16 color entries; no-op if widget NULL; 3 call sites (func_00174078, func_001adcf4, +1); src/game/record/radar_widget_set_color.c."
+    },
+    "RadarWidget_SetCountAndResetScale": {
+      "address": 1988984,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets count field and scale.value=1.0f on func_00167cec(widget,0) results when non-null, then tail-calls func_00167918(widget,0,-1); no-op if widget is null; 1 call site (func_001adcf4); src/game/record/radar_widget_apply_scale.c."
+    },
+    "RadarWidget_SetScale": {
+      "address": 1472732,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets chart->scale.value = scale on the chart from func_00167cec(widget, 0) when widget and chart are non-null, then calls func_00167918(widget, 0, -1); 2 call sites (func_001adcf4); src/game/record/radar_widget_set_scale.c."
+    },
+    "ReadResultState_Init": {
+      "address": 1659116,
+      "kind": "function",
+      "evidence": "[INFERENCE] Zeroes the buffer, size, count, and flags fields of the given ReadResultState; 5 call sites (func_001081fc, func_001085ac, +3); src/engine/system/sys_func_001950ec.c."
+    },
+    "RecordScene_CreateGraphBars": {
+      "address": 1840204,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls func_0016bf90 for indices 0-4, then creates objects via func_0016eea4 for null-object panel->slots[5..16] at y=106-(index-5)*15 and stores them; 1 call site (_ZN11RecordScene6onInitEv); src/game/record/record_graph_render_bars.c."
+    },
+    "RecordScene_RefreshCategoryHistory": {
+      "address": 2019420,
+      "kind": "function",
+      "evidence": "[INFERENCE] Positions number slots 5/6 by selected category, sets controls 3/1, 3/2 and frame, then fills slots 30-59 from func_001dbacc rows 0-9 or calls func_00166f1c(slot,0); 2 call sites (func_001ec1b8, func_001ec890); src/game/record/record_category_summary_update.c."
+    },
+    "RecordScene_RefreshForState": {
+      "address": 2015672,
+      "kind": "function",
+      "evidence": "[INFERENCE] Optionally resets navigation/slots, refreshes controls, switches on previous/current state; case 1 updates progress and caps numbers slot 8 at 999; 2 call sites (func_001ed698, _ZN11RecordScene6onInitEv); src/game/scenes/scene_13_category_refresh.cpp."
+    },
+    "RecordScene_SetLayerState": {
+      "address": 1469160,
+      "kind": "function",
+      "evidence": "[INFERENCE] Picks active_layer when slot is -1, else slot; copies that layer's states entry to previous_states, writes value into states, and resets phase to 0; 16 call sites (func_001ec890, func_001ed698, +2); src/game/record/record_category_slot_select.c."
+    },
+    "RecordScene_UpdateCategoryNumbers": {
+      "address": 2020044,
+      "kind": "function",
+      "evidence": "[INFERENCE] Positions number slots 5/6 and picks selector entry 116/117/115 by state->category, sets both slots to category, toggles controls 3/1 (<11) and 3/2 (>0); 2 call sites (func_001ec1b8, func_001ec890); src/game/record/record_category_numbers_update.c."
+    },
+    "RecordScene_UpdateCategoryOverlay": {
+      "address": 2021016,
+      "kind": "function",
+      "evidence": "[INFERENCE] Switches on screen->states[active_layer] (9-13): steps overlay states, refreshes 12 category_values via func_001dc4a4, resets phase and active_layer when done; 1 call site (_ZN11RecordScene11onSubUpdateEv); src/game/record/record_category_overlay_update.c."
+    },
+    "RecordScene_UpdateState": {
+      "address": 2017424,
+      "kind": "function",
+      "evidence": "[INFERENCE] Dispatches on screen->states[active_layer], stepping category/selected_category within 0-11 in states 7-8 and advancing timed phases when elapsed >= 1000.0f; 1 call site (_ZN11RecordScene11onSubUpdateEv); src/game/record/record_category_scene_update.c."
+    },
+    "RenderResourceGroup_Dtor": {
+      "address": 1493868,
+      "kind": "function",
+      "evidence": "[INFERENCE] Destructor body: stores the group's vtable &data_00224e04, runs finalize() (when initialized: func_0019cb3c(count, ids), zero ids, clear initialized) and returns group; 3 call sites (func_001bba8c); src/checkpoint10/func_0016cb6c.cpp."
+    },
+    "RenderResourceGroup_Initialize": {
+      "address": 1685896,
+      "kind": "function",
+      "evidence": "[INFERENCE] Unless group->initialized is set, copies mode/count/width/height from configuration, passes group->count and group->ids to func_0011dbb4, then sets initialized = 1; 3 call sites (GraphicsSystem_Initialize); src/engine/graphics/render_resource_group_init.c."
+    },
+    "RendererShutdownState_Cleanup": {
+      "address": 1067708,
+      "kind": "function",
+      "evidence": "[INFERENCE] Frees bss_0049d93c allocation buffer via func_0019dc20 if non-null, calls clients[1]->shutdown(), deletes clients[1] and clients[0], then releases resource if set; 1 call site (nnMain); src/engine/graphics/renderer_shutdown_state_cleanup.cpp."
+    },
+    "RendererState_Init": {
+      "address": 1105288,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets model_matrix to identity, calls func_00116c1c, resolves 79 uniforms via func_00191b08 from data_00242e48 names (0 if null), sets initialized=1; 1 call site (func_00104b48); src/engine/graphics/renderer_state_init.cpp."
+    },
+    "Renderer_End": {
+      "address": 1628308,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls the renderer's vtable end entry with func_0018d8d4()'s result, the renderer and flags, then passes its return to func_0018d8c4; ignores the MatrixObject*; 7 call sites (func_00105444, func_00196784); src/checkpoint10/func_0018d894.cpp."
+    },
+    "ResourceEventPool_Destroy": {
+      "address": 1266108,
+      "kind": "function",
+      "evidence": "[INFERENCE] Destroys the ResourceEventPool data_00242238: calls func_0019d3b4 on each event with bound.active set and decrements active_count, then frees the event array via HeapManager_Free and clears events and count; 2 call sites (func_00135450, Engine_TeardownPools); src/engine/layout/resource_event_pool_destroy.c."
+    },
+    "ResourceEvent_ConfigureTexturedQuad": {
+      "address": 1989424,
+      "kind": "function",
+      "evidence": "[INFERENCE] Binds texture_id to object->bound, sizes it from texture registry, sets full UVs, white colors, alpha 255, position, then type-dispatches active flag; 1 call site (Archive_LoadEcdDictionaryImage); src/engine/layout/display_configure_textured_quad.c."
+    },
+    "ResourceEvent_CreateTexturedQuad": {
+      "address": 1509920,
+      "kind": "function",
+      "evidence": "[INFERENCE] Creates object via func_00181748, binds texture_id with texture-size quad, full UVs, white vertex colors, sets screen/priority and x,y,z, applies active by type; 6 call sites (func_001762ac, Archive_LoadEcdFontImage, +1); src/engine/layout/display_create_textured_quad.c."
+    },
+    "RuntimeFinalizer_Ctor": {
+      "address": 2187568,
+      "kind": "function",
+      "evidence": "[INFERENCE] Constructor body: sets object->vtable to &data_00223d80 and returns object; 1 call site (func_00214d9c); src/wave15/func_00216130.cpp."
+    },
+    "SaveFsWorker_SeekAndWriteChunk": {
+      "address": 1638196,
+      "kind": "function",
+      "evidence": "[INFERENCE] Seeks stream to position+buffer_offset and, if bit 0x80000000 is clear, requests a size-byte write from buffer+buffer_offset; returns true if either result has that bit; 4 call sites (SaveFsWorker_WriteItem); src/engine/archive/save_fs_worker_seek_and_write_chunk.cpp."
+    },
+    "ScalarCollection_DeactivateEntry": {
+      "address": 1498768,
+      "kind": "function",
+      "evidence": "[INFERENCE] Deactivates collection->entries[index]'s display object by type: 3 Display_UpdateSlotFlag, 6 Display_SetPaneVisible, 5 Display_SetLinkActive (each with 0); 5 call sites (QuestionHandwriting_MainController, IdiomDictionary_MainController, +3); src/game/common/scalar_collection_deactivate_entry.cpp."
+    },
+    "ScalarCollection_GetInstance": {
+      "address": 1796444,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns the address of bss_0024719c, a function-local static ScalarCollection instance; 1 call site (SceneBase_InitComponents); src/game/common/scalar_collection_get_instance.cpp."
+    },
+    "Scene_FlushPendingDisplayUpdate": {
+      "address": 2014368,
+      "kind": "function",
+      "evidence": "[INFERENCE] Ignores its ScreenResourceManager owner argument; if update->dirty is nonzero, applies each dirty field (screen, texture slot, size, position, scale, rotation, coordinates, color) to object->bound, then clears dirty; 1 call site (SceneBase_UpdateComponents); src/engine/scene/scene_flush_pending_display_update.cpp."
+    },
+    "Screen_SetSlotEnabled": {
+      "address": 1511000,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets screen->slots[index]'s object active by type (3 Display_UpdateSlotFlag, 6 Display_SetPaneVisible, 5 Display_SetLinkActive), then applies frame 0 of bss_00244378[index] when that table has entries; 2 call sites (func_001795cc); src/engine/layout/screen_slot_enable_and_label.cpp."
+    },
+    "SelectionSet2_ClearCellObjects": {
+      "address": 1518012,
+      "kind": "function",
+      "evidence": "[INFERENCE] Iterates the two cell pointers in a SelectionSet2 and sets the object field of each non-null cell to 0; 6 call sites (_ZN9ExamScene6onInitEv, _ZN13TrainingScene6onInitEv, +4); src/game/common/widget_group_clear_slots.c."
+    },
+    "SelectionSet2_Dtor": {
+      "address": 1756880,
+      "kind": "function",
+      "evidence": "[INFERENCE] Destructor body whose address is stored by the component getter func_001acc88: for cells 0-1 releases a non-null object via ResourceEvent_Release, clears it, frees the cell via Engine_DeleteWrapper and nulls it; returns state; address stored by func_001acc88; src/game/common/selection_set2_dtor.cpp."
+    },
+    "ServiceStartupState_InitResult": {
+      "address": 2155308,
+      "kind": "function",
+      "evidence": "[INFERENCE] Placement-constructs a Result at &bss_0049f000.result, the result member of the ServiceStartupState global, with the argument 0xE7E3FFFFu; no catalogued call site; src/engine/system/service_startup_state_init_result.cpp."
+    },
+    "ShaderConfiguration_Dtor": {
+      "address": 1144452,
+      "kind": "function",
+      "evidence": "[INFERENCE] Destructor body: when initialized runs the ShaderConfiguration_Release sequence inline (disable vertex attribs 0-3, delete the texture, clear initialized, func_00197c68(0), func_0019b344(program)) and returns state; 1 call site (func_0010e1ac); src/engine/graphics/shader_configuration_dtor.cpp."
+    },
+    "ShaderConfiguration_Release": {
+      "address": 1144308,
+      "kind": "function",
+      "evidence": "[INFERENCE] If state->initialized, disables vertex attribs 0-3, deletes state->texture, clears initialized, calls func_00197c68(0) and func_0019b344(state->program); 1 call site (func_0010e1ac); src/engine/graphics/gfx_shader_uniform_bind_a.c."
+    },
+    "ShaderConfiguration_SetupProgram": {
+      "address": 1142592,
+      "kind": "function",
+      "evidence": "[INFERENCE] Creates state->program, loads a binary 0x8B31 shader, binds aPosition/aPositionZ/aColor/aTexCoord, links, caches 35 uniforms, sets initialized; 1 call site (func_0010de68); src/engine/graphics/gfx_shader_program_build.c."
+    },
+    "ShaderResource_SetupByKind": {
+      "address": 1105512,
+      "kind": "function",
+      "evidence": "[INFERENCE] Copies data (kind 0), stores binary (1), or builds shader program2/program3 (2/3), then calls func_00191aec(data) if release is set; other kinds just return; 1 call site (func_00104b48); src/engine/graphics/shader_resource_setup_by_kind.c."
+    },
+    "SizedBufferHandle_GetSize": {
+      "address": 1651416,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns handle->buffer->size when handle->buffer is non-null, else 0; 3 call sites (func_00109a48); src/engine/system/sys_func_001932d8.c."
+    },
+    "StartupCommandPool_ConditionalInit": {
+      "address": 1302136,
+      "kind": "function",
+      "evidence": "[INFERENCE] If the startup command pool's initialized flag is zero, stores the argument in it and, when the argument is nonzero, tail-calls StartupCommandPool_Init; 1 call site (func_00134f18); src/engine/system/startup_command_pool_ensure_init.c."
+    },
+    "TaggedBufferState_FreeRecords": {
+      "address": 1268408,
+      "kind": "function",
+      "evidence": "[INFERENCE] Frees the TaggedBufferState record array bss_0049cbc0.allocation via HeapManager_Free when non-null and zeroes buffer, count and capacity; byte-identical twin of TaggedBufferState_FreeRecordsOnExit; 2 call sites (func_00135450, Engine_TeardownPools); src/engine/graphics/render_entry_pool_teardown.c."
+    },
+    "TaggedBufferState_FreeRecordsOnExit": {
+      "address": 1068248,
+      "kind": "function",
+      "evidence": "[INFERENCE] Frees the TaggedBufferState record array bss_0049cbc0.allocation (RuntimeRecord44 entries, allocated by func_00135f1c) via HeapManager_Free when non-null and zeroes buffer, count and capacity; called only from nnMain's exit sequence; byte-identical twin of TaggedBufferState_FreeRecords; 1 call site (nnMain); src/engine/graphics/render_entry_pool_release.c."
+    },
+    "TaskScheduler_RemoveTask2IfEnabled": {
+      "address": 1078480,
+      "kind": "function",
+      "evidence": "[INFERENCE] Tail-calls TaskScheduler_RemoveTask(2) if the enabled flag of task slot 2 is nonzero; 1 call site (Engine_BootInitialize); src/engine/system/task_scheduler_remove_task2_if_enabled.c."
+    },
+    "TaskScheduler_RemoveTask3IfEnabled": {
+      "address": 1080764,
+      "kind": "function",
+      "evidence": "[INFERENCE] Tail-calls TaskScheduler_RemoveTask(3) if the scheduler's task slot 3 has a nonzero enabled flag; 1 call site (Engine_BootInitialize); src/engine/system/task_scheduler_remove_task3.c."
+    },
+    "TextChoices_GetEntryByCategoryAndKind": {
+      "address": 1539020,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns bss_00290ec4[category]->entries[func_001dd3a4(category, kind)] as a u16 pointer, ignoring its prompt-table argument and not checking the index, even when it is -1; 5 call sites (func_00160454, func_001de2c0); src/game/question/question_prompt_get_by_category.c."
+    },
+    "TextFormatContainer_SetFormattedText": {
+      "address": 1432596,
+      "kind": "function",
+      "evidence": "[INFERENCE] Allocates a capacity*2-byte buffer, formats varargs into it via func_0010083c, calls container->text->set_text(buffer, 0), then frees it with func_001852f8; 1 call site (func_001eb95c); src/engine/layout/text_format_container_set_formatted_text.cpp."
+    },
+    "TimedDisplayController_Dtor": {
+      "address": 1847312,
+      "kind": "function",
+      "evidence": "[INFERENCE] Destructor body whose address is stored by func_001c2cd4: for slots 0-10 releases a non-null object via ResourceEvent_Release, clears it, frees the slot via Engine_DeleteWrapper and nulls it; returns controller; address stored by func_001c2cd4; src/game/common/timed_display_controller_dtor.cpp."
+    },
+    "TopBgPanel_SetAllSlotsEnabled": {
+      "address": 1550772,
+      "kind": "function",
+      "evidence": "[INFERENCE] Applies TopBgPanel_SetSlotEnabled's per-slot logic (inlined) to all 24 slots with value; 2 call sites (func_00176ae8, func_0017a6f4); src/game/common/top_bg_panel_set_all_slots_enabled.cpp."
+    },
+    "TopBgPanel_SetSlotEnabled": {
+      "address": 1550108,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets screen->slots[index] active by type (3 Display_UpdateSlotFlag, 6 Display_SetPaneVisible, 5 Display_SetLinkActive) and, when the slot has an object, applies frame 0 of bss_0024445c[index] if that table has entries; 2 call sites (func_00176ae8); src/game/common/top_bg_panel_set_slot_enabled.cpp."
+    },
+    "TrainingScene_ApplyPhaseChange": {
+      "address": 1716164,
+      "kind": "function",
+      "evidence": "[INFERENCE] On reset, enables control 14 or 15 by secondary_selection; then updates controls 14/15 and switches on previous_phases[0] and phases[0] to apply phase changes; 2 call sites (TrainingScene_SubDispatch, _ZN13TrainingScene6onInitEv); src/game/scenes/scene_09_controller.cpp."
+    },
+    "TrainingScene_GetSelectionPlusTwo": {
+      "address": 1514620,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns AppSelection_GetSelection() + 2 for selections 0..11 and ignores the screen argument; out-of-range selections return an uninitialized value; 7 call sites (func_001a2fc4, func_00171a98, +3); src/game/common/selection_screen_mode_switch.c."
+    },
+    "TrainingScene_SelectDisplayForKind": {
+      "address": 1714808,
+      "kind": "function",
+      "evidence": "[INFERENCE] Gets kind from first active list item or func_00178144 (stored in screen->selection), maps it to an id, calls func_00174210(screen->base.selector, id); 2 call sites (func_001a2fc4, func_001a3978); src/game/training/training_selection_populate.c."
+    },
+    "TrainingScene_StartFadeOut": {
+      "address": 1513876,
+      "kind": "function",
+      "evidence": "[INFERENCE] Starts the exit fade: records the next-scene index, zeroes phases[mode], fades out audio channel 0 over 60 x frame-rate frames (AudioManager_StopChannel), starts curtain 7 closing (func_00181b68(7, 1, 1)) and defers CallbackTarget::onExit via Scene_SetDeferredCallback; 4 call sites (func_001a3978); src/game/training/training_fade_out_start.cpp."
+    },
+    "TrainingScene_UpdateDisplayForSelection": {
+      "address": 1715820,
+      "kind": "function",
+      "evidence": "[INFERENCE] Picks a selection from func_001795bc or the first matching control 0-11, then sets selector id 29-32 and repositions/updates number slot 3 by selection; 2 call sites (func_001a2fc4, func_001a3978); src/game/scenes/scene_09_category_update.c."
+    },
+    "TrainingScene_UpdateScrollControls": {
+      "address": 1514136,
+      "kind": "function",
+      "evidence": "[INFERENCE] In phases 2/3 reads the scrolled list's x (W6ListController_GetListPosition) and shows or hides lists 16 (shown while x > 0) and 17 (shown while x < maximum: 1056.0f or (item count - 1) * 96.0f) via func_00179600 when W6ListController_IsListVisible disagrees; 3 call sites (func_001a2fc4, _ZN13TrainingScene8onUpdateEv); src/game/training/training_scroll_arrows_update.c."
+    },
+    "TransitionController_ReleaseResources": {
+      "address": 1795248,
+      "kind": "function",
+      "evidence": "[INFERENCE] Releases each non-null slot object of ten entries via ResourceEvent_Release, then releases NameTables chosen by mask bits via Archive_ReleaseDescriptorTable and zeroes the mask; 1 call site (Scene_ReleaseComponents); src/engine/scene/scene_component_001b64b0_release.c."
+    },
+    "TransitionCurtain_IsActive": {
+      "address": 1536292,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns 1 if (mode&3) and g_transition_curtains[0].state is nonzero, or if (mode&4) and [1].state is nonzero; otherwise returns 0; 97 call sites (UserSetupScene_Update, MainMenuScene_Update, +65); src/engine/scene/transition_curtain_is_active.c."
+    },
+    "UserSave_ClearFlags": {
+      "address": 1950272,
+      "kind": "function",
+      "evidence": "[INFERENCE] Clears mask bits from the halfword at text[0x19] in g_active_user_save, which spans the flags byte and the reserved byte after it; 2 call sites (MainMenuScene_Exit, MainMenuScene_Dtor); src/game/user/user_settings_clear_flags.c."
+    },
+    "UserSave_GetDayFlags": {
+      "address": 1949952,
+      "kind": "function",
+      "evidence": "[INFERENCE] Converts year/month/day via Date_ToDayNumber, scans active save days[0..179] for a matching day, returns its flags byte, or 0 if none match; 1 call site (func_001c229c); src/game/common/study_calendar_get_day_flags.c."
+    },
+    "UserSave_GetSelection": {
+      "address": 1530068,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns g_active_user_save.payload.storage.fields.selection, the selection field from the active user save payload; 18 call sites (func_001b06a4, MainMenuScene_Update, +11); src/game/user/user_settings_get_selection.c."
+    },
+    "UserSave_GetWritingMode": {
+      "address": 1505800,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns bss_00280af0.payload.storage.fields.mode, the field UserSave_SetWritingMode writes, as an int; 4 call sites (QuestionHandwriting_MainController, IdiomDictionary_MainController, +2); src/game/user/user_save_get_writing_mode.c."
+    },
+    "UserSave_IsFlag01Set": {
+      "address": 1544520,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns 1 if bit 0 of the flags field in g_active_user_save's payload is set, else 0; 34 call sites (QuestionHandwritingScene_Enter, func_00175dcc, +11); src/game/user/user_settings_get_flag_01.c."
+    },
+    "UserSave_IsFlag20Set": {
+      "address": 1505752,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns 1 if bit 0x20 of bss_00280af0.payload.storage.fields.flags is set, else 0; 3 call sites (QuestionHandwriting_MainController, func_0016fa58, +1); src/game/user/user_settings_get_flag_20.c."
+    },
+    "UserSave_IsFlag80Set": {
+      "address": 1521160,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns 1 if bit 0x80 of the flags field in g_active_user_save is set, else 0; 18 call sites (Exam_MainController, func_001a3978, +8); src/game/user/user_settings_get_flag_80.c."
+    },
+    "UserSave_ResetTransformEntry": {
+      "address": 1521200,
+      "kind": "function",
+      "evidence": "[INFERENCE] Zeroes x, y, count and flags of bss_00280af0.transforms[group][index], the active user save's transform entry reached through func_00174454; the W6ListController argument is unused; 5 call sites (MyKanken_MainController, func_001a2fc4, +1); src/game/common/ui_transform_apply_list_item.c."
+    },
+    "UserSave_SetFlag01": {
+      "address": 1950628,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets bit 0 of bss_00280af0.payload.storage.text[0x19] when enabled is nonzero, clears it otherwise; 2 call sites (func_001b06a4, UserSetupScene_Update); src/game/user/user_settings_set_flag_01.c."
+    },
+    "UserSave_SetFlag100": {
+      "address": 1949352,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets bit 0x100 in bss_00280af0.payload.storage.text[0x19] when enabled is nonzero and clears it when enabled is zero; 1 call site (func_001e52a8); src/game/user/user_settings_set_flag_100.c."
+    },
+    "UserSave_SetFlag40": {
+      "address": 1949828,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets bit 0x40 of bss_00280af0.payload.storage.text[0x19] when enabled is nonzero, else clears it; 2 call sites (func_001b06a4, UserSetupScene_Update); src/game/user/user_settings_set_flag_40.c."
+    },
+    "UserSave_SetFlag80": {
+      "address": 1949796,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets bit 0x80 of bss_00280af0.payload.storage.text[0x19] when enabled is nonzero, otherwise clears it; 2 call sites (func_001b06a4, UserSetupScene_Update); src/game/user/user_settings_set_flag_80.c."
+    },
+    "UserSave_TestFlags": {
+      "address": 1505728,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns 1 if any bit of mask is set in the halfword at payload offset +0x32 of the active user save payload (g_active_user_save), else 0; 3 call sites (MainMenuScene_Exit, MainMenuScene_Dtor, +1); src/game/user/user_settings_test_flags.c."
+    },
+    "UserSelectScene_CreateBottomSlotAssets": {
+      "address": 1848944,
+      "kind": "function",
+      "evidence": "[INFERENCE] For slots 0-4 lacking an asset, creates one via func_0017a818 from bss_00290f8c[i] at depth z=1.5+i*0.05 (+1 if i>=3) and stores it in slot->asset; 1 call site (UserSelectScene_Prepare); src/game/scenes/user_select_create_slot_assets.cpp."
+    },
+    "UserSelectScene_InitNameTables": {
+      "address": 2183708,
+      "kind": "function",
+      "evidence": "[INFERENCE] Stores new NameTable(1, 29, \"Cmn_Num_Lv_00\", 14 Cmn_Num_Lv_00_* strings) in data_0023f014[0] and a default NameTable in data_0023f014[1], the table UserSelectScene_Enter requests through func_001c3ce0; no catalogued call site; src/game/user/descriptors_grade_badges.cpp."
+    },
+    "UserSelectScene_ReleaseBottomResources": {
+      "address": 1848856,
+      "kind": "function",
+      "evidence": "[INFERENCE] User-select exit/destructor helper for the bottom screen: releases the assets of slots[0..4] via ResourceEvent_Release and clears them, then releases descriptor table bss_00290f8c (Usr_Bg_Lo_* NameTables) via Archive_ReleaseDescriptorTable(-1, 0); 2 call sites (UserSelectScene_Exit, UserSelectScene_Dtor); src/game/user/user_select_bottom_release.c."
+    },
+    "UserSelectScene_ReleaseTopResources": {
+      "address": 1847744,
+      "kind": "function",
+      "evidence": "[INFERENCE] User-select exit/destructor helper for the top screen: releases the assets of slots[0..2] via ResourceEvent_Release and clears them, then releases descriptor table bss_00290fc4 (*_Up_* NameTables) via Archive_ReleaseDescriptorTable(-1, 0); 2 call sites (UserSelectScene_Exit, UserSelectScene_Dtor); src/game/user/user_select_top_release.c."
+    },
+    "UserSelectScene_RequestTopDescriptorTable": {
+      "address": 1848008,
+      "kind": "function",
+      "evidence": "[INFERENCE] Ignores its slots argument and tail-calls Archive_RequestDescriptorTable(bss_00290fc4, -1, 3, 0x80); called only from UserSelectScene_Enter; 1 call site (UserSelectScene_Enter); src/game/user/user_select_top_load.c."
+    },
+    "UserSelectScene_ShowTopSlotAtPosition": {
+      "address": 1848052,
+      "kind": "function",
+      "evidence": "[INFERENCE] Activates the slot at index 0-2 (negative index deactivates all three), then sets that slot asset's bound position to x,y and refreshes type 5/6 assets; 2 call sites (UserSelectScene_Update); src/game/user/user_select_top_slot_show_pos.c."
+    },
+    "UserSetupScene_ApplyActionList": {
+      "address": 1491192,
+      "kind": "function",
+      "evidence": "[INFERENCE] Walks ScreenAction array until index -1, calling func_0016c358(owner->handles, index, 1, position); for index 15 also calls func_001c3988 with !(flags&1); 7 call sites (UserSetupScene_Update); src/game/scenes/user_setup_scene_apply_action_list.cpp."
+    },
+    "UserSetupScene_ReleaseBottomResources": {
+      "address": 1852136,
+      "kind": "function",
+      "evidence": "[INFERENCE] User-setup exit/destructor helper for the bottom screen: releases the assets of slots[0..17] via ResourceEvent_Release and clears them, then releases descriptor table bss_0029101c (*_Lo_* NameTables) via Archive_ReleaseDescriptorTable(-1, 0); 2 call sites (UserSetupScene_Exit, UserSetupScene_Dtor); src/game/user/user_setup_bottom_release.c."
+    },
+    "UserSetupScene_ReleaseTopResources": {
+      "address": 1849428,
+      "kind": "function",
+      "evidence": "[INFERENCE] User-setup exit/destructor helper for the top screen: releases the assets of slots[0..18] via ResourceEvent_Release and clears them, then releases descriptor table bss_002910b4 (*_Up_* NameTables) via Archive_ReleaseDescriptorTable(-1, 0); 2 call sites (UserSetupScene_Exit, UserSetupScene_Dtor); src/game/user/user_setup_top_release.c."
+    },
+    "UserSetupScene_UpdateNameInput": {
+      "address": 1837544,
+      "kind": "function",
+      "evidence": "[INFERENCE] Updates profile name entry: handles confirm/backspace/space input, appends controller characters (max 10), refreshes text, and positions cursor at len*24-96; 1 call site (UserSetupScene_Update); src/game/user/user_setup_name_input_update.c."
+    },
+    "Viewport_BindTargetWithFullViewport": {
+      "address": 1103428,
+      "kind": "function",
+      "evidence": "[INFERENCE] Builds a viewport rectangle (0, 0)-(target width, height), zero-sized when target is null, with depth 0..1, and passes state, target and rectangle to func_00116400, which records the target in the state and emits the viewport [callee uncredited]; 2 call sites (func_00105444); src/engine/graphics/viewport_bind_target_with_full_viewport.cpp."
+    },
+    "VramAllocator_AllocateSlot": {
+      "address": 1626752,
+      "kind": "function",
+      "evidence": "[INFERENCE] Walks bank 0/1 node list for a candidate addr, writes a zero-address node index (1-64) to *slot, links it if commit, returns 1; else 0 with error -1..-4; 4 call sites (func_001177a0, func_001177fc, +2); src/engine/system/vram_allocator_allocate_slot.c."
+    },
+    "W11HandleA_Ctor": {
+      "address": 1515992,
+      "kind": "function",
+      "evidence": "[INFERENCE] Constructor body: sets id to -1 and returns object; byte-identical to W11HandleB_Ctor; 5 call sites (ExamScene_Enter, TrainingScene_Enter, +3); src/engine/layout/w11_handle_a_ctor.cpp."
+    },
+    "W11HandleB_Ctor": {
+      "address": 1525932,
+      "kind": "function",
+      "evidence": "[INFERENCE] Constructor body: sets id to -1 and returns object; byte-identical to W11HandleA_Ctor; 5 call sites (QuestionChoiceScene_Enter, MainMenuScene_Enter, +3); src/engine/layout/w11_handle_b_ctor.cpp."
+    },
+    "W11jItemController_GetRecordCurrent": {
+      "address": 1538928,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns controller->records[index].current from the given W11jItemController; 13 call sites (func_001608b4, func_001df028, +6); src/engine/layout/animation_mode_record_get.c."
+    },
+    "W11jItemController_IsRecordInState4": {
+      "address": 1537380,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns 1 when records[index] has a non-null object and state 4, else 0; 5 call sites (func_001608b4, func_001df028, +1); src/engine/layout/animation_bank_is_enabled.c."
+    },
+    "W11jItemController_SetRecordComponentFlag": {
+      "address": 1538692,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets or clears bit 0x100/0x200/0x400 (component 0/1/2) in views->records[index].flags per enabled when its object is non-null; other components change nothing; 2 call sites (func_001608b4, func_001df028); src/game/common/item_controller_set_component_flag.cpp."
+    },
+    "W11jItemController_UpdateRecordFlagBit0": {
+      "address": 1538780,
+      "kind": "function",
+      "evidence": "[INFERENCE] If bank->records[index].object is non-null, sets flags bit 0 when enabled == 0 and clears it otherwise; leaves flags unchanged when object is null; 16 call sites (func_001608b4, func_001df028); src/engine/layout/animation_bank_set_enabled.c."
+    },
+    "W11jVisualOwner_DeactivateAllNodes": {
+      "address": 1523636,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls set_all_active(controller, 0) to run func_00166f20 on groups 0-71, passing 0 to type-3/6/5 handlers for non-null objects[0..9] of each non-null group; 19 call sites (Exam_MainController, func_001a2fc4, +6); src/game/common/visual_owner_activation.c."
+    },
+    "W11jVisualOwner_LayoutNodeRow": {
+      "address": 2008792,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets nodes[index] position to x,y and lays out its objects horizontally by scaled widths (16.0f when kind<10), aligned per flags 0x10/0x20, then repositions each; 1 call site (_ZN9ExamScene8onUpdateEv); src/engine/layout/visual_owner_align_items.c."
+    },
+    "W11jVisualOwner_SetNodeColor": {
+      "address": 2009724,
+      "kind": "function",
+      "evidence": "[INFERENCE] Writes the four RGBA byte arguments into owner->nodes[index]->color[0..3] when that node is non-null; 2 call sites (Exam_SelectGradeController, MainMenuScene_Prepare); src/game/common/visual_owner_set_color.c."
+    },
+    "W11jVisualOwner_SetNodePosition": {
+      "address": 1524216,
+      "kind": "function",
+      "evidence": "[INFERENCE] Writes x and y to set->nodes[index]->position[0] and position[1] when that node is non-null; 32 call sites (func_00163488, func_001ed05c, +5); src/game/common/visual_owner_move_slot.c."
+    },
+    "W11jVisualOwner_SetNodeScale": {
+      "address": 1505704,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets owner->nodes[index]->scale[0]=x and scale[1]=y when that node is non-null; 4 call sites (_ZN14DevStub19Scene6onInitEv, MainMenuScene_Prepare); src/game/common/visual_owner_set_pos.c."
+    },
+    "W11jVisualOwner_SetNumber": {
+      "address": 1548340,
+      "kind": "function",
+      "evidence": "[INFERENCE] Shows value in visual node index: func_00166f20(owner, index, 0), then (when nodes[index] exists) dispatches value by formats[index].kind to the W11jNumberFormat handler func_001ea314, func_001ea1cc or func_001ea0cc, then func_00166f20(owner, index, 1); 97 call sites (func_001642ec, Exam_MainController, +26); src/game/common/visual_owner_draw_number.c."
+    },
+    "W17SmallCollection_ReleaseResources": {
+      "address": 1841852,
+      "kind": "function",
+      "evidence": "[INFERENCE] Main menu exit/destructor helper: for handles 0-8 releases each non-null object via ResourceEvent_Release and clears it, then releases descriptor table bss_00290e2c via Archive_ReleaseDescriptorTable(-1, 0); 2 call sites (MainMenuScene_Exit, MainMenuScene_Dtor); src/game/menu/w17_small_collection_release_resources.cpp."
+    },
+    "W17WideCollection_ReleaseResources": {
+      "address": 1846644,
+      "kind": "function",
+      "evidence": "[INFERENCE] Main menu exit/destructor helper: for handles 0-10 releases each non-null object via ResourceEvent_Release and clears it, then releases descriptor table bss_00290dd8 (Mnu_Bg_Up_Lbl_* NameTables) via Archive_ReleaseDescriptorTable(-1, 0); 2 call sites (MainMenuScene_Exit, MainMenuScene_Dtor); src/game/menu/w17_wide_collection_release_resources.cpp."
+    },
+    "W18DisplayCollection_ReleaseResources": {
+      "address": 1511276,
+      "kind": "function",
+      "evidence": "[INFERENCE] Ability scenes' exit/destructor helper: for non-null handles[0..9] releases the object via ResourceEvent_Release and clears it, then releases descriptor table bss_00290e98 (Abi_Pic_* NameTables) via Archive_ReleaseDescriptorTable(-1, 0); 4 call sites (_ZN17AbilityIntroScene6onExitEv, _ZN17AbilityIntroSceneD1Ev, +2); src/game/ability/w18_display_collection_release_resources.cpp."
+    },
+    "W18WideDisplayCollection_ReleaseResources": {
+      "address": 1840116,
+      "kind": "function",
+      "evidence": "[INFERENCE] Record scene exit/destructor helper: for non-null handles[0..26] releases the object via ResourceEvent_Release and clears it, then releases descriptor table bss_00290f60 (Rec_Grh/Rec_His NameTables) via Archive_ReleaseDescriptorTable(-1, 0); 2 call sites (_ZN11RecordScene6onExitEv, _ZN11RecordSceneD1Ev); src/game/record/w18_wide_display_collection_release_resources.cpp."
+    },
+    "W19SelectionPanel_Deactivate": {
+      "address": 1759932,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets the W19SelectionPanel's active field to 0; called from TitleScreenScene_Prepare; 1 call site (TitleScreenScene_Prepare); src/game/title/title_widget_reset.c."
+    },
+    "W19SelectionPanel_PrepareWidgets": {
+      "address": 1762020,
+      "kind": "function",
+      "evidence": "[INFERENCE] Creates objects for empty slots whose controller mask bit is set, sets texture_slot, fills empty slots 12-21, builds slot 24 if present, sets selected=-1, enabled=0; 2 call sites (_ZN9ExamScene6onInitEv, _ZN11RecordScene6onInitEv); src/game/record/record_statistics_panel_prepare.c."
+    },
+    "W19SelectionPanel_UpdateTouch": {
+      "address": 1761292,
+      "kind": "function",
+      "evidence": "[INFERENCE] Updates touch state of panel->inputs; a new press inside a rect sets panel->hovered and value, and a hover change calls func_001adc0c; no catalogued call site; src/game/record/record_radar_panel_update.c."
+    },
+    "W6DisplayCollection_CreateCalendarObjects": {
+      "address": 1845812,
+      "kind": "function",
+      "evidence": "[INFERENCE] When objects[0] is set creates the main-menu calendar objects via func_0017a818: the cursor from bss_00290d8c[5] (Mnu_Cal_Csr_00) into slot 62, 31 day objects from [3] (frames 0-30) into slots 0-30 and 31 icon objects from [4] (frame i % 3) into slots 31-61; 1 call site (MainMenuScene_Prepare); src/game/menu/main_menu_calendar_prepare.cpp."
+    },
+    "W6DisplayCollection_ReleaseResources": {
+      "address": 1845676,
+      "kind": "function",
+      "evidence": "[INFERENCE] Main menu exit/destructor helper: releases the non-null calendar objects in objects[0][0..62] via ResourceEvent_Release, clears them, then releases descriptor table bss_00290d8c (the MenuCalendar NameTables) via Archive_ReleaseDescriptorTable(-1, 0); 2 call sites (MainMenuScene_Exit, MainMenuScene_Dtor); src/game/menu/w6_display_collection_release_resources.cpp."
+    },
+    "W6DisplayCollection_SetActive": {
+      "address": 1846172,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets active (normalised to 0/1) on the 63 calendar objects of objects[0] by type: 3 Display_UpdateSlotFlag, 6 Display_SetPaneVisible, 5 Display_SetLinkActive; returns early when objects[0] is null; 1 call site (MainMenuScene_Update); src/engine/layout/display_collection_set_active.c."
+    },
+    "W6HandlePanel10_Dtor": {
+      "address": 1757832,
+      "kind": "function",
+      "evidence": "[INFERENCE] Destructor body whose address is stored by the component getter func_001acf28: for slots 0-9 releases a non-null object via ResourceEvent_Release, clears it, frees the slot via Engine_DeleteWrapper and nulls it; returns controller; address stored by func_001acf28; src/engine/layout/layout_resource_runtime_001ad288.c."
+    },
+    "W6ListController_ApplyItemFrame": {
+      "address": 1514816,
+      "kind": "function",
+      "evidence": "[INFERENCE] Finds lists[index]->items[child_index]; when present applies name-table frame `text` to its display via Display_ApplyNameTable(object, table, text, 0) and records it in saved_frame; 3 call sites (_ZN9ExamScene8onUpdateEv); src/engine/layout/animation_owner_set_child_text.c."
+    },
+    "W6ListController_ApplyItemNameTable": {
+      "address": 2001384,
+      "kind": "function",
+      "evidence": "[INFERENCE] If controller->lists[group_index] is non-null and item_index >= 0, tail-calls Display_ApplyNameTable(item->object, item->table, label, mode) on its non-null item; 2 call sites (UserSelectScene_Update); src/game/common/list_apply_name_table.c."
+    },
+    "W6ListController_Dtor": {
+      "address": 2006896,
+      "kind": "function",
+      "evidence": "[INFERENCE] Destructor body whose address is stored by the component getter func_001e8a38: for each non-null list 0-19 calls W6ListController_ReleaseList, destroys the group's members (eight func_001ef884 calls), frees the group via Engine_DeleteWrapper and nulls the slot; returns screen; address stored by func_001e8a38; src/engine/layout/list_controller_destroy.cpp."
+    },
+    "W6ListController_GetItemCount": {
+      "address": 1514564,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns lists[index]->count, the number of items in that list, or 0 when the list pointer is null; 4 call sites (func_00171a98, _ZN13TrainingScene6onInitEv, +2); src/game/common/list_controller_get_group_size.c."
+    },
+    "W6ListController_GetItemPosition": {
+      "address": 1544240,
+      "kind": "function",
+      "evidence": "[INFERENCE] Copies lists[index]->items[child_index]->current_position.x/.y into *x and *y when both exist, else leaves the outputs unchanged; 5 call sites (func_0015fc3c, _ZN9ExamScene8onUpdateEv, +3); src/engine/layout/animation_owner_set_position.c."
+    },
+    "W6ListController_GetItemSavedFrame": {
+      "address": 1514888,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns lists[index]->items[child_index]->saved_frame (the name-table frame W6ListController_ApplyItemFrame records) when the list exists, child_index >= 0 and the item is non-null, else -1; 4 call sites (_ZN9ExamScene8onUpdateEv); src/engine/layout/animation_owner_get_child_state.c."
+    },
+    "W6ListController_GetItemValue": {
+      "address": 1524064,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns controller->lists[list]->items[item]->value; returns -1 if the list group is null, or 0 if the item pointer is null; 10 call sites (Exam_SelectGradeController, func_001ec890, +6); src/game/common/list_controller_get_item_value.c."
+    },
+    "W6ListController_GetListBase": {
+      "address": 1544200,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns lists[index]->base[1] when previous is nonzero, else base[0]; 0.0f when the list pointer is null; 6 call sites (func_0015fc3c, func_001dda24); src/engine/layout/animation_owner_get_progress.c."
+    },
+    "W6ListController_GetListMode": {
+      "address": 1536180,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns lists[index]->mode, or -1 when that list pointer is null; 4 call sites (func_00161240, MainMenuScene_Update, +2); src/engine/layout/animation_owner_get_flag.c."
+    },
+    "W6ListController_GetListPosition": {
+      "address": 1544112,
+      "kind": "function",
+      "evidence": "[INFERENCE] Copies lists[index]->position[0] and position[1] into *x and *y (memcpy) when the list exists, else leaves both outputs untouched; 7 call sites (func_0015fc3c, func_0016337c, +5); src/engine/layout/animation_owner_set_bounds.c."
+    },
+    "W6ListController_GetListSelected": {
+      "address": 1536268,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns owner->lists[index]->selected, or -1 if the list pointer is null; 77 call sites (func_001ab680, Exam_SelectGradeController, +24); src/engine/layout/animation_owner_is_enabled.c."
+    },
+    "W6ListController_IsListVisible": {
+      "address": 1524516,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns flags bit 0 of lists[index] (the bit func_00179600 sets when it shows the list's item displays), or 0 when the list pointer is null; 11 call sites (func_0016337c, func_00171a98, +4); src/engine/layout/animation_owner_is_active.c."
+    },
+    "W6ListController_ReleaseAllLists": {
+      "address": 2004364,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls W6ListController_ReleaseList for lists 0-19 (each: selected = -1, delete items and free the array, MotionState_Release, func_001e9ea4); 1 call site (func_001e9cdc); src/engine/layout/list_controller_release.cpp."
+    },
+    "W6ListController_ReleaseList": {
+      "address": 2000912,
+      "kind": "function",
+      "evidence": "[INFERENCE] If screen->lists[index] is non-null, sets selected=-1; if items non-null, deletes non-null items and calls func_0019e08c(items); then func_0016f024, func_001e9ea4; 1 call site (func_001e9f70); src/engine/layout/list_controller_release.cpp."
+    },
+    "W6ListController_SetItemEnabled": {
+      "address": 1547592,
+      "kind": "function",
+      "evidence": "[INFERENCE] Clears item flag 0x8 when enabled and sets it when not, then sets the item's display active (forced off while flag 0x8 is set) by type: 3 Display_UpdateSlotFlag, 5 Display_SetLinkActive, 6 Display_SetPaneVisible; no-op if the list, items or item is null; 100 call sites (func_00177c58, Exam_MainController, +16); src/engine/layout/animation_owner_update_element.c."
+    },
+    "W6ListController_SetItemPosition": {
+      "address": 1514936,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets lists[index]->items[child_index]->current_position and its display object's position to (x, y), then re-applies the position by object type: 5 Display_SetPosition3D, 6 Display_SetRotation (which receives the x/y/z position); 3 call sites (_ZN9ExamScene8onUpdateEv); src/engine/layout/animation_owner_set_child_position.c."
+    },
+    "W6ListController_SetItemValue": {
+      "address": 2005020,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets lists[group_index]->items[index]->value and saved_frame (clamped, skipping null table names) and re-applies that frame to the item display; when the list preserves its selection it also sets the list's mode and selected to index; 1 call site (func_0017365c); src/game/common/list_item_show_text.c."
+    },
+    "W6ListController_SetListBounds": {
+      "address": 1547840,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls InputRect_Set(x, y, width, height) on the bounds of owner->lists[index] when that entry is non-null; 9 call sites (_ZN13TrainingScene6onInitEv, MyKankenScene_Prepare, +5); src/engine/layout/animation_owner_set_value.c."
+    },
+    "W6ListController_SetListClipRect": {
+      "address": 1530460,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets owner->lists[index]->clip_rect via InputRect_Set(x-160, y+120, width, height) if the list is non-null; 12 call sites (_ZN9ExamScene6onInitEv, _ZN13TrainingScene6onInitEv, +5); src/engine/layout/animation_owner_set_slot_param.c."
+    },
+    "W6ListController_SetListInteractive": {
+      "address": 1536204,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets flag 0x2 on lists[index] and clears selected to -1 when enabled, clears flag 0x2 otherwise, then zeroes base[0..1]; this is the second half of func_00179600 (set_group_interactive), without the display update; no-op for a null list; 246 call sites (UserSetupScene_Update, UserSelectScene_Update, +27); src/engine/layout/animation_owner_set_enabled.c."
+    },
+    "W6ListController_SetRefreshingFromInvertedInput": {
+      "address": 1538856,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets control->refreshing to 0 when enabled is nonzero, else to 1 (inverted enable flag); 9 call sites (func_001decc0, func_00160694, +2); src/game/question/question_enable_control_set.c."
+    },
+    "W6ListController_StartListMotionX": {
+      "address": 2004692,
+      "kind": "function",
+      "evidence": "[INFERENCE] Starts a horizontal list motion: sets flag 0x10 on lists[index] (W6ListController_UpdateListMotions then drives position[0]), zeroes base[0], resets the motion and, when keys load, plays it once without looping; 2 call sites (MainMenuScene_Prepare, MainMenuScene_Update); src/engine/layout/motion_screen_start_widget.c."
+    },
+    "W6ListController_StartListMotionY": {
+      "address": 1494912,
+      "kind": "function",
+      "evidence": "[INFERENCE] Starts a vertical list motion: sets flag 0x20 on lists[index] (W6ListController_UpdateListMotions then drives position[1]), zeroes base[1], resets the motion and, when keys load, plays it once without looping; 5 call sites (func_001690a8, UserSelectScene_Prepare, +3); src/engine/layout/motion_screen_configure_widget.c."
+    },
+    "W6ListController_StartListMotionYRange": {
+      "address": 2004820,
+      "kind": "function",
+      "evidence": "[INFERENCE] Builds three motion keys from data_002180fc running from start to finish over duration*1000 ms, zeroes base[0..1], sets flag 0x20 (vertical, position[1]) on lists[index] and plays the motion once when the keys load; 2 call sites (func_0015fc3c, func_001dda24); src/engine/layout/motion_screen_set_range.c."
+    },
+    "W6ListController_TakeSelected": {
+      "address": 1544068,
+      "kind": "function",
+      "evidence": "[INFERENCE] Returns lists[index]->selected (-1 for a null list) and, when it is not -1, resets that list's selection via func_001e8934 (selected = -1, mode = -1 unless preserve_selected, items' countdown, flags 0x6 and value cleared and frame re-applied), so a second call returns -1; 48 call sites (UserSetupScene_Update, UserSelectScene_Update, +15); src/engine/layout/w6_list_controller_take_selected.cpp."
+    },
+    "W6ListController_UpdateAllLists": {
+      "address": 2006652,
+      "kind": "function",
+      "evidence": "[INFERENCE] Calls the per-list update func_001e8c74 (touch and item input; it calls W6ListItem_UpdatePointerInput) for lists 0-19 in order; called from SceneBase_UpdateComponents; 1 call site (SceneBase_UpdateComponents); src/game/common/button_list_widget_tick.c."
+    },
+    "W6ListController_UpdateListMotions": {
+      "address": 1525116,
+      "kind": "function",
+      "evidence": "[INFERENCE] For each of the 20 lists that has items and a running motion, steps the motion, writes its value to position[0] (flag 0x10) or position[1] (flag 0x20), sets effective = position + displacement, and clears those flags once the motion stops; 4 call sites (QuestionChoiceScene_Update, MainMenuScene_Update, +2); src/engine/layout/motion_screen_update_widgets.c."
+    },
+    "W6ListItem_UpdatePointerInput": {
+      "address": 2005752,
+      "kind": "function",
+      "evidence": "[INFERENCE] Updates list item from pointer flags, returning 0/2/1/-1; on release with positive countdown, may advance saved_frame and call func_0017a968; arms countdown on hit; 1 call site (func_001e8c74); src/game/common/ui_item_input_update.c."
+    },
+    "WidgetSlot_ApplyCountLayout": {
+      "address": 1468392,
+      "kind": "function",
+      "evidence": "[INFERENCE] Toggles slots via func_0016c07c by count (1-3 or 12) and active flag, then positions slots i+5 and others via func_0016c020 with fixed float offsets; 3 call sites (func_001ec1b8, func_001ed698); src/engine/layout/widget_slot_apply_layout.c."
+    },
+    "WidgetSlot_SetPositionXY": {
+      "address": 1490976,
+      "kind": "function",
+      "evidence": "[INFERENCE] Sets slots[index]->object position x/y when the slot is non-null, then re-applies it by type: 5 Display_SetPosition3D, 6 Display_SetRotation (which receives the x/y/z position); 15 call sites (func_001667e8, func_001c1190, +1); src/engine/layout/widget_slot_set_position.c."
+    },
+    "WindowMotion_InitDescriptorTables": {
+      "address": 2126844,
+      "kind": "function",
+      "evidence": "[INFERENCE] Constructs 41 WindowMotion objects into data_002468c4[0..40], then fills data_00246968 with ResourceDescriptor objects such as (1, 17, \"Cmn_Win_Up_A_00\"); no catalogued call site; src/game/common/descriptors_objects.cpp."
     }
   }
 }
