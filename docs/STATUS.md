@@ -2,6 +2,14 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-07 — header-drift re-ports `c041-drift-wave` accepted (seq 35 — 3,191 functions / 435.2 KB live)
+
+**Accepted:** **3,191 / 4,545 functions (`70.21%`) / 435,172 / 1,120,082 B (`38.85%`)** through seq 35 (`c041-drift-wave`, `+24` brand-new functions / `+12,704 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).
+- **What landed:** 24 functions whose earlier matches only built against older headers, re-ported to today's types: scene setup and teardown steps (QuestionChoice, Kanji and Idiom dictionaries, exam, training), item pages, text formatting and masked screen slots; the retail two-parameter `TextBox::AllocStringBuffer` recorded as a difference from the pinned upstream; QuestionChoiceScene's prompt table, ExamScene's result-icon slots and the optional panel modelled to their proven sizes.
+- **Reviews & known issues:** `claude-c041-a` and `claude-c041-b` both `PASS_WITH_QUALIFICATIONS`, 0 blockers. Open (no byte effect): the new text formatter type and the ExamScene icon slots still have other models elsewhere; fixed in the next functions checkpoint (`docs/known-issues-c041-drift-wave.md`, post-review corrections).
+- **Readability:** rehomed `2,211 / 3,122` units (`70.82%`), descriptive filenames `73.25%`, semantic names `1,521 / 4,545` (`33.47%`).
+- **Next:** `c040-names-rehome-r2` (368 names, 136 re-homes), `c042-snd-native-family`, `c045-astra-wave` (28 functions).
+
 ## 2026-12-07 — NintendoWare upstream names `c043-nw4c-names-r3` accepted (seq 34 — 3,167 functions / 422.5 KB live)
 
 **Accepted:** **3,167 / 4,545 functions (`69.68%`) / 422,468 / 1,120,082 B (`37.72%`)** through seq 34 (`c043-nw4c-names-r3`, `+7` brand-new functions / `+656 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).

@@ -610,3 +610,34 @@ From V21Sweep's step 1 (not in its packet): **`func_0014852c`** (64 B; near miss
 `func_0014b17c` contract, the only MATCH passes a synthetic 28-byte struct by value) and **`func_001039ac`**
 (732 B; shadows `bss_002d3dd0` with a unit-local `DrawingSystemFull` and needs the partially opaque
 `RenderTargetVTable` typed; GFX native-adoption lane).
+
+## Post-review corrections
+
+Findings from the accepted reviews (`claude-c041-a`, `claude-c041-b`). Sources are unchanged here; the
+model fixes are made in the next functions checkpoint (`c045-astra-wave`).
+
+- **Text formatter model (claude-c041-b F01, major):** `text_formatter.h`'s `TextFormatter` is a second
+  model of `bss_0049daa4`/`bss_0049db14`, which `static_objects.h` already models as
+  `W15fObjectA`/`W15fObjectB`. They are game subclasses of `nw::font::TagProcessorBase<wchar_t>` (vtables
+  `data_002234dc`/`data_002235f4`: destructor, null D0, Process, CalcRect; installed by `func_0015e6b4` as
+  `TextBox::m_pTagProcessor` at +0xf4). The "one model" and "text layout formatter" statements above are
+  wrong.
+- **ExamScene +0xe0 (claude-c041-b F02, major; claude-c041-a F03):** besides `ExamResultIconSlots`, the
+  accepted `func_001c0e7c` (`ActionSlots`), `func_00173dac` (`W6DisplayHandle **`) and `func_001c1068`
+  (`W17Panel1068 *`) still model the same singleton; the +4 word left `reserved` is read as an active flag
+  by two of them. Both retypes are shown to match by the reviewer's probes.
+- **Footer slots (claude-c041-b F03):** `func_001c1d4c` takes `WidgetSlot **` (0x34-byte elements), but the
+  footer singleton allocates 8-byte elements (`mov r0,#8` at `0x001c1cac`).
+- **`ItemPage::flags` (claude-c041-b F04):** the accepted local view in `func_0015f7e4` keeps
+  `unsigned char *`; its `strb` at `0x0015f81c` is missing from the access list.
+- **`ORIGINAL BUG:` in `func_001ea1cc` (claude-c041-b F05):** not reachable; its only caller has checked
+  the node for null and dispatches only kind 1. The comment is withdrawn next.
+- **Undocumented output-shaping spellings (claude-c041-a F01):** `func_001b8c14` (`enable_control_reset`
+  wrapper), `func_00172b38` (`create_scalar_object` wrapper), `func_0015ea0c` (colour assignment order),
+  `func_0016e47c` (if-chain helper), `func_00167e08` (case-label order); eight listed spellings lack the
+  promised source comment. Conversely, the `(signed char)` casts in `func_001ddfb4`, the `(int)column` cast
+  in `func_00172b38` and the `screen = this` alias in `func_001616f8` are not output-shaping (claude-c041-b).
+- **`[INFERENCE]` notes (claude-c041-a F02):** the new R1 callers `func_00179ad8`, `func_001ddfb4`,
+  `func_001de2c0` and `func_001616f8` lack the per-source removed-helper comment.
+- **Notes:** `data_001bc29c` is `L"\x3000"`, not an empty string; `scene_12_init.cpp` matches standalone
+  only with `training_initialize_grouped_reset.cpp` linked in.
