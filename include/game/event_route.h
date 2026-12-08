@@ -3,7 +3,6 @@
 
 struct ArchiveFile;
 struct BinaryByteParameters;
-struct W12cSoundDetail;
 struct BinaryReferenceTable;
 struct BinaryTableBlock;
 struct BinaryVersionReader;
@@ -92,7 +91,6 @@ struct ByteParameterValue {
     unsigned char values[2];
 };
 
-
 struct BinaryVersionReader {
     const struct ArchiveFile *file;
 };
@@ -151,8 +149,6 @@ extern const struct BinaryReferenceTable *func_001f1f64(const struct BinaryTable
 extern const struct BinaryByteParameters *func_001f1f80(const struct BinaryReferenceTable *table, unsigned index);
 extern int func_001f29b4(const struct BinaryParameterReader *reader,
     struct ByteParameterValue *output, int index);
-extern const void *func_001f22c4(const struct W12cSoundDetail *block);
-extern const void *func_001f239c(const struct BankInstrumentInfo *block);
 extern bool func_001f2a58(const struct BinaryVersionReader *reader);
 extern const unsigned *func_001f494c(const struct DrawCommandState *state);
 extern unsigned func_001f4958(const struct DrawCommandState *state, unsigned count);

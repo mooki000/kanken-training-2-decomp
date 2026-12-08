@@ -7,7 +7,6 @@ struct AnimationTrack;
 struct AnimationTrackVTable;
 struct AudioVoice;
 struct AudioVoiceGroup;
-struct BankReader;
 struct Progress;
 struct RegistryEntry;
 struct SequencePlayer;
@@ -87,10 +86,11 @@ struct SequencePlayer {
     struct AnimationTrack *tracks[16];
     short variables[16];
     unsigned char reservedef4[4];
-    /* Four native nw::snd::internal::WaveArchiveFileReader objects (16 bytes each);
-     * never accessed through this C view. */
+    /* Four native nw::snd::internal::WaveArchiveFileReader objects (16 bytes each) and
+     * four native nw::snd::internal::BankFileReader objects (12 bytes each); never
+     * accessed through this C view. */
     unsigned char reserved_wave_archive_readers[4][0x10];
-    struct BankReader banks[4];
+    unsigned char reserved_bank_file_readers[4][0xc];
     unsigned char state, reserved165, registered;
 };
 
@@ -144,12 +144,8 @@ extern short bss_004b8984[];
 }
 #endif
 
-
 #ifdef __cplusplus
 /* [INFERENCE] Native identities and roles; layouts follow matching consumers. */
-
-
-
 
 extern "C" {
 struct AnimationTrack;

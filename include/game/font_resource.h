@@ -1,7 +1,6 @@
 #ifndef GAME_FONT_RESOURCE_H
 #define GAME_FONT_RESOURCE_H
 
-struct BankInstrumentInfo;
 struct BinaryBlockHeader;
 struct BinaryFileHeader;
 struct FontGlyphInfo;
@@ -12,7 +11,6 @@ struct FontVTable;
 struct P1179b4;
 struct S1179b4;
 struct SoundFileBuffer;
-struct SoundRecord;
 struct SoundUpdateFlag;
 struct ValuePresence;
 struct VramAllocator;
@@ -23,26 +21,6 @@ struct WordProperty;
 #include "game/font.h"
 
 #include <stdbool.h>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #include "game/runtime.h"
 
@@ -73,18 +51,15 @@ struct BinaryFileHeader {
 #endif
 };
 
-
 struct SoundUpdateFlag {
     unsigned char reserved00[0x0d];
     unsigned char pending;
 };
 
-
 struct BinaryBlockHeader {
     unsigned signature;
     unsigned size;
 };
-
 
 struct WordProperty {
     unsigned value;
@@ -144,7 +119,6 @@ struct FontInformation {
     unsigned char field16;
 };
 
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -155,7 +129,6 @@ extern int func_001813a0(const struct BinaryFileHeader *file, unsigned signature
 extern const struct FontVTable data_00223d98;
 void *func_001c5b84(void *object);
 extern void func_001c5b8c(struct FontResource *font);
-extern const struct BankInstrumentInfo *func_001f23f8(const struct SoundRecord *record);
 extern void *func_001177fc(struct VramAllocator *allocator, unsigned size, unsigned alignment);
 extern int func_00149494(struct VramAllocator *allocator, unsigned size, unsigned alignment);
 extern int func_001494b8(struct VramAllocator *allocator, unsigned size, unsigned alignment);
@@ -179,7 +152,6 @@ extern int func_001f4cec(const struct FontResource *reader);
 #ifdef __cplusplus
 }
 #endif
-
 
 #include "game/render_state.h"
 #ifdef __cplusplus
