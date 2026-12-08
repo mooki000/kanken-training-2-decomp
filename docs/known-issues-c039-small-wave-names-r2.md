@@ -831,3 +831,20 @@ Already credited (skipped): claude-small-nm2's five matches (`func_00113c0c`, `f
   contract).
 - **`func_0019f568`** (84 B, held), **`func_001b7dac`** (84 B, held), **`func_00121444`** (220 B, near-miss):
   see Author Decisions.
+
+## Post-review corrections
+
+Findings from the accepted reviews (`claude-c039r2-a`, `claude-c039r2-b`); sources are unchanged here.
+
+- **Two models of `bss_00290cb8` (claude-c039r2-a F01):** the inherited `W11ControlScreen` element type is
+  the wrong one: its `WidgetSlot` slots are 0x34 bytes, but the image allocates 8-byte `ChoiceDisplayHandle`
+  elements, and the accepted `func_0016ff68` performs handle operations. A unified `W11ControlScreen` with a
+  C view and a C++ `HandleCollection<ChoiceDisplayHandle,10>` view matches the getter and all 15 credited
+  users (reviewer probe P3; only `func_0016ff68` and `func_0016ff08` need respelling). Unify no later than
+  when `0x1b8fa0`, `0x1bc948`, `func_001b03fc` or `0x1b064c` is credited.
+- **Users to re-check (claude-c039r2-a F02, claude-c039r2-b F02):** the list above also needs the R1 caller
+  `func_001bbfc4` (reads `rows->selection` at `0x1bc188`/`0x1bc19c`), `func_0016cb00`, and the scene 15/16
+  destructor and exit units that pass `rows` on, eight credited functions in all. `selection_collections.h`
+  was not changed by this checkpoint.
+- **Severity label (claude-c039r2-b F01):** the "Revisions from c039" table calls claude-c039-a F01 major;
+  it was minor (claude-c039-b raised the same issue as major).

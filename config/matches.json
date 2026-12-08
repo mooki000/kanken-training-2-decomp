@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "Accepted ledger as of checkpoint c038-wave3-authors.",
+ "note": "Accepted ledger as of checkpoint c039-small-wave-names-r2.",
  "units": [
   {
    "source": "src/pilot/pilot_b.c",
@@ -198,14 +198,6 @@
    "profile": "game",
    "functions": [
     "func_00164ebc"
-   ],
-   "author": "Wave2Author0"
-  },
-  {
-   "source": "src/wave2/func_001791e0.c",
-   "profile": "game",
-   "functions": [
-    "func_001791e0"
    ],
    "author": "Wave2Author0"
   },
@@ -1062,22 +1054,6 @@
    "profile": "middleware",
    "functions": [
     "func_001c4d9c"
-   ],
-   "author": "x10"
-  },
-  {
-   "source": "src/sdk/func_001c4ec0.c",
-   "profile": "middleware",
-   "functions": [
-    "func_001c4ec0"
-   ],
-   "author": "x10"
-  },
-  {
-   "source": "src/sdk/func_001c4ef0.c",
-   "profile": "middleware",
-   "functions": [
-    "func_001c4ef0"
    ],
    "author": "x10"
   },
@@ -2364,14 +2340,6 @@
     "func_00186598"
    ],
    "author": "w11a"
-  },
-  {
-   "source": "src/wave11/func_0019dfbc.cpp",
-   "profile": "sdk",
-   "functions": [
-    "func_0019dfbc"
-   ],
-   "author": "w11g"
   },
   {
    "source": "src/wave11/func_001b9ebc.cpp",
@@ -5601,14 +5569,6 @@
    "author": "r41220"
   },
   {
-   "source": "src/checkpoint10/func_001457d4.cpp",
-   "profile": "game",
-   "functions": [
-    "func_001457d4"
-   ],
-   "author": "r41222"
-  },
-  {
    "source": "src/checkpoint10/func_0014793c.c",
    "profile": "sdk",
    "functions": [
@@ -7373,14 +7333,6 @@
     "func_001f169c"
    ],
    "author": "np033"
-  },
-  {
-   "source": "src/checkpoint13/language.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_0012e68c"
-   ],
-   "author": "np274"
   },
   {
    "source": "src/checkpoint13/transform_callbacks.cpp",
@@ -9754,14 +9706,6 @@
    "author": "c009-wave19"
   },
   {
-   "source": "src/engine/layout/packed_record_set_get_value.c",
-   "profile": "game",
-   "functions": [
-    "func_0017749c"
-   ],
-   "author": "c009-wave19"
-  },
-  {
    "source": "src/engine/layout/panel_layer_apply_transform.c",
    "profile": "game",
    "functions": [
@@ -10288,14 +10232,6 @@
     "func_00110aa4"
    ],
    "author": "Wave4Author0"
-  },
-  {
-   "source": "src/engine/system/engine_boot_wait_step.c",
-   "profile": "game",
-   "functions": [
-    "func_0012d328"
-   ],
-   "author": "c009-wave17"
   },
   {
    "source": "src/engine/system/engine_dispatch_mode_task.c",
@@ -11591,78 +11527,6 @@
    "author": "c009-wave15"
   },
   {
-   "source": "src/game/common/question_record_get_field_a.c",
-   "profile": "game",
-   "functions": [
-    "func_001e33dc"
-   ],
-   "author": "w14f"
-  },
-  {
-   "source": "src/game/common/question_record_get_field_d.c",
-   "profile": "game",
-   "functions": [
-    "func_001e3490"
-   ],
-   "author": "w14f"
-  },
-  {
-   "source": "src/game/common/question_record_get_id.c",
-   "profile": "game",
-   "functions": [
-    "func_001678c0"
-   ],
-   "author": "w7h"
-  },
-  {
-   "source": "src/game/common/question_record_get_ptr_b.c",
-   "profile": "game",
-   "functions": [
-    "func_001e33f8"
-   ],
-   "author": "w14f"
-  },
-  {
-   "source": "src/game/common/question_record_get_ptr_e.c",
-   "profile": "game",
-   "functions": [
-    "func_001e34ac"
-   ],
-   "author": "w14f"
-  },
-  {
-   "source": "src/game/common/question_record_get_ptr_f.c",
-   "profile": "game",
-   "functions": [
-    "func_001e34d4"
-   ],
-   "author": "w14f"
-  },
-  {
-   "source": "src/game/common/question_record_get_ptr_g.c",
-   "profile": "game",
-   "functions": [
-    "func_001e34fc"
-   ],
-   "author": "w14f"
-  },
-  {
-   "source": "src/game/common/question_record_get_text_c.c",
-   "profile": "game",
-   "functions": [
-    "func_001e3468"
-   ],
-   "author": "w14f"
-  },
-  {
-   "source": "src/game/common/question_record_get_text_h.c",
-   "profile": "game",
-   "functions": [
-    "func_001e3524"
-   ],
-   "author": "w14f"
-  },
-  {
    "source": "src/game/common/question_session_dispatch_builder.c",
    "profile": "game",
    "functions": [
@@ -12419,14 +12283,6 @@
    "author": "c009-wave16"
   },
   {
-   "source": "src/game/question/question_handwriting_load_prompt.c",
-   "profile": "game",
-   "functions": [
-    "func_001dd884"
-   ],
-   "author": "r41278"
-  },
-  {
    "source": "src/game/question/question_handwriting_options_apply.c",
    "profile": "game",
    "functions": [
@@ -12948,14 +12804,6 @@
     "func_001c3ce0"
    ],
    "author": "w11a"
-  },
-  {
-   "source": "src/game/user/user_save_clear_slot.c",
-   "profile": "game",
-   "functions": [
-    "func_00181250"
-   ],
-   "author": "w8e"
   },
   {
    "source": "src/game/user/user_save_commit_slot.c",
@@ -20942,14 +20790,6 @@
    "author": "r4003"
   },
   {
-   "source": "src/sdk/svc/svc_wait_apt_lock_handle.c",
-   "profile": "sdk",
-   "functions": [
-    "func_0019ecf8"
-   ],
-   "author": "C012IntakeCodex canonical contract migration"
-  },
-  {
    "source": "src/engine/archive/archive_release_toc_entry.c",
    "profile": "game",
    "functions": [
@@ -21128,15 +20968,6 @@
    ],
    "author": "c019-harvest:nm17-64-sweep",
    "reason": "CTR-SDK FS service-list append using canonical game/service_list.h (zero header edits)."
-  },
-  {
-   "source": "src/sdk/gx/gsp_ipc_00130042_get_gpu_status.c",
-   "profile": "middleware",
-   "functions": [
-    "func_00137c84"
-   ],
-   "author": "c019-harvest:nm-sdk-sys",
-   "reason": "CTR-SDK GSP IPC command 0x00130042 using ctr/ipc.h helpers (zero header edits)."
   },
   {
    "source": "src/sdk/misc/ac_ipc_00010000_create_default_config.c",
@@ -25103,6 +24934,231 @@
    ],
    "author": "claude-small-nm",
    "reason": "NDSP AUX-bus enable under the session mutex, implementing the accepted input_runtime.h prototype (callers ndsp_aux_*_impl.c); calls func_00180d10 through its new shared declaration"
+  },
+  {
+   "source": "src/engine/archive/archive_toc_boot_step.c",
+   "profile": "middleware",
+   "functions": [
+    "func_0011f3a8"
+   ],
+   "author": "claude-small-fresh2",
+   "reason": "Scheduler boot step queueing the fifteen archive table-of-contents loads, then chaining func_0012d328; implements the accepted startup.h ScheduledTaskCallback prototype registered by func_00110a28"
+  },
+  {
+   "source": "src/sdk/apt/apt_disable_sleep.c",
+   "profile": "middleware",
+   "functions": [
+    "func_0018ee88"
+   ],
+   "author": "claude-small-fresh2",
+   "reason": "APT sleep-disable step (callback status cleared, optional sleep-query reply 0), counterpart of the accepted func_00195e64"
+  },
+  {
+   "source": "src/engine/archive/archive_siken_request_entry.c",
+   "profile": "game",
+   "functions": [
+    "func_00171a34"
+   ],
+   "author": "claude-small-fresh2",
+   "reason": "ArchiveSiken_RequestEntry implementing the accepted command_state.h prototype (accepted callers question_pageset_configure.c, record_category_loader_step.c, scene_10_flow.cpp); calls func_00168670 and func_00181a4c through shared declarations"
+  },
+  {
+   "source": "src/game/dictionary/dictionary_choice_collection.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001aff94"
+   ],
+   "author": "claude-small-nm3",
+   "reason": "Native local-static HandleCollection<ChoiceDisplayHandle, 10> singleton getter, same shape as the accepted func_001b6400 (src/checkpoint11/pair_collection.cpp)"
+  },
+  {
+   "source": "src/sdk/gx/gsp_ipc_00130042_register_interrupt_relay_queue.c",
+   "profile": "middleware",
+   "functions": [
+    "func_00137c84"
+   ],
+   "author": "c019-harvest:nm-sdk-sys",
+   "reason": "rehome of the accepted unit to a descriptive path for GSPGPU_RegisterInterruptRelayQueue (moved from src/sdk/gx/gsp_ipc_00130042_get_gpu_status.c); source text unchanged"
+  },
+  {
+   "source": "src/sdk/fs/fs_file_ipc_080a0040_set_priority.c",
+   "profile": "middleware",
+   "functions": [
+    "func_001c4ec0"
+   ],
+   "author": "x10",
+   "reason": "rehome of the accepted unit to a descriptive path for FSFILE_SetPriority (moved from src/sdk/func_001c4ec0.c); source text unchanged"
+  },
+  {
+   "source": "src/sdk/fs/fs_file_ipc_080c0000_open_link_file.c",
+   "profile": "middleware",
+   "functions": [
+    "func_001c4ef0"
+   ],
+   "author": "x10",
+   "reason": "rehome of the accepted unit to a descriptive path for FSFILE_OpenLinkFile (moved from src/sdk/func_001c4ef0.c); source text unchanged"
+  },
+  {
+   "source": "src/sdk/misc/err_handle_failed_result.cpp",
+   "profile": "sdk",
+   "functions": [
+    "func_0019dfbc"
+   ],
+   "author": "w11g",
+   "reason": "rehome of the accepted unit to a descriptive path for CTR_ERR_HandleFailedResult (moved from src/wave11/func_0019dfbc.cpp); source text unchanged"
+  },
+  {
+   "source": "src/sdk/apt/apt_lock_and_open_session.c",
+   "profile": "sdk",
+   "functions": [
+    "func_0019ecf8"
+   ],
+   "author": "C012IntakeCodex canonical contract migration",
+   "reason": "rehome of the accepted unit to a descriptive path for CTR_APT_LockAndOpenSession (moved from src/sdk/svc/svc_wait_apt_lock_handle.c); source text unchanged"
+  },
+  {
+   "source": "src/sdk/misc/cfg_get_language.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0012e68c"
+   ],
+   "author": "np274",
+   "reason": "rehome of the accepted unit to a descriptive path for CTR_CFG_GetLanguage (moved from src/checkpoint13/language.cpp); source text unchanged"
+  },
+  {
+   "source": "src/engine/system/boot_task_start_audio_init.c",
+   "profile": "game",
+   "functions": [
+    "func_0012d328"
+   ],
+   "author": "c009-wave17",
+   "reason": "rehome of the accepted unit to a descriptive path for BootTask_StartAudioInit (moved from src/engine/system/engine_boot_wait_step.c); source text unchanged"
+  },
+  {
+   "source": "src/game/user/user_save_reset_slot.c",
+   "profile": "game",
+   "functions": [
+    "func_00181250"
+   ],
+   "author": "w8e",
+   "reason": "rehome of the accepted unit to a descriptive path for UserSave_ResetSlot (moved from src/game/user/user_save_clear_slot.c); source text unchanged"
+  },
+  {
+   "source": "src/game/user/user_save_reset_and_export_slot.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001457d4"
+   ],
+   "author": "r41222",
+   "reason": "rehome of the accepted unit to a descriptive path for UserSave_ResetAndExportSlot (moved from src/checkpoint10/func_001457d4.cpp); source text unchanged"
+  },
+  {
+   "source": "src/game/question/question_record_get_prompt.c",
+   "profile": "game",
+   "functions": [
+    "func_001e3524"
+   ],
+   "author": "w14f",
+   "reason": "rehome of the accepted unit to a descriptive path for QuestionRecord_GetPrompt (moved from src/game/common/question_record_get_text_h.c); source text unchanged"
+  },
+  {
+   "source": "src/game/question/question_record_get_choice_text.c",
+   "profile": "game",
+   "functions": [
+    "func_001e3468"
+   ],
+   "author": "w14f",
+   "reason": "rehome of the accepted unit to a descriptive path for QuestionRecord_GetChoiceText (moved from src/game/common/question_record_get_text_c.c); source text unchanged"
+  },
+  {
+   "source": "src/game/question/question_record_get_choice_list.c",
+   "profile": "game",
+   "functions": [
+    "func_001e34ac"
+   ],
+   "author": "w14f",
+   "reason": "rehome of the accepted unit to a descriptive path for QuestionRecord_GetChoiceList (moved from src/game/common/question_record_get_ptr_e.c); source text unchanged"
+  },
+  {
+   "source": "src/game/question/question_record_get_target_kanji.c",
+   "profile": "game",
+   "functions": [
+    "func_001e34fc"
+   ],
+   "author": "w14f",
+   "reason": "rehome of the accepted unit to a descriptive path for QuestionRecord_GetTargetKanji (moved from src/game/common/question_record_get_ptr_g.c); source text unchanged"
+  },
+  {
+   "source": "src/game/question/question_record_get_word.c",
+   "profile": "game",
+   "functions": [
+    "func_001e34d4"
+   ],
+   "author": "w14f",
+   "reason": "rehome of the accepted unit to a descriptive path for QuestionRecord_GetWord (moved from src/game/common/question_record_get_ptr_f.c); source text unchanged"
+  },
+  {
+   "source": "src/game/question/question_record_get_answer.c",
+   "profile": "game",
+   "functions": [
+    "func_001e33f8"
+   ],
+   "author": "w14f",
+   "reason": "rehome of the accepted unit to a descriptive path for QuestionRecord_GetAnswer (moved from src/game/common/question_record_get_ptr_b.c); source text unchanged"
+  },
+  {
+   "source": "src/game/question/question_record_get_image_index.c",
+   "profile": "game",
+   "functions": [
+    "func_001e3490"
+   ],
+   "author": "w14f",
+   "reason": "rehome of the accepted unit to a descriptive path for QuestionRecord_GetImageIndex (moved from src/game/common/question_record_get_field_d.c); source text unchanged"
+  },
+  {
+   "source": "src/game/question/question_record_get_kind.c",
+   "profile": "game",
+   "functions": [
+    "func_001678c0"
+   ],
+   "author": "w7h",
+   "reason": "rehome of the accepted unit to a descriptive path for QuestionRecord_GetKind (moved from src/game/common/question_record_get_id.c); source text unchanged"
+  },
+  {
+   "source": "src/game/question/question_record_get_mode.c",
+   "profile": "game",
+   "functions": [
+    "func_001e33dc"
+   ],
+   "author": "w14f",
+   "reason": "rehome of the accepted unit to a descriptive path for QuestionRecord_GetMode (moved from src/game/common/question_record_get_field_a.c); source text unchanged"
+  },
+  {
+   "source": "src/game/question/question_handwriting_configure_input.c",
+   "profile": "game",
+   "functions": [
+    "func_001dd884"
+   ],
+   "author": "r41278",
+   "reason": "rehome of the accepted unit to a descriptive path for QuestionHandwriting_ConfigureInput (moved from src/game/question/question_handwriting_load_prompt.c); source text unchanged"
+  },
+  {
+   "source": "src/engine/layout/packed_record_set_get_image_index.c",
+   "profile": "game",
+   "functions": [
+    "func_0017749c"
+   ],
+   "author": "c009-wave19",
+   "reason": "rehome of the accepted unit to a descriptive path for PackedRecordSet_GetImageIndex (moved from src/engine/layout/packed_record_set_get_value.c); source text unchanged"
+  },
+  {
+   "source": "src/engine/layout/text_table_get_entry.c",
+   "profile": "game",
+   "functions": [
+    "func_001791e0"
+   ],
+   "author": "Wave2Author0",
+   "reason": "rehome of the accepted unit to a descriptive path for TextTable_GetEntry (moved from src/wave2/func_001791e0.c); source text unchanged"
   }
  ]
 }

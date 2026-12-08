@@ -2,6 +2,14 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-07 — small wave and port-derived names `c039-small-wave-names-r2` accepted (seq 33 — 3,160 functions / 421.8 KB live)
+
+**Accepted:** **3,160 / 4,545 functions (`69.53%`) / 421,812 / 1,120,082 B (`37.66%`)** through seq 33 (`c039-small-wave-names-r2`, `+4` brand-new functions / `+604 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).
+- **What landed:** four small matches (an archive table-of-contents boot step, APT sleep disabling, a siken archive request, the dictionary choice collection); 148 function names, 145 of them established while building the native port (IPC command stubs checked against their command words, SVC wrappers, OS primitives, save and question-record accessors, handwriting capture, the answer check) and each re-verified against the image by both reviewers; 21 units re-homed to descriptive subsystem paths; the c038 review comments fixed.
+- **Reviews & known issues:** the first round failed one review on the dictionary collection's object size (0x34 modelled, 0x40 used); r2 models the full object. `claude-c039r2-a` and `claude-c039r2-b` both `PASS_WITH_QUALIFICATIONS`, 0 blockers/majors. Open: the dictionary collection and `W11ControlScreen` describe one object twice; unify before its scene callers are credited (`docs/known-issues-c039-small-wave-names-r2.md`, post-review corrections).
+- **Readability:** rehomed `2,180 / 3,091` units (`70.53%`), descriptive filenames `72.99%`, semantic names `1,132 / 4,545` (`24.91%`).
+- **Next:** `c040-names-rehome` (about 420 more names and 159 re-homes), native adoption of the remaining sound-library and `LinkListImpl` providers, and ports of matches that only build against older headers.
+
 ## 2026-12-07 — wave 3 authors `c038-wave3-authors` accepted (seq 32 — 3,156 functions / 421.2 KB live)
 
 **Accepted:** **3,156 / 4,545 functions (`69.44%`) / 421,208 / 1,120,082 B (`37.61%`)** through seq 32 (`c038-wave3-authors`, `+12` brand-new functions / `+3,952 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).
