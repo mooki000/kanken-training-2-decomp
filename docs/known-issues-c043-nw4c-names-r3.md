@@ -843,3 +843,14 @@ signatures state.
   model): **PASS**, `3,167 / 4,545` functions, `422,468 / 1,120,082 B` credited; `credited_functions_exact`,
   `code_bin_identical` and `exefs_code_identical` all true (receipt `build/pk-c043-nw4c-names-r3-try1/receipt.json`).
 - `git diff --check` clean; no ROM bytes, keys, disassembly or compilers added.
+
+## Post-review corrections
+
+Minor findings from the accepted reviews (`claude-c043r3-a`, `claude-c043r3-b`); `config/names.json` is
+unchanged here.
+
+- **Identity basis counts (claude-c043r3-b F01):** the SequenceTrack setters `0x1d4ad4` (`SetLpfFreq`),
+  `0x1d4d48` (`SetBiquadFilter`) and `0x1d51c0` (`SetMute`) are identified by their position in the
+  member-pointer table, not by fingerprint; the basis counts are fingerprint 88 and structure 138.
+- **Correction list (claude-c043r3-b F02):** main binds both `_ZN16SoundVoiceObjectC1Ev` and `C2Ev` at
+  `0x14bd20`; a later correction must replace both.

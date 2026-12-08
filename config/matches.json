@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "Accepted ledger as of checkpoint c039-small-wave-names-r2.",
+ "note": "Accepted ledger as of checkpoint c043-nw4c-names-r3.",
  "units": [
   {
    "source": "src/pilot/pilot_b.c",
@@ -25159,6 +25159,69 @@
    ],
    "author": "Wave2Author0",
    "reason": "rehome of the accepted unit to a descriptive path for TextTable_GetEntry (moved from src/wave2/func_001791e0.c); source text unchanged"
+  },
+  {
+   "source": "src/nw4c/lyt/lyt_Layout_CreateAnimTransform_buf.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001ce8b8"
+   ],
+   "author": "nw4c-names",
+   "reason": "NEW: native nw::lyt::Layout::CreateAnimTransform(const void*, ResourceAccessor*) (upstream body); calls the accepted AnimResource overload 0x1ce8f4"
+  },
+  {
+   "source": "src/nw4c/lyt/lyt_Layout_DeleteAnimTransform.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001ce998"
+   ],
+   "author": "nw4c-names",
+   "reason": "NEW: native nw::lyt::Layout::DeleteAnimTransform(AnimTransform*) (upstream body); retail inlines Layout::FreeMemory, restated as file-local DeleteObj/FreeMemory helpers (DeleteObj upstream body; FreeMemory reads s_pAllocator through the public Layout::GetAllocator())"
+  },
+  {
+   "source": "src/nw4c/lyt/lyt_Material_SetAnimationEnable.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001cfdb4"
+   ],
+   "author": "nw4c-names",
+   "reason": "NEW: native nw::lyt::Material::SetAnimationEnable(AnimTransform*, bool) (upstream body)"
+  },
+  {
+   "source": "src/nw4c/lyt/lyt_ResourceAccessor_LoadTexture.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001cc24c"
+   ],
+   "author": "nw4c-names",
+   "reason": "NEW: native nw::lyt::ResourceAccessor::LoadTexture(const char*) (upstream body); calls the free function nw::lyt::LoadTexture 0x1cbc10 named by this checkpoint"
+  },
+  {
+   "source": "src/nw4c/io/io_FileStream_FilePosition_Seek.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0016a380"
+   ],
+   "author": "nw4c-names",
+   "reason": "NEW: native nw::io::FileStream::FilePosition::Seek(s32, u32) (upstream body) with FilePosition::Skip restated inline; the out-of-line Skip copy is the accepted 0x1c5d94"
+  },
+  {
+   "source": "src/nw4c/gfx/gfx_SceneEnvironment_Reset.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0012450c"
+   ],
+   "author": "nw4c-names",
+   "reason": "NEW: native nw::gfx::SceneEnvironment::Reset() (upstream body) with the six Reset* members restated inline (retail inlines all of them)"
+  },
+  {
+   "source": "src/nw4c/snd_SoundDataManager__SoundDataManager.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014381c"
+   ],
+   "author": "nw4c-names",
+   "reason": "NEW: native nw::snd::SoundDataManager::SoundDataManager() (upstream body); stores the SoundDataManager vtable named by this checkpoint"
   }
  ]
 }

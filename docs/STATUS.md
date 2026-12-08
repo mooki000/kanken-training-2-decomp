@@ -2,6 +2,14 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-07 — NintendoWare upstream names `c043-nw4c-names-r3` accepted (seq 34 — 3,167 functions / 422.5 KB live)
+
+**Accepted:** **3,167 / 4,545 functions (`69.68%`) / 422,468 / 1,120,082 B (`37.72%`)** through seq 34 (`c043-nw4c-names-r3`, `+7` brand-new functions / `+656 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).
+- **What landed:** seven NintendoWare library functions written from the pinned public NintendoWare4Ctr sources (layout animation transforms, material animation, texture loading, file seeking, scene-environment reset, the sound data manager constructor) and 431 upstream names (388 functions by their exact mangled names, 43 vtables and data), identified from vtable slots, fingerprints of compiled upstream code and call structure, with every evidence line citing the upstream file and line. Named creditable functions rise from 25% to 33%.
+- **Reviews & known issues:** r1 and r2 each failed one review on wrong names (two `DrawEnd` overloads in 7-slot retail vtables; a constructor that takes a parameter). r3 adds a full argument-register sweep of every name; `claude-c043r3-a` and `claude-c043r3-b` both `PASS_WITH_QUALIFICATIONS`, 0 wrong of 346 and 365 names checked. The image holds two copies of the font resource classes; the known issues list the older names on the other copy for correction (`docs/known-issues-c043-nw4c-names-r3.md`).
+- **Readability:** rehomed `2,187 / 3,098` units (`70.59%`), descriptive filenames `73.05%`, semantic names `1,520 / 4,545` (`33.44%`).
+- **Next:** `c041-drift-wave` (24 functions / 12.7 KB), `c040-names-rehome-r2` (368 names, 136 re-homes), `c042-snd-native-family` (the sound archive and bank readers native), `c045-astra-wave`.
+
 ## 2026-12-07 — small wave and port-derived names `c039-small-wave-names-r2` accepted (seq 33 — 3,160 functions / 421.8 KB live)
 
 **Accepted:** **3,160 / 4,545 functions (`69.53%`) / 421,812 / 1,120,082 B (`37.66%`)** through seq 33 (`c039-small-wave-names-r2`, `+4` brand-new functions / `+604 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).
