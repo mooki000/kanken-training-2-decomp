@@ -2,6 +2,7 @@
 #define GAME_COMMAND_STATE_H
 
 #include <stddef.h>
+#include <stdint.h>
 #include "game/property_descriptor.h"
 #include "game/runtime.h"
 
@@ -69,7 +70,11 @@ extern struct W11HandleB *func_001748ac(struct W11HandleB *object);
 extern struct ArrayOwner *func_00174cb0(struct ArrayOwner *object);
 extern void func_00186598(void);
 extern void func_001811b8(void);
-extern void func_00181a4c(int kind, int first, int second, int value, unsigned flags);
+/* [INFERENCE] Archive_RequestLoadRange: the first argument is the archive resource
+ * identifier, the uintptr_t value that MetadataEntry.resource, func_001971a0 and
+ * func_0019d95c carry (the accepted callers pass the literal archive numbers 1,
+ * 14 and 15, or a uintptr_t resource). */
+extern void func_00181a4c(uintptr_t resource, int first, int second, int value, unsigned flags);
 /* [INFERENCE] Same bound content receiver used by status/reset consumers;
  * category and enabled are full words even though the parent stores a byte. */
 extern void func_00171a34(struct RecordSet *content, int category,

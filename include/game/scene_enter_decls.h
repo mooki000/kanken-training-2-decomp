@@ -32,7 +32,9 @@ extern void func_00172034(struct PairCollection *ctrl, struct W11HandleA *const 
 extern void func_001c38ac(struct AssetSlot **slots);
 extern void func_001c4340(struct AssetSlot **slots);
 /* [INFERENCE] UserSetupScene::onEnter loader pair for slots19 (+0x210) and slots18 (+0x214):
- * the getters return the tables that the reset helpers then receive. */
+ * the getters return the tables that onEnter stores and passes to the two request helpers;
+ * each helper only requests a fixed name table (bss_002910b4 / bss_0029101c) through
+ * func_0017a7e4 and leaves its table argument unused. */
 extern struct AssetSlot **func_001c37b8(void);
 extern struct AssetSlot **func_001c424c(void);
 extern void func_001c395c(struct AssetSlot **slots);

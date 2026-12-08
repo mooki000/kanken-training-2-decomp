@@ -87,6 +87,9 @@ extern "C" {
 extern struct SelectionState bss_0028c1f0;
 extern struct W6Category bss_00290120[];
 extern const struct MetadataEntry data_0023fce4[];
+/* Exam archive-entry lookup (src/game/exam/exam_metadata_queries.c): the
+ * data_0023fce4 index of (identifier, year), -1 when absent. */
+extern int func_00168670(int identifier, int year);
 extern int func_001678c0(const struct RecordSet *set, int index);
 extern int func_001698f4(int identifier, int year);
 extern int func_00169920(int group, int index, int value);
