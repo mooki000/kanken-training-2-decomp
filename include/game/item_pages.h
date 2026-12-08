@@ -32,7 +32,7 @@ struct ItemPage {
     signed char limit;
     unsigned char reserved15[3];
     unsigned short **values;                /* 0x18; eight code units per row */
-    unsigned char *flags;                   /* 0x1c */
+    signed char *flags;                     /* 0x1c (signed: func_0015f834 reads it with ldrsb) */
 };
 
 struct ItemPageSet {
@@ -61,6 +61,8 @@ extern void func_001719f4(struct ItemPageSet *set, unsigned char kind, int forma
                         int category, int index, int enabled);
 extern void func_0015f724(struct ItemPage *page, int index, int column, int value);
 extern void func_0015f840(struct ItemPage *page, int index, unsigned char flags);
+extern int func_0015f6d0(const struct ItemPage *page, int row, int column);
+extern int func_0015f834(const struct ItemPage *page, int index);
 extern void func_00172f50(struct ItemPageSet *list);
 extern void func_001e5dac(struct ItemPageSet *set, int index);
 /* [INFERENCE] Source-defined signed getter removed by R1; original identity

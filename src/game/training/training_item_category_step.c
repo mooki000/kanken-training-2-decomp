@@ -9,8 +9,6 @@
 #include "game/text.h"
 #include "game/training_screen.h"
 
-extern void func_001ddfb4(struct QuestionHandwritingScene *screen, int mode);
-
 static float get_seconds(const struct QuestionHandwritingScene *screen) { return screen->elapsed * 0.001f; }
 static void set_state(struct QuestionHandwritingScene *screen, int state)
 {

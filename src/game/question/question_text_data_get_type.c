@@ -1,10 +1,7 @@
-struct TrainingTextData {
-    unsigned char reserved00[0x18];
-    const unsigned short *const *rows;
-    const signed char *types;
-};
+#include "game/item_pages.h"
 
-int func_0015f834(const struct TrainingTextData *data, int index)
+/* [INFERENCE] Signed flag byte of text row `index` of an item page. */
+int func_0015f834(const struct ItemPage *page, int index)
 {
-    return data->types[index];
+    return page->flags[index];
 }

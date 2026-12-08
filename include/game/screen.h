@@ -528,6 +528,10 @@ extern void func_001795cc(struct Screen *screen, int first, int second);
 extern void func_0017a0e0(struct W8DisplaySet *set, int index, int active);
 extern void func_001816e0(struct BoundDisplayObject *object, float x, float y);
 extern void func_0015e474(struct DisplayObject *object, int index, float x, float y, float z);
+extern void func_0015e480(struct DisplayPaneLink *link, float x, float y);
+extern void func_0015e5f0(struct BoundDisplayObject *widget, unsigned index,
+                          float *width, float *height);
+extern void func_0015e60c(struct DisplayPaneLink *link, float *width, float *height);
 extern void func_0015e684(struct BoundDisplayObject *object, int index, float x, float y, float z);
 extern void func_001963f8(struct BoundDisplayObject *object);
 extern struct BoundDisplayObject *func_00145b5c(int screen, int index);

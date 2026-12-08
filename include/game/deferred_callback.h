@@ -22,7 +22,11 @@ struct DeferredMemberCallback {
     MemberCallback method;
 };
 extern "C" {
+extern const MemberCallback data_00218490;
 extern const MemberCallback data_00218498;
+extern const MemberCallback data_002184a8;
+extern const MemberCallback data_002185d0;
+extern const MemberCallback data_00218610;
 extern const MemberCallback data_002184b0;
 extern const MemberCallback data_002184b8;
 extern const MemberCallback data_002184c8;

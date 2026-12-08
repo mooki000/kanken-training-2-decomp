@@ -1410,10 +1410,10 @@
       "kind": "unmatched_function",
       "evidence": "[INFERENCE] Scene 7 (Kentei Exam mode (arcAppKntDat.bin, Knt_* layouts, arcSikenPrmDat.bin)) vtable 0x223544 slot05 (Exit)."
     },
-    "ExamScene_Prepare": {
+    "_ZN9ExamScene6onInitEv": {
       "address": 1704528,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] Scene 7 (Kentei Exam mode (arcAppKntDat.bin, Knt_* layouts, arcSikenPrmDat.bin)) vtable 0x223544 slot03 (Prepare)."
+      "kind": "function",
+      "evidence": "[INFERENCE] ExamScene::onInit, slot[3] (CallbackTarget::onInit) of the ExamScene vtable at address point 0x00223544: cell 0x00223550 = 0x00223544 + 0x0c holds 0x001a0250, its only reference (no direct call); slot[0] (0x00223544) holds 0x001a2a18, the bound _ZN9ExamSceneD1Ev. Credited by c041-drift-wave (src/game/scenes/scene_07_init.cpp). Replaces the readability label ExamScene_Prepare."
     },
     "Exam_MainController": {
       "address": 1540436,
@@ -1753,10 +1753,10 @@
       "kind": "unmatched_function",
       "evidence": "[INFERENCE] Scene 16 (Idiom Dictionary mode (arcAppJtnDat.bin, Jtn_* layouts, 5-column idiom list + JitenPrm + ECD)) vtable 0x2236f4 slot05 (Exit)."
     },
-    "IdiomDictionaryScene_Prepare": {
+    "_ZN20IdiomDictionaryScene6onInitEv": {
       "address": 1820076,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] Scene 16 (Idiom Dictionary mode (arcAppJtnDat.bin, Jtn_* layouts, 5-column idiom list + JitenPrm + ECD)) vtable 0x2236f4 slot03 (Prepare)."
+      "kind": "function",
+      "evidence": "[INFERENCE] IdiomDictionaryScene::onInit, slot[3] (CallbackTarget::onInit) of the IdiomDictionaryScene vtable at address point 0x002236f4: cell 0x00223700 = 0x002236f4 + 0x0c holds 0x001bc5ac, its only reference (no direct call); slot[0] (0x002236f4) holds 0x001bd968, the bound _ZN20IdiomDictionarySceneD1Ev. Credited by c041-drift-wave (src/game/scenes/scene_16_init.cpp). Replaces the readability label IdiomDictionaryScene_Prepare."
     },
     "IdiomDictionaryScene_SubDispatch": {
       "address": 1817628,
@@ -1808,10 +1808,10 @@
       "kind": "unmatched_function",
       "evidence": "[INFERENCE] Scene 15 (Kanji Dictionary mode (arcAppJtnDat.bin, Jtn_* layouts, JitenPrm + ECD + reading search)) vtable 0x22368c slot05 (Exit)."
     },
-    "KanjiDictionaryScene_Prepare": {
+    "_ZN20KanjiDictionaryScene6onInitEv": {
       "address": 1805332,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] Scene 15 (Kanji Dictionary mode (arcAppJtnDat.bin, Jtn_* layouts, JitenPrm + ECD + reading search)) vtable 0x22368c slot03 (Prepare)."
+      "kind": "function",
+      "evidence": "[INFERENCE] KanjiDictionaryScene::onInit, slot[3] (CallbackTarget::onInit) of the KanjiDictionaryScene vtable at address point 0x0022368c: cell 0x00223698 = 0x0022368c + 0x0c holds 0x001b8c14, its only reference (no direct call); slot[0] (0x0022368c) holds 0x001ba1f8, the bound _ZN20KanjiDictionarySceneD1Ev. Credited by c041-drift-wave (src/game/scenes/scene_15_init.cpp). Replaces the readability label KanjiDictionaryScene_Prepare."
     },
     "KanjiDictionaryScene_SubDispatch": {
       "address": 1802176,
@@ -2048,10 +2048,10 @@
       "kind": "unmatched_function",
       "evidence": "[INFERENCE] Scene 12 (Choice Question session (arcAppQstDat.bin, Qst_* layouts, ECD font images + JitenPrm)) vtable 0x223518 slot05 (Exit)."
     },
-    "QuestionChoiceScene_Prepare": {
+    "_ZN19QuestionChoiceScene6onInitEv": {
       "address": 1447672,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] Scene 12 (Choice Question session (arcAppQstDat.bin, Qst_* layouts, ECD font images + JitenPrm)) vtable 0x223518 slot03 (Prepare)."
+      "kind": "function",
+      "evidence": "[INFERENCE] QuestionChoiceScene::onInit, slot[3] (CallbackTarget::onInit) of the QuestionChoiceScene vtable at address point 0x00223518: cell 0x00223524 = 0x00223518 + 0x0c holds 0x001616f8, its only reference (no direct call); slot[0] (0x00223518) holds 0x00162f9c, the bound _ZN19QuestionChoiceSceneD1Ev. Credited by c041-drift-wave (src/game/scenes/scene_12_init.cpp). Replaces the readability label QuestionChoiceScene_Prepare."
     },
     "QuestionChoiceScene_SubDispatch": {
       "address": 1439932,
@@ -3726,6 +3726,10 @@
       "address": 1453980,
       "evidence": "[INFERENCE] Wave B: Scene 12 (QuestionChoiceScene) D1 dtor (vtable slot[0])"
     },
+    "_ZN19QuestionChoiceSceneD2Ev": {
+      "address": 1453980,
+      "evidence": "[INFERENCE] Same-entry base-object destructor alias of _ZN19QuestionChoiceSceneD1Ev (0x00162f9c, slot[0] of the QuestionChoiceScene vtable at address point 0x00223518): the class has no virtual bases, so ARMCC emits one body for D1 and D2, as for _ZN13TrainingSceneD2Ev. Credited by c041-drift-wave (src/game/scenes/scene_12_dtor.cpp)."
+    },
     "_ZN19ResourceCursorStateC1Ev": {
       "address": 1205028,
       "evidence": "scratch/authors/w9c/match/func_00126324/final/func_00126324.result.json: constructor MATCH; 0x117648 supplies this 20-byte-record initializer as an array callback; class name [INFERENCE]"
@@ -3889,6 +3893,14 @@
     "_ZN26DictionaryChoiceCollectionD2Ev": {
       "address": 1771084,
       "evidence": "c039: same-entry base-destructor alias of DictionaryChoiceCollection::~DictionaryChoiceCollection (0x001b064c), as for _ZN14PairCollectionD2Ev; the class has no virtual bases, so D1 and D2 share one body. [INFERENCE] Descriptive class identity."
+    },
+    "_ZN19R41169OptionalPanelD1Ev": {
+      "address": 1788016,
+      "evidence": "[INFERENCE] R41169OptionalPanel::~R41169OptionalPanel: pool word 0x001b45a8 holds 0x001b4870 (its only reference) and is loaded into r1 at 0x001b4578, beside __dso_handle (r2, 0x001b4574) and the object bss_00246710 (r0, 0x001b457c), for the static-destructor registration of the local static of func_001b44fc whose call armlink erased; same form as _ZN26DictionaryChoiceCollectionD1Ev. Credited by c041-drift-wave (src/game/common/optional_panel_collection.cpp). Class name: the existing opaque R41169OptionalPanel (ScreenResourceManager::optional_panel, +0x68)."
+    },
+    "_ZN19R41169OptionalPanelD2Ev": {
+      "address": 1788016,
+      "evidence": "[INFERENCE] Same-entry base-object destructor alias of _ZN19R41169OptionalPanelD1Ev (0x001b4870): the class has no virtual bases, so D1 and D2 share one body, as for _ZN26DictionaryChoiceCollectionD2Ev."
     },
     "_ZN2nn2os19GetDeviceMemorySizeEv": {
       "address": 1691720,
@@ -4707,6 +4719,11 @@
       "address": 1898108,
       "kind": "function",
       "evidence": "NW4C 15ddb56 lyt/lyt_TextBox.cpp:257: slot 29 of nw::lyt::TextBox vtable 0x224370 = slot 29 of compiled upstream _ZTVN2nw3lyt7TextBoxE."
+    },
+    "_ZN2nw3lyt7TextBox17AllocStringBufferEth": {
+      "address": 1644940,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] nw::lyt::TextBox::AllocStringBuffer with the retail two-argument signature: slot 28 (+0x70) of the nw::lyt::TextBox vtable (vptr 0x00224370, _ZTVN2nw3lyt7TextBoxE at 0x00224368): cell 0x002243e0 holds 0x0019198c; slot 29 (cell 0x002243e4) is the bound _ZN2nw3lyt7TextBox16FreeStringBufferEv 0x001cf67c, the upstream NW4C 15ddb56 order (lyt_TextBox.h: AllocStringBuffer, FreeStringBuffer). The pinned upstream lyt_TextBox.cpp:211 takes only u16 minLen; the shipped body takes a second argument: it copies r2 to r7 at entry (0x00191994), compares it with the display string buffer's byte at +9 (0x001919a8) and tests its bit 3 (0x001919f4, 0x00191a54) to choose the 16-byte-aligned buffer allocation; the game caller func_00170c20 sets r2 = 0 before its slot-28 call (0x00170d04). u8 type and the parameter name flags are [INFERENCE] (include/nw/lyt/lyt_TextBox.h, c041-drift-wave). c043-nw4c-names-r3 dropped the upstream one-argument mangling for this address."
     },
     "_ZN2nw3lyt7TextBox18SetVtxColorElementEjh": {
       "address": 1898392,

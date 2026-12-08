@@ -9,7 +9,7 @@ void func_00168f40(struct CharacterPanel *panel, const unsigned short *text)
     int slot;
     const unsigned short *p;
 
-    func_0016e47c(&panel->controller, 0x13, text, 1);
+    func_0016e47c(panel, 0x13, text, 1);
     slot = 0x14;
     if (text != 0) {
         dst = buf;
@@ -24,7 +24,7 @@ void func_00168f40(struct CharacterPanel *panel, const unsigned short *text)
                 if (slot > 0x1a)
                     return;
                 *dst = 0;
-                func_0016e47c(&panel->controller, slot, buf, 1);
+                func_0016e47c(panel, slot, buf, 1);
                 dst = buf;
                 slot++;
                 if (*p == 0)
@@ -34,7 +34,7 @@ void func_00168f40(struct CharacterPanel *panel, const unsigned short *text)
         }
     }
     while (slot <= 0x1a) {
-        func_0016e47c(&panel->controller, slot, (const unsigned short *)L"\x3000", 1);
+        func_0016e47c(panel, slot, (const unsigned short *)L"\x3000", 1);
         slot++;
     }
 }

@@ -54,6 +54,7 @@ extern void func_00169018(struct QuestionHandwritingScene *screen, int enabled);
 extern void func_001690a8(struct QuestionHandwritingScene *screen, int enabled);
 extern void func_001692f8(struct QuestionHandwritingScene *screen, int enabled);
 extern void func_001dd6c8(struct QuestionHandwritingScene *screen);
+extern void func_001ddfb4(struct QuestionHandwritingScene *scene, int show_answer);
 extern void func_001de2c0(struct QuestionHandwritingScene *screen);
 extern void func_001de4f8(struct QuestionHandwritingScene *screen);
 extern void func_001de638(struct QuestionHandwritingScene *screen);

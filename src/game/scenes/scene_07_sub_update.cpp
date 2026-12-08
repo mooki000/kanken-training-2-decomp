@@ -7,7 +7,6 @@
 /* [INFERENCE] Not yet matched: the exam scene's primary-depth step and its
  * selection reset helper. */
 extern "C" void func_00163770(ExamScene *scene);
-extern "C" void func_00178154(ExamScene *scene, int value);
 
 static void set_stage(ExamScene *scene, int stage)
 {

@@ -7,6 +7,9 @@
  * (m_TextAlignment at +0xfd, byte m_IsPTDirty at +0xfe, m_pMaterial unchanged
  * at +0x100; [INFERENCE] verified by func_0015e4a8, func_0015e634, func_0015e830)
  * and widen SetTextPositionV to u32.
+ * Modified 2026-12-07: AllocStringBuffer takes the retail second argument
+ * (u8 flags; upstream has only minLen). [INFERENCE] parameter name; retail
+ * difference evidenced by the slot-0x70 body 0x0019198c and caller 0x00170c20.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #pragma once
@@ -55,7 +58,11 @@ public:
     u16 GetStringLength() const { return m_TextLen; }
     u16 GetStringBufferLength() const;
 
-    virtual void AllocStringBuffer(u16 minLen);
+    /* Retail difference from the pinned upstream AllocStringBuffer(u16 minLen):
+     * the slot-0x70 body (0x0019198c) copies r2 at entry, compares it with the
+     * display string buffer's byte at +9 and tests its bit 3 (0x10 alignment of
+     * the draw buffer); game caller 0x00170c20 sets r2 = 0. [INFERENCE] name. */
+    virtual void AllocStringBuffer(u16 minLen, u8 flags);
     virtual void FreeStringBuffer();
     virtual u16  SetString(const wchar_t* str, u16 dstIdx = 0);
     virtual u16  SetString(const wchar_t* str, u16 dstIdx, u16 strLen);

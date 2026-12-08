@@ -41,6 +41,7 @@ extern struct NameTable *bss_00247140[4];
 extern struct NameTable *bss_00290d54[7];
 extern struct NameTable *bss_00290d8c[7];
 extern struct NameTable *bss_00290dd8[12];
+extern struct NameTable *bss_00244378[30];
 extern void func_002062b4(void);
 extern void func_00209bcc(void);
 extern void func_0020e038(void);
@@ -63,7 +64,6 @@ struct PanePlacement {
 };
 
 extern "C" {
-extern NameTable *bss_00244378[30];
 void func_00206afc(void);
 void func_00170e58(Screen *screen, int index, int enabled);
 extern PanePlacement *bss_00246f7c[11];

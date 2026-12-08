@@ -212,7 +212,9 @@ struct ExamScene {
                                         * onInit stores -1 to each word */
     float elapsed;                     /* +0xac [INFERENCE] cleared by onInit (vstr; MyKankenScene layout) */
     int selected;                      /* +0xb0 (onSubUpdate 0x001632ac resets it to -1) */
-    unsigned reservedb4[2];            /* +0xb4..+0xbb */
+    int secondary_selection;           /* +0xb4 [INFERENCE] name from the MyKankenScene/TrainingScene twin
+                                        * field; onInit 0x001a0250 reads it (0x001a0280) to pick its stage */
+    int field_b8;                      /* +0xb8 [INFERENCE] role unknown; word cleared by onInit 0x001a0250 */
     int resource;                      /* +0xbc */
     int first;                         /* +0xc0 */
     int first_value;                   /* +0xc4 */
@@ -220,9 +222,18 @@ struct ExamScene {
     int second_value;                  /* +0xcc */
     float first_position[2];           /* +0xd0..+0xd7 */
     float second_position[2];          /* +0xd8..+0xdf */
-    struct WidgetSlot **selection_slots;      /* +0xe0 */
+    struct ExamResultIconSlots *selection_slots;      /* +0xe0 */
     struct WidgetSlot **footer_slots;         /* +0xe4 */
     unsigned reservede8;               /* +0xe8 */
+#ifdef __cplusplus
+    /* Output-shaping member helper used by onInit (0x001a0250): direct stores
+     * or a static helper schedule the secondary_selection load earlier. */
+    void set_stage(int layer, int stage)
+    {
+        depth = layer;
+        stages[layer] = stage;
+    }
+#endif
 };
 
 /* Scene 08: bss_0028e404 (0x38c B), vtable 0x0022359c (_ZTV 0x00223594) */
@@ -362,23 +373,30 @@ struct QuestionChoiceScene {
     int previous;                      /* +0x94 */
     int states[3];                     /* +0x98..+0xa3 (per-layer state) */
     int phase;                         /* +0xa4 */
-    unsigned reserveda8[2];            /* +0xa8..+0xaf */
+    float elapsed;                     /* +0xa8 [INFERENCE] QuestionHandwritingScene twin name; vstr 0.0f in onInit 0x001616f8 */
+    int selected;                      /* +0xac [INFERENCE] QuestionHandwritingScene twin name; -1 in onInit 0x001616f8 */
     int selection;                     /* +0xb0 */
     int item;                          /* +0xb4 */
     int page_count;                    /* +0xb8 */
     int page;                          /* +0xbc */
     int audio_mode;                    /* +0xc0 */
-    unsigned reservedc4;               /* +0xc4 */
+    int field_c4;                      /* +0xc4 [INFERENCE] role unknown; word cleared by onInit 0x001616f8 */
     int display_mode;                  /* +0xc8 */
     int side;                          /* +0xcc */
     int audio_id;                      /* +0xd0 (prompt audio of the current item) */
     int overlay_active;                /* +0xd4 */
-    unsigned char reservedd8[0xa8];
+    int text_index;                    /* +0xd8 [INFERENCE] index of the answer character shown (func_001608b4) */
+    unsigned char reserveddc[0xa4];
     unsigned char has_link;            /* +0x180 */
-    unsigned char reserved181[3];      /* +0x181..+0x183 */
+    unsigned char flag181;             /* +0x181 [INFERENCE] role unknown; byte cleared by onInit 0x001616f8 */
+    unsigned char restart;             /* +0x182 [INFERENCE] set when the answer item asks for a replay (func_001608b4) */
+    unsigned char reserved183;         /* +0x183 */
     unsigned short text[128];          /* +0x184..+0x283 */
-    unsigned char reserved284[0x104];
-    struct QuestionChoiceTransient *transient; /* +0x388 (resource) */
+    unsigned short character;          /* +0x284 [INFERENCE] answer character being drawn (func_001608b4, strh) */
+    unsigned char reserved286[0x102];
+    struct L041PromptTable *prompts;          /* +0x388 prompt table: stored from func_001ebda4 by onEnter
+                                        * 0x00161ad0 as QuestionHandwritingScene::prompts (+0x3d4) is by
+                                        * 0x001e11c8; the context argument of func_00177bcc/func_001ebe04 */
 };
 
 /* Scene 13: bss_0028f080 (0x180 B), vtable 0x00223934 (_ZTV 0x0022392c) */
@@ -479,7 +497,8 @@ struct IdiomDictionaryScene {
     int previous_mode;                 /* +0x94 (previous_layer) */
     int states[3];                     /* +0x98 */
     int counter;                       /* +0xa4 (initialized) */
-    unsigned reserveda8[2];
+    float elapsed;                     /* +0xa8 (vstr 0.0f in onInit 0x001bc5ac; KanjiDictionaryScene twin) */
+    int fieldac;                       /* +0xac (-1 in onInit 0x001bc5ac; KanjiDictionaryScene twin) */
     int selected;                      /* +0xb0 */
     int count;                         /* +0xb4 (character_limit) */
     int input_mode;                    /* +0xb8 */
@@ -597,6 +616,8 @@ extern void func_0015fae4(struct QuestionChoiceScene *state);
 extern void func_00160298(struct QuestionChoiceScene *screen);
 extern int func_001601bc(struct QuestionChoiceScene *state, int step);
 extern void func_001608b4(struct QuestionChoiceScene *scene);
+/* [INFERENCE] Exam scene selection/footer refresh (entered = 1 from onInit). */
+extern void func_00178154(struct ExamScene *scene, int entered);
 #ifdef __cplusplus
 }
 #endif

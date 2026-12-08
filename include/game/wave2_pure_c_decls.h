@@ -2,11 +2,11 @@
 #define GAME_WAVE2_PURE_C_DECLS_H
 
 struct BoundDisplayObject;
+struct CharacterPanel;
 struct DisplayObjectList;
 struct GraphicsMutex;
 struct ResourceEvent;
 struct TransformTarget;
-struct WidgetController;
 
 /* [INFERENCE] Shared CAM sleep fallback state (cam_resume_from_sleep / cam_suspend_for_sleep). */
 struct ServiceFallbackState {
@@ -32,7 +32,7 @@ extern void *func_001c5260(void *storage);
 extern void func_001dbea8(int enabled);
 
 /* Sibling Wave-2 C declaration */
-extern void func_0016e47c(struct WidgetController *controller, int index,
+extern void func_0016e47c(struct CharacterPanel *panel, int index,
                           const unsigned short *text, int enabled);
 
 /* New functions defined in Deliverable B */

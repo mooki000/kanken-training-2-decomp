@@ -1,0 +1,223 @@
+{
+  "checkpoint": "c041-drift-wave",
+  "description": "Header-drift wave staged on main 4efa0a658 (seq 33 + staged c043-nw4c-names): 22 DriftPort re-ports of functions whose earlier MATCHing sources stopped compiling against today's include/ (QuestionChoiceScene answer playback, onInit and destructor; Exam, Kanji and Idiom dictionary onInits; display-binding, character-panel and text-widget layout helpers; the R41169OptionalPanel singleton and destructor) and V21Sweep's 2-function packet (rich text formatter func_0015ecf4, masked slot creation func_0017697c): +24 fns / +12,704 B, plus the candidate-only set_message_layout_ready R1 helper unit. Header changes: retail two-argument nw::lyt::TextBox::AllocStringBuffer, new text_formatter.h (one TextFormatter model), QuestionChoiceScene/IdiomDictionaryScene/ExamScene members named from original accesses with QuestionChoiceScene +0x388 retyped to the shared L041PromptTable, signed ItemPage::flags, R41169OptionalPanel (0x38) in selection_collections.h, func_0016e47c over CharacterPanel, and shared declarations replacing local ones; 14 accepted functions revised to the new types/declarations; +7 names, 4 stale Prepare labels retired, c043's AllocStringBuffer name corrected to the retail mangling. func_0010292c dropped (stream_worker.h holds the partially opaque W22StreamVTable).",
+  "schema_version": 1,
+  "units": [
+    {
+      "source": "src/engine/layout/display_set_link_scale.c",
+      "profile": "game",
+      "functions": [
+        "func_0015e474"
+      ],
+      "author": "drift-port",
+      "reason": "Scales the text pane linked through a display object's first binding (forwards x/y to the accepted func_0015e480); implements the accepted screen.h prototype"
+    },
+    {
+      "source": "src/engine/layout/display_pane_link_get_font_size.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0015e60c"
+      ],
+      "author": "drift-port",
+      "reason": "Reports the linked nw::lyt::TextBox font size through two float outputs; called by the accepted func_0015e5f0, now declared in screen.h"
+    },
+    {
+      "source": "src/engine/layout/display_set_binding_color.c",
+      "profile": "sdk",
+      "functions": [
+        "func_0015ea0c"
+      ],
+      "author": "drift-port",
+      "reason": "Sets the RGB of one colour binding (-1 red selects white) and pushes it with the binding's alpha to the bound pane; isolated sdk-profile unit"
+    },
+    {
+      "source": "src/game/question/question_choice_answer_playback.c",
+      "profile": "game",
+      "functions": [
+        "func_001608b4"
+      ],
+      "author": "drift-port",
+      "reason": "QuestionChoiceScene answer playback state machine (implements the accepted scene_classes.h prototype)"
+    },
+    {
+      "source": "src/game/scenes/scene_12_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001616f8"
+      ],
+      "author": "drift-port",
+      "reason": "QuestionChoiceScene::onInit (vtable 0x00223518 slot[3])"
+    },
+    {
+      "source": "src/game/scenes/scene_12_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00162f9c"
+      ],
+      "author": "drift-port",
+      "reason": "QuestionChoiceScene::~QuestionChoiceScene (bound D1, vtable 0x00223518 slot[0]), the shape of the accepted scene_11_dtor.cpp"
+    },
+    {
+      "source": "src/engine/layout/display_set_corner_color.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00167e08"
+      ],
+      "author": "drift-port",
+      "reason": "Sets one corner's vertex colour of a display object's first bound pane through the native nw::lyt::Pane::SetVtxColor; implements the accepted screen.h prototype"
+    },
+    {
+      "source": "src/game/dictionary/idiom_dictionary_set_layout.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0016c60c"
+      ],
+      "author": "drift-port",
+      "reason": "IdiomDictionaryScene list/detail/handwriting control layout switch (implements the accepted drawing_screen.h prototype)"
+    },
+    {
+      "source": "src/engine/layout/character_panel_set_slot_text.c",
+      "profile": "game",
+      "functions": [
+        "func_0016e47c"
+      ],
+      "author": "drift-port",
+      "reason": "Replaces a character-panel slot's label text and reformats it into the slot's text box; prototype retyped to struct CharacterPanel * in wave2_pure_c_decls.h"
+    },
+    {
+      "source": "src/engine/layout/character_panel_set_slot_char.c",
+      "profile": "game",
+      "functions": [
+        "func_0016e648"
+      ],
+      "author": "drift-port",
+      "reason": "Shows one character in a character-panel slot (implements the accepted screen.h prototype)"
+    },
+    {
+      "source": "src/engine/layout/text_widget_set_formatted_text.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00170c20"
+      ],
+      "author": "drift-port",
+      "reason": "Lays out widget text with one of the two text formatters (text_formatter.h) and stores it in the nw::lyt::TextBox (retail two-argument AllocStringBuffer)"
+    },
+    {
+      "source": "src/game/common/scalar_collection_create_objects.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00172b38"
+      ],
+      "author": "drift-port",
+      "reason": "Creates the display objects of the selected, empty ScalarCollection handles (implements the accepted screen_operations.h prototype)"
+    },
+    {
+      "source": "src/game/question/question_choice_text_controller.c",
+      "profile": "game",
+      "functions": [
+        "func_00179ad8"
+      ],
+      "author": "drift-port",
+      "reason": "QuestionChoiceScene hint/answer text controller (R1 caller of the accepted tier4 item accessors)"
+    },
+    {
+      "source": "src/game/scenes/scene_07_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001a0250"
+      ],
+      "author": "drift-port",
+      "reason": "ExamScene::onInit (vtable 0x00223544 slot[3]); R1 caller of the accepted func_001ed874 initializers"
+    },
+    {
+      "source": "src/game/common/optional_panel_collection.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b44fc",
+        "func_001b4870"
+      ],
+      "author": "drift-port",
+      "reason": "R41169OptionalPanel singleton getter (native local static bss_00246710, 0x38 bytes) and its destructor (bound D1/D2)"
+    },
+    {
+      "source": "src/game/scenes/scene_15_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001b8c14"
+      ],
+      "author": "drift-port",
+      "reason": "KanjiDictionaryScene::onInit (vtable 0x0022368c slot[3]); R1 caller of the accepted func_001ed874 initializers"
+    },
+    {
+      "source": "src/game/scenes/scene_16_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001bc5ac"
+      ],
+      "author": "drift-port",
+      "reason": "IdiomDictionaryScene::onInit (vtable 0x002236f4 slot[3]); R1 caller of the accepted func_001ed874 initializers and the new set_message_layout_ready helper"
+    },
+    {
+      "source": "src/game/exam/exam_frame_slots_init.c",
+      "profile": "game",
+      "functions": [
+        "func_001c0fb8"
+      ],
+      "author": "drift-port",
+      "reason": "Creates ExamScene's three selection-frame displays; counterpart of the accepted func_001c0f5c (resource_runtime.h)"
+    },
+    {
+      "source": "src/game/question/question_handwriting_toggle_answer_view.c",
+      "profile": "game",
+      "functions": [
+        "func_001ddfb4"
+      ],
+      "author": "drift-port",
+      "reason": "QuestionHandwritingScene answer/question view switch (R1 caller of the accepted item accessors); declared in training_screen.h"
+    },
+    {
+      "source": "src/game/question/question_prompt_header_init.c",
+      "profile": "game",
+      "functions": [
+        "func_001de2c0"
+      ],
+      "author": "drift-port",
+      "reason": "QuestionHandwritingScene question-count subtitle and prompt header (implements the accepted training_screen.h prototype)"
+    },
+    {
+      "source": "src/game/common/visual_owner_draw_kind1_number.c",
+      "profile": "game",
+      "functions": [
+        "func_001ea1cc"
+      ],
+      "author": "drift-port",
+      "reason": "W11j visual owner number drawing for format kind 1 (implements the accepted w11_control.h prototype)"
+    },
+    {
+      "source": "src/engine/layout/text_formatter_format_rich.c",
+      "profile": "game",
+      "functions": [
+        "func_0015ecf4"
+      ],
+      "author": "ultra-close-big-finisher",
+      "reason": "Converts UTF-16 rich text into the layout tag stream and counts wrapped lines (text_formatter.h)"
+    },
+    {
+      "source": "src/engine/layout/screen_create_masked_slots.c",
+      "profile": "game",
+      "functions": [
+        "func_0017697c"
+      ],
+      "author": "ultra-close-big-finisher",
+      "reason": "Creates the display object of every widget slot whose bit is set in the Screen controller masks (implements the accepted screen.h prototype)"
+    },
+    {
+      "source": "src/engine/layout/helpers/message_layout_set_ready.c",
+      "profile": "game",
+      "functions": [],
+      "author": "c041 packager",
+      "reason": "Uncredited candidate-only one-store MessageLayout::ready setter removed by the linker model (R1) at func_001bc5ac"
+    }
+  ],
+  "moves": []
+}

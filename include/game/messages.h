@@ -42,6 +42,9 @@ struct W11TextResource {
 #ifdef __cplusplus
 extern "C" {
 #endif
+/* [INFERENCE] Candidate-only one-store setter of MessageLayout::ready, inlined
+ * by armlink into IdiomDictionaryScene::onInit (0x001bc5ac). */
+extern void set_message_layout_ready(struct MessageLayout *layout, unsigned char ready);
 extern struct W11TextResource *func_001dca5c(void);
 extern int func_00177160(struct W11TextResource *state);
 extern void func_001772dc(struct W11TextResource *state, int value);

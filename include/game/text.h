@@ -46,6 +46,8 @@ extern const unsigned short *func_00179090(const struct MenuItem *item);
 extern const unsigned short *func_001791e0(const struct MenuItem *item, int index);
 extern unsigned short *func_00178f28(unsigned short *destination, unsigned byte_limit,
                                     const unsigned short *source);
+extern unsigned short *func_00177bf4(unsigned short *destination, unsigned destination_bytes,
+                                     const unsigned short *source, unsigned max_chars);
 extern const unsigned short *func_00178f5c(const struct MenuItem *item, int index);
 /* [INFERENCE] Candidate-only item accessor identities remain unrecovered. */
 int r41279_item_identifier(const struct MenuItem *item);

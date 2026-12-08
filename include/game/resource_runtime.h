@@ -135,12 +135,11 @@ extern struct ResourceControlState bss_00495c34, bss_00495c48, bss_00495c5c;
 extern void func_0019d3b4(struct ResourceEvent *event);
 extern void func_00183208(struct ResourceEvent *event);
 extern void func_0018663c(struct ResourceEvent *event);
-struct QuestionChoiceTransient;
 /* [INFERENCE] Candidate-only empty component/resource helpers inlined and removed by armlink. */
 extern void release_deferred_list20(struct PackedRecordSet *list);
 extern void release_deferred_list16(struct W11TextResource *list);
 extern void initialize_user_geometry(struct TransformTarget **geometry);
-extern void release_choice_transient(struct QuestionChoiceTransient *transient);
+extern void release_choice_transient(struct L041PromptTable *prompts);
 extern void func_00176e24(struct ScreenResourceManager *manager);
 extern void func_001dd638(struct ScreenResourceManager *screen);
 extern void func_001eaed8(struct W8DisplaySet *screen);
@@ -152,8 +151,10 @@ extern void func_001c3218(struct AssetSlot **slots);
 extern void func_001c3670(struct AssetSlot **slots);
 extern void func_0016bda4(struct TransformTarget *const *geometry, int index, int level,
                           const wchar_t *name, float x, float y);
-extern void func_001c0f5c(struct WidgetSlot **slots);
+extern void func_001c0f5c(struct ExamResultIconSlots *icons);
+extern void func_001c0fb8(struct ExamResultIconSlots *icons);
 extern void func_001c1cfc(struct WidgetSlot **slots);
+extern void func_001c1d4c(struct WidgetSlot **slots);
 
 /* Base component singleton getters called by ScreenResourceManager::ScreenResourceManager (0x00174484). */
 extern struct RecordSet *func_001e3380(void);

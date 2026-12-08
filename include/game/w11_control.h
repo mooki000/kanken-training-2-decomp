@@ -90,6 +90,8 @@ extern struct AnimationState *func_001b44e8(struct AnimationState *state);
  * +0x38/+0x3c/+0x40 owned allocations inside this partial animation owner. */
 extern void func_001b3c64(struct AnimationState *state);
 extern void func_001b0600(struct W11ControlScreen *screen);
+extern void func_001b02a4(struct W11ControlScreen *rows);
+extern void func_0016dd10(struct W11ControlScreen *rows, int enabled);
 extern void func_0016d394(struct W11ControlScreen *rows);
 /* [INFERENCE] Candidate-only 8-byte W11ControlScreen getter inlined and removed by armlink. */
 extern int tier4_menu_row_selected(const struct W11ControlScreen *rows);

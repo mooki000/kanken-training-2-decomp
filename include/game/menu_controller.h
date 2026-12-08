@@ -15,7 +15,7 @@ extern "C" {
 void tu441_update_secondary(struct WidgetSlot **controller);
 signed char tu441_transition_active(const struct PairCollection *controller);
 int func_00171e30(void);
-void func_001c1080(void *object);
+void func_001c1080(struct ExamResultIconSlots *icons);
 void func_0016337c(struct ExamScene *state, int current);
 int func_00171d88(const struct W6ListController *owner, int index, int child_index);
 void func_00171d40(struct W6ListController *owner, int index, int child_index, int text);

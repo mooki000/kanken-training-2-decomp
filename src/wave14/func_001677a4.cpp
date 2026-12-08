@@ -11,7 +11,7 @@ void func_001677a4(ItemPage *list, int group, int kind, int count)
     list->kind = kind;
     list->objects = (MenuItem **)func_00193110(count * sizeof(MenuItem *), data_002232d5);
     list->values = (unsigned short **)func_00193110(list->count * sizeof(unsigned short *), data_002232d5);
-    list->flags = (unsigned char *)func_00193110(list->count, data_002232d5);
+    list->flags = (signed char *)func_00193110(list->count, data_002232d5);
     for (index = 0; index < list->count; ++index) {
         MenuItem *object = (MenuItem *)func_0019d788(sizeof(MenuItem));
         if (object != 0)

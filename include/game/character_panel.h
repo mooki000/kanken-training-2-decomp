@@ -33,6 +33,7 @@ extern void func_001b5114(struct CharacterPanel *panel);
 extern struct CharacterPanel *func_001b63ec(struct CharacterPanel *panel);
 /* [INFERENCE] Candidate-only 8-byte CharacterPanel setter inlined and removed by armlink. */
 extern void tier4_panel_set_answer_id(struct CharacterPanel *panel, int id);
+extern void func_00179e5c(struct CharacterPanel *panel, int mode, int flag);
 #ifdef __cplusplus
 }
 #endif

@@ -16,8 +16,8 @@ void QuestionChoiceScene::onExit()
         func_00177084();
         func_00181b58(7);
         close_overlay(this);
-        /* [INFERENCE] callee identity: inlined by armlink; transient-object cleanup. */
-        release_choice_transient(transient);
+        /* [INFERENCE] callee identity: inlined by armlink; prompt-table cleanup. */
+        release_choice_transient(prompts);
         switch (selection) {
         case 0: index = 7; break;
         case 1: index = 9; break;

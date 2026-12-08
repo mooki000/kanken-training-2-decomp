@@ -8,6 +8,6 @@ void QuestionChoiceScene::onUpdate()
     if (indicators && animation)
         func_0017a164(indicators, func_0017a210(animation));
     /* [INFERENCE] callee identity: inlined by armlink. */
-    func_001acc18(transient);
+    func_001acc18(prompts);
     onFinish();
 }

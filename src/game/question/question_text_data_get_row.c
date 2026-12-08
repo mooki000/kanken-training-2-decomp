@@ -1,12 +1,10 @@
-struct TrainingTextData {
-    unsigned char reserved00[0x18];
-    const unsigned short *const *rows;
-    const signed char *types;
-};
+#include "game/item_pages.h"
 
-int func_0015f6d0(const struct TrainingTextData *data, int row, int column)
+/* [INFERENCE] Code unit `column` of text row `row` of an item page (0 when the
+ * row is absent). */
+int func_0015f6d0(const struct ItemPage *page, int row, int column)
 {
-    const unsigned short *text = data->rows[row];
+    const unsigned short *text = page->values[row];
     int character = 0;
     if (text != 0)
         character = text[column];

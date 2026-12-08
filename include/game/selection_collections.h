@@ -3,6 +3,7 @@
 #include "game/runtime.h"
 
 struct ResourceEvent;
+struct ResourceDescriptor;
 struct NameTable;
 
 /* [INFERENCE] Allocation-backed owner names. Null initialization and the
@@ -39,6 +40,13 @@ struct PairHandle {
     unsigned reserved;
 #ifdef __cplusplus
     PairHandle() : object(0) {}
+#endif
+};
+/* [INFERENCE] The exam icon singleton allocates three eight-byte handles. */
+struct ExamResultIconSlots {
+    struct PairHandle *slots[3];
+#ifdef __cplusplus
+    ~ExamResultIconSlots();
 #endif
 };
 #ifdef __cplusplus
@@ -86,6 +94,17 @@ struct PairCollection {
 
 #ifdef __cplusplus
 struct ScalarCollection : HandleCollection<ScalarHandle, 20> { ~ScalarCollection(); };
+/* [INFERENCE] ScreenResourceManager::optional_panel (+0x68): the function-local
+ * static bss_00246710 of func_001b44fc (0x38 bytes; the next symbol is
+ * bss_00246748). The getter builds the 32-bit mask dimensions and ten 4-byte
+ * handles with a null object. +0x34 holds the descriptor table chosen by
+ * func_001721e4 (bss_00246790 or bss_0024680c; str at 0x00172268) and read by
+ * func_001b45ac (0x001b4660, 0x001b46a4) and func_001b4730 (0x001b47d4).
+ * C units keep the incomplete type. */
+struct R41169OptionalPanel : HandleCollection<ScalarHandle, 10> {
+    struct ResourceDescriptor **descriptors;    /* +0x34 */
+    ~R41169OptionalPanel();
+};
 struct ChoiceCollection : HandleCollection<ChoiceDisplayHandle, 55> {
 #else
 struct ScalarCollection;
@@ -104,6 +123,7 @@ struct ChoiceCollection {
 typedef char assert_pair_collection_size[sizeof(struct PairCollection) == 0x44 ? 1 : -1];
 typedef char assert_choice_handle_size[sizeof(struct ChoiceDisplayHandle) == 0x08 ? 1 : -1];
 typedef char assert_choice_collection_size[sizeof(struct ChoiceCollection) == 0x1e8 ? 1 : -1];
+typedef char assert_optional_panel_size[sizeof(struct R41169OptionalPanel) == 0x38 ? 1 : -1];
 extern "C" {
 #endif
 extern void func_00183208(struct ResourceEvent *event);

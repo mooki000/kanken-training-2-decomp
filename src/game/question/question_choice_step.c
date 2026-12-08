@@ -11,11 +11,6 @@
 #include "game/selection.h"
 #include "game/training_screen.h"
 
-/* [INFERENCE] Not yet matched: the question-choice text/answer controller
- * (mode 1 = show) and the answer-button handler (0 = confirm, 1 = alternate). */
-extern void func_00179ad8(struct QuestionChoiceScene *scene, int mode);
-extern void func_001799b4(struct QuestionChoiceScene *scene, int mode);
-
 static __forceinline void set_state(struct QuestionChoiceScene *scene, int state)
 {
     scene->states[scene->current] = state;
