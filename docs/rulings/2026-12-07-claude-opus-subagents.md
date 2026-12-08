@@ -20,3 +20,8 @@ New author, packager and scout subagents run on `openai-codex/gpt-6.2-astra` at 
 user judged it stronger at decompilation). Blind reviewers stay `anthropic/claude-opus-5-5` at `xhigh`, so
 units written by Astra subagents are reviewed cross-family (`2026-10-17-reviewer-model-family.md`);
 review records keep `"family": "anthropic"`. The cap of 10 concurrent subagents is unchanged.
+
+**Amendment (user, 2026-12-08):** to conserve Codex usage, new author, packager and scout subagents run
+on `anthropic/claude-sonnet-5-5` at `max` thinking as a trial; Astra agents already running finish their
+tasks. The integrator and blind reviewers stay `anthropic/claude-opus-5-5` at `xhigh`. Sonnet-authored units
+reviewed by Opus are single-family; records keep `"family": "anthropic"`.
