@@ -6,13 +6,14 @@
 
 
 const void *func_0016a888(const void *file, unsigned index,
-                        const nw::snd::SoundArchive *archive, SoundLoaderState *loader)
+                        const nw::snd::SoundArchive *archive,
+                        const nw::snd::internal::SoundArchiveLoader *loader)
 {
     nw::snd::internal::WaveSoundFileReader resource(file);
     nw::snd::internal::WaveSoundNoteInfo info;
     /* ORIGINAL BUG: ignored lookup failure may leave wave identifiers uninitialized. */
     resource.ReadNoteInfo(&info, index, 0);
-    const void *loaded_file = func_0016a29c(loader, info.waveArchiveId);
+    const void *loaded_file = loader->detail_GetFileAddressByItemId(info.waveArchiveId);
     if (loaded_file == 0)
         return 0;
     {

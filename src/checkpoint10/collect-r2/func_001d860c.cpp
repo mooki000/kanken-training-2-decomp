@@ -1,4 +1,5 @@
-#include "game/sound_archive.h"
+#include <preinclude.h>
+#include <nw/snd/snd_SoundArchive.h>
 class SoundFileProvider;
 struct SoundPreparationInfo;
 struct SoundWaveInfo;
@@ -9,10 +10,10 @@ struct SoundFileReference {
 };
 
 struct SoundPreparationParameters {
-    SoundPreparationParameters(SoundArchiveAccessors *archive,
+    SoundPreparationParameters(nw::snd::SoundArchive *archive,
         SoundFileProvider *provider, const SoundPreparationInfo *info,
         const SoundFileReference *banks, const SoundWaveInfo *wave_info);
-    SoundArchiveAccessors *archive;
+    nw::snd::SoundArchive *archive;
     SoundFileProvider *provider;
     const SoundPreparationInfo *info;
     const SoundFileReference *bank[4];
@@ -20,7 +21,7 @@ struct SoundPreparationParameters {
 };
 
 SoundPreparationParameters::SoundPreparationParameters(
-    SoundArchiveAccessors *archive, SoundFileProvider *provider,
+    nw::snd::SoundArchive *archive, SoundFileProvider *provider,
     const SoundPreparationInfo *info, const SoundFileReference *banks,
     const SoundWaveInfo *wave_info)
     : archive(archive), provider(provider), info(info), wave_info(wave_info)

@@ -2938,10 +2938,6 @@
       "address": 1855952,
       "evidence": "[INFERENCE] Native C++ name; Own emitted definition is rederived at its bound catalogue identity for c009. ARMCC base-object and complete-object destructor symbols alias the same generated section."
     },
-    "_ZN13ArchiveAccess18read_resource_infoEjP19ArchiveResourceInfo": {
-      "address": 1588912,
-      "evidence": "scratch/integrator/c008/match-pre-merge/func_00183eb0/func_00183eb0.result.json: native definition MATCH at the bound address; class name [INFERENCE]."
-    },
     "_ZN13ExtendedStateC1Ev": {
       "address": 1116216,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/w21b/match/func_00110838/final-8-game/func_00110838.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
@@ -3877,14 +3873,6 @@
     "_ZN24QuestionHandwritingSceneD2Ev": {
       "address": 1979028,
       "evidence": "[INFERENCE] Wave B: Scene 11 (QuestionHandwritingScene) D2 dtor (vtable slot[0])"
-    },
-    "_ZN26SoundPreparationParametersC1EP21SoundArchiveAccessorsP17SoundFileProviderPK20SoundPreparationInfoPK18SoundFileReferencePK13SoundWaveInfo": {
-      "address": 1934860,
-      "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r301/match/func_001d860c/final-middleware/func_001d860c.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
-    },
-    "_ZN26SoundPreparationParametersC2EP21SoundArchiveAccessorsP17SoundFileProviderPK20SoundPreparationInfoPK18SoundFileReferencePK13SoundWaveInfo": {
-      "address": 1934860,
-      "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r301/match/func_001d860c/final-middleware/func_001d860c.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
     },
     "_ZN26DictionaryChoiceCollectionD1Ev": {
       "address": 1771084,
@@ -6349,14 +6337,6 @@
       "address": 1461596,
       "evidence": "[INFERENCE] Base-object constructor alias emitted with _ZN9NameTableC1EiiPKciz at 0x00164d5c (src/wave8/func_00164d5c.cpp)."
     },
-    "_ZNK19SoundArchiveAdapter9readRangeEjP14SoundRangeInfo": {
-      "address": 1251364,
-      "evidence": "scratch/integrator/c008/match-pre-merge/func_00131824/func_00131824.result.json: native definition MATCH at the bound address; class name [INFERENCE]."
-    },
-    "_ZNK21SoundArchiveAccessors14readBankFileIdEjPj": {
-      "address": 1596140,
-      "evidence": "scratch/integrator/c008/match-pre-merge/func_00185aec/func_00185aec.result.json: native definition MATCH at the bound address; class name [INFERENCE]."
-    },
     "_ZNK2nw2io13RomFileStream7CanReadEv": {
       "address": 2037944,
       "kind": "function",
@@ -7469,10 +7449,6 @@
       "address": 2164968,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/v9a03/match/func_002108e8/attempt-03-game/func_002108e8.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
     },
-    "__sti___17_func_00210900_cpp_475e889f": {
-      "address": 2164992,
-      "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/v9a04/match/func_00210900/a04-game/func_00210900.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
-    },
     "__sti___17_func_0021092c_cpp_8a50bcae": {
       "address": 2165036,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/v9a04/match/func_0021092c/a02-game/func_0021092c.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
@@ -7592,10 +7568,6 @@
     "__sti___17_func_00214424_cpp_653098b3": {
       "address": 2180132,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/v9a07/match/func_00214424/final/func_00214424.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
-    },
-    "__sti___17_func_0021443c_cpp_b254dc20": {
-      "address": 2180156,
-      "evidence": "c010-r7 F02: actual compiler initializer emitted after constructing the single shared SoundEnvelope data_0024380a; observed in match-r7-focused-r1. Replaces the retired local AdshrCurve initializer spelling rather than providing a second object/model or compatibility alias. Original class/TU spelling remains [INFERENCE]."
     },
     "__sti___17_func_002145dc_cpp_0a59a001": {
       "address": 2180572,
@@ -9434,6 +9406,612 @@
       "address": 1052020,
       "kind": "unmatched_function",
       "evidence": "[INFERENCE] CTR-SDK application entry point: the startup entry at 0x00100000 calls it last (call at 0x0010001C, after nninitSystem, nninitStartUp and the static constructors) and then branches to the svc 0x03 ExitProcess wrapper at 0x00100D6C; it initializes applet hooks, fs, graphics, HID and the worker threads and runs the frame loop."
+    },
+    "_ZNK2nw3snd8internal4Util7BitFlag8GetValueEPjj": {
+      "address": 1583004,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::snd::internal::Util::BitFlag::GetValue(u32*, u32) const: the original's shared out-of-line copy, called by the SoundArchiveFile, WaveSoundFile and BankFile option accessors with this = &optionParameter. Identity nw::snd::internal::Util::BitFlag::GetValue(unsigned int*, unsigned int) const: declared in upstream include/nw/snd/snd_Util.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_0018279c by src/nw4c/snd_Util__BitFlag_GetValue.cpp (c042). References in the original: bl at 0x00139034 (func_00139020), 0x0013906c (func_0013905c), 0x00139094 (func_00139084), 0x001390c0 (func_001390b0), 0x0013915c (func_0013914c), 0x00140bac (func_00140b9c), 0x00140bd4 (func_00140bc4), 0x00140c60 (func_00140c50) and 33 more."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile13InfoBlockBody12GetSoundInfoEj": {
+      "address": 1586204,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetSoundInfo.cpp. Identity nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetSoundInfo(unsigned int) const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_0018341c by src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetSoundInfo.cpp (c042). References in the original: bl at 0x00131930 (func_00131928), 0x00139248 (func_0013923c), 0x001392bc (func_001392b0), 0x00139364 (func_00139358), 0x00140f00 (func_00140ecc), 0x001f2bbc (func_001f2bac), 0x001f2e4c (func_001f2e3c)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile13InfoBlockBody11GetBankInfoEj": {
+      "address": 1313228,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetBankInfo.cpp. Identity nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetBankInfo(unsigned int) const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001409cc by src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetBankInfo.cpp (c042). References in the original: bl at 0x00139220 (func_00139214), 0x00140fac (func_00140ecc)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile13InfoBlockBody13GetPlayerInfoEj": {
+      "address": 1360476,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetPlayerInfo.cpp. Identity nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetPlayerInfo(unsigned int) const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_0014c25c by src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetPlayerInfo.cpp (c042). References in the original: bl at 0x0014a3a0 (func_0014a394) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile13InfoBlockBody17GetSoundGroupInfoEj": {
+      "address": 1582944,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetSoundGroupInfo.cpp. Identity nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetSoundGroupInfo(unsigned int) const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00182760 by src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetSoundGroupInfo.cpp (c042). References in the original: bl at 0x00139328 (func_0013931c), 0x00140f28 (func_00140ecc), 0x00140f84 (func_00140ecc)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile13InfoBlockBody18GetWaveArchiveInfoEj": {
+      "address": 1327424,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetWaveArchiveInfo.cpp. Identity nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetWaveArchiveInfo(unsigned int) const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00144140 by src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetWaveArchiveInfo.cpp (c042). References in the original: bl at 0x00140e94 (func_00140e88) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile13InfoBlockBody11GetFileInfoEj": {
+      "address": 1327380,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetFileInfo.cpp. Identity nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetFileInfo(unsigned int) const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00144114 by src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetFileInfo.cpp (c042). References in the original: bl at 0x00140e20 (func_00140e14), 0x001f2b34 (func_001f2b04)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile13InfoBlockBody25GetSoundArchivePlayerInfoEv": {
+      "address": 1360548,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetSoundArchivePlayerInfo.cpp. Identity nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetSoundArchivePlayerInfo() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_0014c2a4 by src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetSoundArchivePlayerInfo.cpp (c042). References in the original: bl at 0x0014a3d4 (func_0014a3c4) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile9SoundInfo10GetPanModeEv": {
+      "address": 1313996,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__SoundInfo_GetPanMode.cpp. Identity nw::snd::internal::SoundArchiveFile::SoundInfo::GetPanMode() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00140ccc by src/nw4c/snd_SoundArchiveFile__SoundInfo_GetPanMode.cpp (c042). References in the original: bl at 0x00139270 (func_0013923c) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile9SoundInfo11GetPanCurveEv": {
+      "address": 1314032,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__SoundInfo_GetPanCurve.cpp. Identity nw::snd::internal::SoundArchiveFile::SoundInfo::GetPanCurve() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00140cf0 by src/nw4c/snd_SoundArchiveFile__SoundInfo_GetPanCurve.cpp (c042). References in the original: bl at 0x0013927c (func_0013923c) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile9SoundInfo17GetPlayerPriorityEv": {
+      "address": 1314168,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__SoundInfo_GetPlayerPriority.cpp. Identity nw::snd::internal::SoundArchiveFile::SoundInfo::GetPlayerPriority() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00140d78 by src/nw4c/snd_SoundArchiveFile__SoundInfo_GetPlayerPriority.cpp (c042). References in the original: bl at 0x00139288 (func_0013923c) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile9SoundInfo16GetActorPlayerIdEv": {
+      "address": 1314112,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__SoundInfo_GetActorPlayerId.cpp. Identity nw::snd::internal::SoundArchiveFile::SoundInfo::GetActorPlayerId() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00140d40 by src/nw4c/snd_SoundArchiveFile__SoundInfo_GetActorPlayerId.cpp (c042). References in the original: bl at 0x00139294 (func_0013923c) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile9SoundInfo13IsFrontBypassEv": {
+      "address": 1314076,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__SoundInfo_IsFrontBypass.cpp. Identity nw::snd::internal::SoundArchiveFile::SoundInfo::IsFrontBypass() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00140d1c by src/nw4c/snd_SoundArchiveFile__SoundInfo_IsFrontBypass.cpp (c042). References in the original: bl at 0x001392a0 (func_0013923c) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile13WaveSoundInfo18GetChannelPriorityEv": {
+      "address": 1313692,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__WaveSoundInfo_GetChannelPriority.cpp. Identity nw::snd::internal::SoundArchiveFile::WaveSoundInfo::GetChannelPriority() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00140b9c by src/nw4c/snd_SoundArchiveFile__WaveSoundInfo_GetChannelPriority.cpp (c042). References in the original: bl at 0x001392f8 (func_001392b0) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile13WaveSoundInfo23GetIsReleasePriorityFixEv": {
+      "address": 1313732,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__WaveSoundInfo_GetIsReleasePriorityFix.cpp. Identity nw::snd::internal::SoundArchiveFile::WaveSoundInfo::GetIsReleasePriorityFix() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00140bc4 by src/nw4c/snd_SoundArchiveFile__WaveSoundInfo_GetIsReleasePriorityFix.cpp (c042). References in the original: bl at 0x00139304 (func_001392b0) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile17SequenceSoundInfo14GetStartOffsetEv": {
+      "address": 1313872,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__SequenceSoundInfo_GetStartOffset.cpp. Identity nw::snd::internal::SoundArchiveFile::SequenceSoundInfo::GetStartOffset() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00140c50 by src/nw4c/snd_SoundArchiveFile__SequenceSoundInfo_GetStartOffset.cpp (c042). References in the original: bl at 0x0013938c (func_00139358) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile17SequenceSoundInfo18GetChannelPriorityEv": {
+      "address": 1313904,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__SequenceSoundInfo_GetChannelPriority.cpp. Identity nw::snd::internal::SoundArchiveFile::SequenceSoundInfo::GetChannelPriority() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00140c70 by src/nw4c/snd_SoundArchiveFile__SequenceSoundInfo_GetChannelPriority.cpp (c042). References in the original: bl at 0x001393a0 (func_00139358) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile17SequenceSoundInfo20IsReleasePriorityFixEv": {
+      "address": 1313944,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__SequenceSoundInfo_IsReleasePriorityFix.cpp. Identity nw::snd::internal::SoundArchiveFile::SequenceSoundInfo::IsReleasePriorityFix() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00140c98 by src/nw4c/snd_SoundArchiveFile__SequenceSoundInfo_IsReleasePriorityFix.cpp (c042). References in the original: bl at 0x001393ac (func_00139358) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile17SequenceSoundInfo10GetBankIdsEPj": {
+      "address": 1313776,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__SequenceSoundInfo_GetBankIds.cpp. Identity nw::snd::internal::SoundArchiveFile::SequenceSoundInfo::GetBankIds(unsigned int*) const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00140bf0 by src/nw4c/snd_SoundArchiveFile__SequenceSoundInfo_GetBankIds.cpp (c042). References in the original: bl at 0x001393bc (func_00139358) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile10PlayerInfo17GetPlayerHeapSizeEv": {
+      "address": 1360444,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__PlayerInfo_GetPlayerHeapSize.cpp. Identity nw::snd::internal::SoundArchiveFile::PlayerInfo::GetPlayerHeapSize() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_0014c23c by src/nw4c/snd_SoundArchiveFile__PlayerInfo_GetPlayerHeapSize.cpp (c042). References in the original: bl at 0x0014a3b4 (func_0014a394) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile15WaveArchiveInfo12GetWaveCountEv": {
+      "address": 1327496,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__WaveArchiveInfo_GetWaveCount.cpp. Identity nw::snd::internal::SoundArchiveFile::WaveArchiveInfo::GetWaveCount() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00144188 by src/nw4c/snd_SoundArchiveFile__WaveArchiveInfo_GetWaveCount.cpp (c042). References in the original: bl at 0x00140eac (func_00140e88) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile8FileInfo19GetInternalFileInfoEv": {
+      "address": 1327608,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__FileInfo_GetInternalFileInfo.cpp. Identity nw::snd::internal::SoundArchiveFile::FileInfo::GetInternalFileInfo() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001441f8 by src/nw4c/snd_SoundArchiveFile__FileInfo_GetInternalFileInfo.cpp (c042). References in the original: bl at 0x00140e54 (func_00140e14), 0x001f2b64 (func_001f2b04)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile8FileInfo19GetExternalFileInfoEv": {
+      "address": 1327528,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__FileInfo_GetExternalFileInfo.cpp. Identity nw::snd::internal::SoundArchiveFile::FileInfo::GetExternalFileInfo() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001441a8 by src/nw4c/snd_SoundArchiveFile__FileInfo_GetExternalFileInfo.cpp (c042). References in the original: bl at 0x00140e78 (func_00140e14), 0x001f2b78 (func_001f2b04)."
+    },
+    "_ZNK2nw3snd8internal13WaveSoundFile13WaveSoundInfo6GetPanEv": {
+      "address": 2038480,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_WaveSoundFile__WaveSoundInfo_GetPan.cpp. Identity nw::snd::internal::WaveSoundFile::WaveSoundInfo::GetPan() const: declared in upstream include/nw/snd/snd_WaveSoundFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f1ad0 by src/nw4c/snd_WaveSoundFile__WaveSoundInfo_GetPan.cpp (c042). References in the original: bl at 0x001f272c (func_001f2700) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal13WaveSoundFile13WaveSoundInfo14GetSurroundPanEv": {
+      "address": 2038440,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_WaveSoundFile__WaveSoundInfo_GetSurroundPan.cpp. Identity nw::snd::internal::WaveSoundFile::WaveSoundInfo::GetSurroundPan() const: declared in upstream include/nw/snd/snd_WaveSoundFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f1aa8 by src/nw4c/snd_WaveSoundFile__WaveSoundInfo_GetSurroundPan.cpp (c042). References in the original: bl at 0x001f2738 (func_001f2700) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal13WaveSoundFile13WaveSoundInfo10GetLpfFreqEv": {
+      "address": 2038032,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_WaveSoundFile__WaveSoundInfo_GetLpfFreq.cpp. Identity nw::snd::internal::WaveSoundFile::WaveSoundInfo::GetLpfFreq() const: not declared in upstream include/nw/snd/snd_WaveSoundFile.h at the pinned commit (retail-only member; project name). Credited as func_001f1910 by src/nw4c/snd_WaveSoundFile__WaveSoundInfo_GetLpfFreq.cpp (c042). References in the original: bl at 0x001f2780 (func_001f2700) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal13WaveSoundFile13WaveSoundInfo13GetBiquadTypeEv": {
+      "address": 2038360,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_WaveSoundFile__WaveSoundInfo_GetBiquadType.cpp. Identity nw::snd::internal::WaveSoundFile::WaveSoundInfo::GetBiquadType() const: not declared in upstream include/nw/snd/snd_WaveSoundFile.h at the pinned commit (retail-only member; project name). Credited as func_001f1a58 by src/nw4c/snd_WaveSoundFile__WaveSoundInfo_GetBiquadType.cpp (c042). References in the original: bl at 0x001f278c (func_001f2700) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal13WaveSoundFile13WaveSoundInfo14GetBiquadValueEv": {
+      "address": 2038400,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_WaveSoundFile__WaveSoundInfo_GetBiquadValue.cpp. Identity nw::snd::internal::WaveSoundFile::WaveSoundInfo::GetBiquadValue() const: not declared in upstream include/nw/snd/snd_WaveSoundFile.h at the pinned commit (retail-only member; project name). Credited as func_001f1a80 by src/nw4c/snd_WaveSoundFile__WaveSoundInfo_GetBiquadValue.cpp (c042). References in the original: bl at 0x001f2798 (func_001f2700) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal13WaveSoundFile13WaveSoundInfo13GetAdshrCurveEv": {
+      "address": 2038304,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_WaveSoundFile__WaveSoundInfo_GetAdshrCurve.cpp. Identity nw::snd::internal::WaveSoundFile::WaveSoundInfo::GetAdshrCurve() const: declared in upstream include/nw/snd/snd_WaveSoundFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f1a20 by src/nw4c/snd_WaveSoundFile__WaveSoundInfo_GetAdshrCurve.cpp (c042). References in the original: bl at 0x001f2758 (func_001f2700) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal13WaveSoundFile13WaveSoundData16GetWaveSoundInfoEv": {
+      "address": 2038020,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_WaveSoundFile__WaveSoundData_GetWaveSoundInfo.cpp. Identity nw::snd::internal::WaveSoundFile::WaveSoundData::GetWaveSoundInfo() const: declared in upstream include/nw/snd/snd_WaveSoundFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f1904 by src/nw4c/snd_WaveSoundFile__WaveSoundData_GetWaveSoundInfo.cpp (c042). References in the original: bl at 0x001f2718 (func_001f2700) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal8BankFile14VelocityRegion14GetOriginalKeyEv": {
+      "address": 2049396,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_BankFile__VelocityRegion_GetOriginalKey.cpp. Identity nw::snd::internal::BankFile::VelocityRegion::GetOriginalKey() const: declared in upstream include/nw/snd/snd_BankFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f4574 by src/nw4c/snd_BankFile__VelocityRegion_GetOriginalKey.cpp (c042). References in the original: bl at 0x001f1c80 (func_001f1b64) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal8BankFile14VelocityRegion9GetVolumeEv": {
+      "address": 2049704,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_BankFile__VelocityRegion_GetVolume.cpp. Identity nw::snd::internal::BankFile::VelocityRegion::GetVolume() const: declared in upstream include/nw/snd/snd_BankFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f46a8 by src/nw4c/snd_BankFile__VelocityRegion_GetVolume.cpp (c042). References in the original: bl at 0x001f1c8c (func_001f1b64) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal8BankFile14VelocityRegion6GetPanEv": {
+      "address": 2049548,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_BankFile__VelocityRegion_GetPan.cpp. Identity nw::snd::internal::BankFile::VelocityRegion::GetPan() const: declared in upstream include/nw/snd/snd_BankFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f460c by src/nw4c/snd_BankFile__VelocityRegion_GetPan.cpp (c042). References in the original: bl at 0x001f1c98 (func_001f1b64) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal8BankFile14VelocityRegion15IsIgnoreNoteOffEv": {
+      "address": 2049436,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_BankFile__VelocityRegion_IsIgnoreNoteOff.cpp. Identity nw::snd::internal::BankFile::VelocityRegion::IsIgnoreNoteOff() const: declared in upstream include/nw/snd/snd_BankFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f459c by src/nw4c/snd_BankFile__VelocityRegion_IsIgnoreNoteOff.cpp (c042). References in the original: bl at 0x001f1cb0 (func_001f1b64) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal8BankFile14VelocityRegion11GetKeyGroupEv": {
+      "address": 2049292,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_BankFile__VelocityRegion_GetKeyGroup.cpp. Identity nw::snd::internal::BankFile::VelocityRegion::GetKeyGroup() const: declared in upstream include/nw/snd/snd_BankFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f450c by src/nw4c/snd_BankFile__VelocityRegion_GetKeyGroup.cpp (c042). References in the original: bl at 0x001f1cbc (func_001f1b64) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal8BankFile14VelocityRegion20GetInterpolationTypeEv": {
+      "address": 2049504,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_BankFile__VelocityRegion_GetInterpolationType.cpp. Identity nw::snd::internal::BankFile::VelocityRegion::GetInterpolationType() const: declared in upstream include/nw/snd/snd_BankFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f45e0 by src/nw4c/snd_BankFile__VelocityRegion_GetInterpolationType.cpp (c042). References in the original: bl at 0x001f1cc8 (func_001f1b64) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal8BankFile14VelocityRegion13GetAdshrCurveEv": {
+      "address": 2049336,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_BankFile__VelocityRegion_GetAdshrCurve.cpp. Identity nw::snd::internal::BankFile::VelocityRegion::GetAdshrCurve() const: declared in upstream include/nw/snd/snd_BankFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f4538 by src/nw4c/snd_BankFile__VelocityRegion_GetAdshrCurve.cpp (c042). References in the original: bl at 0x001f1cd4 (func_001f1b64) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal8BankFile14VelocityRegion18GetRegionParameterEv": {
+      "address": 2049480,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_BankFile__VelocityRegion_GetRegionParameter.cpp. Identity nw::snd::internal::BankFile::VelocityRegion::GetRegionParameter() const: declared in upstream include/nw/snd/snd_BankFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f45c8 by src/nw4c/snd_BankFile__VelocityRegion_GetRegionParameter.cpp (c042). References in the original: bl at 0x001f1c18 (func_001f1b64) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal8BankFile13InfoBlockBody14GetWaveIdTableEv": {
+      "address": 1314752,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_BankFile__InfoBlockBody_GetWaveIdTable.cpp. Identity nw::snd::internal::BankFile::InfoBlockBody::GetWaveIdTable() const: declared in upstream include/nw/snd/snd_BankFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00140fc0 by src/nw4c/snd_BankFile__InfoBlockBody_GetWaveIdTable.cpp (c042). References in the original: bl at 0x001f1be0 (func_001f1b64); tail branch at 0x00185a80 (func_00185a6c)."
+    },
+    "_ZNK2nw3snd8internal8BankFile13InfoBlockBody27GetInstrumentReferenceTableEv": {
+      "address": 2049280,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_BankFile__InfoBlockBody_GetInstrumentReferenceTable.cpp. Identity nw::snd::internal::BankFile::InfoBlockBody::GetInstrumentReferenceTable() const: declared in upstream include/nw/snd/snd_BankFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f4500 by src/nw4c/snd_BankFile__InfoBlockBody_GetInstrumentReferenceTable.cpp (c042). References in the original: bl at 0x001f1b94 (func_001f1b64) (sole call site)."
+    },
+    "_ZN2nw3snd8internal13WaveSoundFile19DEFAULT_ADSHR_CURVEE": {
+      "address": 2373642,
+      "kind": "data",
+      "evidence": "WaveSoundFile::DEFAULT_ADSHR_CURVE (127,127,127,127,127): returned by WaveSoundFile::NoteInfo::GetAdshrCurve (0x00139020) and WaveSoundInfo::GetAdshrCurve (0x001f1a20); constructed by the static initializer 0x0021443c. [INFERENCE] spelling (upstream file-local constant). Identity nw::snd::internal::WaveSoundFile::DEFAULT_ADSHR_CURVE: not declared in upstream include/nw/snd/snd_WaveSoundFile.h at the pinned commit (retail-only member; project name). Not credited (callee name used by credited c042 units only). References in the original: address word at 0x00139058 (literal pool of func_00139020), 0x001f1a54 (literal pool of func_001f1a20), 0x00214464 (literal pool of func_0021443c)."
+    },
+    "_ZN2nw3snd8internal8BankFile19DEFAULT_ADSHR_CURVEE": {
+      "address": 2373624,
+      "kind": "data",
+      "evidence": "BankFile::DEFAULT_ADSHR_CURVE (127,127,127,127,127): returned by BankFile::VelocityRegion::GetAdshrCurve (0x001f4538); constructed by the static initializer 0x00210900. [INFERENCE] spelling. Identity nw::snd::internal::BankFile::DEFAULT_ADSHR_CURVE: not declared in upstream include/nw/snd/snd_BankFile.h at the pinned commit (retail-only member; project name). Not credited (callee name used by credited c042 units only). References in the original: address word at 0x001f4570 (literal pool of func_001f4538), 0x00210928 (literal pool of func_00210900)."
+    },
+    "__sti___37_snd_BankFile__DEFAULT_ADSHR_CURVE_cpp": {
+      "address": 2164992,
+      "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/v9a04/match/func_00210900/a04-game/func_00210900.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required. Renamed 2026-12-07 (c042, claude-snd provider adoption): the unit, moved to src/nw4c/snd_BankFile__DEFAULT_ADSHR_CURVE.cpp, now defines the native AdshrCurve static member under the middleware profile, whose initializer name carries no hash suffix. Credited as func_00210900 by src/nw4c/snd_BankFile__DEFAULT_ADSHR_CURVE.cpp (c042). References in the original: no call site: the static-initializer table entry calls it."
+    },
+    "__sti___42_snd_WaveSoundFile__DEFAULT_ADSHR_CURVE_cpp": {
+      "address": 2180156,
+      "evidence": "c010-r7 F02: actual compiler initializer emitted after constructing the single shared SoundEnvelope data_0024380a; observed in match-r7-focused-r1. Replaces the retired local AdshrCurve initializer spelling rather than providing a second object/model or compatibility alias. Original class/TU spelling remains [INFERENCE]. Renamed 2026-12-07 (c042, claude-snd provider adoption): the unit, moved to src/nw4c/snd_WaveSoundFile__DEFAULT_ADSHR_CURVE.cpp, now defines the native AdshrCurve static member under the middleware profile, whose initializer name carries no hash suffix. Credited as func_0021443c by src/nw4c/snd_WaveSoundFile__DEFAULT_ADSHR_CURVE.cpp (c042). References in the original: no call site: the static-initializer table entry calls it."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile13InfoBlockBody15GetItemStringIdEj": {
+      "address": 2039916,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetItemStringId.cpp. Identity nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetItemStringId(unsigned int) const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f206c by src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetItemStringId.cpp (c042). References in the original: bl at 0x001f2ae0 (func_001f2ac8) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile15StringBlockBody9GetStringEj": {
+      "address": 2040584,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__StringBlockBody_GetString.cpp. Identity nw::snd::internal::SoundArchiveFile::StringBlockBody::GetString(unsigned int) const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f2308 by src/nw4c/snd_SoundArchiveFile__StringBlockBody_GetString.cpp (c042). References in the original: tail branch at 0x001f2afc (func_001f2ac8)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile13InfoBlockBody12GetGroupInfoEj": {
+      "address": 2039856,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetGroupInfo.cpp. Identity nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetGroupInfo(unsigned int) const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f2030 by src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetGroupInfo.cpp (c042). References in the original: bl at 0x001f2b14 (func_001f2b04) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile13InfoBlockBody25GetFileInfoReferenceTableEv": {
+      "address": 1360536,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetFileInfoReferenceTable.cpp. Identity nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetFileInfoReferenceTable() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_0014c298 by src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetFileInfoReferenceTable.cpp (c042). References in the original: bl at 0x0014a36c (func_0014a364) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile13InfoBlockBody27GetPlayerInfoReferenceTableEv": {
+      "address": 1360560,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetPlayerInfoReferenceTable.cpp. Identity nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetPlayerInfoReferenceTable() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_0014c2b0 by src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetPlayerInfoReferenceTable.cpp (c042). References in the original: bl at 0x0014a388 (func_0014a380) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile13InfoBlockBody21GetItemPrefetchFileIdEj": {
+      "address": 1282420,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetItemPrefetchFileId.cpp. Identity nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetItemPrefetchFileId(unsigned int) const: not declared in upstream include/nw/snd/snd_SoundArchiveFile.h at the pinned commit (retail-only member; project name). Credited as func_00139174 by src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetItemPrefetchFileId.cpp (c042). References in the original: tail branch at 0x00131954 (func_00131950)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile9SoundInfo16GetWaveSoundInfoEv": {
+      "address": 1314156,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__SoundInfo_GetWaveSoundInfo.cpp. Identity nw::snd::internal::SoundArchiveFile::SoundInfo::GetWaveSoundInfo() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00140d6c by src/nw4c/snd_SoundArchiveFile__SoundInfo_GetWaveSoundInfo.cpp (c042). References in the original: bl at 0x001392dc (func_001392b0) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile9SoundInfo20GetSequenceSoundInfoEv": {
+      "address": 1314208,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__SoundInfo_GetSequenceSoundInfo.cpp. Identity nw::snd::internal::SoundArchiveFile::SoundInfo::GetSequenceSoundInfo() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00140da0 by src/nw4c/snd_SoundArchiveFile__SoundInfo_GetSequenceSoundInfo.cpp (c042). References in the original: bl at 0x00139384 (func_00139358) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile9SoundInfo18GetStreamSoundInfoEv": {
+      "address": 2040812,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__SoundInfo_GetStreamSoundInfo.cpp. Identity nw::snd::internal::SoundArchiveFile::SoundInfo::GetStreamSoundInfo() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f23ec by src/nw4c/snd_SoundArchiveFile__SoundInfo_GetStreamSoundInfo.cpp (c042). References in the original: bl at 0x001f2bf8 (func_001f2bac), 0x001f2e7c (func_001f2e3c)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile9SoundInfo24GetLegacyStreamSoundInfoEv": {
+      "address": 2040824,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__SoundInfo_GetLegacyStreamSoundInfo.cpp. Identity nw::snd::internal::SoundArchiveFile::SoundInfo::GetLegacyStreamSoundInfo() const: not declared in upstream include/nw/snd/snd_SoundArchiveFile.h at the pinned commit (retail-only member; project name). Credited as func_001f23f8 by src/nw4c/snd_SoundArchiveFile__SoundInfo_GetLegacyStreamSoundInfo.cpp (c042). References in the original: bl at 0x001f2c84 (func_001f2bac), 0x001f2ec0 (func_001f2e3c)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile15StreamSoundInfo23GetStreamSoundExtensionEv": {
+      "address": 2040544,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__StreamSoundInfo_GetStreamSoundExtension.cpp. Identity nw::snd::internal::SoundArchiveFile::StreamSoundInfo::GetStreamSoundExtension() const: not declared in upstream include/nw/snd/snd_SoundArchiveFile.h at the pinned commit (retail-only member; project name). Credited as func_001f22e0 by src/nw4c/snd_SoundArchiveFile__StreamSoundInfo_GetStreamSoundExtension.cpp (c042). References in the original: bl at 0x001f2c14 (func_001f2bac), 0x001f2e80 (func_001f2e3c)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile21LegacyStreamSoundInfo13GetStreamTypeEv": {
+      "address": 2040692,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__LegacyStreamSoundInfo_GetStreamType.cpp. Identity nw::snd::internal::SoundArchiveFile::LegacyStreamSoundInfo::GetStreamType() const: not declared in upstream include/nw/snd/snd_SoundArchiveFile.h at the pinned commit (retail-only member; project name). Credited as func_001f2374 by src/nw4c/snd_SoundArchiveFile__LegacyStreamSoundInfo_GetStreamType.cpp (c042). References in the original: bl at 0x001f2ca0 (func_001f2bac) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile21LegacyStreamSoundInfo6IsLoopEv": {
+      "address": 2040760,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__LegacyStreamSoundInfo_IsLoop.cpp. Identity nw::snd::internal::SoundArchiveFile::LegacyStreamSoundInfo::IsLoop() const: not declared in upstream include/nw/snd/snd_SoundArchiveFile.h at the pinned commit (retail-only member; project name). Credited as func_001f23b8 by src/nw4c/snd_SoundArchiveFile__LegacyStreamSoundInfo_IsLoop.cpp (c042). References in the original: bl at 0x001f2ecc (func_001f2e3c) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile21LegacyStreamSoundInfo17GetLoopStartFrameEv": {
+      "address": 2040660,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__LegacyStreamSoundInfo_GetLoopStartFrame.cpp. Identity nw::snd::internal::SoundArchiveFile::LegacyStreamSoundInfo::GetLoopStartFrame() const: not declared in upstream include/nw/snd/snd_SoundArchiveFile.h at the pinned commit (retail-only member; project name). Credited as func_001f2354 by src/nw4c/snd_SoundArchiveFile__LegacyStreamSoundInfo_GetLoopStartFrame.cpp (c042). References in the original: bl at 0x001f2ed8 (func_001f2e3c) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile21LegacyStreamSoundInfo15GetLoopEndFrameEv": {
+      "address": 2040628,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__LegacyStreamSoundInfo_GetLoopEndFrame.cpp. Identity nw::snd::internal::SoundArchiveFile::LegacyStreamSoundInfo::GetLoopEndFrame() const: not declared in upstream include/nw/snd/snd_SoundArchiveFile.h at the pinned commit (retail-only member; project name). Credited as func_001f2334 by src/nw4c/snd_SoundArchiveFile__LegacyStreamSoundInfo_GetLoopEndFrame.cpp (c042). References in the original: bl at 0x001f2ee4 (func_001f2e3c) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal22SoundArchiveFileReader12GetSoundTypeEj": {
+      "address": 1251624,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFileReader__GetSoundType.cpp. Identity nw::snd::internal::SoundArchiveFileReader::GetSoundType(unsigned int) const: declared in upstream include/nw/snd/snd_SoundArchiveFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00131928 by src/nw4c/snd_SoundArchiveFileReader__GetSoundType.cpp (c042). References in the original: no call site: entered by fall-through from 0x00131920, whose second instruction is the branchnop row at +4 of that function in the build receipt (load of m_pFileReader, then this function)."
+    },
+    "_ZNK2nw3snd8internal22SoundArchiveFileReader13ReadSoundInfoEjPNS0_12SoundArchive9SoundInfoE": {
+      "address": 1282620,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFileReader__ReadSoundInfo.cpp. Identity nw::snd::internal::SoundArchiveFileReader::ReadSoundInfo(unsigned int, nw::snd::SoundArchive::SoundInfo*) const: declared in upstream include/nw/snd/snd_SoundArchiveFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_0013923c by src/nw4c/snd_SoundArchiveFileReader__ReadSoundInfo.cpp (c042). References in the original: bl at 0x001858f0 (func_001858dc) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal22SoundArchiveFileReader12ReadBankInfoEjPNS0_12SoundArchive8BankInfoE": {
+      "address": 1282580,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFileReader__ReadBankInfo.cpp. Identity nw::snd::internal::SoundArchiveFileReader::ReadBankInfo(unsigned int, nw::snd::SoundArchive::BankInfo*) const: declared in upstream include/nw/snd/snd_SoundArchiveFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00139214 by src/nw4c/snd_SoundArchiveFileReader__ReadBankInfo.cpp (c042). References in the original: bl at 0x00185b00 (func_00185aec) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal22SoundArchiveFileReader18ReadSoundGroupInfoEjPNS0_12SoundArchive14SoundGroupInfoE": {
+      "address": 1282844,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFileReader__ReadSoundGroupInfo.cpp. Identity nw::snd::internal::SoundArchiveFileReader::ReadSoundGroupInfo(unsigned int, nw::snd::SoundArchive::SoundGroupInfo*) const: declared in upstream include/nw/snd/snd_SoundArchiveFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_0013931c by src/nw4c/snd_SoundArchiveFileReader__ReadSoundGroupInfo.cpp (c042). References in the original: bl at 0x00131838 (func_00131824) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal22SoundArchiveFileReader17ReadWaveSoundInfoEjPNS0_12SoundArchive13WaveSoundInfoE": {
+      "address": 1282736,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFileReader__ReadWaveSoundInfo.cpp. Identity nw::snd::internal::SoundArchiveFileReader::ReadWaveSoundInfo(unsigned int, nw::snd::SoundArchive::WaveSoundInfo*) const: declared in upstream include/nw/snd/snd_SoundArchiveFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001392b0 by src/nw4c/snd_SoundArchiveFileReader__ReadWaveSoundInfo.cpp (c042). References in the original: bl at 0x00185898 (func_00185884) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal22SoundArchiveFileReader21ReadSequenceSoundInfoEjPNS0_12SoundArchive17SequenceSoundInfoE": {
+      "address": 1282904,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFileReader__ReadSequenceSoundInfo.cpp. Identity nw::snd::internal::SoundArchiveFileReader::ReadSequenceSoundInfo(unsigned int, nw::snd::SoundArchive::SequenceSoundInfo*) const: declared in upstream include/nw/snd/snd_SoundArchiveFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00139358 by src/nw4c/snd_SoundArchiveFileReader__ReadSequenceSoundInfo.cpp (c042). References in the original: bl at 0x00185b58 (func_00185b44) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal22SoundArchiveFileReader12ReadFileInfoEjPNS0_12SoundArchive8FileInfoEi": {
+      "address": 1314324,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFileReader__ReadFileInfo.cpp. Identity nw::snd::internal::SoundArchiveFileReader::ReadFileInfo(unsigned int, nw::snd::SoundArchive::FileInfo*, int) const: declared in upstream include/nw/snd/snd_SoundArchiveFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00140e14 by src/nw4c/snd_SoundArchiveFileReader__ReadFileInfo.cpp (c042). References in the original: bl at 0x00138ef4 (func_00138edc), 0x00181efc (func_00181eac)."
+    },
+    "_ZNK2nw3snd8internal22SoundArchiveFileReader19ReadWaveArchiveInfoEjPNS0_12SoundArchive15WaveArchiveInfoE": {
+      "address": 1314440,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFileReader__ReadWaveArchiveInfo.cpp. Identity nw::snd::internal::SoundArchiveFileReader::ReadWaveArchiveInfo(unsigned int, nw::snd::SoundArchive::WaveArchiveInfo*) const: declared in upstream include/nw/snd/snd_SoundArchiveFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00140e88 by src/nw4c/snd_SoundArchiveFileReader__ReadWaveArchiveInfo.cpp (c042). References in the original: bl at 0x00183ec4 (func_00183eb0) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal22SoundArchiveFileReader12GetFileCountEv": {
+      "address": 1352548,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFileReader__GetFileCount.cpp. Identity nw::snd::internal::SoundArchiveFileReader::GetFileCount() const: declared in upstream include/nw/snd/snd_SoundArchiveFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_0014a364 by src/nw4c/snd_SoundArchiveFileReader__GetFileCount.cpp (c042). References in the original: no call site: entered by fall-through from 0x0014a35c, whose second instruction is the branchnop row at +4 of that function in the build receipt (load of m_pFileReader, then this function)."
+    },
+    "_ZNK2nw3snd8internal22SoundArchiveFileReader14GetPlayerCountEv": {
+      "address": 1352576,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFileReader__GetPlayerCount.cpp. Identity nw::snd::internal::SoundArchiveFileReader::GetPlayerCount() const: declared in upstream include/nw/snd/snd_SoundArchiveFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_0014a380 by src/nw4c/snd_SoundArchiveFileReader__GetPlayerCount.cpp (c042). References in the original: no call site: entered by fall-through from 0x0014a378, whose second instruction is the branchnop row at +4 of that function in the build receipt (load of m_pFileReader, then this function)."
+    },
+    "_ZNK2nw3snd8internal22SoundArchiveFileReader14ReadPlayerInfoEjPNS0_12SoundArchive10PlayerInfoE": {
+      "address": 1352596,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFileReader__ReadPlayerInfo.cpp. Identity nw::snd::internal::SoundArchiveFileReader::ReadPlayerInfo(unsigned int, nw::snd::SoundArchive::PlayerInfo*) const: declared in upstream include/nw/snd/snd_SoundArchiveFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_0014a394 by src/nw4c/snd_SoundArchiveFileReader__ReadPlayerInfo.cpp (c042). References in the original: bl at 0x0014a2ac (func_0014a298) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal22SoundArchiveFileReader26ReadSoundArchivePlayerInfoEPNS0_12SoundArchive22SoundArchivePlayerInfoE": {
+      "address": 1352644,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFileReader__ReadSoundArchivePlayerInfo.cpp. Identity nw::snd::internal::SoundArchiveFileReader::ReadSoundArchivePlayerInfo(nw::snd::SoundArchive::SoundArchivePlayerInfo*) const: declared in upstream include/nw/snd/snd_SoundArchiveFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_0014a3c4 by src/nw4c/snd_SoundArchiveFileReader__ReadSoundArchivePlayerInfo.cpp (c042). References in the original: bl at 0x00181344 (func_00181334) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal22SoundArchiveFileReader12GetItemLabelEj": {
+      "address": 2042568,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFileReader__GetItemLabel.cpp. Identity nw::snd::internal::SoundArchiveFileReader::GetItemLabel(unsigned int) const: declared in upstream include/nw/snd/snd_SoundArchiveFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f2ac8 by src/nw4c/snd_SoundArchiveFileReader__GetItemLabel.cpp (c042). References in the original: tail branch at 0x0016a978 (func_0016a938)."
+    },
+    "_ZNK2nw3snd8internal22SoundArchiveFileReader21GetItemPrefetchFileIdEj": {
+      "address": 1251664,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFileReader__GetItemPrefetchFileId.cpp. Identity nw::snd::internal::SoundArchiveFileReader::GetItemPrefetchFileId(unsigned int) const: not declared in upstream include/nw/snd/snd_SoundArchiveFileReader.h at the pinned commit (retail-only member; project name). Credited as func_00131950 by src/nw4c/snd_SoundArchiveFileReader__GetItemPrefetchFileId.cpp (c042). References in the original: no call site: entered by fall-through from 0x00131948, whose second instruction is the branchnop row at +4 of that function in the build receipt (load of m_pFileReader, then this function)."
+    },
+    "_ZNK2nw3snd8internal22SoundArchiveFileReader20ReadStreamSoundInfo2EjPNS0_12SoundArchive16StreamSoundInfo2E": {
+      "address": 2043452,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFileReader__ReadStreamSoundInfo2.cpp. Identity nw::snd::internal::SoundArchiveFileReader::ReadStreamSoundInfo2(unsigned int, nw::snd::SoundArchive::StreamSoundInfo2*) const: not declared in upstream include/nw/snd/snd_SoundArchiveFileReader.h at the pinned commit (retail-only member; project name). Credited as func_001f2e3c by src/nw4c/snd_SoundArchiveFileReader__ReadStreamSoundInfo2.cpp (c042). References in the original: bl at 0x001f17bc (func_001f17a8) (sole call site)."
+    },
+    "strncat": {
+      "address": 1050580,
+      "kind": "function",
+      "evidence": "config/catalogue.json known_library identity strncat (Arm Compiler 5.04 update 2 build 82 runtime c_5.l strncat.o); reached through ut::strncat from SoundArchive::OpenExtStreamImpl (0x00143df4). Not credited (callee name used by credited c042 units only). References in the original: blx at 0x00143ed0 (func_00143df4), a Thumb library routine."
+    },
+    "_ZNK2nw3snd12SoundArchive13ReadSoundInfoEjPNS1_9SoundInfoE": {
+      "address": 1595612,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchive__ReadSoundInfo.cpp. Identity nw::snd::SoundArchive::ReadSoundInfo(unsigned int, nw::snd::SoundArchive::SoundInfo*) const: declared in upstream include/nw/snd/snd_SoundArchive.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001858dc by src/nw4c/snd_SoundArchive__ReadSoundInfo.cpp (c042). References in the original: bl at 0x00125990 (func_00125544), 0x0016a2f8 (func_0016a29c), 0x001d0804 (func_001d0614)."
+    },
+    "_ZNK2nw3snd12SoundArchive12ReadBankInfoEjPNS1_8BankInfoE": {
+      "address": 1596140,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchive__ReadBankInfo.cpp. Identity nw::snd::SoundArchive::ReadBankInfo(unsigned int, nw::snd::SoundArchive::BankInfo*) const: declared in upstream include/nw/snd/snd_SoundArchive.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00185aec by src/nw4c/snd_SoundArchive__ReadBankInfo.cpp (c042). References in the original: bl at 0x00125720 (func_00125544), 0x001257b4 (func_00125544), 0x001258f0 (func_00125544), 0x0016a314 (func_0016a29c), 0x001d1fe8 (func_001d1c94)."
+    },
+    "_ZNK2nw3snd12SoundArchive14ReadPlayerInfoEjPNS1_10PlayerInfoE": {
+      "address": 1352344,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchive__ReadPlayerInfo.cpp. Identity nw::snd::SoundArchive::ReadPlayerInfo(unsigned int, nw::snd::SoundArchive::PlayerInfo*) const: declared in upstream include/nw/snd/snd_SoundArchive.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_0014a298 by src/nw4c/snd_SoundArchive__ReadPlayerInfo.cpp (c042). References in the original: bl at 0x00143f74 (func_00143f24), 0x00148e64 (func_00148dc4)."
+    },
+    "_ZNK2nw3snd12SoundArchive25detail_ReadSoundGroupInfoEjPNS1_14SoundGroupInfoE": {
+      "address": 1251364,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchive__detail_ReadSoundGroupInfo.cpp. Identity nw::snd::SoundArchive::detail_ReadSoundGroupInfo(unsigned int, nw::snd::SoundArchive::SoundGroupInfo*) const: declared in upstream include/nw/snd/snd_SoundArchive.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00131824 by src/nw4c/snd_SoundArchive__detail_ReadSoundGroupInfo.cpp (c042). References in the original: bl at 0x001252e8 (func_001252b0), 0x00125844 (func_00125544)."
+    },
+    "_ZNK2nw3snd12SoundArchive20detail_ReadGroupInfoEjPNS1_9GroupInfoE": {
+      "address": 2037496,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchive__detail_ReadGroupInfo.cpp. Identity nw::snd::SoundArchive::detail_ReadGroupInfo(unsigned int, nw::snd::SoundArchive::GroupInfo*) const: declared in upstream include/nw/snd/snd_SoundArchive.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f16f8 by src/nw4c/snd_SoundArchive__detail_ReadGroupInfo.cpp (c042). References in the original: bl at 0x0016a350 (func_0016a29c) (sole call site)."
+    },
+    "_ZNK2nw3snd12SoundArchive26detail_ReadStreamSoundInfoEjPNS1_15StreamSoundInfoE": {
+      "address": 2037584,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchive__detail_ReadStreamSoundInfo.cpp. Identity nw::snd::SoundArchive::detail_ReadStreamSoundInfo(unsigned int, nw::snd::SoundArchive::StreamSoundInfo*) const: declared in upstream include/nw/snd/snd_SoundArchive.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f1750 by src/nw4c/snd_SoundArchive__detail_ReadStreamSoundInfo.cpp (c042). References in the original: bl at 0x001d1288 (func_001d0614) (sole call site)."
+    },
+    "_ZNK2nw3snd12SoundArchive24detail_ReadWaveSoundInfoEjPNS1_13WaveSoundInfoE": {
+      "address": 1595524,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchive__detail_ReadWaveSoundInfo.cpp. Identity nw::snd::SoundArchive::detail_ReadWaveSoundInfo(unsigned int, nw::snd::SoundArchive::WaveSoundInfo*) const: declared in upstream include/nw/snd/snd_SoundArchive.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00185884 by src/nw4c/snd_SoundArchive__detail_ReadWaveSoundInfo.cpp (c042). References in the original: bl at 0x001259b8 (func_00125544), 0x001310c4 (func_00131030), 0x001d13f8 (func_001d0614)."
+    },
+    "_ZNK2nw3snd12SoundArchive26ReadSoundArchivePlayerInfoEPNS1_22SoundArchivePlayerInfoE": {
+      "address": 1577780,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchive__ReadSoundArchivePlayerInfo.cpp. Identity nw::snd::SoundArchive::ReadSoundArchivePlayerInfo(nw::snd::SoundArchive::SoundArchivePlayerInfo*) const: declared in upstream include/nw/snd/snd_SoundArchive.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00181334 by src/nw4c/snd_SoundArchive__ReadSoundArchivePlayerInfo.cpp (c042). References in the original: bl at 0x001438f0 (func_0014385c), 0x00143928 (func_0014385c), 0x00143fb0 (func_00143f24), 0x0014409c (func_00144088), 0x00146ab0 (func_00146a68)."
+    },
+    "_ZNK2nw3snd12SoundArchive27detail_ReadStreamSoundInfo2EjPNS1_16StreamSoundInfo2E": {
+      "address": 2037672,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchive__detail_ReadStreamSoundInfo2.cpp. Identity nw::snd::SoundArchive::detail_ReadStreamSoundInfo2(unsigned int, nw::snd::SoundArchive::StreamSoundInfo2*) const: not declared in upstream include/nw/snd/snd_SoundArchive.h at the pinned commit (retail-only member; project name). Credited as func_001f17a8 by src/nw4c/snd_SoundArchive__detail_ReadStreamSoundInfo2.cpp (c042). References in the original: bl at 0x001d1384 (func_001d0614) (sole call site)."
+    },
+    "_ZNK2nw3snd12SoundArchive19detail_ReadFileInfoEjPNS1_8FileInfoE": {
+      "address": 1281756,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchive__detail_ReadFileInfo.cpp. Identity nw::snd::SoundArchive::detail_ReadFileInfo(unsigned int, nw::snd::SoundArchive::FileInfo*) const: declared in upstream include/nw/snd/snd_SoundArchive.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00138edc by src/nw4c/snd_SoundArchive__detail_ReadFileInfo.cpp (c042). References in the original: bl at 0x0018d77c (func_0018d728) (sole call site)."
+    },
+    "_ZNK2nw3snd12SoundArchive12GetItemLabelEj": {
+      "address": 1485112,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchive__GetItemLabel.cpp. Identity nw::snd::SoundArchive::GetItemLabel(unsigned int) const: declared in upstream include/nw/snd/snd_SoundArchive.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_0016a938 by src/nw4c/snd_SoundArchive__GetItemLabel.cpp (c042). References in the original: bl at 0x001d0408 (func_001d03b0), 0x001d065c (func_001d0614), 0x001d19b8 (func_001d15d8), 0x001d1b1c (func_001d15d8), 0x001d1cc8 (func_001d1c94), 0x001d1e14 (func_001d1c94)."
+    },
+    "_ZNK2nw3snd12SoundArchive11IsAvailableEv": {
+      "address": 1628240,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchive__IsAvailable.cpp. Identity nw::snd::SoundArchive::IsAvailable() const: declared in upstream include/nw/snd/snd_SoundArchive.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_0018d850 by src/nw4c/snd_SoundArchive__IsAvailable.cpp (c042). References in the original: bl at 0x00192ef0 (func_00192ec8), 0x001d0634 (func_001d0614), 0x001d1c30 (func_001d1c10)."
+    },
+    "_ZNK2nw3snd12SoundArchive12GetSoundTypeEj": {
+      "address": 1251616,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchive__GetSoundType.cpp. Identity nw::snd::SoundArchive::GetSoundType(unsigned int) const: declared in upstream include/nw/snd/snd_SoundArchive.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00131920 by src/nw4c/snd_SoundArchive__GetSoundType.cpp (c042). References in the original: bl at 0x00125308 (func_001252b0), 0x001256a8 (func_00125544), 0x00125860 (func_00125544), 0x00192f6c (func_00192ec8), 0x001d07f0 (func_001d0614)."
+    },
+    "_ZNK2nw3snd12SoundArchive19detail_GetFileCountEv": {
+      "address": 1352540,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchive__detail_GetFileCount.cpp. Identity nw::snd::SoundArchive::detail_GetFileCount() const: declared in upstream include/nw/snd/snd_SoundArchive.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_0014a35c by src/nw4c/snd_SoundArchive__detail_GetFileCount.cpp (c042). References in the original: bl at 0x00143728 (func_00143710), 0x00143760 (func_00143710), 0x00143f0c (func_00143f04)."
+    },
+    "_ZNK2nw3snd12SoundArchive14GetPlayerCountEv": {
+      "address": 1352568,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchive__GetPlayerCount.cpp. Identity nw::snd::SoundArchive::GetPlayerCount() const: declared in upstream include/nw/snd/snd_SoundArchive.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_0014a378 by src/nw4c/snd_SoundArchive__GetPlayerCount.cpp (c042). References in the original: bl at 0x00143f38 (func_00143f24), 0x00148de8 (func_00148dc4)."
+    },
+    "_ZNK2nw3snd12SoundArchive28detail_GetWaveArchiveIdTableEj": {
+      "address": 1314500,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchive__detail_GetWaveArchiveIdTable.cpp. Identity nw::snd::SoundArchive::detail_GetWaveArchiveIdTable(unsigned int) const: declared in upstream include/nw/snd/snd_SoundArchive.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00140ec4 by src/nw4c/snd_SoundArchive__detail_GetWaveArchiveIdTable.cpp (c042). References in the original: bl at 0x00131150 (func_00131030), 0x0018d6b8 (func_0018d51c)."
+    },
+    "_ZNK2nw3snd12SoundArchive21GetItemPrefetchFileIdEj": {
+      "address": 1251656,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchive__GetItemPrefetchFileId.cpp. Identity nw::snd::SoundArchive::GetItemPrefetchFileId(unsigned int) const: not declared in upstream include/nw/snd/snd_SoundArchive.h at the pinned commit (retail-only member; project name). Credited as func_00131948 by src/nw4c/snd_SoundArchive__GetItemPrefetchFileId.cpp (c042). References in the original: bl at 0x00193008 (func_00192ec8) (sole call site)."
+    },
+    "_ZNK2nw3snd12SoundArchive17OpenExtStreamImplEPviPKcS2_ij": {
+      "address": 1326580,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchive__OpenExtStreamImpl.cpp. Identity nw::snd::SoundArchive::OpenExtStreamImpl(void*, int, char const*, void*, int, unsigned int) const: declared in upstream include/nw/snd/snd_SoundArchive.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00143df4 by src/nw4c/snd_SoundArchive__OpenExtStreamImpl.cpp (c042). References in the original: bl at 0x00181f60 (func_00181eac), 0x00181f84 (func_00181eac)."
+    },
+    "_ZN2nw3snd12SoundArchive21detail_OpenFileStreamEjPviS2_iPKcj": {
+      "address": 1580716,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchive__detail_OpenFileStream.cpp. Identity nw::snd::SoundArchive::detail_OpenFileStream(unsigned int, void*, int, void*, int, char const*, unsigned int): declared in upstream include/nw/snd/snd_SoundArchive.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00181eac by src/nw4c/snd_SoundArchive__detail_OpenFileStream.cpp (c042). References in the original: bl at 0x00183a1c (func_001839cc), 0x001d1a84 (func_001d15d8), 0x001d1ab8 (func_001d15d8)."
+    },
+    "_ZNK2nw3snd8internal22SoundArchiveFileReader13ReadGroupInfoEjPNS0_12SoundArchive9GroupInfoE": {
+      "address": 2042628,
+      "kind": "function",
+      "evidence": "[INFERENCE] SoundArchiveFileReader::ReadGroupInfo (declared in the upstream header): sole callee of SoundArchive::detail_ReadGroupInfo (0x001f16f8) through m_pFileReader; reads InfoBlockBody::GetGroupInfo (0x001f2030) and the group file's FileInfo. Identity nw::snd::internal::SoundArchiveFileReader::ReadGroupInfo(unsigned int, nw::snd::SoundArchive::GroupInfo*) const: declared in upstream include/nw/snd/snd_SoundArchiveFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f2b04 by src/nw4c/snd_SoundArchiveFileReader__ReadGroupInfo.cpp (c042). References in the original: bl at 0x001f170c (func_001f16f8) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal22SoundArchiveFileReader19ReadStreamSoundInfoEjPNS0_12SoundArchive15StreamSoundInfoE": {
+      "address": 2042796,
+      "kind": "function",
+      "evidence": "[INFERENCE] SoundArchiveFileReader::ReadStreamSoundInfo (declared in the upstream header): sole callee of SoundArchive::detail_ReadStreamSoundInfo (0x001f1750) through m_pFileReader; requires a stream sound (type 2). Identity nw::snd::internal::SoundArchiveFileReader::ReadStreamSoundInfo(unsigned int, nw::snd::SoundArchive::StreamSoundInfo*) const: declared in upstream include/nw/snd/snd_SoundArchiveFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Not credited (callee name used by credited c042 units only). References in the original: bl at 0x001f1764 (func_001f1750) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal22SoundArchiveFileReader21GetWaveArchiveIdTableEj": {
+      "address": 1314508,
+      "kind": "function",
+      "evidence": "[INFERENCE] SoundArchiveFileReader::GetWaveArchiveIdTable (declared in the upstream header): sole callee of SoundArchive::detail_GetWaveArchiveIdTable (0x00140ec4) through m_pFileReader; returns the bank/sound-group wave archive id table. Identity nw::snd::internal::SoundArchiveFileReader::GetWaveArchiveIdTable(unsigned int) const: declared in upstream include/nw/snd/snd_SoundArchiveFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Not credited (callee name used by credited c042 units only). References in the original: no call site: entered by fall-through from 0x00140ec4, whose second instruction is the branchnop row at +4 of that function in the build receipt (load of m_pFileReader, then this function)."
+    },
+    "_ZNK2nw3snd8internal19WaveSoundFileReader17ReadWaveSoundInfoEPNS1_13WaveSoundInfoEj": {
+      "address": 2041600,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_WaveSoundFileReader__ReadWaveSoundInfo.cpp. Identity nw::snd::internal::WaveSoundFileReader::ReadWaveSoundInfo(nw::snd::internal::WaveSoundInfo*, unsigned int) const: declared in upstream include/nw/snd/snd_WaveSoundFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f2700 by src/nw4c/snd_WaveSoundFileReader__ReadWaveSoundInfo.cpp (c042). References in the original: bl at 0x001d5928 (func_001d5864) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal13WaveSoundFile10FileHeader12GetInfoBlockEv": {
+      "address": 1281848,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_WaveSoundFile__FileHeader_GetInfoBlock.cpp. Identity nw::snd::internal::WaveSoundFile::FileHeader::GetInfoBlock() const: declared in upstream include/nw/snd/snd_WaveSoundFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00138f38 by src/nw4c/snd_WaveSoundFile__FileHeader_GetInfoBlock.cpp (c042). References in the original: bl at 0x0018585c (func_00185820) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal14BankFileReader14GetWaveIdTableEv": {
+      "address": 1596012,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_BankFileReader__GetWaveIdTable.cpp. Identity nw::snd::internal::BankFileReader::GetWaveIdTable() const: declared in upstream include/nw/snd/snd_BankFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00185a6c by src/nw4c/snd_BankFileReader__GetWaveIdTable.cpp (c042). References in the original: bl at 0x00125760 (func_00125544), 0x001257f0 (func_00125544), 0x0012592c (func_00125544), 0x0016a744 (func_0016a708), 0x0018d5ac (func_0018d51c), 0x001d41a0 (func_001d417c)."
+    },
+    "_ZN2nw3snd8internal14BankFileReader10InitializeEPKv": {
+      "address": 1386348,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_BankFileReader__Initialize.cpp. Identity nw::snd::internal::BankFileReader::Initialize(void const*): not declared in upstream include/nw/snd/snd_BankFileReader.h at the pinned commit (retail-only member; project name). Credited as func_0015276c by src/nw4c/snd_BankFileReader__Initialize.cpp (c042). References in the original: bl at 0x00151794 (func_00151724), 0x001d8c38 (func_001d89e4)."
+    },
+    "_ZN2nw3snd8internal19WaveSoundFileReaderC2EPKv": {
+      "address": 1595424,
+      "kind": "function",
+      "evidence": "[INFERENCE] WaveSoundFileReader base-object constructor: ARMCC emits it as the entry alias of the complete-object constructor _ZN2nw3snd8internal19WaveSoundFileReaderC1EPKv at 0x00185820. Identity nw::snd::internal::WaveSoundFileReader::WaveSoundFileReader(void const*): declared in upstream include/nw/snd/snd_WaveSoundFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00185820 by src/nw4c/snd_WaveSoundFileReader__WaveSoundFileReader.cpp (c042). References in the original: bl at 0x001259ec (func_00125544), 0x001310e0 (func_00131030), 0x0016a8a4 (func_0016a888), 0x001d42c0 (func_001d429c), 0x001d5918 (func_001d5864)."
+    },
+    "_ZNK2nw3snd8internal13WaveSoundFile13WaveSoundInfo8GetPitchEv": {
+      "address": 2038516,
+      "kind": "function",
+      "evidence": "[INFERENCE] WaveSoundFile::WaveSoundInfo::GetPitch (declared and defined upstream): called first by WaveSoundFileReader::ReadWaveSoundInfo (0x001f2700) on the WaveSoundInfo, result stored to WaveSoundInfo::pitch. Identity nw::snd::internal::WaveSoundFile::WaveSoundInfo::GetPitch() const: declared in upstream include/nw/snd/snd_WaveSoundFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Not credited (callee name used by credited c042 units only). References in the original: bl at 0x001f2720 (func_001f2700) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal13WaveSoundFile13WaveSoundInfo12GetSendValueEPhS4_h": {
+      "address": 2038068,
+      "kind": "function",
+      "evidence": "[INFERENCE] WaveSoundFile::WaveSoundInfo::GetSendValue (declared and defined upstream): called by WaveSoundFileReader::ReadWaveSoundInfo (0x001f2700) with &mainSend, fxSend and AUX_BUS_NUM (2). Identity nw::snd::internal::WaveSoundFile::WaveSoundInfo::GetSendValue(unsigned char*, unsigned char*, unsigned char) const: declared in upstream include/nw/snd/snd_WaveSoundFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f1934 by src/nw4c/snd_WaveSoundFile__WaveSoundInfo_GetSendValue.cpp (c042). References in the original: bl at 0x001f2750 (func_001f2700) (sole call site)."
+    },
+    "_ZN26SoundPreparationParametersC1EPN2nw3snd12SoundArchiveEP17SoundFileProviderPK20SoundPreparationInfoPK18SoundFileReferencePK13SoundWaveInfo": {
+      "address": 1934860,
+      "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r301/match/func_001d860c/final-middleware/func_001d860c.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required. Retyped 2026-12-07 (claude-snd provider adoption): the archive parameter is the native nw::snd::SoundArchive, replacing the retired SoundArchiveAccessors view. Credited as func_001d860c by src/checkpoint10/collect-r2/func_001d860c.cpp (accepted unit revised in place by c042). References in the original: bl at 0x001d2120 (func_001d1c94) (sole call site)."
+    },
+    "_ZN26SoundPreparationParametersC2EPN2nw3snd12SoundArchiveEP17SoundFileProviderPK20SoundPreparationInfoPK18SoundFileReferencePK13SoundWaveInfo": {
+      "address": 1934860,
+      "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r301/match/func_001d860c/final-middleware/func_001d860c.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required. Retyped 2026-12-07 (claude-snd provider adoption): the archive parameter is the native nw::snd::SoundArchive, replacing the retired SoundArchiveAccessors view. Credited as func_001d860c by src/checkpoint10/collect-r2/func_001d860c.cpp (accepted unit revised in place by c042). References in the original: bl at 0x001d2120 (func_001d1c94) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile13InfoBlockBody31GetSoundGroupInfoReferenceTableEv": {
+      "address": 1327484,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetSoundGroupInfoReferenceTable.cpp. Identity nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetSoundGroupInfoReferenceTable() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_0014417c by src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetSoundGroupInfoReferenceTable.cpp (c042). References in the original: bl at 0x00140f68 (func_00140ecc) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile13InfoBlockBody32GetWaveArchiveInfoReferenceTableEv": {
+      "address": 2040492,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetWaveArchiveInfoReferenceTable.cpp. Identity nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetWaveArchiveInfoReferenceTable() const: declared in upstream include/nw/snd/snd_SoundArchiveFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f22ac by src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetWaveArchiveInfoReferenceTable.cpp (c042). References in the original: bl at 0x001f2ba0 (func_001f2b98) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile15StreamSoundInfo17GetTrackInfoTableEv": {
+      "address": 2040516,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__StreamSoundInfo_GetTrackInfoTable.cpp. Identity nw::snd::internal::SoundArchiveFile::StreamSoundInfo::GetTrackInfoTable() const: not declared in upstream include/nw/snd/snd_SoundArchiveFile.h at the pinned commit (retail-only member; project name). Credited as func_001f22c4 by src/nw4c/snd_SoundArchiveFile__StreamSoundInfo_GetTrackInfoTable.cpp (c042). References in the original: bl at 0x001f2c78 (func_001f2bac) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal16SoundArchiveFile21LegacyStreamSoundInfo17GetTrackInfoTableEv": {
+      "address": 2040732,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFile__LegacyStreamSoundInfo_GetTrackInfoTable.cpp. Identity nw::snd::internal::SoundArchiveFile::LegacyStreamSoundInfo::GetTrackInfoTable() const: not declared in upstream include/nw/snd/snd_SoundArchiveFile.h at the pinned commit (retail-only member; project name). Credited as func_001f239c by src/nw4c/snd_SoundArchiveFile__LegacyStreamSoundInfo_GetTrackInfoTable.cpp (c042). References in the original: bl at 0x001f2cc4 (func_001f2bac) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal22SoundArchiveFileReader19GetWaveArchiveCountEv": {
+      "address": 2042776,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchiveFileReader__GetWaveArchiveCount.cpp. Identity nw::snd::internal::SoundArchiveFileReader::GetWaveArchiveCount() const: declared in upstream include/nw/snd/snd_SoundArchiveFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f2b98 by src/nw4c/snd_SoundArchiveFileReader__GetWaveArchiveCount.cpp (c042). References in the original: no call site: entered by fall-through from 0x001f2b90, whose second instruction is the branchnop row at +4 of that function in the build receipt (load of m_pFileReader, then this function)."
+    },
+    "_ZNK2nw3snd12SoundArchive19GetWaveArchiveCountEv": {
+      "address": 2042768,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_SoundArchive__GetWaveArchiveCount.cpp. Identity nw::snd::SoundArchive::GetWaveArchiveCount() const: declared in upstream include/nw/snd/snd_SoundArchive.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f2b90 by src/nw4c/snd_SoundArchive__GetWaveArchiveCount.cpp (c042). References in the original: bl at 0x001d0250 (func_001d01dc) (sole call site)."
+    },
+    "_ZN2nw3snd8internal14BankFileReaderC2EPKv": {
+      "address": 1596040,
+      "kind": "function",
+      "evidence": "[INFERENCE] BankFileReader base-object constructor: ARMCC emits it as the entry alias of the complete-object constructor at 0x00185a88. Identity nw::snd::internal::BankFileReader::BankFileReader(void const*): declared in upstream include/nw/snd/snd_BankFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00185a88 by src/nw4c/snd_BankFileReader__BankFileReader.cpp (c042). References in the original: bl at 0x00125754 (func_00125544), 0x001257e4 (func_00125544), 0x00125920 (func_00125544), 0x0016a73c (func_0016a708), 0x0018d5a0 (func_0018d51c), 0x001d4198 (func_001d417c)."
+    },
+    "_ZN2nw3snd8internal14BankFileReaderC1EPKv": {
+      "address": 1596040,
+      "kind": "function",
+      "evidence": "[INFERENCE] BankFileReader complete-object constructor (declared upstream): clears the reader and attaches a valid bank file; called by SoundArchiveLoader::LoadBank. Identity nw::snd::internal::BankFileReader::BankFileReader(void const*): declared in upstream include/nw/snd/snd_BankFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_00185a88 by src/nw4c/snd_BankFileReader__BankFileReader.cpp (c042). References in the original: bl at 0x00125754 (func_00125544), 0x001257e4 (func_00125544), 0x00125920 (func_00125544), 0x0016a73c (func_0016a708), 0x0018d5a0 (func_0018d51c), 0x001d4198 (func_001d417c)."
+    },
+    "_ZNK2nw3snd8internal14BankFileReader22ReadVelocityRegionInfoEPNS1_18VelocityRegionInfoEiii": {
+      "address": 2038628,
+      "kind": "function",
+      "evidence": "[INFERENCE] claude-snd provider adoption 2 (2026-12-07): native definition in src/nw4c/snd_BankFileReader__ReadVelocityRegionInfo.cpp. Identity nw::snd::internal::BankFileReader::ReadVelocityRegionInfo(nw::snd::internal::VelocityRegionInfo*, int, int, int) const: declared in upstream include/nw/snd/snd_BankFileReader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001f1b64 by src/nw4c/snd_BankFileReader__ReadVelocityRegionInfo.cpp (c042). References in the original: bl at 0x001f2fa0 (func_001f2f60) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal8BankFile10Instrument12GetKeyRegionEj": {
+      "address": 2049032,
+      "kind": "function",
+      "evidence": "[INFERENCE] BankFile::Instrument::GetKeyRegion (declared upstream): called by BankFileReader::ReadVelocityRegionInfo (0x001f1b64) on the instrument found by GetInstrument. Identity nw::snd::internal::BankFile::Instrument::GetKeyRegion(unsigned int) const: declared in upstream include/nw/snd/snd_BankFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Not credited (callee name used by credited c042 units only). References in the original: bl at 0x001f1bbc (func_001f1b64) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal8BankFile9KeyRegion17GetVelocityRegionEj": {
+      "address": 2049744,
+      "kind": "function",
+      "evidence": "[INFERENCE] BankFile::KeyRegion::GetVelocityRegion (declared upstream): called by BankFileReader::ReadVelocityRegionInfo (0x001f1b64) on the key region. Identity nw::snd::internal::BankFile::KeyRegion::GetVelocityRegion(unsigned int) const: declared in upstream include/nw/snd/snd_BankFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Not credited (callee name used by credited c042 units only). References in the original: bl at 0x001f1bcc (func_001f1b64) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal8BankFile14VelocityRegion8GetPitchEv": {
+      "address": 2049588,
+      "kind": "function",
+      "evidence": "[INFERENCE] BankFile::VelocityRegion::GetPitch (declared upstream): float result stored to VelocityRegionInfo::pitch by BankFileReader::ReadVelocityRegionInfo (0x001f1b64). Identity nw::snd::internal::BankFile::VelocityRegion::GetPitch() const: declared in upstream include/nw/snd/snd_BankFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Not credited (callee name used by credited c042 units only). References in the original: bl at 0x001f1ca4 (func_001f1b64) (sole call site)."
+    },
+    "_ZN2nw3snd8internal18SoundArchiveLoader32detail_LoadWaveArchiveByBankFileEPKvPNS0_22SoundMemoryAllocatableE": {
+      "address": 1917308,
+      "kind": "function",
+      "evidence": "[INFERENCE] SoundArchiveLoader::detail_LoadWaveArchiveByBankFile (declared upstream): constructs a BankFileReader (0x00185a88) on the given bank file, walks its wave id table (0x00185a6c) and loads each wave archive with LOAD_WARC. Identity nw::snd::internal::SoundArchiveLoader::detail_LoadWaveArchiveByBankFile(void const*, nw::snd::SoundMemoryAllocatable*): declared in upstream include/nw/snd/snd_SoundArchiveLoader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001d417c by src/nw4c/snd_SoundArchiveLoader__LoadWaveArchiveImpl.cpp (c042). References in the original: bl at 0x001d84f0 (func_001d8398) (sole call site)."
+    },
+    "_ZNK2nw3snd8internal18SoundArchiveLoader29detail_GetFileAddressByItemIdEj": {
+      "address": 1483420,
+      "kind": "function",
+      "evidence": "[INFERENCE] SoundArchiveLoader::detail_GetFileAddressByItemId (declared upstream): dispatches on the item type to the file address of a sound, bank, wave archive or group, through SoundArchive::ReadSoundInfo (0x001858dc), ReadBankInfo (0x00185aec), detail_ReadGroupInfo (0x001f16f8). Identity nw::snd::internal::SoundArchiveLoader::detail_GetFileAddressByItemId(unsigned int) const: declared in upstream include/nw/snd/snd_SoundArchiveLoader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_0016a29c by src/nw4c/snd_SoundArchiveLoader__detail_GetFileAddressByItemId.cpp (c042). References in the original: bl at 0x0016a774 (func_0016a708), 0x0016a8dc (func_0016a888), 0x001d5700 (func_001d5694), 0x001d8404 (func_001d8398), 0x001d847c (func_001d8398)."
+    },
+    "_ZN2nw3snd8internal18SoundArchiveLoader13LoadWaveSoundEjPNS0_22SoundMemoryAllocatableEjjj": {
+      "address": 1249328,
+      "kind": "function",
+      "evidence": "[INFERENCE] SoundArchiveLoader member called by SoundArchiveLoader::LoadData (0x00192ec8) in its item-type dispatch; binding from scratch/workers/claude-a5-mid-high/out/with_header_overlay/names_proposed.json. Identity nw::snd::internal::SoundArchiveLoader::LoadWaveSound(unsigned int, nw::snd::SoundMemoryAllocatable*, unsigned int, unsigned int, unsigned int): declared in upstream include/nw/snd/snd_SoundArchiveLoader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Not credited (callee name used by credited c042 units only). References in the original: bl at 0x00125434 (func_001252b0), 0x00192ff0 (func_00192ec8)."
+    },
+    "_ZN2nw3snd8internal18SoundArchiveLoader14LoadSoundGroupEjPNS0_22SoundMemoryAllocatableEjj": {
+      "address": 1200816,
+      "kind": "function",
+      "evidence": "[INFERENCE] SoundArchiveLoader member called by SoundArchiveLoader::LoadData (0x00192ec8) in its item-type dispatch; binding from scratch/workers/claude-a5-mid-high/out/with_header_overlay/names_proposed.json. Identity nw::snd::internal::SoundArchiveLoader::LoadSoundGroup(unsigned int, nw::snd::SoundMemoryAllocatable*, unsigned int, unsigned int): declared in upstream include/nw/snd/snd_SoundArchiveLoader.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Credited as func_001252b0 by src/nw4c/snd_SoundArchiveLoader__LoadSequenceSound.cpp (c042). References in the original: bl at 0x00193100 (func_00192ec8) (sole call site)."
     }
   }
 }

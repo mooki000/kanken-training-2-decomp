@@ -3,6 +3,11 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: public header unchanged except standalone relative include paths
+ * Modified 2026-12-07: retail layout and members (claude-snd provider adoption): parameters
+ *   hook pointer at +0x08 and the internal::SoundArchiveParametersHook class (absent upstream);
+ *   StreamSoundInfo2 with detail_ReadStreamSoundInfo2; SoundArchivePlayerInfo::streamBufferTimes;
+ *   GroupInfo::groupFileSize (cleared by its constructor); retail detail_OpenFileStream, OpenExtStream and
+ *   OpenExtStreamImpl signatures.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_SOUND_ARCHIVE_H_
@@ -20,6 +25,7 @@ namespace snd {
 namespace internal {
 
 class SoundArchiveFileReader;
+class SoundArchiveParametersHook;
 
 } // namespace internal
 
@@ -150,6 +156,16 @@ public:
         }
     };
 
+    // Retail: loop settings of a stream sound, from StreamSoundExtension (archive version
+    // 0x02030100 and later) or the legacy option word (SoundArchiveFileReader::
+    // ReadStreamSoundInfo2, 0x001f2e3c). [INFERENCE] names.
+    struct StreamSoundInfo2
+    {
+        bool isLoop;
+        u32  loopStartFrame;
+        u32  loopEndFrame;
+    };
+
     struct BankInfo
     {
         FileId fileId;
@@ -195,6 +211,9 @@ public:
         int streamChannelMax;
         int waveSoundMax;
         int waveTrackMax;
+        // Retail: archive SoundArchivePlayerInfo::streamBufferTimes, 1 for archives older
+        // than 0x02030200 (0x0014a3c4). [INFERENCE] name
+        int streamBufferTimes;
     };
 
     struct WaveArchiveInfo
@@ -215,8 +234,13 @@ public:
     struct GroupInfo
     {
         FileId fileId;
+        // Retail: size of the group file when it is stored inside the archive, else
+        // 0xffffffff (SoundArchiveFileReader::ReadGroupInfo, 0x001f2b04); the constructor
+        // clears it (SoundArchiveLoader::detail_GetFileAddressByItemId, 0x0016a29c). [INFERENCE] name
+        u32 groupFileSize;
         GroupInfo(): 
-            fileId(INVALID_ID) 
+            fileId(INVALID_ID),
+            groupFileSize(0)
         {
         }
     };
@@ -303,28 +327,158 @@ public:
     bool ReadWaveArchiveInfo(ItemId warcId, WaveArchiveInfo* info) const;
 
     bool detail_ReadStreamSoundInfo(ItemId soundId, StreamSoundInfo* info) const;
+    bool detail_ReadStreamSoundInfo2(ItemId soundId, StreamSoundInfo2* info) const; // retail, 0x001f17a8 [INFERENCE] name
     bool detail_ReadWaveSoundInfo(ItemId soundId, WaveSoundInfo* info) const;
     bool detail_ReadSoundGroupInfo(ItemId groupId, SoundGroupInfo* info) const;
     bool detail_ReadGroupInfo(ItemId groupId, GroupInfo* info) const;
     bool detail_ReadFileInfo(FileId fileId, FileInfo* info) const;
-    io::FileStream* detail_OpenFileStream(FileId fileId, void* buffer, int size);
+    // Retail signature (0x00181eac): an external file opens through cacheBuffer, and
+    // overrideFilePath, when given, replaces its stored path. [INFERENCE] parameter names.
+    io::FileStream* detail_OpenFileStream(FileId fileId, void* buffer, int size, void* cacheBuffer,
+                                          int cacheSize, const char* overrideFilePath, u32 openFlags);
 
     void SetExternalFileRoot(const char* extFileRoot);
 
     u32 GetSoundUserParam(ItemId soundId) const;
 protected:
     virtual io::FileStream* OpenStream(void* buffer, int size, u32 begin, u32 length) = 0;
-    virtual io::FileStream* OpenExtStream(void* buffer, int size, const char* extFilePath, u32 begin, u32 length) const = 0;
+    // Retail signature (vtable +0x14, called by OpenExtStreamImpl 0x00143df4). [INFERENCE] parameter names
+    virtual io::FileStream* OpenExtStream(void* buffer, int size, const char* extFilePath,
+                                          void* cacheBuffer, int cacheSize, u32 openFlags) const = 0;
 private:
     static const int FILE_PATH_CHARS_MAX = 256;
 
-    io::FileStream* OpenExtStreamImpl(void* buffer, int size, const char* extFilePath, u32 begin, u32 length) const;
+    io::FileStream* OpenExtStreamImpl(void* buffer, int size, const char* extFilePath,
+                                      void* cacheBuffer, int cacheSize, u32 openFlags) const;
 
     internal::SoundArchiveFileReader* m_pFileReader;
+    // Retail +0x08: optional parameter overrides consulted after every Read*Info
+    // (internal::SoundArchiveParametersHook). [INFERENCE] name
+    internal::SoundArchiveParametersHook* m_pParametersHook;
     char m_ExtFileRoot[FILE_PATH_CHARS_MAX];
 
     u32 m_FileBlockOffset;
 };
+
+namespace internal {
+
+// Retail: the object at SoundArchive+0x08. The pinned commit has no such class and no public
+// upstream source names it: the class name SoundArchiveParametersHook, its member names and the
+// member name m_pParametersHook are this project's [INFERENCE] names. It is written for this
+// project from the original's behaviour. Every SoundArchive member that reads item
+// parameters calls the matching virtual slot through an inline wrapper that tests the enabled
+// byte at +0x04 (0 when disabled), and ORs its result into the file reader's result
+// (detail_ReadFileInfo instead lets the hook amend a successful read). Slot evidence:
+// +0x0c GetItemLabel (0x0016a938), +0x14 GetSoundType by label (inlined in 0x001d0614),
+// +0x18 ReadSoundInfo (0x001858dc), +0x1c ReadBankInfo (0x00185aec), +0x20 ReadPlayerInfo
+// (0x0014a298), +0x24 ReadSoundGroupInfo (0x00131824), +0x28 ReadGroupInfo (0x001f16f8),
+// +0x2c ReadWaveArchiveInfo (0x00183eb0), +0x30 ReadFileInfo (0x00138edc, 0x00181eac),
+// +0x34 ReadSoundArchivePlayerInfo (0x00181334), +0x3c ReadSequenceSoundInfo (0x00185b44),
+// +0x40 ReadStreamSoundInfo (0x001f1750), +0x44 ReadStreamSoundInfo2 (0x001f17a8),
+// +0x48 ReadWaveSoundInfo (0x00185884).
+// [INFERENCE] all names, and the slots no recovered code calls: +0x00/+0x04 (taken as the
+// virtual destructor pair), +0x08, +0x10 and +0x38 (signatures chosen by analogy only).
+class SoundArchiveParametersHook
+{
+public:
+    virtual ~SoundArchiveParametersHook() {}
+
+    bool IsEnabled() const { return m_IsEnabled; }
+
+    const char* GetItemLabel(SoundArchive::ItemId id) const
+    {
+        if (!m_IsEnabled) return NULL;
+        return GetItemLabelImpl(id);
+    }
+    SoundArchive::SoundType GetSoundType(const char* itemLabel) const
+    {
+        if (!m_IsEnabled) return SoundArchive::SOUND_TYPE_INVALID;
+        return GetSoundTypeImpl(itemLabel);
+    }
+    bool ReadSoundInfo(SoundArchive::ItemId id, SoundArchive::SoundInfo* info) const
+    {
+        if (!m_IsEnabled) return false;
+        return ReadSoundInfoImpl(id, info);
+    }
+    bool ReadBankInfo(SoundArchive::ItemId id, SoundArchive::BankInfo* info) const
+    {
+        if (!m_IsEnabled) return false;
+        return ReadBankInfoImpl(id, info);
+    }
+    bool ReadPlayerInfo(SoundArchive::ItemId id, SoundArchive::PlayerInfo* info) const
+    {
+        if (!m_IsEnabled) return false;
+        return ReadPlayerInfoImpl(id, info);
+    }
+    bool ReadSoundGroupInfo(SoundArchive::ItemId id, SoundArchive::SoundGroupInfo* info) const
+    {
+        if (!m_IsEnabled) return false;
+        return ReadSoundGroupInfoImpl(id, info);
+    }
+    bool ReadGroupInfo(SoundArchive::ItemId id, SoundArchive::GroupInfo* info) const
+    {
+        if (!m_IsEnabled) return false;
+        return ReadGroupInfoImpl(id, info);
+    }
+    bool ReadWaveArchiveInfo(SoundArchive::ItemId id, SoundArchive::WaveArchiveInfo* info) const
+    {
+        if (!m_IsEnabled) return false;
+        return ReadWaveArchiveInfoImpl(id, info);
+    }
+    void ReadFileInfo(SoundArchive::FileId id, SoundArchive::FileInfo* info, int index) const
+    {
+        if (m_IsEnabled) ReadFileInfoImpl(id, info, index);
+    }
+    bool ReadSoundArchivePlayerInfo(SoundArchive::SoundArchivePlayerInfo* info) const
+    {
+        if (!m_IsEnabled) return false;
+        return ReadSoundArchivePlayerInfoImpl(info);
+    }
+    bool ReadSequenceSoundInfo(SoundArchive::ItemId id, SoundArchive::SequenceSoundInfo* info) const
+    {
+        if (!m_IsEnabled) return false;
+        return ReadSequenceSoundInfoImpl(id, info);
+    }
+    bool ReadStreamSoundInfo(SoundArchive::ItemId id, SoundArchive::StreamSoundInfo* info) const
+    {
+        if (!m_IsEnabled) return false;
+        return ReadStreamSoundInfoImpl(id, info);
+    }
+    bool ReadStreamSoundInfo2(SoundArchive::ItemId id, SoundArchive::StreamSoundInfo2* info) const
+    {
+        if (!m_IsEnabled) return false;
+        return ReadStreamSoundInfo2Impl(id, info);
+    }
+    bool ReadWaveSoundInfo(SoundArchive::ItemId id, SoundArchive::WaveSoundInfo* info) const
+    {
+        if (!m_IsEnabled) return false;
+        return ReadWaveSoundInfoImpl(id, info);
+    }
+
+protected:
+    virtual bool IsTargetItemImpl(const char* itemLabel) const = 0;                              // +0x08 [INFERENCE] no caller
+    virtual const char* GetItemLabelImpl(SoundArchive::ItemId id) const = 0;                    // +0x0c
+    virtual SoundArchive::FileId GetItemFileIdImpl(SoundArchive::ItemId id) const = 0;          // +0x10 [INFERENCE] no caller
+    virtual SoundArchive::SoundType GetSoundTypeImpl(const char* itemLabel) const = 0;          // +0x14
+    virtual bool ReadSoundInfoImpl(SoundArchive::ItemId id, SoundArchive::SoundInfo* info) const = 0;
+    virtual bool ReadBankInfoImpl(SoundArchive::ItemId id, SoundArchive::BankInfo* info) const = 0;
+    virtual bool ReadPlayerInfoImpl(SoundArchive::ItemId id, SoundArchive::PlayerInfo* info) const = 0;
+    virtual bool ReadSoundGroupInfoImpl(SoundArchive::ItemId id, SoundArchive::SoundGroupInfo* info) const = 0;
+    virtual bool ReadGroupInfoImpl(SoundArchive::ItemId id, SoundArchive::GroupInfo* info) const = 0;
+    virtual bool ReadWaveArchiveInfoImpl(SoundArchive::ItemId id, SoundArchive::WaveArchiveInfo* info) const = 0;
+    virtual void ReadFileInfoImpl(SoundArchive::FileId id, SoundArchive::FileInfo* info, int index) const = 0;
+    virtual bool ReadSoundArchivePlayerInfoImpl(SoundArchive::SoundArchivePlayerInfo* info) const = 0;
+    virtual bool ReadSound3DInfoImpl(SoundArchive::ItemId id, SoundArchive::Sound3DInfo* info) const = 0; // +0x38 [INFERENCE] no caller
+    virtual bool ReadSequenceSoundInfoImpl(SoundArchive::ItemId id, SoundArchive::SequenceSoundInfo* info) const = 0;
+    virtual bool ReadStreamSoundInfoImpl(SoundArchive::ItemId id, SoundArchive::StreamSoundInfo* info) const = 0;
+    virtual bool ReadStreamSoundInfo2Impl(SoundArchive::ItemId id, SoundArchive::StreamSoundInfo2* info) const = 0;
+    virtual bool ReadWaveSoundInfoImpl(SoundArchive::ItemId id, SoundArchive::WaveSoundInfo* info) const = 0;
+
+private:
+    bool m_IsEnabled;
+};
+
+} // namespace internal
 
 } 
 }

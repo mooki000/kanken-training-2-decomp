@@ -3,6 +3,8 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: public header unchanged except standalone relative include paths
+ * Modified 2026-12-07: retail members ReadStreamSoundInfo2 and GetItemPrefetchFileId (claude-snd
+ *   provider adoption).
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_SOUND_ARCHIVE_FILE_READER_H_
@@ -41,6 +43,8 @@ public:
     SoundArchive::ItemId GetItemId(const char* pStr) const;
     const char* GetItemLabel(SoundArchive::ItemId id) const;
     SoundArchive::FileId GetItemFileId(SoundArchive::ItemId id) const;
+    // Retail (0x00131950). [INFERENCE] name
+    SoundArchive::FileId GetItemPrefetchFileId(SoundArchive::ItemId id) const;
 
     void DumpTree() const;
     const char* GetString(SoundArchive::ItemId stringId) const;
@@ -67,6 +71,8 @@ public:
     bool ReadSound3DInfo(SoundArchive::ItemId soundId, SoundArchive::Sound3DInfo* info) const;
     bool ReadSequenceSoundInfo(SoundArchive::ItemId soundId, SoundArchive::SequenceSoundInfo* info) const;
     bool ReadStreamSoundInfo(SoundArchive::ItemId soundId, SoundArchive::StreamSoundInfo* info) const;
+    // Retail (0x001f2e3c). [INFERENCE] name
+    bool ReadStreamSoundInfo2(SoundArchive::ItemId soundId, SoundArchive::StreamSoundInfo2* info) const;
     bool ReadWaveSoundInfo(SoundArchive::ItemId soundId, SoundArchive::WaveSoundInfo* info) const;
 
     const internal::Util::Table<u32>* GetWaveArchiveIdTable(SoundArchive::ItemId id) const;
