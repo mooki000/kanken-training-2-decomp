@@ -3,7 +3,6 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: relative includes; declare the implicit MemoryFileStream destructor out of line, leaving its original VFE-stripped vtable in the image.
- * Modified 2026-12-07: OpenExtStream follows the retail SoundArchive::OpenExtStream signature.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_MEMORY_SOUND_ARCHIVE_H
@@ -38,7 +37,7 @@ protected:
         u32 length) const;
 
     virtual io::FileStream* OpenExtStream(void* buffer, int size,
-        const char* extFilePath, void* cacheBuffer, int cacheSize, u32 openFlags) const;
+        const char* extFilePath, u32 begin, u32 length) const;
 
 private:
     const void* m_pData;

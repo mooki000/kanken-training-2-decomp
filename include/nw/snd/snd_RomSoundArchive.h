@@ -3,7 +3,6 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: standalone UTF-8 and relative include normalization.
- * Modified 2026-12-07: OpenExtStream follows the retail SoundArchive::OpenExtStream signature.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_ROM_SOUND_ARCHIVE_H_
@@ -39,8 +38,7 @@ public:
 
 protected:
     virtual io::FileStream* OpenStream(void* buffer, int size, u32 begin, u32 length);
-    virtual io::FileStream* OpenExtStream(void* buffer, int size, const char* extFilePath,
-                                          void* cacheBuffer, int cacheSize, u32 openFlags) const;
+    virtual io::FileStream* OpenExtStream(void* buffer, int size, const char* extFilePath, u32 begin, u32 length) const;
 
 private:
     bool LoadFileHeader();

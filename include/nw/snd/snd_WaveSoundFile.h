@@ -3,8 +3,6 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: public header unchanged except standalone relative include paths
- * Modified 2026-12-07: WaveSoundFile::DEFAULT_ADSHR_CURVE shared default envelope; three retail
- *   WaveSoundInfo option-bit-2 getters (claude-snd provider adoption).
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_WAVE_SOUND_FILE_H_
@@ -21,11 +19,6 @@ namespace internal {
 
 struct WaveSoundFile
 {
-    // Shared default envelope (127, 127, 127, 127, 127) returned by the GetAdshrCurve members;
-    // retail object 0x0024380a, constructed by the static initializer at 0x0021443c.
-    // [INFERENCE] spelling: upstream keeps it as a file-local constant of snd_WaveSoundFile.cpp.
-    static const AdshrCurve DEFAULT_ADSHR_CURVE;
-
     struct InfoBlock;
     struct FileHeader : public Util::SoundFileHeader
     {
@@ -86,12 +79,6 @@ struct WaveSoundFile
         s8 GetSurroundPan() const;
         f32 GetPitch() const;
         void GetSendValue( u8* mainSend, u8* fxSend, u8 fxSendCount ) const;
-        // Option bit 2 holds three byte fields, read by WaveSoundFileReader::ReadWaveSoundInfo
-        // (0x001f2700) for files from version 0x01000100: low byte (default 64, 0x001f1910),
-        // second byte (0x001f1a58), third byte (0x001f1a80). [INFERENCE] names (filter parameters).
-        u8 GetLpfFreq() const;
-        u8 GetBiquadType() const;
-        u8 GetBiquadValue() const;
         const AdshrCurve& GetAdshrCurve() const;
     };
 

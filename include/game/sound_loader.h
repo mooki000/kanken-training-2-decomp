@@ -3,6 +3,8 @@
 
 struct SoundLoaderState;
 struct DirectSoundLoaderState;
+struct SoundLoaderCacheEntry;
+struct CachedSoundLoaderState;
 struct SoundLoaderVTable;
 
 #include <stddef.h>
@@ -12,7 +14,6 @@ struct SoundLoaderVTable;
 #ifdef __cplusplus
 #include <preinclude.h>
 #include <nw/snd/snd_SoundArchive.h>
-#include <nw/snd/snd_SoundArchiveLoader.h>
 /* [INFERENCE] Descriptive types and callback roles follow the matching consumers. */
 
 
@@ -20,7 +21,7 @@ struct SoundLoaderVTable;
 
 struct SoundLoaderState {
     const SoundLoaderVTable *vtable;
-    const nw::snd::SoundArchive *archive;
+    const SoundArchive *archive;
     unsigned char reserved08[0x200];
     unsigned short loaded_count;
     unsigned char state;
@@ -34,18 +35,38 @@ struct DirectSoundLoaderState {
     void *file;
     void *allocation;
 };
+struct SoundLoaderCacheEntry {
+    unsigned file_id;
+    const void *file;
+};
+struct CachedSoundLoaderState {
+    const void *heap_vtable;
+    unsigned used;
+    unsigned limit;
+    SoundLoaderState loader;
+    SoundLoaderCacheEntry cache[9];
+    bool active;
+    bool released;
+    CachedSoundLoaderState();
+    ~CachedSoundLoaderState();
+};
 
 extern "C" {
 
 SoundLoaderState *func_001d4324(SoundLoaderState *loader);
 void func_001d0324(DirectSoundLoaderState *owner);
+void func_001d4174(SoundLoaderState *loader, const SoundArchive *archive);
+void func_001d4124(CachedSoundLoaderState *owner, const SoundArchive *archive);
 extern const SoundLoaderVTable data_00224810;
-/* [INFERENCE] The wave loader looks the wave archive up through the native loader.
- * The wave-archive reader, the WaveSoundFileReader constructor and ReadNoteInfo,
- * and SoundArchive::ReadWaveArchiveInfo it calls are native providers. */
+/* [INFERENCE] The wave loader forwards its opaque loader unchanged to lookup.
+ * Its wave-archive reader and WaveSoundFileReader::ReadNoteInfo are native
+ * providers. Two native members it calls still resolve, through their
+ * names.json names, to inherited non-native providers: the WaveSoundFileReader
+ * constructor (0x00185820, C func_00185820 over struct WaveSoundReader) and
+ * SoundArchive::ReadWaveArchiveInfo (0x00183eb0, ArchiveAccess::read_resource_info). */
+const void *func_0016a29c(SoundLoaderState *loader, unsigned id);
 const void *func_0016a888(const void *file, unsigned index,
-                         const nw::snd::SoundArchive *archive,
-                         const nw::snd::internal::SoundArchiveLoader *loader);
+                         const nw::snd::SoundArchive *archive, SoundLoaderState *loader);
 }
 #endif
 

@@ -14,5 +14,18 @@ struct MemoryInputStream {
     int size;
     int position;
 };
+struct SoundArchiveRequestState {
+    unsigned pending;
+    struct ArchiveHandle *archive;
+};
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern void func_001d4174(struct SoundArchiveRequestState *state,
+    struct ArchiveHandle *archive);
+#ifdef __cplusplus
+}
+#endif
 
 #endif
