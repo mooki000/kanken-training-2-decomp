@@ -3913,19 +3913,9 @@
       "address": 1632100,
       "evidence": "Original relocation destination at 0x00182148 from located public gfx_GraphicsDevice section; adjacent match.py receipt confirms the full unit."
     },
-    "_ZN2nw2io10FileStream12FilePosition4SeekEij": {
-      "address": 1483648,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 io/io_FileStream.cpp:63: unique high-confidence relocation-masked fingerprint of compiled upstream io/io_FileStream.cpp (middleware/up-middleware, 768 invariant bits)."
-    },
     "_ZN2nw2io10FileStream12FilePosition4SkipEi": {
       "address": 1858964,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r4000/match/func_001c5d94/final-middleware/func_001c5d94.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
-    },
-    "_ZN2nw2io13RomFileStream5CloseEv": {
-      "address": 1914148,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 io/io_RomFileStream.cpp:67: slot 14 of nw::snd::RomSoundArchive::RomFileStream vtable 0x224628 (vptr set by its two ctors func_001d3574/func_001d36fc) = slot 14 of compiled upstream _ZTVN2nw3snd15RomSoundArchive13RomFileStreamE."
     },
     "_ZN2nw2ut24GetNextBinaryBlockHeaderEPNS0_16BinaryFileHeaderEPNS0_17BinaryBlockHeaderE": {
       "address": 1336952,
@@ -3979,20 +3969,10 @@
       "address": 1306896,
       "evidence": "Original relocation destination at 0x00125a68 in relocation-masked located _ZN2nw3snd8internal9FrameHeap9SaveStateEv; complete source confirmation is recorded in match/snd_FrameHeap/snd_FrameHeap.result.json."
     },
-    "_ZN2nw3gfx11AnimBindingD1Ev": {
-      "address": 1859032,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 include/nw/gfx/gfx_AnimObject.h:245: unique high-confidence relocation-masked fingerprint of compiled upstream gfx/gfx_SceneNode.cpp (game, 864 invariant bits)."
-    },
     "_ZN2nw3gfx13FragmentLight10InitializeEPNS_2os10IAllocatorE": {
       "address": 1859148,
       "kind": "function",
       "evidence": "[INFERENCE] nw::gfx::FragmentLight::Initialize(IAllocator*): Initialize cell (address point + 0x24) of the FragmentLight vtable at address point 0x00223e3c, whose next cell 0x001c5ea0 is the accepted native FragmentLight direction-inheritance provider (src/checkpoint10/func_001c5ea0_inherit.cpp); the TransformNode vtable holds the bound TransformNode::Initialize (0x001c65ac) in the same cell. Native unit src/nw4c/gfx/gfx_FragmentLight_Initialize.cpp reproduces it."
-    },
-    "_ZN2nw3gfx13FragmentLight15UpdateDirectionEv": {
-      "address": 1859232,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 gfx/gfx_FragmentLight.cpp:78: slot 10 of nw::gfx::FragmentLight vtable 0x223e3c = slot 10 of compiled upstream _ZTVN2nw3gfx13FragmentLightE."
     },
     "_ZN2nw3gfx13FragmentLight19CreateOriginalValueEPNS_2os10IAllocatorE": {
       "address": 1859440,
@@ -4003,19 +3983,9 @@
       "address": 1139452,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/gfx/gfx_FragmentLight.json; complete CLI confirmation is adjacent."
     },
-    "_ZN2nw3gfx13FragmentLightD1Ev": {
-      "address": 1859788,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 include/nw/gfx/gfx_FragmentLight.h:119: slot 0 of nw::gfx::FragmentLight vtable 0x223e3c = slot 0 of compiled upstream _ZTVN2nw3gfx13FragmentLightE."
-    },
     "_ZN2nw3gfx13ParticleShape11FlushBufferEv": {
       "address": 1246512,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/gfx/gfx_ParticleShape.json; complete CLI confirmation is adjacent."
-    },
-    "_ZN2nw3gfx13RenderContext12MaterialHash17ResetMaterialHashEi": {
-      "address": 1645716,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/gfx/gfx_RenderContext.h:352: Sets the per-category material hash words to ~0 under a flag mask - out-of-line copy of the inline RenderContext::MaterialHash::ResetMaterialHash(s32); caller is the named RenderContext::ActivateContext."
     },
     "_ZN2nw3gfx13RenderContext15ActivateContextEPNS0_18IMaterialActivatorE": {
       "address": 1246656,
@@ -4029,11 +3999,6 @@
       "address": 1140596,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/gfx/gfx_ShaderProgram.json; complete CLI confirmation is adjacent."
     },
-    "_ZN2nw3gfx13ShaderProgramD1Ev": {
-      "address": 1861032,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 gfx/gfx_ShaderProgram.cpp:46: slot 0 of nw::gfx::ShaderProgram vtable 0x223e88 (vptr set by named ShaderProgram::ShaderProgram(IAllocator*)) = slot 0 of compiled upstream _ZTVN2nw3gfx13ShaderProgramE."
-    },
     "_ZN2nw3gfx13TransformNode10InitializeEPNS_2os10IAllocatorE": {
       "address": 1861036,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/gfx/gfx_TransformNode.json; complete CLI confirmation is adjacent."
@@ -4041,11 +4006,6 @@
     "_ZN2nw3gfx13TransformNode15CreateCallbacksEPNS_2os10IAllocatorE": {
       "address": 1861092,
       "evidence": "Original relocation destination at 0x001c65d8 from located public gfx_TransformNode section; adjacent match.py receipt confirms the full unit."
-    },
-    "_ZN2nw3gfx13TransformNodeD1Ev": {
-      "address": 1861424,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 include/nw/gfx/gfx_TransformNode.h:146: slot 0 of nw::gfx::TransformNode vtable 0x223e98 (vptr set by every TransformNode-derived dtor chain (Light/FragmentLight/Camera)) = slot 0 of compiled upstream _ZTVN2nw3gfx13TransformNodeE."
     },
     "_ZN2nw3gfx14GraphicsDevice12m_LutTargetsE": {
       "address": 4926020,
@@ -4062,36 +4022,6 @@
     "_ZN2nw3gfx14GraphicsDevice25InvalidateAllLookupTablesEv": {
       "address": 1197288,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/gfx/gfx_GraphicsDevice.json; complete CLI confirmation is adjacent."
-    },
-    "_ZN2nw3gfx14GraphicsDevice29ActivateFragmentLightPositionEiRKN2nn4math4VEC4E": {
-      "address": 1323096,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/gfx/gfx_GraphicsDevice.h:307: writes the fragment light position registers (base 0x144 + index) to the command buffer; out-of-line copy of the inline static GraphicsDevice::ActivateFragmentLightPosition, which the accepted source calls."
-    },
-    "_ZN2nw3gfx16SceneEnvironment5ResetEv": {
-      "address": 1197324,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 gfx/gfx_SceneEnvironment.cpp:50: unique high-confidence relocation-masked fingerprint of compiled upstream gfx/gfx_SceneEnvironment.cpp (middleware, 1312 invariant bits)."
-    },
-    "_ZN2nw3gfx23LookAtTargetViewUpdater11GetResourceEv": {
-      "address": 1862388,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/gfx/gfx_LookAtTargetViewUpdater.h:38: slot 4 of nw::gfx::LookAtTargetViewUpdater vtable 0x223f3c (vptr set by func_001245d0 (inlined LookAtTargetViewUpdater::Create(IAllocator*))) = slot 4 of compiled upstream _ZTVN2nw3gfx23LookAtTargetViewUpdaterE."
-    },
-    "_ZN2nw3gfx23LookAtTargetViewUpdaterD1Ev": {
-      "address": 1862396,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 gfx/gfx_LookAtTargetViewUpdater.cpp:17: slot 0 of nw::gfx::LookAtTargetViewUpdater vtable 0x223f3c (vptr set by func_001245d0 (inlined LookAtTargetViewUpdater::Create(IAllocator*))) = slot 0 of compiled upstream _ZTVN2nw3gfx23LookAtTargetViewUpdaterE."
-    },
-    "_ZN2nw3gfx28PerspectiveProjectionUpdater11GetResourceEv": {
-      "address": 1864568,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/gfx/gfx_PerspectiveProjectionUpdater.h:36: Slot 4 (non-const GetResource) of PerspectiveProjectionUpdater vtable 0x223f9c (see 0x1c7380); 8-byte getter returning m_Resource, same slot position as LookAtTargetViewUpdater::GetResource in 0x223f3c."
-    },
-    "_ZN2nw3gfx28PerspectiveProjectionUpdaterD1Ev": {
-      "address": 1864576,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 gfx/gfx_PerspectiveProjectionUpdater.cpp:50: slot 0 of vtable 0x223f9c, vptr stored by 0x1246a4 (inlined PerspectiveProjectionUpdater::Create: near/far/fovy/aspect defaults) and by this dtor; slot order per gfx_CameraProjectionUpdater.h."
     },
     "_ZN2nw3gfx3res10ResTexture5SetupEPNS_2os10IAllocatorENS1_15ResGraphicsFileE": {
       "address": 1864936,
@@ -4110,19 +4040,9 @@
       "address": 1583844,
       "evidence": "Original relocation destination at 0x00138940 from located public gfx_ResFog section; adjacent match.py receipt confirms the full unit."
     },
-    "_ZN2nw3gfx3res15ReferResTextureEPNS_2os10IAllocatorENS1_10ResTextureE": {
-      "address": 1865768,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 gfx/res/gfx_ResTextureMapper.cpp:437: Allocates a ResReferenceTextureData, sets its TYPE_INFO and points toTargetTexture at the source (or the source reference target) by type - upstream static ReferResTexture; callers are the two *TextureMapper_CloneDynamic statics."
-    },
     "_ZN2nw3gfx3res15ResGraphicsFile7CleanupEv": {
       "address": 1247688,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/gfx/res/gfx_ResGraphicsFile.json; complete CLI confirmation is adjacent."
-    },
-    "_ZN2nw3gfx3res15ResPrimitiveSet7CleanupEv": {
-      "address": 1865976,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 gfx/res/gfx_ResShape.cpp:280: Iterates GetPrimitives() calling ResPrimitive::Cleanup (inlined) - upstream ResPrimitiveSet::Cleanup; caller ResSeparateDataShape_Cleanup 0x1c8994."
     },
     "_ZN2nw3gfx3res16ResTextureMapper7CleanupEv": {
       "address": 1323408,
@@ -4136,96 +4056,21 @@
       "address": 1280140,
       "evidence": "Original relocation destination at 0x00130e10 from located public gfx_ResGraphicsFile section; adjacent match.py receipt confirms the full unit."
     },
-    "_ZN2nw3gfx3res18ResVertexAttribute5SetupEv": {
-      "address": 1866276,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 gfx/res/gfx_ResVertex.cpp:81: Returns for FLAG_VERTEX_PARAM, else ResInterleavedVertexStream::Setup or ResVertexStream::Setup by FLAG_INTERLEAVE - upstream ResVertexAttribute::Setup; caller ResSeparateDataShape_Setup 0x1c8894."
-    },
     "_ZN2nw3gfx3res18ResVertexAttribute7CleanupEv": {
       "address": 1866420,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r41268/match/func_001c7ab4/final-selected-game/func_001c7ab4.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
-    },
-    "_ZN2nw3gfx3res19ResImageLut_CleanupENS1_14ResLookupTableE": {
-      "address": 1862196,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 gfx/res/gfx_ResLookupTable.cpp:50: 4-byte tail call of GraphicsDevice::InvalidateLookupTable(ResImageLookupTable) - upstream static ResImageLut_Cleanup (dispatch slot 0 of ResLookupTable::Cleanup, named 0x182ae4)."
-    },
-    "_ZN2nw3gfx3res21ResImageTexture_SetupENS1_10ResTextureE": {
-      "address": 1867008,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 gfx/res/gfx_ResTexture.cpp:197: File-static (TYPE_INFO dispatch target): ResDynamicCast<ResImageTexture>, early-out if a texture object exists, store texture id = resource address, SetTexImage2D (func_0016bbdc) with image and location flag."
-    },
-    "_ZN2nw3gfx3res22ResShadowTexture_SetupENS1_10ResTextureE": {
-      "address": 1867292,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 gfx/res/gfx_ResTexture.cpp:218: Same body over ResShadowTexture - upstream static ResShadowTexture_Setup."
-    },
-    "_ZN2nw3gfx3res23ResReferenceLut_CleanupENS1_14ResLookupTableE": {
-      "address": 1867536,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 gfx/res/gfx_ResLookupTable.cpp:57: Medium-confidence catalogue-size fingerprint of upstream gfx_ResLookupTable.cpp; clears toTargetLut - static ResReferenceLut_Cleanup (dispatch slot 1 of the named ResLookupTable::Cleanup 0x182ae4)."
     },
     "_ZN2nw3gfx3res24ResFragmentLightingTable7CleanupEv": {
       "address": 1337380,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/gfx/res/gfx_ResFragmentShader.json; complete CLI confirmation is adjacent."
     },
-    "_ZN2nw3gfx3res24ResShadowTexture_CleanupENS1_10ResTextureE": {
-      "address": 1867552,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 gfx/res/gfx_ResTexture.cpp:323: ResDynamicCast<ResShadowTexture>, DeleteImage2D of a nonzero texture object then clear it - upstream static ResShadowTexture_Cleanup."
-    },
     "_ZN2nw3gfx3res25GetReferenceTextureTargetENS1_19ResReferenceTextureENS1_15ResGraphicsFileE": {
       "address": 1867680,
       "evidence": "c011: hash-bound whole-function MATCH self-definition using the canonical ResReferenceTexture, ResGraphicsFile and native pair result; scratch/integrator/c011/NAMES-PROVENANCE-r1.json. [INFERENCE] Historical method spelling."
     },
-    "_ZN2nw3gfx3res25ResReferenceTexture_SetupENS1_10ResTextureE": {
-      "address": 1867980,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 gfx/res/gfx_ResTexture.cpp:263: Switch on the target texture TYPE_INFO dispatching to the image/cube(func_001c7b30)/reference(recursive self call)/procedural/shadow setups - upstream static ResReferenceTexture_Setup."
-    },
     "_ZN2nw3gfx3res25SetupTextureMapperCommandENS1_26ResPixelBasedTextureMapperENS1_14ResCubeTextureE": {
       "address": 1868356,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r41268/match/func_001c8244/final-selected-game/func_001c8244.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
-    },
-    "_ZN2nw3gfx3res25SetupTextureMapperCommandENS1_26ResPixelBasedTextureMapperENS1_15ResImageTextureE": {
-      "address": 1868836,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 gfx/res/gfx_ResTextureMapper.cpp:547: Fills the image-texture mapper command (format, height/width, ETC1 bit, mip count when the min filter mips, physical address)."
-    },
-    "_ZN2nw3gfx3res26ResSeparateDataShape_SetupEPNS_2os10IAllocatorENS1_8ResShapeE": {
-      "address": 1869972,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 gfx/res/gfx_ResShape.cpp:135: Inlined ResShape_Setup loop over primitive sets (func_001c7560), then ResVertexAttribute::Setup (0x1c7a24) for every vertex attribute - upstream static ResSeparateDataShape_Setup."
-    },
-    "_ZN2nw3gfx3res28ResSeparateDataShape_CleanupENS1_8ResShapeE": {
-      "address": 1870228,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 gfx/res/gfx_ResShape.cpp:257: ResVertexAttribute::Cleanup for every attribute then the inlined ResShape_Cleanup calling ResPrimitiveSet::Cleanup (0x1c78f8) - upstream static ResSeparateDataShape_Cleanup."
-    },
-    "_ZN2nw3gfx3res34ResProceduralTextureMapper_CleanupENS1_16ResTextureMapperE": {
-      "address": 1870620,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 gfx/res/gfx_ResTextureMapper.cpp:152: GetTexture() then ResTexture::Cleanup if valid (ut::SafeCleanup), without the pixel-based ResetCommand - upstream static ResProceduralTextureMapper_Cleanup."
-    },
-    "_ZN2nw3gfx3res39ResPixelBasedTextureMapper_CloneDynamicENS1_16ResTextureMapperEPNS_2os10IAllocatorE": {
-      "address": 1870660,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 gfx/res/gfx_ResTextureMapper.cpp:158: Pixel-based counterpart of 0x1c8c3c: calls ReferResTexture (0x1c7828) and ResPixelBasedTextureMapper_DestroyDynamic (0x1c8d14) on failure - upstream static ResPixelBasedTextureMapper_CloneDynamic."
-    },
-    "_ZN2nw3gfx3res39ResProceduralTextureMapper_CloneDynamicENS1_16ResTextureMapperEPNS_2os10IAllocatorE": {
-      "address": 1870908,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 gfx/res/gfx_ResTextureMapper.cpp:212: Allocates and copies ResProceduralTextureMapperData, replaces toTexture with ReferResTexture (0x1c7828), destroying the clone on failure - upstream static ResProceduralTextureMapper_CloneDynamic."
-    },
-    "_ZN2nw3gfx3res41ResPixelBasedTextureMapper_DestroyDynamicENS1_16ResTextureMapperEPNS_2os10IAllocatorE": {
-      "address": 1871124,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 gfx/res/gfx_ResTextureMapper.cpp:245: Frees the sampler, the texture reference and the mapper data through the allocator - upstream static ResPixelBasedTextureMapper_DestroyDynamic; caller 0x1c8b44."
-    },
-    "_ZN2nw3gfx3res41ResProceduralTextureMapper_DestroyDynamicENS1_16ResTextureMapperEPNS_2os10IAllocatorE": {
-      "address": 1871280,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 gfx/res/gfx_ResTextureMapper.cpp:263: Frees the texture reference (if valid) and the procedural mapper data - upstream static ResProceduralTextureMapper_DestroyDynamic."
     },
     "_ZN2nw3gfx3res6ResFog7CleanupEv": {
       "address": 1280284,
@@ -4256,11 +4101,6 @@
       "address": 1871956,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/gfx/gfx_Light.json; complete CLI confirmation is adjacent."
     },
-    "_ZN2nw3gfx5LightD2Ev": {
-      "address": 1871996,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 include/nw/gfx/gfx_Light.h:48: slot 0 of nw::gfx::Light vtable 0x22402c = slot 0 of compiled upstream _ZTVN2nw3gfx5LightE."
-    },
     "_ZN2nw3gfx6Camera10InitializeEPNS_2os10IAllocatorE": {
       "address": 1872840,
       "kind": "function",
@@ -4275,16 +4115,6 @@
       "address": 1873604,
       "kind": "function",
       "evidence": "[INFERENCE] nw::gfx::Camera::CreateAnimGroup(IAllocator*): third direct call of Camera::Initialize (0x001c93c8); no source-level provider is credited here."
-    },
-    "_ZN2nw3gfx6Camera16DestroyResCameraEPNS_2os10IAllocatorENS0_3res9ResCameraE": {
-      "address": 1874244,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 gfx/gfx_Camera.cpp:919: unique high-confidence relocation-masked fingerprint of compiled upstream gfx/gfx_Camera.cpp (game, 1408 invariant bits)."
-    },
-    "_ZN2nw3gfx6CameraD1Ev": {
-      "address": 1874420,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 gfx/gfx_Camera.cpp:42: slot 0 of nw::gfx::Camera vtable 0x224068 = slot 0 of compiled upstream _ZTVN2nw3gfx6CameraE."
     },
     "_ZN2nw3gfx9SceneNode10InitializeEPNS_2os10IAllocatorE": {
       "address": 1880564,
@@ -4302,19 +4132,9 @@
       "address": 1881632,
       "evidence": "Original relocation destination at 0x001cb240 from located public gfx_SceneNode section; adjacent match.py receipt confirms the full unit."
     },
-    "_ZN2nw3gfx9SceneNodeD1Ev": {
-      "address": 1882616,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 include/nw/gfx/gfx_SceneNode.h:354: slot 0 of nw::gfx::SceneNode vtable 0x2240ac = slot 0 of compiled upstream _ZTVN2nw3gfx9SceneNodeE."
-    },
     "_ZN2nw3lyt11ARCFastOpenEPNS0_9ARCHandleEiPNS0_11ARCFileInfoE": {
       "address": 1883076,
       "evidence": "Unique relocation-masked fingerprint under the frozen middleware profile of sources/libraries/lyt/lyt_Arc.cpp at NintendoWare4Ctr 15ddb5632db5a6f0d2f46e3827fc78df468684bd; source confirmation in RESULT.json. Font filter targets additionally agree with the constructor's original vtable slots."
-    },
-    "_ZN2nw3lyt11LoadTextureEPKvji": {
-      "address": 1883152,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Util.cpp:135: Sole texture-load callee of ResourceAccessor::LoadTexture(const char*) (0x1cc24c): the upstream body compiled against this binding is a tools/match.py MATCH (game, v20) - upstream free function nw::lyt::LoadTexture."
     },
     "_ZN2nw3lyt11TexResource3SetEPvj": {
       "address": 1323504,
@@ -4340,11 +4160,6 @@
       "address": 1884380,
       "evidence": "Original relocation destination at 0x001ccf88 in relocation-masked located _ZN2nw3lyt19ArcResourceAccessor7GetFontEPKc; complete source confirmation is recorded in match/lyt_ArcResourceAccessor/lyt_ArcResourceAccessor.result.json."
     },
-    "_ZN2nw3lyt16ResourceAccessor11LoadTextureEPKc": {
-      "address": 1884748,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_ResourceAccessor.cpp:22: unique high-confidence relocation-masked fingerprint of compiled upstream lyt/lyt_ResourceAccessor.cpp (game, 1219 invariant bits); slot 5 of ArcResourceAccessor vtable 0x224128 = slot 5 of compiled upstream _ZTVN2nw3lyt19ArcResourceAccessorE."
-    },
     "_ZN2nw3lyt16ResourceAccessor8LoadFontEPKc": {
       "address": 1884904,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-game/sources/libraries/lyt/lyt_ResourceAccessor.json; full-unit match receipt is beside this overlay."
@@ -4366,31 +4181,6 @@
     "_ZN2nw3lyt18AnimTransformBasic11SetResourceEPKNS0_3res14AnimationBlockEPNS0_16ResourceAccessorE": {
       "address": 1885472,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Animation.json; full-unit match receipt is beside this overlay."
-    },
-    "_ZN2nw3lyt18AnimTransformBasic11SetResourceEPKNS0_3res14AnimationBlockEPNS0_16ResourceAccessorEt": {
-      "address": 1885488,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Animation.cpp:302: slot 5 of nw::lyt::AnimTransformBasic vtable 0x224100 (vptr set by its fingerprint-identified ctor 0x1cce4c/dtor 0x1cce84) = slot 5 of compiled upstream _ZTVN2nw3lyt18AnimTransformBasicE."
-    },
-    "_ZN2nw3lyt18AnimTransformBasic4BindEPNS0_4PaneEbb": {
-      "address": 1885824,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Animation.cpp:333: slot 6 of nw::lyt::AnimTransformBasic vtable 0x224100 (vptr set by its fingerprint-identified ctor 0x1cce4c/dtor 0x1cce84) = slot 6 of compiled upstream _ZTVN2nw3lyt18AnimTransformBasicE."
-    },
-    "_ZN2nw3lyt18AnimTransformBasic7AnimateEjPNS0_4PaneE": {
-      "address": 1886208,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Animation.cpp:405: slot 2 of nw::lyt::AnimTransformBasic vtable 0x224100 (vptr set by its fingerprint-identified ctor 0x1cce4c/dtor 0x1cce84) = slot 2 of compiled upstream _ZTVN2nw3lyt18AnimTransformBasicE."
-    },
-    "_ZN2nw3lyt18AnimTransformBasic7AnimateEjPNS0_8MaterialE": {
-      "address": 1886936,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Animation.cpp:435: slot 3 of nw::lyt::AnimTransformBasic vtable 0x224100 (vptr set by its fingerprint-identified ctor 0x1cce4c/dtor 0x1cce84) = slot 3 of compiled upstream _ZTVN2nw3lyt18AnimTransformBasicE."
-    },
-    "_ZN2nw3lyt18AnimTransformBasicD1Ev": {
-      "address": 1887876,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Animation.cpp:290: unique high-confidence relocation-masked fingerprint of compiled upstream lyt/lyt_Animation.cpp (game/middleware/up-game/up-middleware, 336 invariant bits)."
     },
     "_ZN2nw3lyt19ArcResourceAccessor10GetTextureEPKc": {
       "address": 1887928,
@@ -4417,36 +4207,6 @@
       "address": 1312092,
       "evidence": "Unique relocation-masked fingerprint under the frozen middleware profile of sources/libraries/lyt/lyt_ArcResourceAccessor.cpp at NintendoWare4Ctr 15ddb5632db5a6f0d2f46e3827fc78df468684bd; source confirmation in RESULT.json. Font filter targets additionally agree with the constructor's original vtable slots."
     },
-    "_ZN2nw3lyt19ArcResourceAccessorD0Ev": {
-      "address": 1888204,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/lyt/lyt_ArcResourceAccessor.h:14: slot 1 of nw::lyt::ArcResourceAccessor vtable 0x224128 (vptr set by named ArcResourceAccessor::ArcResourceAccessor()) = slot 1 of compiled upstream _ZTVN2nw3lyt19ArcResourceAccessorE."
-    },
-    "_ZN2nw3lyt4Pane11AnimateSelfEj": {
-      "address": 1889156,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Pane.cpp:220: slot 14 of nw::lyt::Pane vtable 0x224170 = slot 14 of compiled upstream _ZTVN2nw3lyt4PaneE; slot 14 of nw::lyt::Picture vtable 0x2242f0 = slot 14 of compiled upstream _ZTVN2nw3lyt7PictureE."
-    },
-    "_ZN2nw3lyt4Pane11AppendChildEPS1_": {
-      "address": 1581820,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Pane.cpp:94: unique high-confidence relocation-masked fingerprint of compiled upstream lyt/lyt_Pane.cpp (game/up-game, 259 invariant bits)."
-    },
-    "_ZN2nw3lyt4Pane11RemoveChildEPS1_": {
-      "address": 1249076,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Pane.cpp:105: unique high-confidence relocation-masked fingerprint of compiled upstream lyt/lyt_Pane.cpp (game/middleware/up-game/up-middleware, 227 invariant bits)."
-    },
-    "_ZN2nw3lyt4Pane11SetVtxColorEjNS_2ut6Color8E": {
-      "address": 1889340,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Pane.cpp:129: slot 4 of nw::lyt::Pane vtable 0x224170 = slot 4 of compiled upstream _ZTVN2nw3lyt4PaneE."
-    },
-    "_ZN2nw3lyt4Pane12CalculateMtxERKNS0_8DrawInfoE": {
-      "address": 1889344,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 include/nw/lyt/lyt_Pane.h:200: slot 23 of nw::lyt::Pane vtable 0x224170 = slot 23 of compiled upstream _ZTVN2nw3lyt4PaneE; slot 23 of nw::lyt::Picture vtable 0x2242f0 = slot 23 of compiled upstream _ZTVN2nw3lyt7PictureE."
-    },
     "_ZN2nw3lyt4Pane12DrawCommandsEPhP14LayoutDrawInfoP19LayoutRenderContext": {
       "address": 1146536,
       "evidence": "c010 native reentry: exact emitted native Pane self-definition MATCH at 0x00117ea8; scratch/integrator/c010/DEFERRAL-REENTRY-native-r1.json binds original vtable anchors, source/object hashes and witnesses. [INFERENCE] Descriptive member spelling; actual native Pane owner and typed child list, with no derived-owner alias or cast. Replaces the obsolete PaneCommandTraversal spelling."
@@ -4467,11 +4227,6 @@
       "address": 1890464,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Pane.json; full-unit match receipt is beside this overlay."
     },
-    "_ZN2nw3lyt4Pane16AddAnimationLinkEPNS0_13AnimationLinkE": {
-      "address": 1890564,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 lyt/lyt_Pane.cpp:283: Appends the link node to the list at +0x1c (Pane m_AnimList after vptr, m_Link, m_pParent, m_ChildList) via the named LinkListImpl::insert at end - upstream Pane::AddAnimationLink; sibling of Material::AddAnimationLink 0x1cfd9c."
-    },
     "_ZN2nw3lyt4Pane18FindMaterialByNameEPKcb": {
       "address": 1890580,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-game/sources/libraries/lyt/lyt_Pane.json; full-unit match receipt is beside this overlay."
@@ -4481,29 +4236,9 @@
       "kind": "function",
       "evidence": "[INFERENCE] nw::lyt::Pane::SetAnimationEnable(AnimTransform*, bool, bool): its only references are the five vtable cells 0x002241c4, 0x002242bc, 0x00224344, 0x002243c4, 0x0022444c, each 0x18 after a cell holding the bound Pane::BindAnimation 0x001cd7ec (0x002241ac, 0x002242a4, 0x0022432c, 0x002243ac, 0x00224434) and 0x14 after the bound Pane::UnbindAnimation 0x001cd8a0, i.e. six slots after BindAnimation in the upstream lyt_Pane.h virtual order (UnbindAnimation, UnbindAllAnimation, UnbindAnimationSelf, two FindAnimationLinkSelf overloads, SetAnimationEnable(AnimTransform*, bool, bool)); the five tables are the Pane-derived layout classes (class identities [INFERENCE])."
     },
-    "_ZN2nw3lyt4Pane18SetVtxColorElementEjh": {
-      "address": 1890976,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Pane.cpp:152: slot 8 of nw::lyt::Pane vtable 0x224170 = slot 8 of compiled upstream _ZTVN2nw3lyt4PaneE."
-    },
-    "_ZN2nw3lyt4Pane19UnbindAnimationSelfEPNS0_13AnimTransformE": {
-      "address": 1488268,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Pane.cpp:268: slot 18 of nw::lyt::Pane vtable 0x224170 = slot 18 of compiled upstream _ZTVN2nw3lyt4PaneE; slot 18 of nw::lyt::Picture vtable 0x2242f0 = slot 18 of compiled upstream _ZTVN2nw3lyt7PictureE."
-    },
-    "_ZN2nw3lyt4Pane21FindAnimationLinkSelfEPNS0_13AnimTransformE": {
-      "address": 1900368,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/lyt/lyt_Pane.h:192: slot 19 of nw::lyt::Pane vtable 0x224170 = slot 19 of compiled upstream _ZTVN2nw3lyt4PaneE; slot 19 of nw::lyt::Picture vtable 0x2242f0 = slot 19 of compiled upstream _ZTVN2nw3lyt7PictureE."
-    },
     "_ZN2nw3lyt4Pane7AnimateEj": {
       "address": 1890980,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Pane.json; full-unit match receipt is beside this overlay."
-    },
-    "_ZN2nw3lyt4PaneD1Ev": {
-      "address": 1485208,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Pane.cpp:79: slot 0 of nw::lyt::Pane vtable 0x224170 = slot 0 of compiled upstream _ZTVN2nw3lyt4PaneE."
     },
     "_ZN2nw3lyt5GroupC1EPKNS0_3res5GroupEPNS0_4PaneE": {
       "address": 1891580,
@@ -4513,36 +4248,6 @@
       "address": 1891580,
       "evidence": "Compiler-generated complete/base constructor aliases of the same c015 native Group self-definition, admitted only under the selected v6 alias proof."
     },
-    "_ZN2nw3lyt5GroupD1Ev": {
-      "address": 1891820,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Group.cpp:43: slot 0 of nw::lyt::Group vtable 0x2241e8 (vptr set by the named Group::Group(const res::Group*)) = slot 0 of compiled upstream _ZTVN2nw3lyt5GroupE."
-    },
-    "_ZN2nw3lyt6Drawer7DrawEndEj": {
-      "address": 1944824,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Drawer.cpp:78: slot 4 of nw::lyt::Drawer vtable 0x2241f8 (vptr set by ctor 0x10e2c8 right after the RectDrawer base ctor 0x116eb0) = slot 4 of compiled upstream _ZTVN2nw3lyt6DrawerE."
-    },
-    "_ZN2nw3lyt6Drawer8FinalizeEv": {
-      "address": 1487432,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Drawer.cpp:103: slot 2 of nw::lyt::Drawer vtable 0x2241f8 (vptr set by ctor 0x10e2c8 right after the RectDrawer base ctor 0x116eb0) = slot 2 of compiled upstream _ZTVN2nw3lyt6DrawerE."
-    },
-    "_ZN2nw3lyt6Drawer9DrawBeginEj": {
-      "address": 1945024,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Drawer.cpp:64: slot 3 of nw::lyt::Drawer vtable 0x2241f8 (vptr set by ctor 0x10e2c8 right after the RectDrawer base ctor 0x116eb0) = slot 3 of compiled upstream _ZTVN2nw3lyt6DrawerE."
-    },
-    "_ZN2nw3lyt6DrawerC1Ev": {
-      "address": 1106632,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 lyt/lyt_Drawer.cpp:15: Calls the RectDrawer base ctor (0x116eb0) then stores the lyt::Drawer vptr 0x2241f8 - upstream Drawer::Drawer()."
-    },
-    "_ZN2nw3lyt6DrawerD0Ev": {
-      "address": 1893996,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/lyt/lyt_Drawer.h:25: slot 1 of nw::lyt::Drawer vtable 0x2241f8 (vptr set by ctor 0x10e2c8 right after the RectDrawer base ctor 0x116eb0) = slot 1 of compiled upstream _ZTVN2nw3lyt6DrawerE."
-    },
     "_ZN2nw3lyt6Layout10FreeMemoryEPv": {
       "address": 1645292,
       "evidence": "Original relocation destination at 0x0016aa88 from located public lyt_Common section; full source confirmation is in the adjacent receipt."
@@ -4551,19 +4256,9 @@
       "address": 1644904,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Layout.json; full-unit match receipt is beside this overlay."
     },
-    "_ZN2nw3lyt6Layout12BuildPaneObjEiPKvRKNS0_11ResBlockSetE": {
-      "address": 1894012,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Layout.cpp:471: slot 16 of nw::lyt::Layout vtable 0x22421c (vptr set by named Layout::Layout()) = slot 16 of compiled upstream _ZTVN2nw3lyt6LayoutE."
-    },
     "_ZN2nw3lyt6Layout12CalculateMtxERKNS0_8DrawInfoE": {
       "address": 1894440,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Layout.json; full-unit match receipt is beside this overlay."
-    },
-    "_ZN2nw3lyt6Layout12SetAllocatorEPNS_2os10IAllocatorE": {
-      "address": 1141924,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 lyt/lyt_Layout.cpp:98: Stores its argument into the named static nw::lyt::Layout::s_pAllocator (0x242f84) and returns - upstream static Layout::SetAllocator."
     },
     "_ZN2nw3lyt6Layout12s_pAllocatorE": {
       "address": 2371460,
@@ -4577,16 +4272,6 @@
       "address": 1894504,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Layout.json; full-unit match receipt is beside this overlay."
     },
-    "_ZN2nw3lyt6Layout16FreeDeviceMemoryEPv": {
-      "address": 1487456,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Layout.cpp:125: unique high-confidence relocation-masked fingerprint of compiled upstream lyt/lyt_Layout.cpp (game/middleware/up-game/up-middleware, 192 invariant bits)."
-    },
-    "_ZN2nw3lyt6Layout17AllocDeviceMemoryEjh": {
-      "address": 1141940,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Layout.cpp:114: unique high-confidence relocation-masked fingerprint of compiled upstream lyt/lyt_Layout.cpp (game/middleware/up-game/up-middleware, 256 invariant bits)."
-    },
     "_ZN2nw3lyt6Layout18SetAnimationEnableEPNS0_13AnimTransformEb": {
       "address": 1894536,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Layout.json; full-unit match receipt is beside this overlay."
@@ -4595,40 +4280,10 @@
       "address": 1894568,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Layout.json; full-unit match receipt is beside this overlay."
     },
-    "_ZN2nw3lyt6Layout19CreateAnimTransformEPKvPNS0_16ResourceAccessorE": {
-      "address": 1894584,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Layout.cpp:252: Unique high-confidence catalogue-size relocation-masked fingerprint of upstream lyt/lyt_Layout.cpp (middleware/game profiles); slot 4 of nw::lyt::Layout vtable 0x22421c (vptr set by named Layout::Layout()) = slot 4 of compiled upstream _ZTVN2nw3lyt6LayoutE."
-    },
     "_ZN2nw3lyt6Layout19CreateAnimTransformERKNS0_12AnimResourceEPNS0_16ResourceAccessorE": {
       "address": 1894644,
       "kind": "function",
       "evidence": "[INFERENCE] nw::lyt::Layout::CreateAnimTransform(const AnimResource&, ResourceAccessor*): the original Layout vtable (_ZTVN2nw3lyt6LayoutE, address point 0x0022421c) holds 0x001ce8f4 in the cell after the CreateAnimTransform(const void*, ResourceAccessor*) slot, matching the declaration order of include/nw/lyt/lyt_Layout.h; native unit src/nw4c/lyt/lyt_Layout_CreateAnimTransform_res.cpp reproduces it."
-    },
-    "_ZN2nw3lyt6Layout19CreateAnimTransformEv": {
-      "address": 1894720,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Layout.cpp:236: Unique high-confidence catalogue-size relocation-masked fingerprint of upstream lyt/lyt_Layout.cpp (middleware/game profiles); slot 3 of nw::lyt::Layout vtable 0x22421c (vptr set by named Layout::Layout()) = slot 3 of compiled upstream _ZTVN2nw3lyt6LayoutE."
-    },
-    "_ZN2nw3lyt6Layout19DeleteAnimTransformEPNS0_13AnimTransformE": {
-      "address": 1894808,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Layout.cpp:246: Unique high-confidence catalogue-size relocation-masked fingerprint of upstream lyt/lyt_Layout.cpp (middleware/game profiles); slot 6 of nw::lyt::Layout vtable 0x22421c (vptr set by named Layout::Layout()) = slot 6 of compiled upstream _ZTVN2nw3lyt6LayoutE."
-    },
-    "_ZN2nw3lyt6Layout24SetDeviceMemoryAllocatorEPNS_2os10IAllocatorE": {
-      "address": 1141976,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 lyt/lyt_Layout.cpp:103: Stores its argument into the word after Layout::s_pAllocator, i.e. s_pDeviceMemoryAllocator (declared next in lyt_Layout.h:175) - upstream static Layout::SetDeviceMemoryAllocator; same caller as SetAllocator."
-    },
-    "_ZN2nw3lyt6Layout24s_pDeviceMemoryAllocatorE": {
-      "address": 2371464,
-      "kind": "data",
-      "evidence": "NW4C 15ddb56 include/nw/lyt/lyt_Layout.h:175: word after the named s_pAllocator 0x242f84, written by Layout::SetDeviceMemoryAllocator 0x116cd8."
-    },
-    "_ZN2nw3lyt6Layout5BuildEPKvPNS0_16ResourceAccessorE": {
-      "address": 1894888,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Layout.cpp:130: slot 2 of nw::lyt::Layout vtable 0x22421c (vptr set by named Layout::Layout()) = slot 2 of compiled upstream _ZTVN2nw3lyt6LayoutE."
     },
     "_ZN2nw3lyt6Layout7AnimateEj": {
       "address": 1895564,
@@ -4642,16 +4297,6 @@
       "address": 1599752,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Layout.json; full-unit match receipt is beside this overlay."
     },
-    "_ZN2nw3lyt6LayoutD0Ev": {
-      "address": 1895592,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Layout.cpp:81: slot 1 of nw::lyt::Layout vtable 0x22421c (vptr set by named Layout::Layout()) = slot 1 of compiled upstream _ZTVN2nw3lyt6LayoutE."
-    },
-    "_ZN2nw3lyt6LayoutD1Ev": {
-      "address": 1895608,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Layout.cpp:81: slot 0 of nw::lyt::Layout vtable 0x22421c (vptr set by named Layout::Layout()) = slot 0 of compiled upstream _ZTVN2nw3lyt6LayoutE."
-    },
     "_ZN2nw3lyt6TexMapC1Ev": {
       "address": 1571892,
       "evidence": "Original relocation destination at 0x0017fd34 from located public lyt_Material__28bb0e7ddc14 section; adjacent match.py receipt confirms the full unit."
@@ -4660,149 +4305,34 @@
       "address": 1895848,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Window.json; full-unit match receipt is beside this overlay."
     },
-    "_ZN2nw3lyt6Window18FindMaterialByNameEPKcb": {
-      "address": 1895864,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Window.cpp:370: slot 12 of nw::lyt::Window vtable 0x224268 = slot 12 of compiled upstream _ZTVN2nw3lyt6WindowE."
-    },
     "_ZN2nw3lyt6Window18SetVtxColorElementEjh": {
       "address": 1896084,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Window.json; full-unit match receipt is beside this overlay."
-    },
-    "_ZN2nw3lyt6WindowD1Ev": {
-      "address": 1896708,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Window.cpp:326: slot 0 of nw::lyt::Window vtable 0x224268 = slot 0 of compiled upstream _ZTVN2nw3lyt6WindowE."
-    },
-    "_ZN2nw3lyt7Picture11SetMaterialEPNS0_8MaterialE": {
-      "address": 1572260,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 lyt/lyt_Picture.cpp:99: Returns if unchanged, destroys and Layout::FreeMemory()s the old material unless user-allocated, stores the new one and marks it texture-dirty - upstream Picture::SetMaterial (TextBox::SetMaterial lacks the early return and dirty mark)."
-    },
-    "_ZN2nw3lyt7Picture11SetTexCoordEjPKN2nn4math4VEC2E": {
-      "address": 1364012,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 lyt/lyt_Picture.cpp:161: Calls TexCoordAry::SetCoord (0x14e65c) on the pane texcoord array then SetTextureDirty on a non-null material - upstream Picture::SetTexCoord(u32, const TexCoordQuad)."
-    },
-    "_ZN2nw3lyt7Picture18SetVtxColorElementEjh": {
-      "address": 1896924,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Picture.cpp:186: slot 8 of nw::lyt::Picture vtable 0x2242f0 = slot 8 of compiled upstream _ZTVN2nw3lyt7PictureE."
-    },
-    "_ZN2nw3lyt7PictureD0Ev": {
-      "address": 1897272,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Picture.cpp:78: slot 1 of nw::lyt::Picture vtable 0x2242f0 = slot 1 of compiled upstream _ZTVN2nw3lyt7PictureE."
-    },
-    "_ZN2nw3lyt7PictureD1Ev": {
-      "address": 1897380,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Picture.cpp:78: slot 0 of nw::lyt::Picture vtable 0x2242f0 = slot 0 of compiled upstream _ZTVN2nw3lyt7PictureE."
     },
     "_ZN2nw3lyt7TextBox11SetVtxColorEjNS_2ut6Color8E": {
       "address": 1897476,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-game/sources/libraries/lyt/lyt_TextBox.json; full-unit match receipt is beside this overlay."
     },
-    "_ZN2nw3lyt7TextBox16FreeStringBufferEv": {
-      "address": 1898108,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_TextBox.cpp:257: slot 29 of nw::lyt::TextBox vtable 0x224370 = slot 29 of compiled upstream _ZTVN2nw3lyt7TextBoxE."
-    },
-    "_ZN2nw3lyt7TextBox17AllocStringBufferEt": {
-      "address": 1644940,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_TextBox.cpp:211: slot 28 of nw::lyt::TextBox vtable 0x224370 = slot 28 of compiled upstream _ZTVN2nw3lyt7TextBoxE."
-    },
     "_ZN2nw3lyt7TextBox18SetVtxColorElementEjh": {
       "address": 1898392,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-game/sources/libraries/lyt/lyt_TextBox.json; full-unit match receipt is beside this overlay."
-    },
-    "_ZN2nw3lyt7TextBox9SetStringEPKwt": {
-      "address": 1897496,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_TextBox.cpp:270: slot 30 of nw::lyt::TextBox vtable 0x224370 = slot 30 of compiled upstream _ZTVN2nw3lyt7TextBoxE."
-    },
-    "_ZN2nw3lyt7TextBoxD0Ev": {
-      "address": 1899468,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_TextBox.cpp:62: slot 1 of nw::lyt::TextBox vtable 0x224370 = slot 1 of compiled upstream _ZTVN2nw3lyt7TextBoxE."
-    },
-    "_ZN2nw3lyt8BoundingD1Ev": {
-      "address": 1485204,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Bounding.cpp:23: slot 0 of nw::lyt::Bounding vtable 0x2243f8 = slot 0 of compiled upstream _ZTVN2nw3lyt8BoundingE."
     },
     "_ZN2nw3lyt8Material12SetTexMapNumEh": {
       "address": 1572108,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/lyt/lyt_Material.json; complete CLI confirmation is adjacent."
     },
-    "_ZN2nw3lyt8Material14GetTevStageAryEv": {
-      "address": 1364056,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Material.cpp: Fingerprint pair {0x14d058, 0x1f1610 (named const GetTevStageAry)}; non-const twin beside the named non-const GetBlendModePtr 0x14d1ec / GetAlphaComparePtr 0x14d254 - Material::GetTevStageAry()."
-    },
     "_ZN2nw3lyt8Material15SetColorElementEjh": {
       "address": 1899860,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-middleware/sources/libraries/lyt/lyt_Material.json; complete CLI confirmation is adjacent."
-    },
-    "_ZN2nw3lyt8Material15UnbindAnimationEPNS0_13AnimTransformE": {
-      "address": 1899924,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Material.cpp:918: slot 3 of nw::lyt::Material vtable 0x224480 (vptr set by the Material ctor (fingerprint-identified at 0x17fe04)) = slot 3 of compiled upstream _ZTVN2nw3lyt8MaterialE."
-    },
-    "_ZN2nw3lyt8Material16AddAnimationLinkEPNS0_13AnimationLinkE": {
-      "address": 1899932,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 lyt/lyt_Material.cpp:940: Appends the link node to the list right after the vptr (Material m_AnimList) via LinkListImpl::insert at end - upstream Material::AddAnimationLink."
-    },
-    "_ZN2nw3lyt8Material17FindAnimationLinkEPNS0_13AnimTransformE": {
-      "address": 1899948,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Material.cpp:945: slot 6 of nw::lyt::Material vtable 0x224480 (vptr set by the Material ctor (fingerprint-identified at 0x17fe04)) = slot 6 of compiled upstream _ZTVN2nw3lyt8MaterialE."
     },
     "_ZN2nw3lyt8Material17SetTexCoordGenNumEh": {
       "address": 1571964,
       "kind": "function",
       "evidence": "[INFERENCE] c029-deliv-b-v20-r5: relocation target at 0x0017fc7c called immediately after nw::lyt::Material::SetTexMapNum(0) (0x0017fd0c) in func_00181100 (0xb8/0xb8 native nw::lyt::Pane/Material match using include/nw/lyt/lyt_Material.h)."
     },
-    "_ZN2nw3lyt8Material18SetAnimationEnableEPNS0_13AnimTransformEb": {
-      "address": 1899956,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Material.cpp:955: unique high-confidence relocation-masked fingerprint of compiled upstream lyt/lyt_Material.cpp (game/middleware/up-game/up-middleware, 288 invariant bits); slot 8 of Material vtable 0x224480 = slot 8 of compiled upstream _ZTVN2nw3lyt8MaterialE."
-    },
-    "_ZN2nw3lyt8Material4InitEv": {
-      "address": 1369292,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 lyt/lyt_Material.cpp:220: Called by both Material ctors (0x17fe04, 0x16aaa0) as upstream; the compiled upstream Init has the same stores (m_Colors[0..2] +0x10/+0x14/+0x18, both MatMemNums, m_Flag, m_pMem) and differs only by unfolded Color8 byte-swap rev instructions."
-    },
-    "_ZN2nw3lyt8Material7AnimateEv": {
-      "address": 1899992,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Material.cpp:928: slot 5 of nw::lyt::Material vtable 0x224480 (vptr set by the Material ctor (fingerprint-identified at 0x17fe04)) = slot 5 of compiled upstream _ZTVN2nw3lyt8MaterialE."
-    },
-    "_ZN2nw3lyt8MaterialC1EPKNS0_3res8MaterialERKNS0_11ResBlockSetE": {
-      "address": 1485472,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 lyt/lyt_Material.cpp:107: Stores the lyt::Material vptr 0x224480 (_ZTV+8), calls Material::Init (0x14e4cc), the TexMap ctor via __aeabi_vec_ctor and Color8 as upstream; callers sit in the Window/Picture/TextBox code. Mangling from an ARMCC probe."
-    },
-    "_ZN2nw3lyt8MaterialD0Ev": {
-      "address": 1900068,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Material.cpp:209: slot 1 of nw::lyt::Material vtable 0x224480 (vptr set by the Material ctor (fingerprint-identified at 0x17fe04)) = slot 1 of compiled upstream _ZTVN2nw3lyt8MaterialE."
-    },
-    "_ZN2nw3lyt8MaterialD1Ev": {
-      "address": 1900136,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Material.cpp:209: slot 0 of nw::lyt::Material vtable 0x224480 (vptr set by the Material ctor (fingerprint-identified at 0x17fe04)) = slot 0 of compiled upstream _ZTVN2nw3lyt8MaterialE."
-    },
     "_ZN2nw3lyt8internal11TexCoordAry4FreeEv": {
       "address": 1485428,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Common.json; full-unit match receipt is beside this overlay."
-    },
-    "_ZN2nw3lyt8internal11TexCoordAry8SetCoordEjPKN2nn4math4VEC2E": {
-      "address": 1369692,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 lyt/lyt_Common.cpp:108: Copies four VEC2 into m_pData (+4) at idx*32 - upstream TexCoordAry::SetCoord; its only caller is Picture::SetTexCoord 0x14d02c."
     },
     "_ZN2nw3lyt8internal11TexCoordAryC1Ev": {
       "address": 1570936,
@@ -4824,106 +4354,6 @@
       "address": 1488476,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Common.json; full-unit match receipt is beside this overlay."
     },
-    "_ZN2nw3snd11SoundHandle18detail_AttachSoundEPNS0_8internal10BasicSoundE": {
-      "address": 1900432,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_SoundHandle.cpp:46: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_SoundHandle.cpp (game/middleware/up-game/up-middleware, 299 invariant bits)."
-    },
-    "_ZN2nw3snd11SoundPlayer18detail_RemoveSoundEPNS0_8internal10BasicSoundE": {
-      "address": 1911876,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SoundPlayer.cpp:182: Erases the sound priority link (list at player+0xc) and play link (list at player+0), then falls into BasicSound::DetachSoundPlayer 0x1d2c78; called on m_pSoundPlayer (+0x10) by BasicSound::Finalize 0x16a3e0 - SoundPlayer::detail_RemoveSound."
-    },
-    "_ZN2nw3snd11SoundPlayer21SetPlayableSoundCountEi": {
-      "address": 1357196,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SoundPlayer.cpp:188: Clamp(count, 0, m_PlayableLimit), store m_PlayableCount, then while playing count exceeds it finalize the lowest-priority sound via its vtable Finalize slot - upstream SoundPlayer::SetPlayableSoundCount."
-    },
-    "_ZN2nw3snd11SoundPlayerC1Ev": {
-      "address": 1357324,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SoundPlayer.cpp:12: Initializes four LinkLists, m_PlayableCount=1, m_PlayableLimit=INT_MAX, m_Volume=1.0f, LPF 0, BiquadType -1 and the send values - upstream SoundPlayer::SoundPlayer() (3.7.5 adds a few fields)."
-    },
-    "_ZN2nw3snd11SoundSystem10InitializeERKNS1_16SoundSystemParamEjj": {
-      "address": 1324080,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SoundSystem.cpp:47: HardwareManager::Initialize, both DriverCommandManager::Initialize, SoundThread/TaskManager Initialize, Voice/ChannelManager GetRequiredMemSize+Initialize, InitSequenceSoundPlayer, TaskThread::Create, CreateSoundThread."
-    },
-    "_ZN2nw3snd11SoundSystem8FinalizeEv": {
-      "address": 1198624,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SoundSystem.cpp:109: Guarded by the initialized flag; TaskThread::Destroy, then Finalize of SoundThread, ChannelManager (0x131398), VoiceManager (0x131464), HardwareManager (0x1313f4) and both DriverCommandManager instances (0x131284), then clears both init flags."
-    },
-    "_ZN2nw3snd12SoundArchive10InitializeEPNS0_8internal22SoundArchiveFileReaderE": {
-      "address": 1337768,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SoundArchive.cpp:41: Stores the reader pointer and its FileHeader::GetFileBlockOffset (plus a lock init) - SoundArchive::Initialize(SoundArchiveFileReader*); called right after SoundArchiveFileReader::Initialize in RomSoundArchive::Open."
-    },
-    "_ZN2nw3snd12SoundArchive19SetExternalFileRootEPKc": {
-      "address": 1337804,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SoundArchive.cpp:226: strlen, copies into the external-root buffer and appends / when missing - SoundArchive::SetExternalFileRoot; called with the directory part of the path at the end of RomSoundArchive::Open."
-    },
-    "_ZN2nw3snd12SoundArchive8FinalizeEv": {
-      "address": 1900900,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SoundArchive.cpp:48: m_pFileReader = NULL; m_ExtFileRoot[0] = '/'; m_ExtFileRoot[1] = 0 - exactly upstream SoundArchive::Finalize(); called by the RomSoundArchive dtor (inlined Close)."
-    },
-    "_ZN2nw3snd12SoundArchiveC2Ev": {
-      "address": 1346460,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SoundArchive.cpp:21: Stores the abstract SoundArchive vptr 0x2244b4, m_pFileReader = NULL and m_ExtFileRoot = \"/\"; called as the base ctor from RomSoundArchive::RomSoundArchive (0x146f44). Upstream emits only C2 for the abstract SoundArchive."
-    },
-    "_ZN2nw3snd12SoundArchiveD2Ev": {
-      "address": 1900924,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SoundArchive.cpp:28: Only stores the SoundArchive vptr 0x2244b4 (slot 0 of that abstract table is this function, the rest __cxa_pure_virtual) - the empty upstream SoundArchive::~SoundArchive(); called last by the RomSoundArchive dtor 0x1d40a8."
-    },
-    "_ZN2nw3snd14SoundStartable10StartSoundEPNS0_11SoundHandleEjPKNS1_9StartInfoE": {
-      "address": 1900940,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SoundStartable.cpp:16: Calls virtual detail_SetupSound(handle, id, false, startInfo), returns a nonzero result, else starts the prepared attached sound (0x1d2b80) and returns START_SUCCESS - SoundStartable::StartSound(SoundHandle*, ItemId, const StartInfo*)."
-    },
-    "_ZN2nw3snd15RomSoundArchive10LoadHeaderEPvm": {
-      "address": 1325864,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_RomSoundArchive.cpp:133: Reads GetInfoBlockOffset/Size (named FileHeader accessors 0x1476ac/0x14766c), fails if the buffer is too small, seeks and reads the INFO block, checks the size, then SetInfoBlock (0x1470bc) - RomSoundArchive::LoadHeader(void*, unsigned long)."
-    },
-    "_ZN2nw3snd15RomSoundArchive10OpenStreamEPvijj": {
-      "address": 1916944,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_RomSoundArchive.cpp:73: slot 4 of nw::snd::RomSoundArchive vtable 0x2247f0 (vptr set by its ctor func_00146f44 and dtor 0x1d40a8) = slot 4 of compiled upstream _ZTVN2nw3snd15RomSoundArchiveE."
-    },
-    "_ZN2nw3snd15RomSoundArchive13RomFileStream4ReadEPvj": {
-      "address": 1913732,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_RomSoundArchive.cpp:223: slot 9 of nw::snd::RomSoundArchive::RomFileStream vtable 0x224628 (vptr set by its two ctors func_001d3574/func_001d36fc) = slot 9 of compiled upstream _ZTVN2nw3snd15RomSoundArchive13RomFileStreamE."
-    },
-    "_ZN2nw3snd15RomSoundArchive13RomFileStream4SeekEij": {
-      "address": 1914048,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_RomSoundArchive.cpp:236: slot 16 of nw::snd::RomSoundArchive::RomFileStream vtable 0x224628 (vptr set by its two ctors func_001d3574/func_001d36fc) = slot 16 of compiled upstream _ZTVN2nw3snd15RomSoundArchive13RomFileStreamE."
-    },
-    "_ZN2nw3snd15RomSoundArchive4OpenEPKc": {
-      "address": 1326032,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_RomSoundArchive.cpp:21: FileReader init on the path, inlined LoadFileHeader (read, SoundArchiveFileReader::Initialize 0x147054, SoundArchive::Initialize 0x1469a8), then the strlen loop for the last / or \\\\ and SoundArchive::SetExternalFileRoot (0x1469cc)."
-    },
-    "_ZN2nw3snd15RomSoundArchiveC1Ev": {
-      "address": 1339204,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_RomSoundArchive.cpp:11: Calls the SoundArchive base ctor (func_00148b9c), constructs the FileReader and SoundArchiveFileReader members and stores the RomSoundArchive vptr 0x2247f0 (whose slot 0 is the RomSoundArchive dtor 0x1d40a8)."
-    },
-    "_ZN2nw3snd15RomSoundArchiveD1Ev": {
-      "address": 1917096,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_RomSoundArchive.cpp:16: slot 0 of nw::snd::RomSoundArchive vtable 0x2247f0 (vptr set by its ctor func_00146f44 and dtor 0x1d40a8) = slot 0 of compiled upstream _ZTVN2nw3snd15RomSoundArchiveE."
-    },
-    "_ZN2nw3snd16SoundDataManager14InvalidateDataEPKvS3_": {
-      "address": 1901020,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_SoundDataManager.cpp:105: slot 2 of nw::snd::SoundDataManager vtable 0x2244f4 (vptr set by named SoundDataManager::SoundDataManager()) = slot 2 of compiled upstream _ZTVN2nw3snd16SoundDataManagerE."
-    },
     "_ZN2nw3snd16SoundDataManagerC1Ev": {
       "address": 1325084,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r4005/match/func_0014381c/final/func_0014381c.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
@@ -4931,16 +4361,6 @@
     "_ZN2nw3snd16SoundDataManagerC2Ev": {
       "address": 1325084,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r4005/match/func_0014381c/final/func_0014381c.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
-    },
-    "_ZN2nw3snd16SoundDataManagerD0Ev": {
-      "address": 1901348,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_SoundDataManager.cpp:25: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_SoundDataManager.cpp (up-game/up-middleware, 139 invariant bits)."
-    },
-    "_ZN2nw3snd18MemorySoundArchive16MemoryFileStream4ReadEPvj": {
-      "address": 1916760,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_MemorySoundArchive.cpp:112: slot 9 of nw::snd::MemorySoundArchive::MemoryFileStream vtable 0x22477c (vptr set by named MemoryFileStream::MemoryFileStream(const void*)) = slot 9 of compiled upstream _ZTVN2nw3snd18MemorySoundArchive16MemoryFileStreamE."
     },
     "_ZN2nw3snd18MemorySoundArchive16MemoryFileStream4SeekEij": {
       "address": 1916832,
@@ -4958,16 +4378,6 @@
       "address": 1916900,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_MemorySoundArchive.json; full-unit match receipt is beside this overlay."
     },
-    "_ZN2nw3snd18SoundArchivePlayer17detail_SetupSoundEPNS0_11SoundHandleEjbPKNS0_14SoundStartable9StartInfoE": {
-      "address": 1901440,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_SoundArchivePlayer.cpp:501: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_SoundArchivePlayer.cpp (up-game/up-middleware, 355 invariant bits)."
-    },
-    "_ZN2nw3snd18SoundArchivePlayer27GetRequiredStreamBufferSizeEPKNS0_12SoundArchiveE": {
-      "address": 1327240,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_SoundArchivePlayer.cpp:182: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_SoundArchivePlayer.cpp (up-game/up-middleware, 355 invariant bits)."
-    },
     "_ZN2nw3snd7FxDelay12UpdateBufferEiPN2nn3snd3CTR10AuxBusDataEiNS0_12SampleFormatEfNS0_10OutputModeE": {
       "address": 1909352,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r41272/match/func_001d2268/final/middleware/func_001d2268_history_ref.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
@@ -4983,16 +4393,6 @@
     "_ZN2nw3snd7FxDelayC2Ev": {
       "address": 1909684,
       "evidence": "c011: emitted zero-size same-entry C2 alias of the whole-function MATCH canonical FxDelay constructor; scratch/integrator/c011/NAMES-PROVENANCE-r3.json."
-    },
-    "_ZN2nw3snd7FxDelayD1Ev": {
-      "address": 1909852,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_FxDelay.cpp:28: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_FxDelay.cpp (up-middleware, 864 invariant bits)."
-    },
-    "_ZN2nw3snd8FxReverb12UpdateBufferEiPN2nn3snd3CTR10AuxBusDataEiNS0_12SampleFormatEfNS0_10OutputModeE": {
-      "address": 1909964,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_FxReverb.cpp:304: slot 4 of nw::snd::FxReverb vtable 0x22457c (vptr set by named FxReverb::FxReverb()) = slot 4 of compiled upstream _ZTVN2nw3snd8FxReverbE."
     },
     "_ZN2nw3snd8FxReverb19s_DefaultFilterSizeE": {
       "address": 4928180,
@@ -5012,51 +4412,6 @@
       "address": 1910672,
       "kind": "function",
       "evidence": "[INFERENCE] Base-subobject constructor alias nw::snd::FxReverb::FxReverb() emitted at the same section entry 0x001d2790 by src/nw4c/snd/snd_FxReverb_ctor.cpp."
-    },
-    "_ZN2nw3snd8FxReverbD1Ev": {
-      "address": 1911028,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_FxReverb.cpp:69: slot 0 of nw::snd::FxReverb vtable 0x22457c (vptr set by named FxReverb::FxReverb()) = slot 0 of compiled upstream _ZTVN2nw3snd8FxReverbE."
-    },
-    "_ZN2nw3snd8internal10BasicSound10InitializeEv": {
-      "address": 1484128,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_BasicSound.cpp:27: slot 3 of nw::snd::internal::BasicSound vtable 0x22459c = slot 3 of compiled upstream _ZTVN2nw3snd8internal10BasicSoundE."
-    },
-    "_ZN2nw3snd8internal10BasicSound14SetAmbientInfoERKNS2_11AmbientInfoE": {
-      "address": 1484848,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_BasicSound.cpp:796: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_BasicSound.cpp (up-middleware, 579 invariant bits)."
-    },
-    "_ZN2nw3snd8internal10BasicSound17DetachSoundPlayerEPNS0_11SoundPlayerE": {
-      "address": 1911928,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_BasicSound.cpp:562: Medium-confidence catalogue-size fingerprint of upstream BasicSound::DetachSoundPlayer (clears m_pSoundPlayer at +0x10); reached by fall-through from SoundPlayer::detail_RemoveSound 0x1d2c44."
-    },
-    "_ZN2nw3snd8internal10BasicSound18GetAmbientPriorityERKNS2_11AmbientInfoEj": {
-      "address": 1911988,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_BasicSound.cpp:811: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_BasicSound.cpp (up-middleware, 320 invariant bits)."
-    },
-    "_ZN2nw3snd8internal10BasicSound22OnUpdatePlayerPriorityEv": {
-      "address": 1912028,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_BasicSound.h:260: slot 9 of nw::snd::internal::BasicSound vtable 0x22459c = slot 9 of compiled upstream _ZTVN2nw3snd8internal10BasicSoundE."
-    },
-    "_ZN2nw3snd8internal10BasicSound23IsAttachedGeneralHandleEv": {
-      "address": 1912032,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_BasicSound.cpp:826: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_BasicSound.cpp (up-game/up-middleware, 128 invariant bits)."
-    },
-    "_ZN2nw3snd8internal10BasicSound25DetachExternalSoundPlayerEPNS1_19ExternalSoundPlayerE": {
-      "address": 1912084,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_BasicSound.cpp: Clears the +0x18 m_pExtSoundPlayer field (the pointer BasicSound::Finalize tests before ExternalSoundPlayer::RemoveSound); tail of RemoveSound 0x1d2cf0 - BasicSound::DetachExternalSoundPlayer."
-    },
-    "_ZN2nw3snd8internal10BasicSound8FinalizeEv": {
-      "address": 1483744,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_BasicSound.cpp:121: slot 4 of nw::snd::internal::BasicSound vtable 0x22459c = slot 4 of compiled upstream _ZTVN2nw3snd8internal10BasicSoundE."
     },
     "_ZN2nw3snd8internal10CurveAdshr10InitializeEf": {
       "address": 1912096,
@@ -5102,148 +4457,13 @@
       "address": 1912196,
       "evidence": "Unique relocation-masked fingerprint under the frozen middleware profile of sources/libraries/snd/snd_CurveAdshr.cpp at NintendoWare4Ctr 15ddb5632db5a6f0d2f46e3827fc78df468684bd; source confirmation in RESULT.json. Font filter targets additionally agree with the constructor's original vtable slots."
     },
-    "_ZN2nw3snd8internal10PlayerHeap5AllocEj": {
-      "address": 1912280,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_PlayerHeap.cpp:50: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_PlayerHeap.cpp (up-game/up-middleware, 352 invariant bits)."
-    },
-    "_ZN2nw3snd8internal10PlayerHeap6CreateEPvj": {
-      "address": 1357464,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_PlayerHeap.cpp:28: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_PlayerHeap.cpp (up-game, 352 invariant bits)."
-    },
-    "_ZN2nw3snd8internal10PlayerHeapC1Ev": {
-      "address": 1357508,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_PlayerHeap.cpp:14: Stores the PlayerHeap vptr 0x2245d8 (whose Alloc slot is the high-confidence PlayerHeap::Alloc fingerprint 0x1d2dd8) and zeroes sound/player/start/end/alloc pointers and the link - upstream PlayerHeap::PlayerHeap()."
-    },
-    "_ZN2nw3snd8internal10TaskThread10ThreadFuncEj": {
-      "address": 1348208,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_TaskThread.cpp:66: unique high-confidence fingerprint (same bytes as the inlined ThreadProc); no BL callers, address taken by TaskThread::Create 0x146e78 as the thread entry; calls GetInstanceForTaskThread and TaskManager::WaitTask."
-    },
-    "_ZN2nw3snd8internal10TaskThread11GetInstanceEv": {
-      "address": 1312512,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_TaskThread.cpp:92: Guarded function-local static (atexit dtor 0x143ac8); its result is used for TaskThread::Destroy (0x185d74) in SoundSystem::Finalize and Create (0x146e78) in SoundSystem::Initialize - TaskThread::GetInstance."
-    },
-    "_ZN2nw3snd8internal10TaskThread6CreateEiRNS1_11ThreadStackE": {
-      "address": 1339000,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_TaskThread.cpp:27: Starts a thread on TaskThread::ThreadFunc (0x149270, fingerprint-unique) with the given priority/stack, destroying an existing one first - TaskThread::Create(s32, ThreadStack&)."
-    },
-    "_ZN2nw3snd8internal10TaskThread7DestroyEv": {
-      "address": 1596788,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_TaskThread.cpp:49: Calls TaskManager::GetInstance (0x185de4) to cancel the wait, joins/finalizes the thread with result checks; called on the TaskThread instance by SoundSystem::Finalize and the TaskThread dtor - TaskThread::Destroy."
-    },
-    "_ZN2nw3snd8internal10TaskThreadD1Ev": {
-      "address": 1325768,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_TaskThread.cpp:19: Registered as the atexit destructor of the TaskThread::GetInstance static (0x140700); calls Destroy (0x185d74) when created - TaskThread::~TaskThread."
-    },
-    "_ZN2nw3snd8internal11TaskManager10AppendTaskEPNS1_4TaskENS2_12TaskPriorityE": {
-      "address": 1564548,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_TaskManager.cpp:35: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_TaskManager.cpp (up-middleware, 564 invariant bits)."
-    },
-    "_ZN2nw3snd8internal11TaskManager10InitializeEv": {
-      "address": 1575008,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_TaskManager.cpp:23: CriticalSection init plus inlined message-queue init on the TaskManager instance in SoundSystem::Initialize - TaskManager::Initialize."
-    },
-    "_ZN2nw3snd8internal11TaskManager11GetInstanceEv": {
-      "address": 1596900,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_TaskManager.cpp:17: Guarded local static with a vec-ctor over the per-priority task lists; caller of TaskThread::ThreadFunc 0x149270 and of TaskManager::Initialize (0x180860) in SoundSystem::Initialize - TaskManager::GetInstance."
-    },
-    "_ZN2nw3snd8internal11TaskManager11GetNextTaskENS2_12TaskPriorityEb": {
-      "address": 1570052,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_TaskManager.cpp:47: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_TaskManager.cpp (up-middleware, 657 invariant bits)."
-    },
-    "_ZN2nw3snd8internal11TaskManager8WaitTaskEv": {
-      "address": 1357728,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_TaskManager.cpp:194: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_TaskManager.cpp (up-game/up-middleware, 940 invariant bits)."
-    },
-    "_ZN2nw3snd8internal12LoadItemInfoC1Ev": {
-      "address": 1364616,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_SoundArchiveLoader.h:19: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_SequenceSound.cpp (up-game/up-middleware, 128 invariant bits)."
-    },
-    "_ZN2nw3snd8internal13DriverCommand18ProcessCommandListEPS2_": {
-      "address": 1369800,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_DriverCommand.cpp:18: Walks a command list and switches on the command id byte (59-entry jump table) into player, sequence, stream, invalidate and HardwareManager effect handlers - static DriverCommand::ProcessCommandList."
-    },
-    "_ZN2nw3snd8internal13SequenceSound10InitializeEv": {
-      "address": 1915052,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceSound.cpp:30: slot 3 of SequenceSound vtable 0x2246b8 (vptr set by ctor 0x14b824 and dtor 0x1d3c2c) = slot 3 of compiled upstream _ZTVN2nw3snd8internal13SequenceSoundE."
-    },
-    "_ZN2nw3snd8internal13SequenceSound12DataLoadTask7ExecuteEv": {
-      "address": 1934232,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_SequenceSound.cpp:479: slot 2 of SequenceSound::DataLoadTask vtable 0x2249ec = slot 2 of compiled upstream _ZTVN2nw3snd8internal13SequenceSound12DataLoadTaskE."
-    },
-    "_ZN2nw3snd8internal13SequenceSound22OnUpdatePlayerPriorityEv": {
-      "address": 1915260,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceSound.cpp:176: slot 9 of SequenceSound vtable 0x2246b8 (vptr set by ctor 0x14b824 and dtor 0x1d3c2c) = slot 9 of compiled upstream _ZTVN2nw3snd8internal13SequenceSoundE."
-    },
-    "_ZN2nw3snd8internal13SequenceSound23DetachTempSpecialHandleEv": {
-      "address": 1909292,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceSound.cpp:436: slot 7 of SequenceSound vtable 0x2246b8 (vptr set by ctor 0x14b824 and dtor 0x1d3c2c) = slot 7 of compiled upstream _ZTVN2nw3snd8internal13SequenceSoundE."
-    },
-    "_ZN2nw3snd8internal13SequenceSound25GetBasicSoundPlayerHandleEv": {
-      "address": 1915400,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_SequenceSound.h:172: slot 8 of SequenceSound vtable 0x2246b8 (vptr set by ctor 0x14b824 and dtor 0x1d3c2c) = slot 8 of compiled upstream _ZTVN2nw3snd8internal13SequenceSoundE."
-    },
-    "_ZN2nw3snd8internal13SequenceSound27IsAttachedTempSpecialHandleEv": {
-      "address": 1915408,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceSound.cpp:431: slot 6 of SequenceSound vtable 0x2246b8 (vptr set by ctor 0x14b824 and dtor 0x1d3c2c) = slot 6 of compiled upstream _ZTVN2nw3snd8internal13SequenceSoundE."
-    },
-    "_ZN2nw3snd8internal13SequenceSound8FinalizeEv": {
-      "address": 1915852,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceSound.cpp:42: slot 4 of SequenceSound vtable 0x2246b8 (vptr set by ctor 0x14b824 and dtor 0x1d3c2c) = slot 4 of compiled upstream _ZTVN2nw3snd8internal13SequenceSoundE."
-    },
-    "_ZN2nw3snd8internal13SequenceSoundC1ERNS1_20SoundInstanceManagerIS2_NS1_6driver19SequenceSoundPlayerEEE": {
-      "address": 1357860,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceSound.cpp:24: Same shape as the WaveSound ctor 0x14bd78 but stores vptr 0x2246b8 and constructs the embedded SequenceSoundPlayer (func_0014d690, vptr 0x224a00)."
-    },
-    "_ZN2nw3snd8internal13SequenceSoundD1Ev": {
-      "address": 1915948,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_SequenceSound.h:29: slot 1 of SequenceSound vtable 0x2246b8 (vptr set by ctor 0x14b824 and dtor 0x1d3c2c) = slot 1 of compiled upstream _ZTVN2nw3snd8internal13SequenceSoundE."
-    },
-    "_ZN2nw3snd8internal14WaveFileReader15GetSampleFormatEh": {
-      "address": 1565060,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_WaveFileReader.cpp:57: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_WaveFileReader.cpp (middleware/up-middleware, 160 invariant bits)."
-    },
     "_ZN2nw3snd8internal15BiquadFilterHpf18COEFFICIENTS_TABLEE": {
       "address": 2215744,
       "evidence": "Consistent original relocation placement of public snd_BiquadFilterPresets section; match.py verifies all referenced source data and function bytes."
     },
-    "_ZN2nw3snd8internal15BiquadFilterHpfD1Ev": {
-      "address": 1916200,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_BiquadFilterPresets.h:21: slot 0 of nw::snd::internal::BiquadFilterHpf vtable 0x2246f4 (vptr set by the preset static initializer func_00215120) = slot 0 of compiled upstream _ZTVN2nw3snd8internal15BiquadFilterHpfE."
-    },
     "_ZN2nw3snd8internal15BiquadFilterLpf18COEFFICIENTS_TABLEE": {
       "address": 2214624,
       "evidence": "Consistent original relocation placement of public snd_BiquadFilterPresets section; match.py verifies all referenced source data and function bytes."
-    },
-    "_ZN2nw3snd8internal15BiquadFilterLpfD1Ev": {
-      "address": 1916204,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_BiquadFilterPresets.h:10: slot 0 of nw::snd::internal::BiquadFilterLpf vtable 0x224708 (vptr set by the preset static initializer func_00215120) = slot 0 of compiled upstream _ZTVN2nw3snd8internal15BiquadFilterLpfE."
     },
     "_ZN2nw3snd8internal15GroupFileReaderC1EPKv": {
       "address": 1249184,
@@ -5256,26 +4476,6 @@
     "_ZN2nw3snd8internal18BiquadFilterBpf51218COEFFICIENTS_TABLEE": {
       "address": 2216714,
       "evidence": "Consistent original relocation placement of public snd_BiquadFilterPresets section; match.py verifies all referenced source data and function bytes."
-    },
-    "_ZN2nw3snd8internal18BiquadFilterBpf512D1Ev": {
-      "address": 1916940,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_BiquadFilterPresets.h:32: slot 0 of nw::snd::internal::BiquadFilterBpf512 vtable 0x2247dc (vptr set by the preset static initializer func_00215120) = slot 0 of compiled upstream _ZTVN2nw3snd8internal18BiquadFilterBpf512E."
-    },
-    "_ZN2nw3snd8internal18BufferedFileStream4ReadEPvj": {
-      "address": 1916228,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/io/io_FileStream.h: Slot 9 of vtable 0x22471c, whose vptr is stored by the already named BufferedFileStream ctor; slot 9 of the upstream nw::io::FileStream vtable (io_FileStream.h) is IOStream::Read."
-    },
-    "_ZN2nw3snd8internal18BufferedFileStream4SeekEij": {
-      "address": 1916560,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/io/io_FileStream.h: Slot 16 of vtable 0x22471c, whose vptr is stored by the already named BufferedFileStream ctor; slot 16 of the upstream nw::io::FileStream vtable (io_FileStream.h) is Seek."
-    },
-    "_ZN2nw3snd8internal18BufferedFileStream5CloseEv": {
-      "address": 1916680,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/io/io_FileStream.h: Slot 14 of vtable 0x22471c, whose vptr is stored by the already named BufferedFileStream ctor; slot 14 of the upstream nw::io::FileStream vtable (io_FileStream.h) is Close."
     },
     "_ZN2nw3snd8internal18BufferedFileStreamC2EPNS_2io10FileStreamE": {
       "address": 1916696,
@@ -5323,36 +4523,6 @@
       "address": 1339348,
       "evidence": "Original relocation destination at 0x001d4528 from located public snd_PlayerHeapDataManager__PlayerHeapDataManager_PlayerHeapDataManager section; full source confirmation is in the adjacent receipt."
     },
-    "_ZN2nw3snd8internal18SoundArchiveLoaderD2Ev": {
-      "address": 1917732,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_SoundArchiveLoader.cpp:65: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_SoundArchiveLoader.cpp (middleware/up-middleware, 128 invariant bits)."
-    },
-    "_ZN2nw3snd8internal19BiquadFilterBpf102418COEFFICIENTS_TABLEE": {
-      "address": 2217934,
-      "kind": "rodata",
-      "evidence": "NW4C 15ddb56 snd/snd_BiquadFilterPresets.cpp:367: table read by Bpf1024::GetCoefficients 0x1f2638; starts at the named Bpf512 table 0x21d30a + 122*10 and spans 93 ten-byte entries as upstream."
-    },
-    "_ZN2nw3snd8internal19BiquadFilterBpf1024D1Ev": {
-      "address": 1917752,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_BiquadFilterPresets.h:43: slot 0 of nw::snd::internal::BiquadFilterBpf1024 vtable 0x22482c (vptr set by the preset static initializer func_00215120) = slot 0 of compiled upstream _ZTVN2nw3snd8internal19BiquadFilterBpf1024E."
-    },
-    "_ZN2nw3snd8internal19BiquadFilterBpf204818COEFFICIENTS_TABLEE": {
-      "address": 2218864,
-      "kind": "rodata",
-      "evidence": "NW4C 15ddb56 snd/snd_BiquadFilterPresets.cpp:465: table read by Bpf2048::GetCoefficients 0x1f269c; starts at the Bpf1024 table 0x21d7ce + 93*10."
-    },
-    "_ZN2nw3snd8internal19BiquadFilterBpf2048D1Ev": {
-      "address": 1917756,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_BiquadFilterPresets.h:54: slot 0 of nw::snd::internal::BiquadFilterBpf2048 vtable 0x224840 (vptr set by func_00215120) = slot 0 of compiled upstream _ZTVN2nw3snd8internal19BiquadFilterBpf2048E."
-    },
-    "_ZN2nw3snd8internal19ExternalSoundPlayer11RemoveSoundEPNS1_10BasicSoundE": {
-      "address": 1912048,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_ExternalSoundPlayer.cpp:110: Erases the sound node from the external player list then calls BasicSound::DetachExternalSoundPlayer 0x1d2d14; called on m_pExtSoundPlayer (+0x18) by BasicSound::Finalize 0x16a3e0 - ExternalSoundPlayer::RemoveSound."
-    },
     "_ZN2nw3snd8internal19ExternalSoundPlayer19detail_CanPlaySoundEi": {
       "address": 1917968,
       "kind": "function",
@@ -5366,61 +4536,6 @@
     "_ZN2nw3snd8internal19WaveSoundFileReaderC1EPKv": {
       "address": 1595424,
       "evidence": "Original relocation destination at 0x001d42c0 from located public snd_SoundArchiveLoader__d01f03425073 section; adjacent match.py receipt confirms the full unit."
-    },
-    "_ZN2nw3snd8internal20DriverCommandManager10InitializeEPvj": {
-      "address": 1339384,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_DriverCommandManager.cpp:34: Called on both DriverCommandManager instances in SoundSystem::Initialize; resets list/tag/memory-area fields, stores buffer and size>>2, initializes the 32/33-entry send/recv queues - DriverCommandManager::Initialize."
-    },
-    "_ZN2nw3snd8internal20DriverCommandManager11AllocMemoryEj": {
-      "address": 1643644,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_DriverCommandManager.cpp:140: Ring-buffer word allocation with inlined TryAllocMemory/RecvCommandReply and a FlushCommand(true)+WaitCommandReply retry loop; called before every PushCommand - DriverCommandManager::AllocMemory."
-    },
-    "_ZN2nw3snd8internal20DriverCommandManager11GetInstanceEv": {
-      "address": 1644264,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_DriverCommandManager.cpp:22: Second function-static singleton of the same DriverCommandManager type (same ctor func_00143d1c); called by SoundArchivePlayer::Finalize shape func_00124b0c before FlushCommand/WaitCommandReply and by ~20 snd command senders."
-    },
-    "_ZN2nw3snd8internal20DriverCommandManager11PushCommandEPNS1_13DriverCommandE": {
-      "address": 1643608,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_DriverCommandManager.cpp:56: Appends a command to the begin/end list (22 callers that first AllocMemory 0x19147c on GetInstance 0x1916e8) - DriverCommandManager::PushCommand."
-    },
-    "_ZN2nw3snd8internal20DriverCommandManager12FlushCommandEb": {
-      "address": 1643184,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_DriverCommandManager.cpp:79: Pushes a dummy command when forced with an empty list, enqueues (blocking or try) the list head, tags it and resets the list - DriverCommandManager::FlushCommand(bool)."
-    },
-    "_ZN2nw3snd8internal20DriverCommandManager14ProcessCommandEv": {
-      "address": 1364632,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_DriverCommandManager.cpp:129: Drains the send queue calling DriverCommand::ProcessCommandList (0x14e6c8) and enqueues each list on the reply queue; called for both instances in SoundThread::FrameProcess - DriverCommandManager::ProcessCommand."
-    },
-    "_ZN2nw3snd8internal20DriverCommandManager16WaitCommandReplyEj": {
-      "address": 1643084,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_DriverCommandManager.cpp:117: Blocking dequeue loop on the reply queue running the inlined FinalizeCommandList until the given tag returns - DriverCommandManager::WaitCommandReply."
-    },
-    "_ZN2nw3snd8internal20DriverCommandManager24GetInstanceForTaskThreadEv": {
-      "address": 1596412,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_DriverCommandManager.cpp:28: guarded function-static singleton sharing ctor 0x143d1c with GetInstance 0x1916e8; called from TaskThread::ThreadFunc 0x149270 as upstream ThreadProc does via GetInstanceForTaskThread()."
-    },
-    "_ZN2nw3snd8internal20DriverCommandManager8FinalizeEv": {
-      "address": 1249924,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_DriverCommandManager.cpp:49: Finalizes both queues and clears the available flag; called on both instances by SoundSystem::Finalize - DriverCommandManager::Finalize."
-    },
-    "_ZN2nw3snd8internal20DriverCommandManagerC1Ev": {
-      "address": 1326364,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_DriverCommandManager.cpp: Constructor run by both guarded getters DriverCommandManager::GetInstance (0x1916e8) and GetInstanceForTaskThread (0x185bfc) - DriverCommandManager::DriverCommandManager()."
-    },
-    "_ZN2nw3snd8internal21PlayerHeapDataManager10InitializeEPKNS0_12SoundArchiveE": {
-      "address": 1917220,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_PlayerHeapDataManager.cpp:22: Returns if initialized, sets initialized/clears finalized, resets 9 {fileId=~0, address=0} table entries, then SetSoundArchive - upstream PlayerHeapDataManager::Initialize (FILE_ADDRESS_COUNT 9)."
     },
     "_ZN2nw3snd8internal21PlayerHeapDataManager14InvalidateDataEPKvS4_": {
       "address": 1918128,
@@ -5437,16 +4552,6 @@
     "_ZN2nw3snd8internal21PlayerHeapDataManagerC2Ev": {
       "address": 1918224,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_PlayerHeapDataManager.json; full-unit match receipt is beside this overlay."
-    },
-    "_ZN2nw3snd8internal21PlayerHeapDataManagerD1Ev": {
-      "address": 1483012,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_PlayerHeapDataManager.cpp:17: slot 0 of nw::snd::internal::PlayerHeapDataManager vtable 0x224854 (vptr set by named PlayerHeapDataManager::PlayerHeapDataManager()) = slot 0 of compiled upstream _ZTVN2nw3snd8internal21PlayerHeapDataManagerE."
-    },
-    "_ZN2nw3snd8internal21StreamSoundFileReader10InitializeEPKv": {
-      "address": 1918920,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_StreamSoundFileReader.cpp:30: Validates the CSTM signature and version (inlined IsValidFileHeader), stores the header and resolves the INFO block body - upstream StreamSoundFileReader::Initialize."
     },
     "_ZN2nw3snd8internal21WaveArchiveFileReader11SetWaveFileEjPKv": {
       "address": 1588168,
@@ -5467,611 +4572,6 @@
       "address": 1588356,
       "kind": "function",
       "evidence": "[INFERENCE] WaveArchiveFileReader(const void*, bool): clears +0x0/+0x4/+0x8 and the availability byte +0xc, checks 'CWAR' (0x52415743) and version 0x01000000, sets m_pInfoBlockBody = GetInfoBlock (0x0014a2f0) + 8 and, for isIndividual (r2), the load table after the 'CWAT' word at GetFileBlockOffset (0x00183c54). LoadIndividualWave (0x00183d3c) constructs it on the stack with r2 = 1 (bl at 0x00183da4)."
-    },
-    "_ZN2nw3snd8internal22SoundArchiveFileReader10InitializeEPKv": {
-      "address": 1339476,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_SoundArchiveFileReader.h:19: Checks the CSAR signature and version range, then copies the file header into the reader - SoundArchiveFileReader::Initialize(const void*); called from the inlined LoadFileHeader of RomSoundArchive::Open 0x143bd0."
-    },
-    "_ZN2nw3snd8internal22SoundArchiveFileReader12SetInfoBlockEPKv": {
-      "address": 1339580,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_SoundArchiveFileReader.h:23: Stores infoBlock+8 (past the block header) in the reader; only caller is RomSoundArchive::LoadHeader 0x143b28 after reading the INFO block - SoundArchiveFileReader::SetInfoBlock."
-    },
-    "_ZN2nw3snd8internal22SoundArchiveFileReader8FinalizeEv": {
-      "address": 1919056,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 decl include/nw/snd/snd_SoundArchiveFileReader.h:20: Clears three block-body pointers; called from the inlined RomSoundArchive::Close in the dtor 0x1d40a8 exactly where upstream calls m_ArchiveReader.Finalize()."
-    },
-    "_ZN2nw3snd8internal22SoundArchiveFileReaderC1Ev": {
-      "address": 1348468,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 decl include/nw/snd/snd_SoundArchiveFileReader.h:16: Member-clearing ctor called from RomSoundArchive::RomSoundArchive for m_ArchiveReader, the counterpart of SoundArchiveFileReader::Finalize 0x1d4850."
-    },
-    "_ZN2nw3snd8internal23SequenceSoundFileReaderC1EPKv": {
-      "address": 1565416,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceSoundFileReader.cpp:58: Clears three members, validates the CSEQ signature and 0x01000000-0x01010000 version, then stores header, DATA block body (GetDataBlock+8) and LABL block body (GetLabelBlock+8)."
-    },
-    "_ZN2nw3snd8internal4TaskC2Ev": {
-      "address": 1574160,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Task.cpp:11: stores the Task vptr 0x224890, clears the link, LightEvent init + Signal, status FREE, id 0; called by every snd task ctor. Task is abstract, so the base-object C2 symbol (upstream emits only C2)."
-    },
-    "_ZN2nw3snd8internal4Util10CalcRandomEv": {
-      "address": 1573912,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_Util.cpp:596: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_Util.cpp (up-middleware, 320 invariant bits)."
-    },
-    "_ZN2nw3snd8internal4Util11CalcLpfFreqEf": {
-      "address": 1375764,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Util.cpp:825: Clamp(scale,0,1); below the 0.135614381 intercept -> table[0] (80), >= 0.9 -> last entry (16000), else index (scale-intercept)/(0.1/3) into the 16-bit table data_0021dfcc - upstream Util::CalcLpfFreq (CalcLpfFreqTable)."
-    },
-    "_ZN2nw3snd8internal4Util14CalcPitchRatioEi": {
-      "address": 1375916,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Util.cpp:545: Octave normalisation by 12*256, note=pitch/256 and microtone remainder, ratio doubled/halved per octave, then multiplied by NoteTable (data_0021dffc) and PitchTable (data_0021e02c) entries - upstream Util::CalcPitchRatio(int)."
-    },
-    "_ZN2nw3snd8internal4Util15CalcVolumeRatioEf": {
-      "address": 1376216,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Util.cpp:590: Clamp(dB, -90.4f, 6.0f) then Decibel2RatioTable[904 + (int)(10*dB)] (data_0021e42c) - upstream Util::CalcVolumeRatio(f32)."
-    },
-    "_ZN2nw3snd8internal4Util15GetByteBySampleEmNS0_12SampleFormatE": {
-      "address": 1919076,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_Util.cpp:752: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_Util.cpp (up-game/up-middleware, 896 invariant bits)."
-    },
-    "_ZN2nw3snd8internal4Util16CalcLpfFreqTableE": {
-      "address": 2219980,
-      "kind": "rodata",
-      "evidence": "NW4C 15ddb56 snd/snd_Util.cpp:818: u16 table indexed by Util::CalcLpfFreq 0x14fe14 (80 at index 0, 16000 at the end); global symbol in the compiled upstream snd_Util.o."
-    },
-    "_ZN2nw3snd8internal6driver11SoundThread10InitializeEv": {
-      "address": 1339592,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SoundThread.cpp:95: 8-byte CriticalSection init on the SoundThread instance (GetInstance 0x185d1c) in SoundSystem::Initialize - SoundThread::Initialize."
-    },
-    "_ZN2nw3snd8internal6driver11SoundThread11GetInstanceEv": {
-      "address": 1596700,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SoundThread.cpp:41: Function-static singleton (guard/ctor/atexit) whose result FinishPlayer and the Wave/Stream player Start/Stop/thunks pass to the player-callback list register/unregister helpers, as upstream SoundThread::GetInstance()."
-    },
-    "_ZN2nw3snd8internal6driver11SoundThread12FrameProcessEv": {
-      "address": 1358040,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SoundThread.cpp:167: Under the thread lock: begin-frame callbacks, HardwareManager::Update, ProcessCommand on both DriverCommandManagers, player frame callbacks, ChannelManager::UpdateAllChannel, Util::CalcRandom, VoiceManager::UpdateAllVoices."
-    },
-    "_ZN2nw3snd8internal6driver11SoundThread14PlayerCallback24OnUpdateVoiceSoundThreadEv": {
-      "address": 1919692,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_SoundThread.h:40: slot 20 of WaveSoundPlayer vtable 0x2248e0 = slot 20 of compiled upstream _ZTVN2nw3snd8internal6driver15WaveSoundPlayerE."
-    },
-    "_ZN2nw3snd8internal6driver11SoundThread15CalcProcessCostERKN2nn2os4TickE": {
-      "address": 1358396,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SoundThread.cpp:243: When tick measurement is enabled accumulates the tick, frame count and DSP cycles and, when perf capture is on, records load/voice count (VoiceManager::GetVoiceCount 0x14d7a0)/note-on count into the perf array - SoundThread::CalcProcessCost."
-    },
-    "_ZN2nw3snd8internal6driver11SoundThread17CreateSoundThreadEjjijjiib": {
-      "address": 1339684,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SoundThread.cpp:60: Called on the SoundThread instance under the autoCreateSoundThread branch of SoundSystem::Initialize; prepares and starts the sound thread - SoundThread::CreateSoundThread."
-    },
-    "_ZN2nw3snd8internal6driver12VoiceManager10AllocVoiceEiiPFvPNS2_5VoiceENS4_19VoiceCallbackStatusEPvES7_": {
-      "address": 1565952,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_VoiceManager.cpp:66: Called on VoiceManager::GetInstance() with (count, priority, Channel::VoiceCallbackFunc 0x18290c, channel) in Channel::AllocChannel (0x1d9198) - VoiceManager::AllocVoice."
-    },
-    "_ZN2nw3snd8internal6driver12VoiceManager10InitializeEPvj": {
-      "address": 1340372,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_VoiceManager.cpp:27: Constructs Voice objects (Voice ctor 0x149444) in the work memory and links them into the free list - VoiceManager::Initialize(void*, size_t)."
-    },
-    "_ZN2nw3snd8internal6driver12VoiceManager11GetInstanceEv": {
-      "address": 1596504,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_VoiceManager.cpp:21: Guarded local static; its instance feeds GetRequiredMemSize/Initialize in SoundSystem::Initialize, Finalize in SoundSystem::Finalize and UpdateAllVoices in SoundThread::FrameProcess - VoiceManager::GetInstance."
-    },
-    "_ZN2nw3snd8internal6driver12VoiceManager15UpdateAllVoicesEv": {
-      "address": 1365464,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_VoiceManager.cpp:94: Three passes over the priority voice list calling Voice::StopFinished (0x14ee5c), Voice::Calc (0x14eec8) and Voice::Update (0x14f114); called on the VoiceManager instance at the end of SoundThread::FrameProcess - VoiceManager::UpdateAllVoices."
-    },
-    "_ZN2nw3snd8internal6driver12VoiceManager18GetRequiredMemSizeEi": {
-      "address": 1577876,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_VoiceManager.h:20: Called twice on the VoiceManager instance before VoiceManager::Initialize (0x1473d4) in SoundSystem::Initialize - VoiceManager::GetRequiredMemSize(int)."
-    },
-    "_ZN2nw3snd8internal6driver12VoiceManager8FinalizeEv": {
-      "address": 1250404,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_VoiceManager.cpp:47: Called on the VoiceManager instance by SoundSystem::Finalize; stops voices and erases the voice list nodes - VoiceManager::Finalize."
-    },
-    "_ZN2nw3snd8internal6driver12VoiceManager9FreeVoiceEPNS2_5VoiceE": {
-      "address": 1566564,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_VoiceManager.cpp:89: Called on VoiceManager::GetInstance() with the dropped voice in Voice::SdkVoiceDropCallbackFuncMulti 0x154674 - VoiceManager::FreeVoice."
-    },
-    "_ZN2nw3snd8internal6driver13SequenceTrack10SetLpfFreqEf": {
-      "address": 1919700,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_SequenceTrack.h:136: stores f32 into the parser lpfFreq (+0x104); LPF entry of the SEQTRACK member-pointer table 0x21df3c, whose order follows the upstream DriverCommand SEQTRACK_* ids."
-    },
-    "_ZN2nw3snd8internal6driver13SequenceTrack10SetSeqDataEPKvi": {
-      "address": 1565400,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_SequenceTrack.cpp:103: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_SequenceTrack.cpp (up-game/up-middleware, 128 invariant bits)."
-    },
-    "_ZN2nw3snd8internal6driver13SequenceTrack10SetSilenceEbi": {
-      "address": 1919708,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceTrack.cpp:443: Stores the silence flag then walks the track channel list setting each silence MoveValue to 0/255 over (fadeTimes+4)/5 frames (SOUND_FRAME_INTERVAL_MSEC = 5) - upstream SequenceTrack::SetSilence."
-    },
-    "_ZN2nw3snd8internal6driver13SequenceTrack11SetPanRangeEf": {
-      "address": 1919856,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_SequenceTrack.h: Medium fingerprint (store f32 +0x18) and entry PANRANGE of the member-pointer table 0x21df3c (MUTE, SILENCE=named SetSilence 0x1d4adc, VOLUME, PITCH, PAN, SPAN, LPF, BIQUAD, PANRANGE ... in upstream DriverCommand SEQTRACK_* order)."
-    },
-    "_ZN2nw3snd8internal6driver13SequenceTrack14SetSurroundPanEf": {
-      "address": 1920236,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_SequenceTrack.h: Medium fingerprint (store f32 +0x14) and entry SPAN of the member-pointer table 0x21df3c (MUTE, SILENCE=named SetSilence 0x1d4adc, VOLUME, PITCH, PAN, SPAN, LPF, BIQUAD, PANRANGE ... in upstream DriverCommand SEQTRACK_* order)."
-    },
-    "_ZN2nw3snd8internal6driver13SequenceTrack15PauseAllChannelEb": {
-      "address": 1920244,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceTrack.cpp:241: walks the track channel list and, for each active channel whose pause flag differs, sets it and calls Voice::Pause 0x16a27c (inlined Channel::Pause); sole caller SequenceSoundPlayer::Pause 0x1d8960."
-    },
-    "_ZN2nw3snd8internal6driver13SequenceTrack15SetBiquadFilterEif": {
-      "address": 1920328,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceTrack.cpp:457: stores biquadValue (f32 +0x108) and biquadType (byte +0xfe); BIQUAD entry of the SEQTRACK member-pointer table 0x21df3c, ordered like the upstream DriverCommand SEQTRACK_* ids."
-    },
-    "_ZN2nw3snd8internal6driver13SequenceTrack17ReleaseAllChannelEi": {
-      "address": 1920348,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceTrack.cpp:221: UpdateChannelParam, then for each active track channel optionally CurveAdshr::SetRelease(release >= 0) and Channel::Release - upstream SequenceTrack::ReleaseAllChannel."
-    },
-    "_ZN2nw3snd8internal6driver13SequenceTrack18UpdateChannelParamEv": {
-      "address": 1563452,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceTrack.cpp:261: First call of SequenceTrack::ReleaseAllChannel (0x1d4d5c) on the track itself - SequenceTrack::UpdateChannelParam."
-    },
-    "_ZN2nw3snd8internal6driver13SequenceTrack19ChannelCallbackFuncEPNS2_7ChannelENS4_21ChannelCallbackStatusEj": {
-      "address": 1920432,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceTrack.cpp:379: Channel callback: frees the channel for stopped/finish status, notifies the player (virtual ChannelCallback) then unlinks the channel from the track channel list - upstream static SequenceTrack::ChannelCallbackFunc."
-    },
-    "_ZN2nw3snd8internal6driver13SequenceTrack19UpdateChannelLengthEv": {
-      "address": 1920556,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceTrack.cpp:126: If open, for each track channel decrements the length, inlined UpdateChannelRelease (NoteOff 0x1d9530) and UpdateSweep(1) (0x1d9178) unless auto-sweep - upstream SequenceTrack::UpdateChannelLength."
-    },
-    "_ZN2nw3snd8internal6driver13SequenceTrack5CloseEv": {
-      "address": 1564396,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceTrack.cpp:118: Called per track by SequenceSoundPlayer::FinishPlayer (0x17e35c) immediately before the allocator FreeTrack, matching upstream CloseTrack -> SequenceTrack::Close (ReleaseAllChannel, FreeAllChannel, clear open flag)."
-    },
-    "_ZN2nw3snd8internal6driver13SequenceTrack6SetPanEf": {
-      "address": 1921464,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_SequenceTrack.h: Medium fingerprint (store f32 +0x10) and entry PAN of the member-pointer table 0x21df3c (MUTE, SILENCE=named SetSilence 0x1d4adc, VOLUME, PITCH, PAN, SPAN, LPF, BIQUAD, PANRANGE ... in upstream DriverCommand SEQTRACK_* order) - SequenceTrack::SetPan."
-    },
-    "_ZN2nw3snd8internal6driver13SequenceTrack7SetMuteENS0_7SeqMuteE": {
-      "address": 1921472,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceTrack.cpp:421: MUTE entry (first) of the SEQTRACK member-pointer table 0x21df3c (next entry is the named SetSilence 0x1d4adc); switch over the mute mode stopping/releasing track channels."
-    },
-    "_ZN2nw3snd8internal6driver13SequenceTrack8SetPitchEf": {
-      "address": 1921668,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_SequenceTrack.h: Medium fingerprint (store f32 +0xc) and entry PITCH of the member-pointer table 0x21df3c (MUTE, SILENCE=named SetSilence 0x1d4adc, VOLUME, PITCH, PAN, SPAN, LPF, BIQUAD, PANRANGE ... in upstream DriverCommand SEQTRACK_* order)."
-    },
-    "_ZN2nw3snd8internal6driver13SequenceTrack9SetVolumeEf": {
-      "address": 1922052,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_SequenceTrack.h:131: Medium fingerprint (store f32 +8, m_ExtVolume) and entry VOLUME of the member-pointer table 0x21df3c (MUTE, SILENCE=named SetSilence 0x1d4adc, VOLUME, PITCH, PAN, SPAN, LPF, BIQUAD, PANRANGE ... in upstream DriverCommand SEQTRACK_* order)."
-    },
-    "_ZN2nw3snd8internal6driver14ChannelManager10InitializeEPvm": {
-      "address": 1340004,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_ChannelManager.cpp:29: Creates the channel pool in the work memory (pool create 0x180768) - ChannelManager::Initialize(void*, unsigned long)."
-    },
-    "_ZN2nw3snd8internal6driver14ChannelManager11GetInstanceEv": {
-      "address": 1596608,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_ChannelManager.cpp:12: Guarded local static; instance used for GetRequiredMemSize/Initialize, Finalize and UpdateAllChannel in SoundSystem and SoundThread::FrameProcess, and by Channel::AllocChannel 0x1d9198 - ChannelManager::GetInstance."
-    },
-    "_ZN2nw3snd8internal6driver14ChannelManager16UpdateAllChannelEv": {
-      "address": 1364744,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_ChannelManager.cpp:71: Walks the channel list calling Channel::Update (0x14f304); called on the ChannelManager instance in SoundThread::FrameProcess - ChannelManager::UpdateAllChannel."
-    },
-    "_ZN2nw3snd8internal6driver14ChannelManager18GetRequiredMemSizeEi": {
-      "address": 1577860,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_ChannelManager.cpp:24: Called twice on the ChannelManager instance before ChannelManager::Initialize (0x147264) in SoundSystem::Initialize - ChannelManager::GetRequiredMemSize(int)."
-    },
-    "_ZN2nw3snd8internal6driver14ChannelManager4FreeEPNS2_7ChannelE": {
-      "address": 1583508,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_ChannelManager.cpp:65: Called on ChannelManager::GetInstance() with the channel when voice allocation fails in Channel::AllocChannel (0x1d9198) - ChannelManager::Free."
-    },
-    "_ZN2nw3snd8internal6driver14ChannelManager5AllocEv": {
-      "address": 1922344,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_ChannelManager.cpp:59: Called on ChannelManager::GetInstance() first in Channel::AllocChannel (0x1d9198) - ChannelManager::Alloc."
-    },
-    "_ZN2nw3snd8internal6driver14ChannelManager8FinalizeEv": {
-      "address": 1250200,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_ChannelManager.cpp:41: Called on the ChannelManager instance by SoundSystem::Finalize; destroys the pool (PoolImpl::DestroyImpl) - ChannelManager::Finalize."
-    },
-    "_ZN2nw3snd8internal6driver15HardwareManager10InitializeEv": {
-      "address": 1340068,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_HardwareManager.cpp:38: If not initialized: saves each bus SDK aux callback (GetAuxCallback) and registers NULL, clears the biquad callback table, installs the five BIQUAD_FILTER_* presets (0x242fa4..0x242fb4), SetMasterVolume(1.0), maps GetSoundOutputMode."
-    },
-    "_ZN2nw3snd8internal6driver15HardwareManager11ClearEffectENS0_6AuxBusEi": {
-      "address": 1376916,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_HardwareManager.cpp:266: Case 57 (CLEAR_EFFECT, after two 3.7.5 effect cases) of 0x14e6c8: fadeTimes 0 -> FinalizeEffect then fade target 0 when finished; else SetTarget(0, (fadeTimes+4)/5) - upstream HardwareManager::ClearEffect."
-    },
-    "_ZN2nw3snd8internal6driver15HardwareManager12AppendEffectENS0_6AuxBusEPN2nn3snd3CTR7FxDelayE": {
-      "address": 1377448,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_HardwareManager.cpp:242: Case 53 (APPEND_EFFECT_SDK_DELAY, upstream enum order) of 0x14e6c8; via 0x1525c8/0x15343c it stores the effect in per-bus slot +0x34, whose init 0x154438 builds one line buffer per channel from a single time parameter (delay shape)."
-    },
-    "_ZN2nw3snd8internal6driver15HardwareManager12AppendEffectENS0_6AuxBusEPN2nn3snd3CTR8FxReverbE": {
-      "address": 1377548,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_HardwareManager.cpp:254: Case 54 (APPEND_EFFECT_SDK_REVERB) of 0x14e6c8; via 0x1525dc/0x1534e0 it stores the effect in per-bus slot +0x38, whose init 0x1544e0 splits the workspace into early-reflection/comb/all-pass buffers from two time parameters (reverb shape)."
-    },
-    "_ZN2nw3snd8internal6driver15HardwareManager12AppendEffectENS0_6AuxBusEPNS0_6FxBaseE": {
-      "address": 1377648,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_HardwareManager.cpp:223: case 52 (APPEND_EFFECT) of DriverCommand::ProcessCommandList 0x14e6c8: FinalizeEffect if fading, fade target 1.0, SetAuxReturnVolume, RegisterAuxCallback(AuxCallbackFunc 0x152c88) on an empty list, append FxBase."
-    },
-    "_ZN2nw3snd8internal6driver15HardwareManager14FinalizeEffectENS0_6AuxBusE": {
-      "address": 1586732,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_HardwareManager.cpp:283: Called by every AppendEffect/ClearEffect variant, Update 0x14d340 and Finalize 0x1313f4; clears the SDK effect, unregisters the aux callback and Finalize()s and erases each FxBase in the bus list - upstream HardwareManager::FinalizeEffect."
-    },
-    "_ZN2nw3snd8internal6driver15HardwareManager15AuxCallbackFuncEPN2nn3snd3CTR10AuxBusDataEij": {
-      "address": 1387656,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_HardwareManager.h:50: The only pointer to it is the literal-pool word passed to RegisterAuxCallback(bus, fn, bus) by HardwareManager::AppendEffect(AuxBus, FxBase*) 0x150570; runs the bus effect list on the HardwareManager instance 0x4b32c0."
-    },
-    "_ZN2nw3snd8internal6driver15HardwareManager17BIQUAD_FILTER_HPFE": {
-      "address": 2371496,
-      "kind": "data",
-      "evidence": "NW4C 15ddb56 snd/snd_HardwareManager.cpp:15: object whose vptr the sti 0x215120 sets to the BiquadFilterHpf vtable 0x2246f4."
-    },
-    "_ZN2nw3snd8internal6driver15HardwareManager17BIQUAD_FILTER_LPFE": {
-      "address": 2371492,
-      "kind": "data",
-      "evidence": "NW4C 15ddb56 snd/snd_HardwareManager.cpp:14: object whose vptr __sti___23_snd_HardwareManager_cpp 0x215120 sets to the BiquadFilterLpf vtable 0x224708; installed by HardwareManager::Initialize 0x1472a4."
-    },
-    "_ZN2nw3snd8internal6driver15HardwareManager21BIQUAD_FILTER_BPF_512E": {
-      "address": 2371500,
-      "kind": "data",
-      "evidence": "NW4C 15ddb56 snd/snd_HardwareManager.cpp:16: object whose vptr the sti 0x215120 sets to the BiquadFilterBpf512 vtable 0x2247dc."
-    },
-    "_ZN2nw3snd8internal6driver15HardwareManager22BIQUAD_FILTER_BPF_1024E": {
-      "address": 2371504,
-      "kind": "data",
-      "evidence": "NW4C 15ddb56 snd/snd_HardwareManager.cpp:17: object whose vptr the sti 0x215120 sets to the BiquadFilterBpf1024 vtable 0x22482c."
-    },
-    "_ZN2nw3snd8internal6driver15HardwareManager22BIQUAD_FILTER_BPF_2048E": {
-      "address": 2371508,
-      "kind": "data",
-      "evidence": "NW4C 15ddb56 snd/snd_HardwareManager.cpp:18: object whose vptr the sti 0x215120 sets to the BiquadFilterBpf2048 vtable 0x224840."
-    },
-    "_ZN2nw3snd8internal6driver15HardwareManager6UpdateEv": {
-      "address": 1364800,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_HardwareManager.cpp:99: Per bus updates user/fade MoveValues, FinalizeEffect when the fade finishes, SetAuxReturnVolume; then master/reset volumes with VoiceManager::UpdateAllVoicesSync and SetMasterVolume - upstream HardwareManager::Update."
-    },
-    "_ZN2nw3snd8internal6driver15HardwareManager8FinalizeEv": {
-      "address": 1250292,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_HardwareManager.cpp:83: If initialized: for both aux buses FinalizeEffect, restore the saved SDK aux callback/context (RegisterAuxCallback 0x183614) and clear them, then clear the initialized flag - upstream HardwareManager::Finalize."
-    },
-    "_ZN2nw3snd8internal6driver15HardwareManagerC1Ev": {
-      "address": 1922416,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_HardwareManager.cpp:20: Constructs the HardwareManager object at 0x4b32c0 (MoveValue ctors, vec-ctor, defaults) from __sti___23_snd_HardwareManager_cpp 0x215120; that object is the this of Finalize 0x1313f4 and the aux callback - HardwareManager::HardwareManager()."
-    },
-    "_ZN2nw3snd8internal6driver15WaveSoundPlayer10InitializeEv": {
-      "address": 1923044,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_WaveSoundPlayer.cpp:17: slot 2 of nw::snd::internal::driver::WaveSoundPlayer vtable 0x2248e0 (vptr set by ctor func_0014d544 and dtor 0x1d603c) = slot 2 of compiled upstream _ZTVN2nw3snd8internal6driver15WaveSoundPlayerE."
-    },
-    "_ZN2nw3snd8internal6driver15WaveSoundPlayer5StartEv": {
-      "address": 1924236,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_WaveSoundPlayer.cpp:55: slot 4 of nw::snd::internal::driver::WaveSoundPlayer vtable 0x2248e0 (vptr set by ctor func_0014d544 and dtor 0x1d603c) = slot 4 of compiled upstream _ZTVN2nw3snd8internal6driver15WaveSoundPlayerE."
-    },
-    "_ZN2nw3snd8internal6driver15WaveSoundPlayer8FinalizeEv": {
-      "address": 1924892,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_WaveSoundPlayer.cpp:42: slot 3 of nw::snd::internal::driver::WaveSoundPlayer vtable 0x2248e0 (vptr set by ctor func_0014d544 and dtor 0x1d603c) = slot 3 of compiled upstream _ZTVN2nw3snd8internal6driver15WaveSoundPlayerE."
-    },
-    "_ZN2nw3snd8internal6driver15WaveSoundPlayerC1Ev": {
-      "address": 1365316,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_WaveSoundPlayer.cpp:13: Base BasicSoundPlayer ctor then stores the WaveSoundPlayer vptr 0x2248e0 (and its -68/-80 secondary vptrs); called from the WaveSound ctor 0x14bd78 for m_WaveSoundPlayerInstance."
-    },
-    "_ZN2nw3snd8internal6driver15WaveSoundPlayerD1Ev": {
-      "address": 1925180,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_WaveSoundPlayer.h:25: slot 0 of nw::snd::internal::driver::WaveSoundPlayer vtable 0x2248e0 (vptr set by ctor func_0014d544 and dtor 0x1d603c) = slot 0 of compiled upstream _ZTVN2nw3snd8internal6driver15WaveSoundPlayerE."
-    },
-    "_ZN2nw3snd8internal6driver16BasicSoundPlayer15SetBiquadFilterEif": {
-      "address": 1378068,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_BasicSoundPlayer.cpp:76: Medium-confidence fingerprint of BasicSoundPlayer::SetBiquadFilter (store value f32 +0x28, type byte +0x2c); called from the player-parameter case of DriverCommand::ProcessCommandList 0x14e6c8."
-    },
-    "_ZN2nw3snd8internal6driver16BasicSoundPlayer9SetFxSendENS0_6AuxBusEf": {
-      "address": 1378080,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_BasicSoundPlayer.cpp:64: Medium-confidence fingerprint of BasicSoundPlayer::SetFxSend (fxSend[bus] at +0x38); called from DriverCommand::ProcessCommandList 0x14e6c8; the same slot is read by GetFxSend 0x17da30."
-    },
-    "_ZN2nw3snd8internal6driver16StreamBufferPool4FreeEPv": {
-      "address": 1566196,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_StreamBufferPool.cpp:69: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_StreamBufferPool.cpp (middleware/up-middleware, 483 invariant bits)."
-    },
-    "_ZN2nw3snd8internal6driver16StreamBufferPool8FinalizeEv": {
-      "address": 1250380,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_StreamBufferPool.cpp:30: unique high-confidence fingerprint (byte-identical to lyt AnimResource init: four zero stores); sole caller 0x124b0c has the SoundArchivePlayer::Finalize shape (StopAllSound, FlushCommand/WaitCommandReply, then m_StreamBufferPool.Finalize)."
-    },
-    "_ZN2nw3snd8internal6driver17StreamSoundPlayer10InitializeEv": {
-      "address": 1931136,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_StreamSoundPlayer.cpp:36: slot 2 of nw::snd::internal::driver::StreamSoundPlayer vtable 0x2249a0 (vptr set by its ctor/dtor (game-named _ZN16SoundVoiceObjectC1Ev/_ZN15SceneControllerD1Ev)) = slot 2 of compiled upstream _ZTVN2nw3snd8internal6driver17StreamSoundPlayerE."
-    },
-    "_ZN2nw3snd8internal6driver17StreamSoundPlayer18StreamDataLoadTask7ExecuteEv": {
-      "address": 1927112,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_StreamSoundPlayer.cpp:1226: slot 2 of StreamSoundPlayer::StreamDataLoadTask vtable 0x224978 (vptr set by the pooled-task element ctor 0x14d664 (zeroes m_Link)) = slot 2 of compiled upstream _ZTVN2nw3snd8internal6driver17StreamSoundPlayer18StreamDataLoadTaskE."
-    },
-    "_ZN2nw3snd8internal6driver17StreamSoundPlayer18StreamDataLoadTaskC1Ev": {
-      "address": 1365604,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_StreamSoundPlayer.cpp: Runs the Task ctor (0x180510), stores the StreamDataLoadTask vptr 0x224978 and clears the m_Link node; used as the element ctor for the task area of the StreamSoundPlayer ctor - StreamDataLoadTask::StreamDataLoadTask()."
-    },
-    "_ZN2nw3snd8internal6driver17StreamSoundPlayer4StopEv": {
-      "address": 1932908,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_StreamSoundPlayer.cpp:251: slot 5 of nw::snd::internal::driver::StreamSoundPlayer vtable 0x2249a0 (vptr set by its ctor/dtor (game-named _ZN16SoundVoiceObjectC1Ev/_ZN15SceneControllerD1Ev)) = slot 5 of compiled upstream _ZTVN2nw3snd8internal6driver17StreamSoundPlayerE."
-    },
-    "_ZN2nw3snd8internal6driver17StreamSoundPlayer5PauseEb": {
-      "address": 1933020,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_StreamSoundPlayer.cpp:271: slot 6 of nw::snd::internal::driver::StreamSoundPlayer vtable 0x2249a0 (vptr set by its ctor/dtor (game-named _ZN16SoundVoiceObjectC1Ev/_ZN15SceneControllerD1Ev)) = slot 6 of compiled upstream _ZTVN2nw3snd8internal6driver17StreamSoundPlayerE."
-    },
-    "_ZN2nw3snd8internal6driver17StreamSoundPlayer5StartEv": {
-      "address": 1933148,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_StreamSoundPlayer.cpp:184: slot 4 of nw::snd::internal::driver::StreamSoundPlayer vtable 0x2249a0 (vptr set by its ctor/dtor (game-named _ZN16SoundVoiceObjectC1Ev/_ZN15SceneControllerD1Ev)) = slot 4 of compiled upstream _ZTVN2nw3snd8internal6driver17StreamSoundPlayerE."
-    },
-    "_ZN2nw3snd8internal6driver17StreamSoundPlayer8FinalizeEv": {
-      "address": 1933804,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_StreamSoundPlayer.cpp:119: slot 3 of nw::snd::internal::driver::StreamSoundPlayer vtable 0x2249a0 (vptr set by its ctor/dtor (game-named _ZN16SoundVoiceObjectC1Ev/_ZN15SceneControllerD1Ev)) = slot 3 of compiled upstream _ZTVN2nw3snd8internal6driver17StreamSoundPlayerE."
-    },
-    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer10InitializeEv": {
-      "address": 1934904,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_SequenceSoundPlayer.cpp:48: slot 2 of nw::snd::internal::driver::SequenceSoundPlayer vtable 0x224a00 (vptr set by ctor func_0014d690 and dtor 0x1d9050) = slot 2 of compiled upstream _ZTVN2nw3snd8internal6driver19SequenceSoundPlayerE."
-    },
-    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer12FinishPlayerEv": {
-      "address": 1565532,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceSoundPlayer.cpp:440: If started: SoundThread::GetInstance().UnregisterPlayerCallback(this) and clear the flag; then for all 16 tracks Close() + allocator FreeTrack (virtual) + clear slot."
-    },
-    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer15ChannelCallbackEPNS2_7ChannelE": {
-      "address": 1935596,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_SequenceSoundPlayer.h:152: slot 8 of nw::snd::internal::driver::SequenceSoundPlayer vtable 0x224a00 (vptr set by ctor func_0014d690 and dtor 0x1d9050) = slot 8 of compiled upstream _ZTVN2nw3snd8internal6driver19SequenceSoundPlayerE."
-    },
-    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer17SetGlobalVariableEis": {
-      "address": 1381288,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_SequenceSoundPlayer.cpp:288: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_SequenceSoundPlayer.cpp (up-game/up-middleware, 128 invariant bits)."
-    },
-    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer23InitSequenceSoundPlayerEv": {
-      "address": 1340492,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceSoundPlayer.cpp:40: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_SequenceSoundPlayer.cpp (up-middleware, 320 invariant bits)."
-    },
-    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer4SkipENS3_10OffsetTypeEi": {
-      "address": 1381908,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_SequenceSoundPlayer.cpp:199: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_SequenceSoundPlayer.cpp (up-game/up-middleware, 544 invariant bits)."
-    },
-    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer4StopEv": {
-      "address": 1565528,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_SequenceSoundPlayer.cpp:180: slot 5 of nw::snd::internal::driver::SequenceSoundPlayer vtable 0x224a00 (vptr set by ctor func_0014d690 and dtor 0x1d9050) = slot 5 of compiled upstream _ZTVN2nw3snd8internal6driver19SequenceSoundPlayerE."
-    },
-    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer5PauseEb": {
-      "address": 1935712,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_SequenceSoundPlayer.cpp:185: slot 6 of nw::snd::internal::driver::SequenceSoundPlayer vtable 0x224a00 (vptr set by ctor func_0014d690 and dtor 0x1d9050) = slot 6 of compiled upstream _ZTVN2nw3snd8internal6driver19SequenceSoundPlayerE."
-    },
-    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer5StartEv": {
-      "address": 1935776,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_SequenceSoundPlayer.cpp:174: slot 4 of nw::snd::internal::driver::SequenceSoundPlayer vtable 0x224a00 (vptr set by ctor func_0014d690 and dtor 0x1d9050) = slot 4 of compiled upstream _ZTVN2nw3snd8internal6driver19SequenceSoundPlayerE."
-    },
-    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer6NoteOnEhRKNS2_10NoteOnInfoE": {
-      "address": 1935788,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceSoundPlayer.cpp: Tail-dispatches to the NoteOnCallback object virtual NoteOn(player, bankIndex, noteOnInfo) - upstream SequenceSoundPlayer::NoteOn; caller is SequenceTrack::NoteOn 0x1d4ea8."
-    },
-    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer8FinalizeEv": {
-      "address": 1936764,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_SequenceSoundPlayer.cpp:89: slot 3 of nw::snd::internal::driver::SequenceSoundPlayer vtable 0x224a00 (vptr set by ctor func_0014d690 and dtor 0x1d9050) = slot 3 of compiled upstream _ZTVN2nw3snd8internal6driver19SequenceSoundPlayerE."
-    },
-    "_ZN2nw3snd8internal6driver19SequenceSoundPlayerC1Ev": {
-      "address": 1365648,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceSoundPlayer.cpp:27: Base BasicSoundPlayer ctor, stores the SequenceSoundPlayer vptr 0x224a00 and constructs member arrays; called from the SequenceSound ctor 0x14b824."
-    },
-    "_ZN2nw3snd8internal6driver19SequenceSoundPlayerD1Ev": {
-      "address": 1937488,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_SequenceSoundPlayer.cpp:35: slot 0 of nw::snd::internal::driver::SequenceSoundPlayer vtable 0x224a00 (vptr set by ctor func_0014d690 and dtor 0x1d9050) = slot 0 of compiled upstream _ZTVN2nw3snd8internal6driver19SequenceSoundPlayerE."
-    },
-    "_ZN2nw3snd8internal6driver22DisposeCallbackManager25UnregisterDisposeCallbackEPNS2_15DisposeCallbackE": {
-      "address": 1566652,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_DisposeCallbackManager.cpp:27: Low-confidence 8-byte fingerprint (tail-call LinkListImpl::erase of callback+4) corroborated by caller Channel::~Channel (0x14d784, high-confidence fingerprint) which upstream calls UnregisterDisposeCallback(&m_Disposer)."
-    },
-    "_ZN2nw3snd8internal6driver5Voice10SetPanModeENS0_7PanModeE": {
-      "address": 1919400,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_Voice.cpp:455: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_Voice.cpp (up-game/up-middleware, 256 invariant bits)."
-    },
-    "_ZN2nw3snd8internal6driver5Voice11SetPanCurveENS0_8PanCurveE": {
-      "address": 1919432,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_Voice.cpp:466: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_Voice.cpp (up-game/up-middleware, 256 invariant bits)."
-    },
-    "_ZN2nw3snd8internal6driver5Voice11SetPriorityEi": {
-      "address": 1397064,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_Voice.cpp:540: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_Voice.cpp (up-middleware, 622 invariant bits)."
-    },
-    "_ZN2nw3snd8internal6driver5Voice12StopFinishedEv": {
-      "address": 1371740,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Voice.cpp: First per-voice call of VoiceManager::UpdateAllVoices (0x14d5d8) - Voice::StopFinished."
-    },
-    "_ZN2nw3snd8internal6driver5Voice14SetSurroundPanEf": {
-      "address": 1376408,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_Voice.cpp:488: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_Voice.cpp (up-game/up-middleware, 288 invariant bits)."
-    },
-    "_ZN2nw3snd8internal6driver5Voice20UpdateVoicesPriorityEv": {
-      "address": 1401916,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_Voice.cpp:559: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_Voice.cpp (up-middleware, 552 invariant bits)."
-    },
-    "_ZN2nw3snd8internal6driver5Voice29SdkVoiceDropCallbackFuncMultiEPN2nn3snd3CTR5VoiceEj": {
-      "address": 1394292,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Voice.cpp:782: Branches on the voice allocating flag: marks an allocate error and clears the matching hardware channel, else stops (0x1526b4) and frees (0x1829d0) the other SDK voices; then VoiceManager::GetInstance().FreeVoice (0x17e764) and the drop callback."
-    },
-    "_ZN2nw3snd8internal6driver5Voice4CalcEv": {
-      "address": 1371848,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Voice.cpp: Second per-voice call of VoiceManager::UpdateAllVoices (0x14d5d8) - Voice::Calc."
-    },
-    "_ZN2nw3snd8internal6driver5Voice4FreeEv": {
-      "address": 1586512,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_Voice.cpp:367: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_Voice.cpp (up-middleware, 745 invariant bits)."
-    },
-    "_ZN2nw3snd8internal6driver5Voice4StopEv": {
-      "address": 1586616,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_Voice.cpp:396: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_Voice.cpp (up-game/up-middleware, 712 invariant bits)."
-    },
-    "_ZN2nw3snd8internal6driver5Voice5PauseEb": {
-      "address": 1483388,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Voice.cpp:409: Early-out when the pause flag already equals the argument, else store it and set a sync bit."
-    },
-    "_ZN2nw3snd8internal6driver5Voice6SetPanEf": {
-      "address": 1566372,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_Voice.cpp:477: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_Voice.cpp (up-game/up-middleware, 288 invariant bits)."
-    },
-    "_ZN2nw3snd8internal6driver5Voice6UpdateEv": {
-      "address": 1372436,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Voice.cpp: Third per-voice call of VoiceManager::UpdateAllVoices (0x14d5d8) - Voice::Update."
-    },
-    "_ZN2nw3snd8internal6driver5Voice8SetPitchEf": {
-      "address": 1376748,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_Voice.cpp:444: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_Voice.cpp (up-game/up-middleware, 288 invariant bits)."
-    },
-    "_ZN2nw3snd8internal6driver5Voice9SetFxSendENS0_6AuxBusEf": {
-      "address": 1376784,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_Voice.cpp:524: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_Voice.cpp (up-game/up-middleware, 480 invariant bits)."
-    },
-    "_ZN2nw3snd8internal6driver5Voice9SetVolumeEf": {
-      "address": 1376844,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_Voice.cpp:430: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_Voice.cpp (up-game/up-middleware, 448 invariant bits)."
-    },
-    "_ZN2nw3snd8internal6driver5VoiceC1Ev": {
-      "address": 1348676,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_Voice.cpp:140: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_Voice.cpp (up-game/up-middleware, 384 invariant bits)."
-    },
-    "_ZN2nw3snd8internal6driver5VoiceD1Ev": {
-      "address": 1281200,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_Voice.cpp:154: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_Voice.cpp (up-game/up-middleware, 328 invariant bits)."
-    },
-    "_ZN2nw3snd8internal6driver7Channel11FreeChannelEPS3_": {
-      "address": 1563360,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Channel.cpp: Called by SequenceTrack::ChannelCallbackFunc (0x1d4db0) on the dropped channel for stopped/finish status - static Channel::FreeChannel."
-    },
-    "_ZN2nw3snd8internal6driver7Channel11UpdateSweepEi": {
-      "address": 1937784,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Channel.cpp: Called with count 1 for non-auto-sweep channels by SequenceTrack::UpdateChannelLength (0x1d4e2c) - Channel::UpdateSweep(int)."
-    },
-    "_ZN2nw3snd8internal6driver7Channel12AllocChannelEiiPFvPS3_NS3_21ChannelCallbackStatusEjEj": {
-      "address": 1937816,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Channel.cpp:436: ChannelManager Alloc, sets the alloc flag, VoiceManager::AllocVoice(count, priority, VoiceCallbackFunc 0x18290c, channel), frees the channel on failure, stores the voice and calls InitParam - upstream static Channel::AllocChannel."
-    },
-    "_ZN2nw3snd8internal6driver7Channel17VoiceCallbackFuncEPNS2_5VoiceENS4_19VoiceCallbackStatusEPv": {
-      "address": 1583372,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Channel.cpp: Passed as the voice callback to VoiceManager::AllocVoice by Channel::AllocChannel (0x1d9198) - static Channel::VoiceCallbackFunc."
-    },
-    "_ZN2nw3snd8internal6driver7Channel6UpdateEb": {
-      "address": 1372932,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Channel.cpp: Per-channel call of ChannelManager::UpdateAllChannel (0x14d308); uses Util::CalcPitchRatio/CalcVolumeRatio (0x14feac/0x14ffd8) - Channel::Update(bool)."
-    },
-    "_ZN2nw3snd8internal6driver7Channel7NoteOffEv": {
-      "address": 1938736,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Channel.cpp:309: Called from the inlined UpdateChannelRelease in SequenceTrack::UpdateChannelLength (0x1d4e2c) for zero-length, unreleased channels - Channel::NoteOff."
-    },
-    "_ZN2nw3snd8internal6driver7Channel7ReleaseEv": {
-      "address": 1563384,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Channel.cpp:293: Called per active channel by SequenceTrack::ReleaseAllChannel (0x1d4d5c) after the optional CurveAdshr::SetRelease - Channel::Release."
-    },
-    "_ZN2nw3snd8internal6driver7Channel8Disposer14InvalidateDataEPKvS6_": {
-      "address": 1938816,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Channel.cpp:473: For each voice channel and both wave buffers, tests whether the buffer range (GetByteBySample) overlaps [start,end]; on overlap fires the channel callback with status 3 (dropped) and stops the channel - upstream Channel::Disposer::InvalidateData."
-    },
-    "_ZN2nw3snd8internal6driver7Channel9InitParamEPFvPS3_NS3_21ChannelCallbackStatusEjEj": {
-      "address": 1939176,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Channel.cpp: Last call of Channel::AllocChannel (0x1d9198) with the caller callback and data - Channel::InitParam."
-    },
-    "_ZN2nw3snd8internal6driver7ChannelD1Ev": {
-      "address": 1365892,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_Channel.cpp:50: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_Channel.cpp (up-game/up-middleware, 166 invariant bits)."
     },
     "_ZN2nw3snd8internal8PoolImpl11DestroyImplEPvj": {
       "address": 1586980,
@@ -6101,76 +4601,6 @@
       "address": 1341012,
       "evidence": "Unique relocation-masked fingerprint under the frozen middleware profile of sources/libraries/snd/snd_FrameHeap.cpp at NintendoWare4Ctr 15ddb5632db5a6f0d2f46e3827fc78df468684bd; source confirmation in RESULT.json. Font filter targets additionally agree with the constructor's original vtable slots."
     },
-    "_ZN2nw3snd8internal9WaveSound10InitializeEv": {
-      "address": 1939980,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_WaveSound.cpp:24: slot 3 of nw::snd::internal::WaveSound vtable 0x224aac (vptr set by ctor func_0014bd78 and dtor 0x1d9c74) = slot 3 of compiled upstream _ZTVN2nw3snd8internal9WaveSoundE."
-    },
-    "_ZN2nw3snd8internal9WaveSound12DataLoadTask7ExecuteEv": {
-      "address": 1922708,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_WaveSound.cpp:157: slot 2 of WaveSound::DataLoadTask vtable 0x2248cc = slot 2 of compiled upstream _ZTVN2nw3snd8internal9WaveSound12DataLoadTaskE."
-    },
-    "_ZN2nw3snd8internal9WaveSound22OnUpdatePlayerPriorityEv": {
-      "address": 1940228,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_WaveSound.h:62: slot 9 of nw::snd::internal::WaveSound vtable 0x224aac (vptr set by ctor func_0014bd78 and dtor 0x1d9c74) = slot 9 of compiled upstream _ZTVN2nw3snd8internal9WaveSoundE."
-    },
-    "_ZN2nw3snd8internal9WaveSound23DetachTempSpecialHandleEv": {
-      "address": 1940368,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_WaveSound.h:35: slot 7 of nw::snd::internal::WaveSound vtable 0x224aac (vptr set by ctor func_0014bd78 and dtor 0x1d9c74) = slot 7 of compiled upstream _ZTVN2nw3snd8internal9WaveSoundE."
-    },
-    "_ZN2nw3snd8internal9WaveSound25GetBasicSoundPlayerHandleEv": {
-      "address": 1940372,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_WaveSound.h:61: slot 8 of nw::snd::internal::WaveSound vtable 0x224aac (vptr set by ctor func_0014bd78 and dtor 0x1d9c74) = slot 8 of compiled upstream _ZTVN2nw3snd8internal9WaveSoundE."
-    },
-    "_ZN2nw3snd8internal9WaveSound27IsAttachedTempSpecialHandleEv": {
-      "address": 1940380,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_WaveSound.h:34: slot 6 of nw::snd::internal::WaveSound vtable 0x224aac (vptr set by ctor func_0014bd78 and dtor 0x1d9c74) = slot 6 of compiled upstream _ZTVN2nw3snd8internal9WaveSoundE."
-    },
-    "_ZN2nw3snd8internal9WaveSound8FinalizeEv": {
-      "address": 1940500,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_WaveSound.cpp:35: slot 4 of nw::snd::internal::WaveSound vtable 0x224aac (vptr set by ctor func_0014bd78 and dtor 0x1d9c74) = slot 4 of compiled upstream _ZTVN2nw3snd8internal9WaveSoundE."
-    },
-    "_ZN2nw3snd8internal9WaveSoundC1ERNS1_20SoundInstanceManagerIS2_NS1_6driver15WaveSoundPlayerEEE": {
-      "address": 1359224,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_WaveSound.cpp:17: BasicSound base ctor, stores the WaveSound vptr 0x224aac (slot 1 = WaveSound dtor 0x1d9c74), the instance-manager reference and two flags, then constructs the embedded player whose vptr is the WaveSoundPlayer table 0x2248e0 (func_0014d544)."
-    },
-    "_ZN2nw3snd8internal9WaveSoundD1Ev": {
-      "address": 1940596,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_WaveSound.h:30: slot 1 of nw::snd::internal::WaveSound vtable 0x224aac (vptr set by ctor func_0014bd78 and dtor 0x1d9c74) = slot 1 of compiled upstream _ZTVN2nw3snd8internal9WaveSoundE."
-    },
-    "_ZN2nw3snd9SoundHeap5AllocEj": {
-      "address": 1940708,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_SoundHeap.cpp:47: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_SoundHeap.cpp (up-middleware, 623 invariant bits)."
-    },
-    "_ZN2nw3snd9SoundHeap5ClearEv": {
-      "address": 1281244,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_SoundHeap.cpp:62: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_SoundHeap.cpp (up-middleware, 503 invariant bits)."
-    },
-    "_ZN2nw3snd9SoundHeap6CreateEPvj": {
-      "address": 1326452,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_SoundHeap.cpp:26: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_SoundHeap.cpp (up-middleware, 425 invariant bits)."
-    },
-    "_ZN2nw3snd9SoundHeap9LoadStateEi": {
-      "address": 1281328,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_SoundHeap.cpp:87: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_SoundHeap.cpp (up-middleware, 439 invariant bits)."
-    },
-    "_ZN2nw3snd9SoundHeap9SaveStateEv": {
-      "address": 1141992,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_SoundHeap.cpp:80: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_SoundHeap.cpp (up-middleware, 297 invariant bits)."
-    },
     "_ZN2nw4anim3res7ResAnim7CleanupEv": {
       "address": 1589576,
       "evidence": "Original relocation destination at 0x00130a8c from located public gfx_ResGraphicsFile section; adjacent match.py receipt confirms the full unit."
@@ -6195,29 +4625,9 @@
       "address": 1142320,
       "evidence": "c010 natural canonical caller src/checkpoint10/func_0010e230.cpp MATCH152/152 with unchanged BL relocation at+20 to original00116e30; exact source/object/receipt hashes and public header contracts in scratch/integrator/c010/FONT-CONTRACT-CUTOVER-r1.json. [INFERENCE] Historical source name not recovered; no erased call/alias or byte masking."
     },
-    "_ZN2nw4font10RectDrawer7DrawEndEj": {
-      "address": 1944904,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 font/font_RectDrawer.cpp:388: slot 4 of nw::font::RectDrawer vtable 0x224bf8 (vptr set by its ctor 0x116eb0 and high-confidence-fingerprinted dtor 0x1dadec) = slot 4 of compiled upstream _ZTVN2nw4font10RectDrawerE."
-    },
     "_ZN2nw4font10RectDrawer8FinalizeEv": {
       "address": 1944808,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c3/discovery-game/sources/libraries/font/font_RectDrawer.json; complete CLI confirmation is adjacent."
-    },
-    "_ZN2nw4font10RectDrawer9DrawBeginEj": {
-      "address": 1945028,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 font/font_RectDrawer.cpp:375: slot 3 of nw::font::RectDrawer vtable 0x224bf8 (vptr set by its ctor 0x116eb0 and high-confidence-fingerprinted dtor 0x1dadec) = slot 3 of compiled upstream _ZTVN2nw4font10RectDrawerE."
-    },
-    "_ZN2nw4font10RectDrawerC1Ev": {
-      "address": 1142448,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 font/font_RectDrawer.cpp:336: Stores the nw::font::RectDrawer vptr 0x224bf8 (slot 0 = RectDrawer::~RectDrawer 0x1dadec fingerprint, slot 2 = named RectDrawer::Finalize) and clears members; called as the base ctor by the lyt::Drawer ctor 0x10e2c8."
-    },
-    "_ZN2nw4font10RectDrawerD1Ev": {
-      "address": 1945068,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 font/font_RectDrawer.cpp:350: unique high-confidence relocation-masked fingerprint of compiled upstream font/font_RectDrawer.cpp (game/middleware/up-game/up-middleware, 192 invariant bits); slot 0 of RectDrawer vtable 0x224bf8 = slot 0 of compiled upstream _ZTVN2nw4font10RectDrawerE."
     },
     "_ZN2nw4font11ResFontBase15GenTextureNamesEv": {
       "address": 1945096,
@@ -6238,11 +4648,6 @@
     "_ZN2nw4font11ResFontBaseC2Ev": {
       "address": 1130104,
       "evidence": "Unique relocation-masked fingerprint under the frozen middleware profile of sources/libraries/font/font_ResFontBase.cpp at NintendoWare4Ctr 15ddb5632db5a6f0d2f46e3827fc78df468684bd; source confirmation in RESULT.json. Font filter targets additionally agree with the constructor's original vtable slots."
-    },
-    "_ZN2nw4font11ResFontBaseD1Ev": {
-      "address": 1945904,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 font/font_ResFontBase.cpp:38: slot 0 of nw::font::ResFontBase vtable 0x224c1c (vptr set by func_001daf74) = slot 0 of compiled upstream _ZTVN2nw4font11ResFontBaseE."
     },
     "_ZN2nw4font14CharStrmReader16ReadNextCharSJISEv": {
       "address": 1858204,
@@ -6283,11 +4688,6 @@
     "_ZN2nw4font7ResFontC1Ev": {
       "address": 1946604,
       "evidence": "Original relocation destination at 0x001cc330 from located public lyt_ResourceAccessor section; full source confirmation is in the adjacent receipt."
-    },
-    "_ZN2nw4font7ResFontD1Ev": {
-      "address": 1946628,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 font/font_ResFont.cpp:14: unique high-confidence relocation-masked fingerprint of compiled upstream font/font_ResFont.cpp (game/up-game, 304 invariant bits)."
     },
     "_ZN2nw4font8internal13TextureObject3SetEjPKNS0_4FontEPKvttt": {
       "address": 1947084,
@@ -6350,64 +4750,9 @@
       "address": 1596140,
       "evidence": "scratch/integrator/c008/match-pre-merge/func_00185aec/func_00185aec.result.json: native definition MATCH at the bound address; class name [INFERENCE]."
     },
-    "_ZNK2nw2io13RomFileStream7CanReadEv": {
-      "address": 2037944,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/io/io_RomFileStream.h:28: slot 3 of nw::snd::RomSoundArchive::RomFileStream vtable 0x224628 (vptr set by its two ctors func_001d3574/func_001d36fc) = slot 3 of compiled upstream _ZTVN2nw3snd15RomSoundArchive13RomFileStreamE."
-    },
-    "_ZNK2nw2io13RomFileStream7CanSeekEv": {
-      "address": 2037952,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/io/io_RomFileStream.h:26: slot 19 of nw::snd::RomSoundArchive::RomFileStream vtable 0x224628 (vptr set by its two ctors func_001d3574/func_001d36fc) = slot 19 of compiled upstream _ZTVN2nw3snd15RomSoundArchive13RomFileStreamE."
-    },
     "_ZNK2nw2ut14ResDicPatricia3GetEPKcj": {
       "address": 2031780,
       "evidence": "c011: retained direct call relocation in natural GetReferenceTextureTarget MATCH to the canonical dictionary/name/length method; scratch/integrator/c011/NAMES-PROVENANCE-r1.json. [INFERENCE] Historical method identity."
-    },
-    "_ZNK2nw3gfx13FragmentLight18GetRuntimeTypeInfoEv": {
-      "address": 2031948,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/gfx/gfx_FragmentLight.h:19: slot 2 of nw::gfx::FragmentLight vtable 0x223e3c = slot 2 of compiled upstream _ZTVN2nw3gfx13FragmentLightE."
-    },
-    "_ZNK2nw3gfx13TransformNode18GetRuntimeTypeInfoEv": {
-      "address": 2031960,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/gfx/gfx_TransformNode.h:21: slot 2 of nw::gfx::TransformNode vtable 0x223e98 (vptr set by every TransformNode-derived dtor chain (Light/FragmentLight/Camera)) = slot 2 of compiled upstream _ZTVN2nw3gfx13TransformNodeE."
-    },
-    "_ZNK2nw3gfx13TransformNode20TrackbackWorldMatrixEv": {
-      "address": 2031972,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/gfx/gfx_TransformNode.h:117: slot 5 of nw::gfx::TransformNode vtable 0x223e98 (vptr set by every TransformNode-derived dtor chain (Light/FragmentLight/Camera)) = slot 5 of compiled upstream _ZTVN2nw3gfx13TransformNodeE."
-    },
-    "_ZNK2nw3gfx14OnScreenBuffer14GetDescriptionEv": {
-      "address": 2031980,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/gfx/gfx_OnScreenBuffer.h:18: slot 3 of nw::gfx::OnScreenBuffer vtable 0x223ecc = slot 3 of compiled upstream _ZTVN2nw3gfx14OnScreenBufferE."
-    },
-    "_ZNK2nw3gfx14OnScreenBuffer15GetBufferObjectEv": {
-      "address": 2031988,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/gfx/gfx_OnScreenBuffer.h:20: slot 4 of nw::gfx::OnScreenBuffer vtable 0x223ecc = slot 4 of compiled upstream _ZTVN2nw3gfx14OnScreenBufferE."
-    },
-    "_ZNK2nw3gfx5Light18GetRuntimeTypeInfoEv": {
-      "address": 2031996,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/gfx/gfx_Light.h:18: slot 2 of nw::gfx::Light vtable 0x22402c = slot 2 of compiled upstream _ZTVN2nw3gfx5LightE."
-    },
-    "_ZNK2nw3gfx6Camera18GetRuntimeTypeInfoEv": {
-      "address": 2032008,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/gfx/gfx_Camera.h:18: slot 2 of nw::gfx::Camera vtable 0x224068 = slot 2 of compiled upstream _ZTVN2nw3gfx6CameraE."
-    },
-    "_ZNK2nw3gfx9SceneNode18GetRuntimeTypeInfoEv": {
-      "address": 2032020,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/gfx/gfx_SceneNode.h:30: slot 2 of nw::gfx::SceneNode vtable 0x2240ac = slot 2 of compiled upstream _ZTVN2nw3gfx9SceneNodeE."
-    },
-    "_ZNK2nw3lyt4Pane11GetMaterialEj": {
-      "address": 2032032,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Pane.cpp:397: slot 10 of nw::lyt::Pane vtable 0x224170 = slot 10 of compiled upstream _ZTVN2nw3lyt4PaneE."
     },
     "_ZNK2nw3lyt4Pane11GetMaterialEv": {
       "address": 1572200,
@@ -6417,11 +4762,6 @@
       "address": 1189488,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/lyt/lyt_Pane.json; full-unit match receipt is beside this overlay."
     },
-    "_ZNK2nw3lyt4Pane14GetMaterialNumEv": {
-      "address": 2032040,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Pane.cpp:402: slot 9 of nw::lyt::Pane vtable 0x224170 = slot 9 of compiled upstream _ZTVN2nw3lyt4PaneE."
-    },
     "_ZNK2nw3lyt4Pane19MakeUniformDataSelfEPhP14LayoutDrawInfoP19LayoutRenderContext": {
       "address": 2032048,
       "evidence": "c010 native reentry: exact emitted const native Pane self-definition MATCH at 0x001f01b0; original native Pane-family vtables at 0x00224170/0x002243f8 place this cursor-result endpoint at +0x68, anchored by six accepted native Pane members. Source/object hashes and witnesses: scratch/integrator/c010/DEFERRAL-REENTRY-native-r1.json. The accepted identity stays at src/wave8/func_001f01b0.cpp."
@@ -6429,36 +4769,6 @@
     "_ZNK2nw3lyt4Pane9GetVtxPosEv": {
       "address": 1467260,
       "evidence": "Original relocation destination at 0x001f14a4 from located public lyt_TextBox section; full source confirmation is in the adjacent receipt."
-    },
-    "_ZNK2nw3lyt6Window11GetMaterialEj": {
-      "address": 2032056,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Window.cpp:629: slot 10 of nw::lyt::Window vtable 0x224268 = slot 10 of compiled upstream _ZTVN2nw3lyt6WindowE."
-    },
-    "_ZNK2nw3lyt6Window14GetMaterialNumEv": {
-      "address": 2032416,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Window.cpp:624: slot 9 of nw::lyt::Window vtable 0x224268 = slot 9 of compiled upstream _ZTVN2nw3lyt6WindowE."
-    },
-    "_ZNK2nw3lyt6Window19MakeUniformDataSelfEPhP14LayoutDrawInfoP19LayoutRenderContext": {
-      "address": 2032432,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Window.cpp:688: Slot 26 of Window vtable 0x224268 (MakeUniformDataSelf; upstream lyt_Window.h declares it with (DrawInfo*, Drawer*)). Name uses the repo curated byte-cursor signature already used for Pane at 0x1f01b0 (include/nw/lyt/lyt_Window.h:104)."
-    },
-    "_ZNK2nw3lyt7Picture11GetMaterialEj": {
-      "address": 2036084,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Picture.cpp:94: slot 10 of nw::lyt::Picture vtable 0x2242f0 = slot 10 of compiled upstream _ZTVN2nw3lyt7PictureE."
-    },
-    "_ZNK2nw3lyt7Picture14GetMaterialNumEv": {
-      "address": 2036100,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Picture.cpp:89: slot 9 of nw::lyt::Picture vtable 0x2242f0 = slot 9 of compiled upstream _ZTVN2nw3lyt7PictureE."
-    },
-    "_ZNK2nw3lyt7Picture19MakeUniformDataSelfEPhP14LayoutDrawInfoP19LayoutRenderContext": {
-      "address": 2036116,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 decl include/nw/lyt/lyt_Picture.h:41: slot 26 of nw::lyt::Picture vtable 0x2242f0 = slot 26 of compiled upstream _ZTVN2nw3lyt7PictureE."
     },
     "_ZNK2nw3lyt7TextBox11GetMaterialEj": {
       "address": 2036652,
@@ -6476,11 +4786,6 @@
       "address": 2036868,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-game/sources/libraries/lyt/lyt_TextBox.json; full-unit match receipt is beside this overlay."
     },
-    "_ZNK2nw3lyt7TextBox19MakeUniformDataSelfEPhP14LayoutDrawInfoP19LayoutRenderContext": {
-      "address": 2037052,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 decl include/nw/lyt/lyt_TextBox.h:141: Slot 26 of TextBox vtable 0x224370 (MakeUniformDataSelf; upstream lyt_TextBox.h declares it with (DrawInfo*, Drawer*)). Name uses the repo curated byte-cursor signature already used for Pane at 0x1f01b0 (include/nw/lyt/lyt_TextBox.h:153)."
-    },
     "_ZNK2nw3lyt8Material14GetTevStageAryEv": {
       "address": 2037264,
       "kind": "function",
@@ -6489,16 +4794,6 @@
     "_ZNK2nw3lyt8Material15GetBlendModePtrEv": {
       "address": 2037340,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r4065/match/func_001f165c/a01_middleware/func_001f165c_native_offset_chain.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
-    },
-    "_ZNK2nw3lyt8Material17GetTexCoordGenAryEv": {
-      "address": 2037404,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 lyt/lyt_Material.cpp:318: m_pMem + texMap*sizeof(TexMap) + texSRT*sizeof(TexSRT) from the capacity nums; sits in the const-accessor cluster with the named const GetTevStageAry 0x1f1610 / GetBlendModePtr 0x1f165c - Material::GetTexCoordGenAry() const."
-    },
-    "_ZNK2nw3lyt8Material18GetAlphaComparePtrEv": {
-      "address": 2037444,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Material.cpp: Fingerprint pair {0x14d254 (named non-const GetAlphaComparePtr), 0x1f16c4}; const twin by the repo convention of the 0x1f16xx const-accessor cluster - Material::GetAlphaComparePtr() const."
     },
     "_ZNK2nw3snd12SoundArchive13GetItemFileIdEj": {
       "address": 1627412,
@@ -6512,69 +4807,9 @@
       "address": 1596228,
       "evidence": "Original relocation destination at 0x001254e8 from located public snd_SoundArchiveLoader__2d4f33d2d29a section; adjacent match.py receipt confirms the full unit."
     },
-    "_ZNK2nw3snd15RomSoundArchive13OpenExtStreamEPviPKcjj": {
-      "address": 2041080,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_RomSoundArchive.cpp:87: slot 5 of nw::snd::RomSoundArchive vtable 0x2247f0 (vptr set by its ctor func_00146f44 and dtor 0x1d40a8) = slot 5 of compiled upstream _ZTVN2nw3snd15RomSoundArchiveE."
-    },
-    "_ZNK2nw3snd15RomSoundArchive13RomFileStream4TellEv": {
-      "address": 2037928,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/io/io_RomFileStream.h:25: slot 21 of nw::snd::RomSoundArchive::RomFileStream vtable 0x224628 (vptr set by its two ctors func_001d3574/func_001d36fc) = slot 21 of compiled upstream _ZTVN2nw3snd15RomSoundArchive13RomFileStreamE."
-    },
-    "_ZNK2nw3snd15RomSoundArchive13RomFileStream7GetSizeEv": {
-      "address": 2037960,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/io/io_RomFileStream.h:24: slot 15 of nw::snd::RomSoundArchive::RomFileStream vtable 0x224628 (vptr set by its two ctors func_001d3574/func_001d36fc) = slot 15 of compiled upstream _ZTVN2nw3snd15RomSoundArchive13RomFileStreamE."
-    },
-    "_ZNK2nw3snd15RomSoundArchive21detail_GetFileAddressEj": {
-      "address": 2041364,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_RomSoundArchive.h:20: slot 2 of nw::snd::RomSoundArchive vtable 0x2247f0 (vptr set by its ctor func_00146f44 and dtor 0x1d40a8) = slot 2 of compiled upstream _ZTVN2nw3snd15RomSoundArchiveE."
-    },
-    "_ZNK2nw3snd16SoundDataManager18GetRequiredMemSizeEPKNS0_12SoundArchiveE": {
-      "address": 1326852,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_SoundDataManager.cpp:29: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_SoundDataManager.cpp (up-game/up-middleware, 227 invariant bits)."
-    },
-    "_ZNK2nw3snd16SoundDataManager21detail_GetFileAddressEj": {
-      "address": 1485100,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_SoundDataManager.h:41: Medium-confidence fingerprint of SoundDataManager::detail_GetFileAddress: tail call through vtable slot 5, which is GetFileAddressImpl in the upstream SoundDataManager vtable; callers are SoundArchivePlayer setup paths."
-    },
-    "_ZNK2nw3snd16SoundDataManager23GetFileAddressFromTableEj": {
-      "address": 2037860,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_SoundDataManager.cpp:187: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_SoundDataManager.cpp (up-game/up-middleware, 352 invariant bits)."
-    },
-    "_ZNK2nw3snd18MemorySoundArchive16MemoryFileStream4TellEv": {
-      "address": 2039824,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_MemorySoundArchive.h:54: slot 21 of nw::snd::MemorySoundArchive::MemoryFileStream vtable 0x22477c (vptr set by named MemoryFileStream::MemoryFileStream(const void*)) = slot 21 of compiled upstream _ZTVN2nw3snd18MemorySoundArchive16MemoryFileStreamE."
-    },
-    "_ZNK2nw3snd18MemorySoundArchive16MemoryFileStream7CanReadEv": {
-      "address": 2039832,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_MemorySoundArchive.h:48: slot 3 of nw::snd::MemorySoundArchive::MemoryFileStream vtable 0x22477c (vptr set by named MemoryFileStream::MemoryFileStream(const void*)) = slot 3 of compiled upstream _ZTVN2nw3snd18MemorySoundArchive16MemoryFileStreamE."
-    },
-    "_ZNK2nw3snd18MemorySoundArchive16MemoryFileStream7CanSeekEv": {
-      "address": 2039840,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_MemorySoundArchive.h:45: slot 19 of nw::snd::MemorySoundArchive::MemoryFileStream vtable 0x22477c (vptr set by named MemoryFileStream::MemoryFileStream(const void*)) = slot 19 of compiled upstream _ZTVN2nw3snd18MemorySoundArchive16MemoryFileStreamE."
-    },
-    "_ZNK2nw3snd18MemorySoundArchive16MemoryFileStream7GetSizeEv": {
-      "address": 2039848,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_MemorySoundArchive.h:55: slot 15 of nw::snd::MemorySoundArchive::MemoryFileStream vtable 0x22477c (vptr set by named MemoryFileStream::MemoryFileStream(const void*)) = slot 15 of compiled upstream _ZTVN2nw3snd18MemorySoundArchive16MemoryFileStreamE."
-    },
     "_ZNK2nw3snd8internal10CurveAdshr8GetValueEv": {
       "address": 1382884,
       "evidence": "Unique relocation-masked fingerprint under the frozen middleware profile of sources/libraries/snd/snd_CurveAdshr.cpp at NintendoWare4Ctr 15ddb5632db5a6f0d2f46e3827fc78df468684bd; source confirmation in RESULT.json. Font filter targets additionally agree with the constructor's original vtable slots."
-    },
-    "_ZNK2nw3snd8internal13SequenceSound10IsPreparedEv": {
-      "address": 2037968,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_SequenceSound.h:127: slot 5 of SequenceSound vtable 0x2246b8 (vptr set by ctor 0x14b824 and dtor 0x1d3c2c) = slot 5 of compiled upstream _ZTVN2nw3snd8internal13SequenceSoundE."
     },
     "_ZNK2nw3snd8internal13WaveSoundFile13InfoBlockBody14GetWaveIdTableEv": {
       "address": 1281956,
@@ -6636,36 +4871,6 @@
       "address": 1251532,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_GroupFileReader.json; full-unit match receipt is beside this overlay."
     },
-    "_ZNK2nw3snd8internal15StreamSoundFile11ChannelInfo22GetDspAdpcmChannelInfoEv": {
-      "address": 1394668,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_StreamSoundFile.cpp:112: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_StreamSoundFile.cpp (game/middleware/up-game/up-middleware, 192 invariant bits)."
-    },
-    "_ZNK2nw3snd8internal15StreamSoundFile13InfoBlockBody17GetTrackInfoTableEv": {
-      "address": 2039652,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_StreamSoundFile.cpp:69: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_StreamSoundFile.cpp (middleware/up-middleware, 224 invariant bits)."
-    },
-    "_ZNK2nw3snd8internal15StreamSoundFile13InfoBlockBody18GetStreamSoundInfoEv": {
-      "address": 1564372,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_StreamSoundFile.cpp:59: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_StreamSoundFile.cpp (game/middleware/up-game/up-middleware, 192 invariant bits)."
-    },
-    "_ZNK2nw3snd8internal15StreamSoundFile13InfoBlockBody19GetChannelInfoTableEv": {
-      "address": 1565780,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_StreamSoundFile.cpp:80: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_StreamSoundFile.cpp (middleware/up-middleware, 224 invariant bits)."
-    },
-    "_ZNK2nw3snd8internal15StreamSoundFile14TrackInfoTable12GetTrackInfoEj": {
-      "address": 2039680,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_StreamSoundFile.cpp:93: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_StreamSoundFile.cpp (game/middleware/up-game/up-middleware, 416 invariant bits)."
-    },
-    "_ZNK2nw3snd8internal15StreamSoundFile16ChannelInfoTable14GetChannelInfoEj": {
-      "address": 1394692,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_StreamSoundFile.cpp:102: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_StreamSoundFile.cpp (game/middleware/up-game/up-middleware, 416 invariant bits)."
-    },
     "_ZNK2nw3snd8internal15WaveArchiveFile10FileHeader12GetFileBlockEv": {
       "address": 1327288,
       "kind": "function",
@@ -6686,19 +4891,9 @@
       "kind": "function",
       "evidence": "[INFERENCE] WaveArchiveFile::FileHeader::GetInfoBlockOffset(): offset of the toBlocks reference with type 0x6800 (26624, upstream GetReferenceBy(26624)); sole caller LoadWaveArchiveTable (bl at 0x00140834, right after GetFileBlockOffset at 0x00140828, the upstream order)."
     },
-    "_ZNK2nw3snd8internal16SoundArchiveFile10FileHeader16GetInfoBlockSizeEv": {
-      "address": 1341036,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_SoundArchiveFile.cpp:111: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_SoundArchiveFile.cpp (game/middleware/up-game/up-middleware, 512 invariant bits)."
-    },
     "_ZNK2nw3snd8internal16SoundArchiveFile10FileHeader18GetFileBlockOffsetEv": {
       "address": 1352476,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_SoundArchiveFile.json; full-unit match receipt is beside this overlay."
-    },
-    "_ZNK2nw3snd8internal16SoundArchiveFile10FileHeader18GetInfoBlockOffsetEv": {
-      "address": 1341100,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_SoundArchiveFile.cpp:124: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_SoundArchiveFile.cpp (game/middleware/up-game/up-middleware, 512 invariant bits)."
     },
     "_ZNK2nw3snd8internal16SoundArchiveFile13InfoBlockBody13GetItemFileIdEj": {
       "address": 1313296,
@@ -6728,53 +4923,13 @@
       "address": 2040980,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_BiquadFilterPresets.json; full-unit match receipt is beside this overlay."
     },
-    "_ZNK2nw3snd8internal18BufferedFileStream4TellEv": {
-      "address": 2039732,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/io/io_FileStream.h: Slot 21 of vtable 0x22471c, whose vptr is stored by the already named BufferedFileStream ctor; slot 21 of the upstream nw::io::FileStream vtable (io_FileStream.h) is Tell."
-    },
-    "_ZNK2nw3snd8internal18BufferedFileStream7CanReadEv": {
-      "address": 2039776,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/io/io_FileStream.h: Slot 3 of vtable 0x22471c, whose vptr is stored by the already named BufferedFileStream ctor; slot 3 of the upstream nw::io::FileStream vtable (io_FileStream.h) is CanRead."
-    },
-    "_ZNK2nw3snd8internal18BufferedFileStream7CanSeekEv": {
-      "address": 2039792,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/io/io_FileStream.h: Slot 19 of vtable 0x22471c, whose vptr is stored by the already named BufferedFileStream ctor; slot 19 of the upstream nw::io::FileStream vtable (io_FileStream.h) is CanSeek."
-    },
-    "_ZNK2nw3snd8internal18BufferedFileStream7GetSizeEv": {
-      "address": 2039808,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/io/io_FileStream.h: Slot 15 of vtable 0x22471c, whose vptr is stored by the already named BufferedFileStream ctor; slot 15 of the upstream nw::io::FileStream vtable (io_FileStream.h) is GetSize."
-    },
     "_ZNK2nw3snd8internal18SoundArchiveLoader30GetFileAddressFromSoundArchiveEj": {
       "address": 2041372,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-game/sources/libraries/snd/snd_SoundArchiveLoader.json; full-unit match receipt is beside this overlay."
     },
-    "_ZNK2nw3snd8internal19BiquadFilterBpf102415GetCoefficientsEifPN2nn3snd3CTR24BiquadFilterCoefficientsE": {
-      "address": 2041400,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_BiquadFilterPresets.cpp:598: slot 2 of nw::snd::internal::BiquadFilterBpf1024 vtable 0x22482c (vptr set by the preset static initializer func_00215120) = slot 2 of compiled upstream _ZTVN2nw3snd8internal19BiquadFilterBpf1024E."
-    },
-    "_ZNK2nw3snd8internal19BiquadFilterBpf204815GetCoefficientsEifPN2nn3snd3CTR24BiquadFilterCoefficientsE": {
-      "address": 2041500,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_BiquadFilterPresets.cpp:611: slot 2 of nw::snd::internal::BiquadFilterBpf2048 vtable 0x224840 (vptr set by func_00215120) = slot 2 of compiled upstream _ZTVN2nw3snd8internal19BiquadFilterBpf2048E."
-    },
     "_ZNK2nw3snd8internal19WaveSoundFileReader12ReadNoteInfoEPNS1_17WaveSoundNoteInfoEjj": {
       "address": 1595236,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_WaveSoundFileReader.json; full-unit match receipt is beside this overlay."
-    },
-    "_ZNK2nw3snd8internal21PlayerHeapDataManager23GetFileAddressFromTableEj": {
-      "address": 2041792,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_PlayerHeapDataManager.cpp:95: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_PlayerHeapDataManager.cpp (middleware/up-middleware, 736 invariant bits)."
-    },
-    "_ZNK2nw3snd8internal21StreamSoundFileReader17IsValidFileHeaderEPKv": {
-      "address": 2042004,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_StreamSoundFileReader.cpp:118: Ignores this, checks the CSTM signature and the 2.0.0.0..2.3.1.0 version range - StreamSoundFileReader::IsValidFileHeader(const void*) const (same test inlined in Initialize 0x1d47c8)."
     },
     "_ZNK2nw3snd8internal21WaveArchiveFileReader11GetWaveFileEj": {
       "address": 1588220,
@@ -6801,36 +4956,6 @@
       "kind": "function",
       "evidence": "[INFERENCE] SoundArchiveFileReader::GetItemFileId(ItemId): sole caller SoundArchive::GetItemFileId (0x0018d514, which passes m_pFileReader at SoundArchive+4); forwards m_pInfoBlockBody (+0x3c) to SoundArchiveFile::InfoBlockBody::GetItemFileId (0x00140a10)."
     },
-    "_ZNK2nw3snd8internal6driver12VoiceManager13GetVoiceCountEv": {
-      "address": 1365920,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_VoiceManager.cpp:190: Under the SoundThread lock (SoundThread::GetInstance 0x185d1c) sums a per-voice count over the voice list; called on VoiceManager::GetInstance() from SoundThread::CalcProcessCost 0x14ba3c (inlined SoundSystem::GetVoiceCount)."
-    },
-    "_ZNK2nw3snd8internal6driver16BasicSoundPlayer9GetFxSendENS0_6AuxBusE": {
-      "address": 1563184,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_BasicSoundPlayer.cpp:70: Medium-confidence fingerprint of BasicSoundPlayer::GetFxSend (reads +0x38+4*bus); callers include SequenceTrack::UpdateChannelParam 0x17db3c."
-    },
-    "_ZNK2nw3snd8internal6driver5Voice23GetCurrentPlayingSampleEv": {
-      "address": 2043640,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_Voice.cpp:575: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_Voice.cpp (up-game/up-middleware, 136 invariant bits)."
-    },
-    "_ZNK2nw3snd8internal6driver5Voice9GetFormatEv": {
-      "address": 2043692,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_Voice.cpp:420: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_Voice.cpp (up-game/up-middleware, 160 invariant bits)."
-    },
-    "_ZNK2nw3snd8internal6driver9MmlParser17NoteOnCommandProcEPNS2_16MmlSequenceTrackEiiib": {
-      "address": 2047568,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_MmlParser.cpp:742: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_MmlParser.cpp (up-middleware, 291 invariant bits)."
-    },
-    "_ZNK2nw3snd8internal6driver9MmlParser7ReadArgEPPKhPNS2_19SequenceSoundPlayerEPNS2_13SequenceTrackENS3_10SeqArgTypeE": {
-      "address": 1462012,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_MmlParser.cpp:783: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_MmlParser.cpp (up-middleware, 2409 invariant bits)."
-    },
     "_ZNK2nw3snd8internal8BankFile10FileHeader12GetInfoBlockEv": {
       "address": 1352768,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_BankFile.json; full-unit match receipt is beside this overlay."
@@ -6839,11 +4964,6 @@
       "address": 2049212,
       "kind": "function",
       "evidence": "[INFERENCE] Exact ARMCC C++ mangled symbol for nw::snd::internal::BankFile::InfoBlockBody::GetInstrument(int) const emitted by src/nw4c/snd/snd_bank_file_get_instrument.cpp; matches include/nw/snd/snd_BankFile.h:40 and byte-exact MATCH at 0x001f44bc (68 B) under middleware profile."
-    },
-    "_ZNK2nw3snd8internal8PoolImpl9CountImplEv": {
-      "address": 2049932,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_InstancePool.cpp:60: unique high-confidence relocation-masked fingerprint of compiled upstream snd/snd_InstancePool.cpp (game/middleware/up-game/up-middleware, 320 invariant bits)."
     },
     "_ZNK2nw3snd8internal8WaveFile10FileHeader12GetDataBlockEv": {
       "address": 2049972,
@@ -6873,46 +4993,6 @@
       "address": 1283228,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-middleware/sources/libraries/snd/snd_GroupFile.json; full-unit match receipt is beside this overlay."
     },
-    "_ZNK2nw3snd8internal9WaveSound10IsPreparedEv": {
-      "address": 2050240,
-      "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_WaveSound.h:33: slot 5 of nw::snd::internal::WaveSound vtable 0x224aac (vptr set by ctor func_0014bd78 and dtor 0x1d9c74) = slot 5 of compiled upstream _ZTVN2nw3snd8internal9WaveSoundE."
-    },
-    "_ZNK2nw4font11ResFontBase11GetLineFeedEv": {
-      "address": 2050440,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 font/font_ResFontBase.cpp:112: slot 9 of nw::font::ResFont vtable 0x224d30 (vptr set by named nw::font::ResFont::ResFont()) = slot 9 of compiled upstream _ZTVN2nw4font7ResFontE."
-    },
-    "_ZNK2nw4font11ResFontBase12GetCharWidthEt": {
-      "address": 2050452,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 font/font_ResFontBase.cpp:145: slot 14 of nw::font::ResFont vtable 0x224d30 (vptr set by named nw::font::ResFont::ResFont()) = slot 14 of compiled upstream _ZTVN2nw4font7ResFontE."
-    },
-    "_ZNK2nw4font11ResFontBase13GetCharWidthsEt": {
-      "address": 2050480,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 font/font_ResFontBase.cpp:150: slot 15 of nw::font::ResFont vtable 0x224d30 (vptr set by named nw::font::ResFont::ResFont()) = slot 15 of compiled upstream _ZTVN2nw4font7ResFontE."
-    },
-    "_ZNK2nw4font11ResFontBase14GetBaselinePosEv": {
-      "address": 2050860,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 font/font_ResFontBase.cpp:82: slot 19 of nw::font::ResFont vtable 0x224d30 (vptr set by named nw::font::ResFont::ResFont()) = slot 19 of compiled upstream _ZTVN2nw4font7ResFontE."
-    },
-    "_ZNK2nw4font11ResFontBase16GetCharacterCodeEv": {
-      "address": 2050876,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 font/font_ResFontBase.cpp:167: slot 18 of nw::font::ResFont vtable 0x224d30 (vptr set by named nw::font::ResFont::ResFont()) = slot 18 of compiled upstream _ZTVN2nw4font7ResFontE."
-    },
-    "_ZNK2nw4font11ResFontBase17GetActiveSheetNumEv": {
-      "address": 2050888,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 font/font_ResFontBase.cpp:337: slot 26 of nw::font::ResFont vtable 0x224d30 (vptr set by named nw::font::ResFont::ResFont()) = slot 26 of compiled upstream _ZTVN2nw4font7ResFontE."
-    },
-    "_ZNK2nw4font11ResFontBase25GetTextureWrapFilterValueEv": {
-      "address": 2051244,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 font/font_ResFontBase.cpp:332: slot 25 of nw::font::ResFont vtable 0x224d30 (vptr set by named nw::font::ResFont::ResFont()) = slot 25 of compiled upstream _ZTVN2nw4font7ResFontE."
-    },
     "_ZNK2nw4font11ResFontBase27IsLinearFilterEnableAtLargeEv": {
       "address": 2031624,
       "evidence": "Unique relocation-masked fingerprint under the frozen middleware profile of sources/libraries/font/font_ResFontBase.cpp at NintendoWare4Ctr 15ddb5632db5a6f0d2f46e3827fc78df468684bd; source confirmation in RESULT.json. Font filter targets additionally agree with the constructor's original vtable slots."
@@ -6920,26 +5000,6 @@
     "_ZNK2nw4font11ResFontBase27IsLinearFilterEnableAtSmallEv": {
       "address": 2031640,
       "evidence": "Unique relocation-masked fingerprint under the frozen middleware profile of sources/libraries/font/font_ResFontBase.cpp at NintendoWare4Ctr 15ddb5632db5a6f0d2f46e3827fc78df468684bd; source confirmation in RESULT.json. Font filter targets additionally agree with the constructor's original vtable slots."
-    },
-    "_ZNK2nw4font11ResFontBase8GetGlyphEPNS0_5GlyphEt": {
-      "address": 2050904,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 font/font_ResFontBase.cpp:156: slot 16 of nw::font::ResFont vtable 0x224d30 (vptr set by named nw::font::ResFont::ResFont()) = slot 16 of compiled upstream _ZTVN2nw4font7ResFontE."
-    },
-    "_ZNK2nw4font11ResFontBase8GetWidthEv": {
-      "address": 2051284,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 font/font_ResFontBase.cpp:62: slot 2 of nw::font::ResFont vtable 0x224d30 (vptr set by named nw::font::ResFont::ResFont()) = slot 2 of compiled upstream _ZTVN2nw4font7ResFontE."
-    },
-    "_ZNK2nw4font11ResFontBase9GetAscentEv": {
-      "address": 2051296,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 font/font_ResFontBase.cpp:72: slot 4 of nw::font::ResFont vtable 0x224d30 (vptr set by named nw::font::ResFont::ResFont()) = slot 4 of compiled upstream _ZTVN2nw4font7ResFontE."
-    },
-    "_ZNK2nw4font11ResFontBase9GetHeightEv": {
-      "address": 2051308,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 font/font_ResFontBase.cpp:67: slot 3 of nw::font::ResFont vtable 0x224d30 (vptr set by named nw::font::ResFont::ResFont()) = slot 3 of compiled upstream _ZTVN2nw4font7ResFontE."
     },
     "_ZNK2nw4font4Font17GetCharStrmReaderEw": {
       "address": 2051320,
@@ -7057,41 +5117,9 @@
       "address": 2242140,
       "evidence": "[INFERENCE] Vtable header 8 bytes before ROM address point 0x00223664 (slots 0..1 VFE-null, slot 2 = 0x0015f5a4)."
     },
-    "_ZTVN2nw3gfx13FragmentLightE": {
-      "address": 2244148,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x223e3c - 8; slot layout matches compiled upstream _ZTVN2nw3gfx13FragmentLightE (slots 0,2,10 named in names_delta.json)."
-    },
     "_ZTVN2nw3gfx13ShaderProgramE": {
       "address": 2244224,
       "evidence": "Original relocation destination at 0x001167e8 from located public gfx_ShaderProgram section; adjacent match.py receipt confirms the full unit."
-    },
-    "_ZTVN2nw3gfx13TransformNodeE": {
-      "address": 2244240,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x223e98 - 8; slot layout matches compiled upstream _ZTVN2nw3gfx13TransformNodeE (slots 0,2,5 named in names_delta.json)."
-    },
-    "_ZTVN2nw3gfx14OnScreenBufferE": {
-      "address": 2244292,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x223ecc - 8; slot layout matches compiled upstream _ZTVN2nw3gfx14OnScreenBufferE (slots 3,4 named in names_delta.json)."
-    },
-    "_ZTVN2nw3gfx23LookAtTargetViewUpdaterE": {
-      "address": 2244404,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x223f3c - 8; slot layout matches compiled upstream _ZTVN2nw3gfx23LookAtTargetViewUpdaterE (slots 0,4 named in names_delta.json)."
-    },
-    "_ZTVN2nw3gfx28PerspectiveProjectionUpdaterE": {
-      "address": 2244500,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x223f9c - 8; slot layout matches compiled upstream _ZTVN2nw3gfx28PerspectiveProjectionUpdaterE (slots 0 named in names_delta.json)."
-    },
-    "_ZTVN2nw3gfx5LightE": {
-      "address": 2244644,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x22402c - 8; slot layout matches compiled upstream _ZTVN2nw3gfx5LightE (slots 0,2 named in names_delta.json)."
-    },
-    "_ZTVN2nw3gfx6CameraE": {
-      "address": 2244704,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x224068 - 8; slot layout matches compiled upstream _ZTVN2nw3gfx6CameraE (slots 0,2 named in names_delta.json)."
-    },
-    "_ZTVN2nw3gfx9SceneNodeE": {
-      "address": 2244772,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x2240ac - 8; slot layout matches compiled upstream _ZTVN2nw3gfx9SceneNodeE (slots 0,2 named in names_delta.json)."
     },
     "_ZTVN2nw3lyt16ResourceAccessorE": {
       "address": 2244820,
@@ -7102,53 +5130,13 @@
       "address": 2244896,
       "evidence": "Original relocation destination at 0x001405a0 in relocation-masked located _ZN2nw3lyt19ArcResourceAccessorC1Ev; complete source confirmation is recorded in match/lyt_ArcResourceAccessor/lyt_ArcResourceAccessor.result.json."
     },
-    "_ZTVN2nw3lyt4PaneE": {
-      "address": 2244968,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x224170 - 8; slot layout matches compiled upstream _ZTVN2nw3lyt4PaneE (slots 0,4,8,9,10,14,18,19,23 named in names_delta.json)."
-    },
     "_ZTVN2nw3lyt5GroupE": {
       "address": 2245088,
       "evidence": "nm143 native Group constructor's bound vtable reference; ARM C++ ABI header precedes the installed data_002241e8 address point. No function alias."
     },
-    "_ZTVN2nw3lyt6DrawerE": {
-      "address": 2245104,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x2241f8 - 8; slot layout matches compiled upstream _ZTVN2nw3lyt6DrawerE (slots 1,2,3,4 named in names_delta.json)."
-    },
     "_ZTVN2nw3lyt6LayoutE": {
       "address": 2245140,
       "evidence": "Original relocation destination at 0x0018693c from located public lyt_Layout__Layout section; full source confirmation is in the adjacent receipt."
-    },
-    "_ZTVN2nw3lyt6WindowE": {
-      "address": 2245216,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x224268 - 8; slot layout matches compiled upstream _ZTVN2nw3lyt6WindowE (slots 0,9,10,12 named in names_delta.json)."
-    },
-    "_ZTVN2nw3lyt7PictureE": {
-      "address": 2245352,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x2242f0 - 8; slot layout matches compiled upstream _ZTVN2nw3lyt7PictureE (slots 0,1,8,9,10,14,18,19,23,26 named in names_delta.json)."
-    },
-    "_ZTVN2nw3lyt7TextBoxE": {
-      "address": 2245480,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x224370 - 8; slot layout matches compiled upstream _ZTVN2nw3lyt7TextBoxE (slots 1,28,29,30 named in names_delta.json)."
-    },
-    "_ZTVN2nw3lyt8BoundingE": {
-      "address": 2245616,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x2243f8 - 8; slot layout matches compiled upstream _ZTVN2nw3lyt8BoundingE (slots 0 named in names_delta.json)."
-    },
-    "_ZTVN2nw3lyt8MaterialE": {
-      "address": 2245752,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x224480 - 8; slot layout matches compiled upstream _ZTVN2nw3lyt8MaterialE (slots 0,1,3,5,6,8 named in names_delta.json)."
-    },
-    "_ZTVN2nw3snd15RomSoundArchive13RomFileStreamE": {
-      "address": 2246176,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x224628 - 8; slot layout matches compiled upstream _ZTVN2nw3snd15RomSoundArchive13RomFileStreamE (slots 3,9,14,15,16,19,21 named in names_delta.json)."
-    },
-    "_ZTVN2nw3snd15RomSoundArchiveE": {
-      "address": 2246632,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x2247f0 - 8; slot layout matches compiled upstream _ZTVN2nw3snd15RomSoundArchiveE (slots 0,2,4,5 named in names_delta.json)."
-    },
-    "_ZTVN2nw3snd16SoundDataManagerE": {
-      "address": 2245868,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x2244f4 - 8; slot layout matches compiled upstream _ZTVN2nw3snd16SoundDataManagerE (slots 2 named in names_delta.json)."
     },
     "_ZTVN2nw3snd18MemorySoundArchive16MemoryFileStreamE": {
       "address": 2246516,
@@ -7163,140 +5151,21 @@
       "kind": "data",
       "evidence": "[INFERENCE] External vtable reference stored by nw::snd::FxReverb::FxReverb() at 0x00224574 (not emitted by the constructor TU)."
     },
-    "_ZTVN2nw3snd8internal10BasicSoundE": {
-      "address": 2246036,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x22459c - 8; slot layout matches compiled upstream _ZTVN2nw3snd8internal10BasicSoundE (slots 3,4,9 named in names_delta.json)."
-    },
-    "_ZTVN2nw3snd8internal13SequenceSound12DataLoadTaskE": {
-      "address": 2247140,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x2249ec - 8; slot layout matches compiled upstream _ZTVN2nw3snd8internal13SequenceSound12DataLoadTaskE (slots 2 named in names_delta.json)."
-    },
-    "_ZTVN2nw3snd8internal13SequenceSoundE": {
-      "address": 2246320,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x2246b8 - 8; slot layout matches compiled upstream _ZTVN2nw3snd8internal13SequenceSoundE (slots 1,3,4,5,6,7,8,9 named in names_delta.json)."
-    },
-    "_ZTVN2nw3snd8internal15BiquadFilterHpfE": {
-      "address": 2246380,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x2246f4 - 8; slot layout matches compiled upstream _ZTVN2nw3snd8internal15BiquadFilterHpfE (slots 0 named in names_delta.json)."
-    },
-    "_ZTVN2nw3snd8internal15BiquadFilterLpfE": {
-      "address": 2246400,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x224708 - 8; slot layout matches compiled upstream _ZTVN2nw3snd8internal15BiquadFilterLpfE (slots 0 named in names_delta.json)."
-    },
-    "_ZTVN2nw3snd8internal18BiquadFilterBpf512E": {
-      "address": 2246612,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x2247dc - 8; slot layout matches compiled upstream _ZTVN2nw3snd8internal18BiquadFilterBpf512E (slots 0 named in names_delta.json)."
-    },
     "_ZTVN2nw3snd8internal18SoundArchiveLoaderE": {
       "address": 2246664,
       "evidence": "Original relocation destination at 0x00146ff4 from located public snd_SoundArchiveLoader section; full source confirmation is in the adjacent receipt."
-    },
-    "_ZTVN2nw3snd8internal19BiquadFilterBpf1024E": {
-      "address": 2246692,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x22482c - 8; slot layout matches compiled upstream _ZTVN2nw3snd8internal19BiquadFilterBpf1024E (slots 0,2 named in names_delta.json)."
-    },
-    "_ZTVN2nw3snd8internal19BiquadFilterBpf2048E": {
-      "address": 2246712,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x224840 - 8; slot layout matches compiled upstream _ZTVN2nw3snd8internal19BiquadFilterBpf2048E (slots 0,2 named in names_delta.json)."
     },
     "_ZTVN2nw3snd8internal21PlayerHeapDataManagerE": {
       "address": 2246732,
       "evidence": "Original relocation destination at 0x001d4550 from located public snd_PlayerHeapDataManager__PlayerHeapDataManager_PlayerHeapDataManager section; full source confirmation is in the adjacent receipt."
     },
-    "_ZTVN2nw3snd8internal4TaskE": {
-      "address": 2246792,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x224890 - 8; slot layout matches compiled upstream _ZTVN2nw3snd8internal4TaskE."
-    },
     "_ZTVN2nw3snd8internal6driver15DisposeCallbackE": {
       "address": 2246832,
       "evidence": "Original relocation destination at 0x001d454c from located public snd_PlayerHeapDataManager__PlayerHeapDataManager_PlayerHeapDataManager section; full source confirmation is in the adjacent receipt."
     },
-    "_ZTVN2nw3snd8internal6driver15WaveSoundPlayerE": {
-      "address": 2246872,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x2248e0 - 8; slot layout matches compiled upstream _ZTVN2nw3snd8internal6driver15WaveSoundPlayerE (slots 0,2,3,4,14,19,20,21 named in names_delta.json)."
-    },
-    "_ZTVN2nw3snd8internal6driver17StreamSoundPlayer18StreamDataLoadTaskE": {
-      "address": 2247024,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x224978 - 8; slot layout matches compiled upstream _ZTVN2nw3snd8internal6driver17StreamSoundPlayer18StreamDataLoadTaskE (slots 2 named in names_delta.json)."
-    },
-    "_ZTVN2nw3snd8internal6driver19SequenceSoundPlayerE": {
-      "address": 2247160,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x224a00 - 8; slot layout matches compiled upstream _ZTVN2nw3snd8internal6driver19SequenceSoundPlayerE (slots 0,2,3,4,5,6,8,15,20,22 named in names_delta.json)."
-    },
-    "_ZTVN2nw3snd8internal9WaveSound12DataLoadTaskE": {
-      "address": 2246852,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x2248cc - 8; slot layout matches compiled upstream _ZTVN2nw3snd8internal9WaveSound12DataLoadTaskE (slots 2 named in names_delta.json)."
-    },
-    "_ZTVN2nw3snd8internal9WaveSoundE": {
-      "address": 2247332,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x224aac - 8; slot layout matches compiled upstream _ZTVN2nw3snd8internal9WaveSoundE (slots 1,3,4,5,6,7,8,9 named in names_delta.json)."
-    },
-    "_ZTVN2nw4font10RectDrawerE": {
-      "address": 2247664,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x224bf8 - 8; slot layout matches compiled upstream _ZTVN2nw4font10RectDrawerE (slots 0,3,4 named in names_delta.json)."
-    },
     "_ZTVN2nw4font11ResFontBaseE": {
       "address": 2243792,
       "evidence": "Original relocation destination at 0x00113ea8 in relocation-masked located _ZN2nw4font11ResFontBaseC1Ev; complete source confirmation is recorded in match/font_ResFontBase_ctor/font_ResFontBase_ctor.result.json."
-    },
-    "_ZTVN2nw4font7ResFontE": {
-      "address": 2247976,
-      "evidence": "NW4C 15ddb56: vtable header (offset-to-top 0, typeinfo 0) at vptr 0x224d30 - 8; slot layout matches compiled upstream _ZTVN2nw4font7ResFontE (slots 2,3,4,9,14,15,16,18,19,25,26 named in names_delta.json)."
-    },
-    "_ZThn12_N2nw3snd8internal21PlayerHeapDataManager21SetFileAddressToTableEjPKv": {
-      "address": 2051420,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_PlayerHeapDataManager.cpp:68: slot 10 of nw::snd::internal::PlayerHeapDataManager vtable 0x224854 (vptr set by named PlayerHeapDataManager::PlayerHeapDataManager()) = slot 10 of compiled upstream _ZTVN2nw3snd8internal21PlayerHeapDataManagerE."
-    },
-    "_ZThn12_NK2nw3snd8internal21PlayerHeapDataManager18GetFileAddressImplEj": {
-      "address": 2051644,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_PlayerHeapDataManager.cpp:107: slot 12 of nw::snd::internal::PlayerHeapDataManager vtable 0x224854 (vptr set by named PlayerHeapDataManager::PlayerHeapDataManager()) = slot 12 of compiled upstream _ZTVN2nw3snd8internal21PlayerHeapDataManagerE."
-    },
-    "_ZThn68_N2nw3snd8internal6driver15WaveSoundPlayer14InvalidateDataEPKvS5_": {
-      "address": 2051656,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 snd/snd_WaveSoundPlayer.cpp:78: slot 14 of nw::snd::internal::driver::WaveSoundPlayer vtable 0x2248e0 (vptr set by ctor func_0014d544 and dtor 0x1d603c) = slot 14 of compiled upstream _ZTVN2nw3snd8internal6driver15WaveSoundPlayerE."
-    },
-    "_ZThn68_N2nw3snd8internal6driver17StreamSoundPlayer21OnShutdownSoundThreadEv": {
-      "address": 2051752,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_StreamSoundPlayer.h:85: slot 16 of nw::snd::internal::driver::StreamSoundPlayer vtable 0x2249a0 (vptr set by its ctor/dtor (game-named _ZN16SoundVoiceObjectC1Ev/_ZN15SceneControllerD1Ev)) = slot 16 of compiled upstream _ZTVN2nw3snd8internal6driver17StreamSoundPlayerE."
-    },
-    "_ZThn68_N2nw3snd8internal6driver17StreamSoundPlayer24OnUpdateFrameSoundThreadEv": {
-      "address": 1933480,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_StreamSoundPlayer.h:83: slot 14 of nw::snd::internal::driver::StreamSoundPlayer vtable 0x2249a0 (vptr set by its ctor/dtor (game-named _ZN16SoundVoiceObjectC1Ev/_ZN15SceneControllerD1Ev)) = slot 14 of compiled upstream _ZTVN2nw3snd8internal6driver17StreamSoundPlayerE."
-    },
-    "_ZThn68_N2nw3snd8internal6driver17StreamSoundPlayer24OnUpdateVoiceSoundThreadEv": {
-      "address": 1931364,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_StreamSoundPlayer.h:84: slot 15 of nw::snd::internal::driver::StreamSoundPlayer vtable 0x2249a0 (vptr set by its ctor/dtor (game-named _ZN16SoundVoiceObjectC1Ev/_ZN15SceneControllerD1Ev)) = slot 15 of compiled upstream _ZTVN2nw3snd8internal6driver17StreamSoundPlayerE."
-    },
-    "_ZThn68_N2nw3snd8internal6driver19SequenceSoundPlayer14InvalidateDataEPKvS5_": {
-      "address": 2051764,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_SequenceSoundPlayer.cpp:364: slot 15 of nw::snd::internal::driver::SequenceSoundPlayer vtable 0x224a00 (vptr set by ctor func_0014d690 and dtor 0x1d9050) = slot 15 of compiled upstream _ZTVN2nw3snd8internal6driver19SequenceSoundPlayerE."
-    },
-    "_ZThn80_N2nw3snd8internal6driver15WaveSoundPlayer21OnShutdownSoundThreadEv": {
-      "address": 2051924,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_WaveSoundPlayer.h:67: slot 21 of nw::snd::internal::driver::WaveSoundPlayer vtable 0x2248e0 (vptr set by ctor func_0014d544 and dtor 0x1d603c) = slot 21 of compiled upstream _ZTVN2nw3snd8internal6driver15WaveSoundPlayerE."
-    },
-    "_ZThn80_N2nw3snd8internal6driver15WaveSoundPlayer24OnUpdateFrameSoundThreadEv": {
-      "address": 1924248,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_WaveSoundPlayer.h:66: slot 19 of nw::snd::internal::driver::WaveSoundPlayer vtable 0x2248e0 (vptr set by ctor func_0014d544 and dtor 0x1d603c) = slot 19 of compiled upstream _ZTVN2nw3snd8internal6driver15WaveSoundPlayerE."
-    },
-    "_ZThn80_N2nw3snd8internal6driver19SequenceSoundPlayer21OnShutdownSoundThreadEv": {
-      "address": 2051936,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_SequenceSoundPlayer.h:156: slot 22 of nw::snd::internal::driver::SequenceSoundPlayer vtable 0x224a00 (vptr set by ctor func_0014d690 and dtor 0x1d9050) = slot 22 of compiled upstream _ZTVN2nw3snd8internal6driver19SequenceSoundPlayerE."
-    },
-    "_ZThn80_N2nw3snd8internal6driver19SequenceSoundPlayer24OnUpdateFrameSoundThreadEv": {
-      "address": 1935836,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 include/nw/snd/snd_SequenceSoundPlayer.h:155: slot 20 of nw::snd::internal::driver::SequenceSoundPlayer vtable 0x224a00 (vptr set by ctor func_0014d690 and dtor 0x1d9050) = slot 20 of compiled upstream _ZTVN2nw3snd8internal6driver19SequenceSoundPlayerE."
     },
     "_ZZ16matrix34IdentityvE14identity_value": {
       "address": 5124644,
