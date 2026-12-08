@@ -2,14 +2,11 @@
 #include <string.h>
 #include "game/matrix.h"
 
-/* [INFERENCE] Sine of an angle in fixed-index units of 256 per turn (the shared
- * table data_0021b100 holds one turn in 256 entries, entry 64 = 1.0, and the index
- * is masked with & 0xff; the same units as atan2 func_001c5c7c and atan
- * func_001c5bc0): the magnitude is first reduced modulo 65536 when it reaches
- * 65536.0 (bit-pattern compare, as the original does), which only keeps the
- * float-to-u16 conversion in range (65536 is a multiple of 256); the table entry
- * is interpolated by the fractional index, and the sign follows the input.
- * func_00182cc4 (float remainder) is declared in game/matrix.h. */
+/* [INFERENCE] Sine of an angle in fixed-index units (65536 per turn) using the
+ * shared 256-entry table: the magnitude is reduced modulo 65536 when it reaches
+ * 65536.0 (bit-pattern compare, as the original does), the table entry is
+ * interpolated by the fractional index, and the sign follows the input. */
+extern float func_00182cc4(float value, float divisor);
 
 static int float_bits(float value)
 {

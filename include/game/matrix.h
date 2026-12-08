@@ -34,9 +34,6 @@ extern struct Matrix44 *func_001944f0(struct Matrix44 *destination, const struct
 extern struct Matrix34 *func_00195334(struct Matrix34 *destination, const struct Matrix34 *source);
 extern const struct TrigEntry data_0021b100[];
 extern float func_0014b2b0(unsigned angle);
-/* [INFERENCE] Float remainder (fmodf-like; uncredited) that the fixed-index trig
- * functions use to bound an angle before the float-to-u16 conversion. */
-extern float func_00182cc4(float value, float divisor);
 /* [INFERENCE] Arctangent of a ratio in [0, 1] in fixed-index angle units (table interpolation);
  * called by the atan2 func_001c5c7c. */
 extern float func_001c5bc0(float ratio);

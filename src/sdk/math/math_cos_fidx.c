@@ -1,6 +1,7 @@
-#include "game/matrix.h"
-
 typedef union FloatBits { float value; int bits; } FloatBits;
+struct TrigEntry { float sine, cosine, sine_step, cosine_step; };
+extern const struct TrigEntry data_0021b100[];
+extern float func_00182cc4(float value, float divisor);
 extern float fabsf(float value);
 
 static __forceinline int float_bits(float value)
