@@ -2,6 +2,7 @@
 #include "game/resource_runtime.h"
 #include "game/screen.h"
 
+/* Keep both initialization layers: flattening them changes register allocation. */
 static void initialize_slot(struct PairHandle *slot, int index, float depth)
 {
     struct NameTable *table = bss_00290e60[index];

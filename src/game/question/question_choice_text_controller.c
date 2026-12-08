@@ -1,3 +1,5 @@
+/* [INFERENCE] R1 removed-helper identities: tier4_item_hint_id, tier4_item_hint_detail_text, tier4_page_count and tier4_item_name_count.
+ * Their separate objects witness the rewrites, not historical source names. */
 #include "game/animation.h"
 #include "game/character_panel.h"
 #include "game/controller.h"

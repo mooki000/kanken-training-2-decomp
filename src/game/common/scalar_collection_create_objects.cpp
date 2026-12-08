@@ -3,6 +3,7 @@
 #include "game/screen_operations.h"
 #include "game/selection_collections.h"
 
+/* This factory wrapper retains the matching register assignment at the creation site. */
 static ResourceEvent *create_scalar_object(const ResourceDescriptor *descriptor,
                                                          float depth)
 {

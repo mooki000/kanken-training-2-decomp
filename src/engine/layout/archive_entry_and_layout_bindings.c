@@ -1,5 +1,6 @@
 #include "game/functions.h"
 #include "game/resource_tables.h"
+#include "game/screen.h"
 
 /* Keep the observed out-of-line calls while compiling these leaf queries together. */
 __declspec(noinline) unsigned func_0018269c(int id, int index)
@@ -34,7 +35,7 @@ __declspec(noinline) struct DetailEntry *func_001851f0(int id, int index)
     return 0;
 }
 
-unsigned char *func_001971a0(uintptr_t resource, int index)
+__declspec(noinline) unsigned char *func_001971a0(uintptr_t resource, int index)
 {
     struct DetailEntry *entry;
     unsigned start, offset;
@@ -50,4 +51,27 @@ unsigned char *func_001971a0(uintptr_t resource, int index)
                (offset - start);
     }
     return (unsigned char *)data_0023fd80 + data_0023fd80[index];
+}
+
+/* [INFERENCE] Binds one archive entry (Archive_GetEntryData) to a display object's
+ * layout/animation slot; `slot` selects the binding (0x10 or 0x20). */
+extern __softfp void func_00196e14(struct DisplayObject *display, int index, int slot,
+                                   unsigned char *data, float value);
+
+/* [INFERENCE] Single-slot variant of Display_BindLayoutFromArchive. */
+__softfp void func_001814e8(struct DisplayObject *display, int index, uintptr_t resource,
+                            int entry, float value)
+{
+    unsigned char *data = func_001971a0(resource, entry);
+    func_00196e14(display, index, 0x20, data, value);
+}
+
+/* Display_BindLayoutFromArchive (config/names.json). Archive_GetEntryData is defined
+ * above in this unit; the original keeps `first` in s0 across that call. */
+__softfp void func_00181520(struct DisplayObject *display, int index, uintptr_t resource,
+                            int entry, float first, float second)
+{
+    unsigned char *data = func_001971a0(resource, entry);
+    func_00196e14(display, index, 0x10, data, first);
+    func_00196e14(display, index, 0x20, data, second);
 }

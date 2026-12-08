@@ -1,6 +1,6 @@
 #include "game/widget_slots.h"
 
-void func_001667e8(struct WidgetSlot **slots, int active, int count)
+void func_001667e8(struct AssetSlot **slots, int active, int count)
 {
     int i;
     float x = -111.0f;

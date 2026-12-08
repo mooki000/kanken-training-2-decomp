@@ -3,6 +3,7 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: public header unchanged except standalone relative include paths
+ * Modified 2026-12-08: move the default constructor out of line for retail array construction.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #pragma once
@@ -36,7 +37,7 @@ public:
     static const u32 MAGENTA = 0xFF00FFFF;
     static const u32 CYAN    = 0x00FFFFFF;
 
-    Color8() { SetU32(WHITE); }
+    Color8();
     Color8(u32 color) { SetU32(color); }
     Color8(s32 r, s32 g, s32 b, s32 a) : r(r), g(g), b(b), a(a) {}
     ~Color8() {}

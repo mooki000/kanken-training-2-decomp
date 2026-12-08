@@ -1,26 +1,15 @@
-struct ResetEntry {
-    unsigned values[4];
-};
-struct ResetEntryCollection {
-    unsigned char reserved00[8];
-    unsigned char selected;
-    unsigned char reserved09[3];
-    int count;
-    unsigned char reserved10[8];
-    struct ResetEntry **entries;
-    unsigned char *flags;
-};
+#include "game/item_pages.h"
 
-void func_0015f7e4(struct ResetEntryCollection *collection)
+void func_0015f7e4(struct ItemPage *page)
 {
     int i;
-    collection->selected = 255;
-    for (i = 0; i < collection->count; ++i) {
-        struct ResetEntry *entry = collection->entries[i];
-        entry->values[0] = 0;
-        entry->values[1] = 0;
-        entry->values[2] = 0;
-        entry->values[3] = 0;
-        collection->flags[i] = 0;
+    page->cached_kind = -1;
+    for (i = 0; i < page->count; ++i) {
+        unsigned short *row = page->values[i];
+        int j;
+        /* The row local and eight code-unit stores compile to four word clears. */
+        for (j = 0; j < 8; ++j)
+            row[j] = 0;
+        page->flags[i] = 0;
     }
 }

@@ -20,8 +20,8 @@ extern "C" {
 #endif
 /* [INFERENCE] Six- and four-handle cleanup protocols; each handle owns its
  * ResourceEvent pointer. The entries do not free the handle vectors. */
-extern void func_00168618(struct DisplayHandle **handles);
-extern void func_001685c0(struct DisplayHandle **handles);
+extern void func_00168618(struct AssetSlot **handles);
+extern void func_001685c0(struct AssetSlot **handles);
 extern struct TimedDisplayController *func_001c3010(struct TimedDisplayController *controller);
 #ifdef __cplusplus
 }

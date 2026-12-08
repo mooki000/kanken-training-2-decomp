@@ -3,6 +3,8 @@
 
 /* [INFERENCE] Creates the display object for one enabled widget slot from its
  * name table on the lower screen (4), active, with a per-slot depth. */
+/* Declaring target_screen and active before the depth preserves scheduling
+ * versus passing the two constant call arguments directly. */
 static void create_slot(struct Screen *screen, int index)
 {
     struct WidgetSlot *slot = screen->slots[index];

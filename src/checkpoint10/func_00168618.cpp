@@ -4,19 +4,19 @@
 #include "game/command_state.h"
 #include "game/pane_descriptors.h"
 
-static inline void reset_handle(DisplayHandle *handle)
+static inline void reset_handle(AssetSlot *handle)
 {
     if (handle)
-        handle->object = 0;
+        handle->asset = 0;
 }
 
-extern "C" void func_00168618(DisplayHandle **handles)
+extern "C" void func_00168618(AssetSlot **handles)
 {
     for (int i = 0; i < 6; ++i) {
-        DisplayHandle *handle = handles[i];
+        AssetSlot *handle = handles[i];
         if (handle) {
-            if (handle->object)
-                func_00183208(handle->object);
+            if (handle->asset)
+                func_00183208(handle->asset);
             reset_handle(handles[i]);
         }
     }

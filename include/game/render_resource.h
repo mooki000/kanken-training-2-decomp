@@ -74,15 +74,6 @@ struct R41270AnimGroupStorage {
           callback(0), full_baked(false) {}
     ~R41270AnimGroupStorage();
 };
-struct OwnedBufferVTable;
-struct OwnedBufferState {
-    const OwnedBufferVTable *vtable;
-    nw::os::IAllocator *allocator;
-    bool owns;
-    unsigned char reserved09[3];
-    void *buffer;
-    ~OwnedBufferState();
-};
 struct CachedBufferVTable;
 struct CachedBufferState {
     const CachedBufferVTable *vtable;
@@ -114,9 +105,7 @@ extern void func_00196114(unsigned mode);
 extern void func_0011dbb4(int count, unsigned *ids);
 extern void func_0011dab4(unsigned format, int width, int height, unsigned memory_type);
 #ifdef __cplusplus
-extern const OwnedBufferVTable data_00223f3c;
 extern const CachedBufferVTable data_00223f9c;
-extern OwnedBufferState *func_001c6afc(OwnedBufferState *object);
 extern CachedBufferState *func_001c7380(CachedBufferState *object);
 #endif
 #ifdef __cplusplus

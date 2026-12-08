@@ -8,6 +8,7 @@
  * (0x001cbc10) stores m_Format with a byte store at +0x10, while the whole-record copies in
  * func_001cc444/func_001cceb8 move all 20 bytes as five words, which ARMCC emits only when
  * the tail bytes are a member. sizeof(TextureInfo) and every member offset are unchanged.
+ * Modified 2026-12-08: move the default constructor out of line for retail array construction.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #pragma once
@@ -652,18 +653,7 @@ protected:
 
 struct TevStage
 {
-    TevStage()
-    {
-        Set(
-            TEVMODE_REPLACE, TEVMODE_REPLACE,
-            TEVSRC_PRIMARY, TEVSRC_PRIMARY, TEVSRC_PRIMARY,
-            TEVSRC_PRIMARY, TEVSRC_PRIMARY, TEVSRC_PRIMARY,
-            TEVOPRGB_RGB, TEVOPRGB_RGB, TEVOPRGB_RGB,
-            TEVOPALP_ALPHA, TEVOPALP_ALPHA, TEVOPALP_ALPHA,
-            TEVSCALE_1, TEVSCALE_1,
-            TEVKONSTSEL_K0, TEVKONSTSEL_K0,
-            false, false);
-    }
+    TevStage();
 
     void Set(TevMode combineRgb, TevMode combineAlpha,
              TevSrc srcRgb0, TevSrc srcRgb1, TevSrc srcRgb2,

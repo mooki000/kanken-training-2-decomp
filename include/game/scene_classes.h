@@ -12,7 +12,6 @@ struct W17WideCollection;
 struct W18DisplayCollection;
 struct L044TrainingFrame;
 struct L041PromptTable;
-struct Tu441SecondaryController;
 
 struct UserProfileDraft {
     wchar_t name[24];                  /* +0x00..+0x2f */
@@ -47,7 +46,7 @@ struct TitleSplashScene {
     int page;                          /* +0x9c */
     int question;                      /* +0xa0 */
     struct MenuOptionGroup *first_options;    /* +0xa4 */
-    struct MenuOptionGroup *second_options;   /* +0xa8 */
+    struct TitleBottomLogoGroup *second_options;   /* +0xa8 */
 };
 
 /* Scene 01: bss_0028da50 (0x0dc B), vtable 0x00223890 (_ZTV 0x00223888) */
@@ -63,7 +62,7 @@ struct TitleScreenScene {
     int selected;                      /* +0x98 */
     int count;                         /* +0x9c */
     struct MenuOptionGroup *first_options;    /* +0xa0 */
-    struct MenuOptionGroup *second_options;   /* +0xa4 */
+    struct TitleBottomLogoGroup *second_options;   /* +0xa4 */
     struct MotionState animation;             /* +0xa8..+0xdb */
 };
 
@@ -223,7 +222,7 @@ struct ExamScene {
     float first_position[2];           /* +0xd0..+0xd7 */
     float second_position[2];          /* +0xd8..+0xdf */
     struct ExamResultIconSlots *selection_slots;      /* +0xe0 */
-    struct WidgetSlot **footer_slots;         /* +0xe4 */
+    struct DisplayRegistration **footer_slots;         /* +0xe4 */
     unsigned reservede8;               /* +0xe8 */
 #ifdef __cplusplus
     /* Output-shaping member helper used by onInit (0x001a0250): direct stores

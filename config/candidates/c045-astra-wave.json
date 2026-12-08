@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "checkpoint": "c045-astra-wave",
+  "description": "Propose 34 additional frozen-profile functions; unify tag processors, exam slots and item pages, and integrate native texture, material, camera and SDK units.",
+  "units": [
+    {
+      "source": "src/game/question/question_record_get_position_id.c",
+      "profile": "game",
+      "functions": [
+        "func_001e3420"
+      ],
+      "author": "close-nm2",
+      "reason": "question record get position id"
+    },
+    {
+      "source": "src/engine/layout/archive_entry_and_layout_bindings.c",
+      "profile": "game",
+      "functions": [
+        "func_0018269c",
+        "func_001851f0",
+        "func_001971a0",
+        "func_00181520",
+        "func_001814e8"
+      ],
+      "author": "close-nm2",
+      "reason": "archive entry and layout bindings"
+    },
+    {
+      "source": "src/engine/layout/resource_descriptor_constructors.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00164b7c",
+        "func_0016e06c"
+      ],
+      "author": "close-nm2",
+      "reason": "resource descriptor constructors"
+    },
+    {
+      "source": "src/engine/graphics/render_object_slots_destroy_all.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00102474"
+      ],
+      "author": "close-nm2",
+      "reason": "render object slots destroy all"
+    },
+    {
+      "source": "src/engine/layout/display_data_set_part_color.c",
+      "profile": "game",
+      "functions": [
+        "func_0015e998"
+      ],
+      "author": "close-nm2",
+      "reason": "display data set part color"
+    },
+    {
+      "source": "src/engine/system/vram_allocator_allocate_bank_zero.c",
+      "profile": "middleware",
+      "functions": [
+        "func_001177a0"
+      ],
+      "author": "close-nm3",
+      "reason": "vram allocator allocate bank zero"
+    },
+    {
+      "source": "src/sdk/snd/ndsp_publication_event_init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001f5944"
+      ],
+      "author": "close-nm3",
+      "reason": "ndsp publication event init"
+    },
+    {
+      "source": "src/game/common/icon_collection_destructors.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c375c",
+        "func_001c441c",
+        "func_001b6d58",
+        "func_001c15a4",
+        "func_001c20fc",
+        "func_001b7f64",
+        "func_001c3520",
+        "func_001c39b0"
+      ],
+      "author": "mid-nm1 / mid-nm2",
+      "reason": "Release and destroy the four-byte asset slots in the eight fixed-size title, ability, record and user collections."
+    },
+    {
+      "source": "src/game/text/tag_flow_digit.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001af644"
+      ],
+      "author": "mid-nm1",
+      "reason": "tag flow digit"
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Window_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001cf104"
+      ],
+      "author": "mid-nm1",
+      "reason": "lyt Window dtor"
+    },
+    {
+      "source": "src/nw4c/font/font_TextWriterBase_wide_calc_string_rect.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00216594"
+      ],
+      "author": "mid-nm1",
+      "reason": "font TextWriterBase wide calc string rect"
+    },
+    {
+      "source": "src/sdk/apt/apt_close_session_and_unlock.c",
+      "profile": "sdk",
+      "functions": [
+        "func_0019ec88"
+      ],
+      "author": "mid-nm1",
+      "reason": "apt close session and unlock"
+    },
+    {
+      "source": "src/game/common/ui_transform_cache.c",
+      "profile": "game",
+      "functions": [
+        "func_00174454",
+        "func_00170f20"
+      ],
+      "author": "mid-nm1",
+      "reason": "ui transform cache"
+    },
+    {
+      "source": "src/nw4c/lyt/window_bottom_texcoords.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001652ec",
+        "func_001651b8"
+      ],
+      "author": "mid-nm2",
+      "reason": "window bottom texcoords"
+    },
+    {
+      "source": "src/game/menu/fixed_display_slots_destroy.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c1094",
+        "func_001c1c18"
+      ],
+      "author": "mid-nm2",
+      "reason": "fixed display slots destroy"
+    },
+    {
+      "source": "src/nw4c/font/font_RectDrawer_SetVertexColor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_00169e8c"
+      ],
+      "author": "mid-nm2",
+      "reason": "font RectDrawer SetVertexColor"
+    },
+    {
+      "source": "src/engine/layout/display_set_tev_stages.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0014aa94"
+      ],
+      "author": "mid-nm2",
+      "reason": "display set tev stages"
+    },
+    {
+      "source": "src/nw4c/lyt/material_tev_stage_arrays.cpp",
+      "profile": "middleware",
+      "functions": [
+        "func_001f1610",
+        "func_0014d058"
+      ],
+      "author": "mid-nm2",
+      "reason": "material tev stage arrays"
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Material_Init.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0014e4cc"
+      ],
+      "author": "mid-nm2",
+      "reason": "Initialize three native colors, both member-count bitfields, flags and allocation in Material::Init."
+    },
+    {
+      "source": "src/game/text/tag_processors.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0015f590",
+        "func_001aff80",
+        "func_0015f5a0",
+        "func_001aff90"
+      ],
+      "author": "packager",
+      "reason": "Unify native wide tag processor constructors and registered destructors."
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResCubeTexture_Cleanup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c7d7c"
+      ],
+      "author": "mid-nm4",
+      "reason": "The native cleanup table already declares the exact by-value ResTexture entry; it is element 1 at 0x243514. No new data or function-pointer casts."
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_LookAtTargetViewUpdater_Create.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001245d0"
+      ],
+      "author": "mid-nm4",
+      "reason": "Native resource data, allocator, class and verified vtable; no manual vptr, raw vector overlays, alias globals or duplicate buffer models. Constant vectors use the incumbent typed objects from the retained 0x215904 initializer, not newly bound storage."
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_LookAtTargetViewUpdater_dtor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c6afc"
+      ],
+      "author": "mid-nm4",
+      "reason": "Replace the previous receiver with the native provider used by the constructor/factory."
+    },
+    {
+      "source": "src/nw4c/gfx/gfx_ResTexture_Setup.cpp",
+      "profile": "game",
+      "functions": [
+        "func_001c74e8"
+      ],
+      "author": "mid-nm4",
+      "reason": "Pinned NW4C type, five-case discriminant, callback table order and release fallback; existing native catalogue name; zero header or names changes."
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_TevStage_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0014b54c"
+      ],
+      "author": "mid-nm4",
+      "reason": "Retains the pinned constructor's call and all field defaults; moves its definition out of line. Does not bind the earlier invalid extern-C typed initializer or type-cast a callback."
+    },
+    {
+      "source": "src/nw4c/lyt/lyt_Material_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0017fe04"
+      ],
+      "author": "mid-nm4",
+      "reason": "Pinned Material::Material; call the observed retail clearing entry for its 21-byte name rather than the different libc memclr emitted for std::memset."
+    },
+    {
+      "source": "src/nw4c/ut/ut_Color8_ctor.cpp",
+      "profile": "game",
+      "functions": [
+        "func_0014b438"
+      ],
+      "author": "mid-nm4",
+      "reason": "Replace the previous receiver with the native provider used by the constructor/factory."
+    },
+    {
+      "source": "src/sdk/misc/ac_ipc_00240042_add_deny_ap_type.c",
+      "profile": "game",
+      "functions": [
+        "func_0013e2b8"
+      ],
+      "author": "mid-nm4",
+      "reason": "Both pointers address 512-byte configurations; the caller passes the same input and output with mask 0x40. The function saves and restores an eight-byte static-buffer record via memcpy, not a type-punning cast; its transport failure check is separated from restoration by an ARMCC scheduling barrier. Static-buffer setup order, the 64-bit temporary, and success-only reply read shape code."
+    }
+  ],
+  "moves": [
+    {
+      "function": "func_0018269c",
+      "from": "src/wave9/func_0018269c.c",
+      "to": "src/engine/layout/archive_entry_and_layout_bindings.c"
+    },
+    {
+      "function": "func_001851f0",
+      "from": "src/wave9/func_0018269c.c",
+      "to": "src/engine/layout/archive_entry_and_layout_bindings.c"
+    },
+    {
+      "function": "func_001971a0",
+      "from": "src/wave9/func_0018269c.c",
+      "to": "src/engine/layout/archive_entry_and_layout_bindings.c"
+    },
+    {
+      "function": "func_00164b7c",
+      "from": "src/engine/layout/resource_descriptor_default_ctor.cpp",
+      "to": "src/engine/layout/resource_descriptor_constructors.cpp"
+    },
+    {
+      "function": "func_001f1610",
+      "from": "src/nw4c/lyt/lyt_Material_GetTevStageAry.cpp",
+      "to": "src/nw4c/lyt/material_tev_stage_arrays.cpp"
+    },
+    {
+      "function": "func_00174454",
+      "from": "src/game/common/ui_transform_cache_get.c",
+      "to": "src/game/common/ui_transform_cache.c"
+    },
+    {
+      "function": "func_001652ec",
+      "from": "src/checkpoint15/func_001652ec.cpp",
+      "to": "src/nw4c/lyt/window_bottom_texcoords.cpp"
+    },
+    {
+      "function": "func_0015f590",
+      "from": "src/wave15/func_0015f590.cpp",
+      "to": "src/game/text/tag_processors.cpp"
+    },
+    {
+      "function": "func_001aff80",
+      "from": "src/wave15/func_001aff80.cpp",
+      "to": "src/game/text/tag_processors.cpp"
+    },
+    {
+      "function": "func_0015f5a0",
+      "from": "src/wave2/func_0015f5a0.c",
+      "to": "src/game/text/tag_processors.cpp"
+    },
+    {
+      "function": "func_001aff90",
+      "from": "src/wave3/func_001aff90.c",
+      "to": "src/game/text/tag_processors.cpp"
+    },
+    {
+      "function": "func_001c6afc",
+      "from": "src/checkpoint10/func_001c6afc.cpp",
+      "to": "src/nw4c/gfx/gfx_LookAtTargetViewUpdater_dtor.cpp"
+    },
+    {
+      "function": "func_0014b438",
+      "from": "src/nw4c/lyt/lyt_func_0014b438.c",
+      "to": "src/nw4c/ut/ut_Color8_ctor.cpp"
+    }
+  ]
+}

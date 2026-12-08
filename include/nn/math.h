@@ -54,7 +54,10 @@ bool operator==(const VEC3&, const VEC3&);
 bool operator!=(const VEC3&, const VEC3&);
 struct VEC4 {
     f32 x, y, z, w;
-    VEC4();
+    /* [INFERENCE] The RectDrawer color normalizer fills default-constructed
+     * vectors component by component; it emits no constructor call or stores
+     * of default components before the source colors have been normalized. */
+    VEC4() {}
     VEC4(f32 a, f32 b, f32 c, f32 d): x(a), y(b), z(c), w(d) {}
     VEC4& Set(f32 a, f32 b, f32 c, f32 d) { x=a; y=b; z=c; w=d; return *this; }
     operator f32*() { return &x; }

@@ -1,9 +1,6 @@
 #include "game/screen.h"
 
-struct W6DisplayHandle {
-    struct DisplayObject *object;
-    int initialized;
-};
+#include "game/selection_collections.h"
 
 static void set_active(int active, struct DisplayObject *object)
 {
@@ -16,17 +13,19 @@ static void set_active(int active, struct DisplayObject *object)
     }
 }
 
-static __forceinline void update_handle(struct W6DisplayHandle *handle, int active, int initialized)
+/* ARMCC: force the dispatch/store helper into the successful flag branch. */
+static __forceinline void update_handle(struct PairHandle *handle, int active, int initialized)
 {
-    set_active(active, handle->object);
-    handle->initialized = initialized;
+    /* Null-preserving conversion through the two initial members. */
+    set_active(active, (struct DisplayObject *)(struct BoundDisplayObject *)handle->object);
+    handle->active = initialized;
 }
 
-void func_00173dac(struct W6DisplayHandle **handles, int index, int active)
+void func_00173dac(struct ExamResultIconSlots *icons, int index, int active)
 {
-    struct W6DisplayHandle *handle = handles[index];
+    struct PairHandle *handle = icons->slots[index];
     if (handle) {
-        int initialized = handle->initialized != 0;
+        int initialized = handle->active != 0;
         if (initialized) update_handle(handle, active, initialized);
     }
 }
