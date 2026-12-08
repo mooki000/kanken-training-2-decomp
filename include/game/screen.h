@@ -185,21 +185,9 @@ struct ResourceRegistrationState {
     unsigned short reservedd62;
     unsigned count;
 };
-/* [INFERENCE] Each icon slot is a separate four-byte allocation containing one
- * ResourceEvent pointer. Title singleton getters allocate six top slots and
- * four bottom slots; they are different-sized owners, not padded variants. */
-struct AssetSlot { struct ResourceEvent *asset; };
+/* [INFERENCE] This option group exposes the six caller-owned display handles. */
 struct MenuOptionGroup {
-    struct AssetSlot *handles[6];
-#ifdef __cplusplus
-    ~MenuOptionGroup();
-#endif
-};
-struct TitleBottomLogoGroup {
-    struct AssetSlot *handles[4];
-#ifdef __cplusplus
-    ~TitleBottomLogoGroup();
-#endif
+    struct DisplayHandle *handles[6];
 };
 struct Screen;
 struct W8DisplaySet;
@@ -452,7 +440,7 @@ extern void func_0015e3f4(struct DisplayPaneLink *surface, unsigned char red,
                         unsigned char green, unsigned char blue, unsigned char alpha);
 extern int func_0019efd0(void);
 extern void func_001b6c90(struct MenuOptionGroup *options);
-extern void func_001b7e9c(struct TitleBottomLogoGroup *options);
+extern void func_001b7e9c(struct MenuOptionGroup *options);
 extern void func_00176b24(struct TopBgPanel *selection);
 extern void func_0017697c(struct Screen *selection);
 extern void func_0015eac8(struct DisplayObject *object, int index, float value);

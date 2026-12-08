@@ -3,19 +3,19 @@
 #include "game/resource_runtime.h"
 #include "game/command_state.h"
 
-static inline void reset_handle(AssetSlot *handle)
+static inline void reset_handle(DisplayHandle *handle)
 {
     if (handle)
-        handle->asset = 0;
+        handle->object = 0;
 }
 
-extern "C" void func_001685c0(AssetSlot **handles)
+extern "C" void func_001685c0(DisplayHandle **handles)
 {
     for (int i = 0; i < 4; ++i) {
-        AssetSlot *handle = handles[i];
+        DisplayHandle *handle = handles[i];
         if (handle) {
-            if (handle->asset)
-                func_00183208(handle->asset);
+            if (handle->object)
+                func_00183208(handle->object);
             reset_handle(handles[i]);
         }
     }

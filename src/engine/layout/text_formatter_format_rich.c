@@ -1,5 +1,5 @@
 #include "game/runtime.h"
-#include "game/text_flow.h"
+#include "game/text_formatter.h"
 
 /* [INFERENCE] The receiver (bss_0049daa4, passed by func_0017060c and
  * func_00170c20) is not read by this formatter. */
@@ -19,8 +19,6 @@ static void write_digits(unsigned short *dst, float w, float h)
     dst[3] = (unsigned short)h / 10 + 1;
     dst[4] = (unsigned short)h % 10 + 1;
 }
-/* Factoring this update and dispatching on src[in_idx] rather than a cached
- * character retain the two matching register lifetimes. */
 static void advance_line(float *line_x, int *lines, float step, float max_w)
 {
     *line_x += step;
@@ -33,7 +31,7 @@ static void advance_line(float *line_x, int *lines, float step, float max_w)
  * (two digits each for width and height), line-break, colour (C + two letters),
  * L/H/N markers, punctuation spacing and substituted characters, while counting
  * wrapped lines against max_width. Returns the line count. */
-int func_0015ecf4(const struct RichTagProcessor *self, unsigned short *dst,
+int func_0015ecf4(const struct TextFormatter *self, unsigned short *dst,
                   const unsigned short *src, float char_width,
                   float char_step, float char_height, float max_width)
 {

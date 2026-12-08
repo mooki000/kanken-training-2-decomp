@@ -22,9 +22,9 @@ extern "C" {
 #endif
 extern void func_0019eb48(void);
 extern struct MenuOptionGroup *func_001b6bf4(void);
-extern struct TitleBottomLogoGroup *func_001b7e00(void);
+extern struct MenuOptionGroup *func_001b7e00(void);
 extern void func_001b6d2c(struct MenuOptionGroup *options);
-extern void func_001b7f38(struct TitleBottomLogoGroup *options);
+extern void func_001b7f38(struct MenuOptionGroup *options);
 extern struct ParameterValue *func_001757d0(struct ParameterValue *parameter);
 extern struct ParameterValue *func_00175648(struct ParameterValue *parameter);
 extern void func_00175654(struct TopBgPanel *list, struct ParameterValue *const *values);
@@ -45,14 +45,14 @@ extern void func_00168118(struct MenuOptionGroup *options, int selection);
 #ifdef __cplusplus
 extern const MemberCallback data_002188e0;
 #endif
-extern void func_00167f7c(struct TitleBottomLogoGroup *options, int selection);
+extern void func_00167f7c(struct MenuOptionGroup *options, int selection);
 extern int func_0017abf8(int channel, int sound);
 extern void func_00181b68(int channel, int mode, int enabled);
 extern int func_00177124(int channel);
 extern int func_0015e31c(unsigned value, unsigned parameter);
 extern int func_0015e2b4(int value);
 extern int func_001b6d44(struct MenuOptionGroup *options);
-extern int func_001b7f50(struct TitleBottomLogoGroup *options);
+extern int func_001b7f50(struct MenuOptionGroup *options);
 #ifdef __cplusplus
 }
 #endif

@@ -62,6 +62,7 @@ void func_001ea1cc(struct W11jVisualOwner *owner, int index,
         else if (value == 11)
             offset = 10;
     }
-    /* The dispatcher has already checked this node and selected kind 1. */
+    /* ORIGINAL BUG: kind indexes bss_00245344 without a bounds check, and
+     * nodes[index] is dereferenced without a null check. */
     update_number(value + 1, bss_00245344[format->kind], node, offset);
 }

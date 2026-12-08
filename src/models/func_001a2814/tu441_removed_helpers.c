@@ -3,7 +3,7 @@
 /* [INFERENCE] An erased return-only secondary-controller update is evidenced
  * by its receiver setup between the member update and the state update.
  * Its historical identity and receiver type are not recoverable. */
-void tu441_update_secondary(struct DisplayRegistration **controller)
+void tu441_update_secondary(struct WidgetSlot **controller)
 {
 }
 

@@ -1,8 +1,8 @@
 #include "game/widget_slots.h"
 
-static __forceinline void set_slot_active(struct AssetSlot *slot, int active)
+static __forceinline void set_slot_active(struct WidgetSlot *slot, int active)
 {
-    struct ResourceEvent *event = slot->asset;
+    struct ResourceEvent *event = slot->object;
     struct DisplayObject *object;
     if (!event)
         return;
@@ -20,9 +20,9 @@ static __forceinline void set_slot_active(struct AssetSlot *slot, int active)
     }
 }
 
-void func_0016c07c(struct AssetSlot **slots, int index, int active)
+void func_0016c07c(struct WidgetSlot **slots, int index, int active)
 {
-    struct AssetSlot *slot = slots[index];
+    struct WidgetSlot *slot = slots[index];
     if (slot)
         set_slot_active(slot, active);
 }

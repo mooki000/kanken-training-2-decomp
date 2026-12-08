@@ -1,26 +1,23 @@
-/* SPDX-License-Identifier: GPL-3.0-only
- * TextureFlipInfo from NintendoWare4Ctr, sources/libraries/lyt/lyt_Window.cpp,
- * commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd.
- * Modified: external read-only use of the existing six-entry target table.
- * See src/nw4c/LICENSE.txt and THIRD_PARTY.md.
- */
 #ifndef GAME_TEXTURE_COORDINATES_H
 #define GAME_TEXTURE_COORDINATES_H
 
-#include <preinclude.h>
-#include <nw/lyt/lyt_Types.h>
-
-namespace nw { namespace lyt { namespace local {
-/* Layout of a flip-table entry from the public lyt_Window.cpp. */
-struct TextureFlipInfo {
-    u8 coords[VERTEX_MAX][2];
-    u8 idx[2];
+struct Tu582Vector2 {
+    float elements[2];
+    float x() const { return elements[0]; }
+    float y() const { return elements[1]; }
+    float &operator[](unsigned axis) { return elements[axis]; }
+    const float &operator[](unsigned axis) const { return elements[axis]; }
+};
+struct Tu582Orientation {
+    unsigned char corners[4][2];
+    unsigned char axes[2];
 };
 
 extern "C" {
-extern TextureFlipInfo data_002436dc[6];
-void func_001651b8(math::VEC2 texCds[], const Size& polSize, const TexSize& texSize, u8 textureFlip);
-void func_001652ec(math::VEC2 texCds[], const Size& polSize, const TexSize& texSize, u8 textureFlip);
+extern Tu582Orientation data_002436dc[];
+void func_001651b8(Tu582Vector2 coordinates[4], const Tu582Vector2 *offset,
+                   const unsigned short dimensions[2], unsigned orientation);
+void func_001652ec(Tu582Vector2 coordinates[4], const Tu582Vector2 *offset,
+                   const unsigned short dimensions[2], unsigned orientation);
 }
-} } }
 #endif

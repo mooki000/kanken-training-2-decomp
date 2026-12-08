@@ -1,5 +1,3 @@
-/* [INFERENCE] R1 removed-helper identities: r41279_item_category, r41279_item_identifier and tier4_panel_set_answer_id.
- * Their separate objects witness the rewrites, not historical source names. */
 #include "game/animation.h"
 #include "game/character_panel.h"
 #include "game/item_pages.h"

@@ -6,8 +6,8 @@
 
 static void create_bar(struct L044TrainingFrame *panel, int index)
 {
-    struct AssetSlot *slot = panel->slots[index];
-    if (slot != 0 && slot->asset == 0) {
+    struct WidgetSlot *slot = panel->slots[index];
+    if (slot != 0 && slot->object == 0) {
         float x = -111.0f;
         float y = 106.0f - (float)(index - 5) * 15.0f;
         float z = 1.0f;
@@ -18,7 +18,7 @@ static void create_bar(struct L044TrainingFrame *panel, int index)
         /* ORIGINAL BUG: func_0016eea4 may return null on allocation failure and is
          * forwarded unchecked to func_00180358 (which dereferences the display object). */
         func_00180358(object != 0 ? &object->bound.base : 0, -1, 0);
-        slot->asset = object;
+        slot->object = object;
     }
 }
 

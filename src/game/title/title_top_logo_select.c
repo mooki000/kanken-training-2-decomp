@@ -2,9 +2,9 @@
 #include "game/pane_descriptors.h"
 #include "game/screen.h"
 
-static __inline void set_handle_active(struct AssetSlot *handle, int active)
+static __inline void set_handle_active(struct DisplayHandle *handle, int active)
 {
-    struct DisplayObject *display = handle->asset ? &handle->asset->bound.base : 0;
+    struct DisplayObject *display = handle->object ? &handle->object->bound.base : 0;
     if (display == 0)
         return;
     switch (func_0017a9a0(display, 0)) {
@@ -16,14 +16,14 @@ static __inline void set_handle_active(struct AssetSlot *handle, int active)
 
 static __inline void set_logo_active(struct MenuOptionGroup *options, int index, int active)
 {
-    struct AssetSlot *handle = options->handles[index];
+    struct DisplayHandle *handle = options->handles[index];
     if (handle != 0) {
         set_handle_active(handle, active);
-        if (handle->asset != 0) {
+        if (handle->object != 0) {
             const struct NameTable *table = bss_00290d54[index];
-            /* An initialized logo requires the matching descriptor table. */
+            /* ORIGINAL BUG: the table pointer is used without a null check. */
             if (table->count > 0)
-                func_0017a968(&handle->asset->bound.base, table, 0, 0);
+                func_0017a968(&handle->object->bound.base, table, 0, 0);
         }
     }
 }

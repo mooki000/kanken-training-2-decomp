@@ -3,7 +3,6 @@
 
 /* [INFERENCE] Sets the RGB of one colour binding (-1 red selects white) and
  * pushes it, with the binding's alpha, to the bound pane. */
-/* The separate blue/green/red assignments shape the sdk-profile instruction order. */
 void func_0015ea0c(struct BoundDisplayObject *object, int index, int red, int green, int blue)
 {
     struct DisplayBinding *binding = object->bindings[index];

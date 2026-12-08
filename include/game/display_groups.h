@@ -6,8 +6,12 @@ struct W6DisplayCollection;
 struct W17WideHandle;
 struct W17WideCollection;
 struct W18DisplayCollection;
+struct W18WideDisplayCollection;
+struct W17Panel1068;
 struct W17DisplayGroup;
+struct W17Panel1578;
 struct W17Panel16e8;
+struct W17Panel1dc4;
 
 #include "game/screen.h"
 #include "game/pane_descriptors.h"
@@ -23,20 +27,13 @@ struct W6DisplayCollection {
     struct ResourceEvent **objects[1];      /* +0x18 */
 };
 struct W18DisplayCollection {
-    struct AssetSlot *handles[10];
-#ifdef __cplusplus
-    ~W18DisplayCollection();
-#endif
+    struct DisplayHandle *handles[10];
 };
 
+#ifdef __cplusplus
 struct W17SmallCollection {
-    struct SelectionCell *handles[9];
-#ifdef __cplusplus
-    ~W17SmallCollection();
-#endif
+    DisplayHandle *handles[9];
 };
-
-#ifdef __cplusplus
 struct W17WideHandle {
     unsigned int reserved00;
     ResourceEvent *object;
@@ -46,6 +43,9 @@ struct W17WideCollection {
     unsigned int reserved00;
     W17WideHandle *handles[11];
     W17WideHandle *at(int index) { return handles[index]; }
+};
+struct W18WideDisplayCollection {
+    DisplayHandle *handles[27];
 };
 
 #endif

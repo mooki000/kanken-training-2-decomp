@@ -1,5 +1,3 @@
-/* [INFERENCE] R1 removed-helper identities: tier4_page_count and r41279_item_category.
- * Their separate objects witness the rewrites, not historical source names. */
 #include "game/item_pages.h"
 #include "game/item_text.h"
 #include "game/messages.h"
@@ -17,7 +15,6 @@ struct KanjiDigitTable {
 };
 extern const struct KanjiDigitTable data_00218830;
 
-/* The output parameter preserves the matching register choice for the quotient. */
 static void extract_tens_digit(int total, int *out)
 {
     *out = total / 10;

@@ -1,5 +1,3 @@
-/* [INFERENCE] R1 removed-helper identities: TU924_page_count and TU924_reset_prompts.
- * Their separate objects witness the rewrites, not historical source names. */
 /* ORIGINAL BUG: data_0023ecf4 (allocated with the non-throwing startup
  * allocator) is passed unchecked to TU924_page_count, which reads its count
  * ([INFERENCE] failure reachability unproved). */

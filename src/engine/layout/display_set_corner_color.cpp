@@ -8,7 +8,6 @@ extern "C" void func_00167e08(BoundDisplayObject *object, int corner,
 {
     DisplayBinding *binding = object->bindings[0];
     nw::ut::Color8 color(red, green, blue, alpha);
-    /* The 0, 2, 1, 3 label order preserves the retail branch layout. */
     switch (corner) {
     case 0:
         binding->pane->SetVtxColor(0, color);

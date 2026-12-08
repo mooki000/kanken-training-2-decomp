@@ -3,9 +3,9 @@
 
 void func_0016bf90(struct L044TrainingFrame *frame, int index, int resource)
 {
-    struct AssetSlot *handle = frame->slots[index];
+    struct WidgetSlot *handle = frame->slots[index];
     if (handle == 0) return;
-    if (handle->asset != 0) return;
+    if (handle->object != 0) return;
     {
         float z = 0.0f;
         float x = 0.0f;
@@ -18,7 +18,7 @@ void func_0016bf90(struct L044TrainingFrame *frame, int index, int resource)
         case 3: case 4: z = 2.0f; break;
         default: break;
         }
-        handle->asset = func_0017a818((const struct ResourceDescriptor *)bss_00290f60[resource],
+        handle->object = func_0017a818((const struct ResourceDescriptor *)bss_00290f60[resource],
                                        screen, active, x, y, z);
     }
 }

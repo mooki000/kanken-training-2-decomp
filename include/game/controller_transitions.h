@@ -18,7 +18,7 @@ extern void func_0017433c(int channel, int duration);
 extern void func_00175848(void);
 extern int data_0023f028;
 extern void func_001b6c90(MenuOptionGroup *resource);
-extern void func_001b7e9c(TitleBottomLogoGroup *resource);
+extern void func_001b7e9c(MenuOptionGroup *resource);
 extern Screen *func_001671d4(void);
 extern void func_0017673c(AnimationState *set);
 extern void func_0017a258(AnimationState *set, float width, float height);

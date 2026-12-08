@@ -2,8 +2,8 @@
  * NintendoWare4Ctr contributors; upstream sources/libraries/lyt/lyt_Material.cpp
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
- * Modified 2026-12-07: retain the two GetTevStageAry overloads and their
- * file-local offset helpers. Both use the same capacity-based layout.
+ * Modified 2026-12-07: select Material::GetTevStageAry() const and its file-local
+ * offset helpers only; algorithm unchanged.
  * GNU GPL version 3; see src/nw4c/LICENSE.txt and THIRD_PARTY.md.
  */
 #include <preinclude.h>
@@ -43,11 +43,6 @@ u32 CalcOffsetTevStageAry(const internal::MatMemNums& bitNums)
 }
 
 const TevStage* Material::GetTevStageAry() const
-{
-    return internal::ConvertOffsToPtr<TevStage>(this->m_pMem, CalcOffsetTevStageAry(this->m_MemCap));
-}
-
-TevStage* Material::GetTevStageAry()
 {
     return internal::ConvertOffsToPtr<TevStage>(this->m_pMem, CalcOffsetTevStageAry(this->m_MemCap));
 }

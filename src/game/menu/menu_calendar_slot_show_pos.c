@@ -1,13 +1,14 @@
-#include "game/display_groups.h"
+#include "game/screen.h"
 #include "game/display_animation.h"
 #include "game/property_descriptor.h"
 
 /* [INFERENCE] MainMenuScene calendar-slot show/position helper. Every caller
  * (MainMenuScene_Update and func_0016f72c) passes MainMenuScene::small
- * (+0x220). Its getter allocates nine four-byte SelectionCells, each owning a
- * ResourceEvent. Index -1 hides all nine slots. */
+ * (+0x220, struct W17SmallCollection: DisplayHandle *handles[9]), so the slot
+ * element is the canonical DisplayHandle used by func_001c3988 and
+ * DisplayHandle::set_active. Index -1 hides all nine slots. */
 
-static void set_handle_active(struct SelectionCell *handle, int active)
+static void set_handle_active(struct DisplayHandle *handle, int active)
 {
     struct ResourceEvent *object = handle->object;
     if (object) {
@@ -25,11 +26,11 @@ static void set_handle_active(struct SelectionCell *handle, int active)
     }
 }
 
-static void apply_entry(struct SelectionCell *const *handles, int index, int active)
+static void apply_entry(struct DisplayHandle *const *handles, int index, int active)
 {
-    /* MainMenuScene supplies the nine slots; an active entry requires its
-     * corresponding descriptor table. */
-    struct SelectionCell *handle = handles[index];
+    /* ORIGINAL BUG: handles is not null-checked, and bss_00290e2c[index] is not
+     * null-checked before reading table->count. */
+    struct DisplayHandle *handle = handles[index];
     if (handle) {
         set_handle_active(handle, active);
         if (handle->object) {
@@ -42,10 +43,10 @@ static void apply_entry(struct SelectionCell *const *handles, int index, int act
     }
 }
 
-static __forceinline void set_handle_position(struct SelectionCell *const *handles, int index,
+static __forceinline void set_handle_position(struct DisplayHandle *const *handles, int index,
                                               float x, float y)
 {
-    struct SelectionCell *handle = handles[index];
+    struct DisplayHandle *handle = handles[index];
     struct ResourceEvent *object;
     if (!handle)
         return;
@@ -65,14 +66,14 @@ static __forceinline void set_handle_position(struct SelectionCell *const *handl
     }
 }
 
-static __forceinline void show_all(struct SelectionCell *const *handles, int active)
+static __forceinline void show_all(struct DisplayHandle *const *handles, int active)
 {
     int i;
     for (i = 0; i < 9; ++i)
         apply_entry(handles, i, active);
 }
 
-void func_0016fcdc(struct SelectionCell *const *handles, int index, float x, float y)
+void func_0016fcdc(struct DisplayHandle *const *handles, int index, float x, float y)
 {
     if (index < 0) {
         show_all(handles, 0);

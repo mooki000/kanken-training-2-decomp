@@ -4,7 +4,6 @@
 #include "game/text.h"
 #include "game/wave2_pure_c_decls.h"
 
-/* ARMCC lays out these if branches differently from the equivalent switch. */
 static void set_display_active(struct ResourceEvent *event, int enabled)
 {
     if (event != 0) {

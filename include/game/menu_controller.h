@@ -6,12 +6,13 @@
 #include "game/transition_controller.h"
 #include "game/scene_classes.h"
 
+struct Tu441SecondaryController;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 /* [INFERENCE] Erased secondary update and state-accessor identities remain unknown. */
-void tu441_update_secondary(struct DisplayRegistration **controller);
+void tu441_update_secondary(struct WidgetSlot **controller);
 signed char tu441_transition_active(const struct PairCollection *controller);
 int func_00171e30(void);
 void func_001c1080(struct ExamResultIconSlots *icons);
