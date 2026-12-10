@@ -33,3 +33,7 @@ as fresh sessions that are neither the integrator nor an author of the reviewed 
 records before reading any other review of the checkpoint. Review records state `"family": "google"`;
 reviews of units authored earlier by OpenAI-family (Astra/Sol) or Anthropic-family (Opus/Sonnet) workers
 are cross-family under `2026-10-17-reviewer-model-family.md`.
+
+**Amendment (user, 2026-12-10):** work returns to the Claude Opus integrator. All subagents (authors,
+packagers, scouts, tooling workers and blind reviewers) run `anthropic/claude-opus-5-5` at `xhigh`, with
+**at most 6 concurrent subagents**. Authoring resumes. Review records state `"family": "anthropic"`.
