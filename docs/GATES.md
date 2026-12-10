@@ -1,10 +1,14 @@
 # Gate design — frozen v1.23 (2026-12-07)
 
 Revisions:
-- **v1.24 proposal — not adopted:** opt-in `armlink5-inline-branchnop-v22` = frozen v21 plus
-  **T3** and the separate **R1-F1** NZCV data-flow correction below. T3 can remove one provably
+- **v1.24 proposal — not adopted:** opt-in `armlink5-inline-branchnop-v22` = adopted v21 plus
+  **T3** and the separate **R1-F1** per-flag NZCV data-flow correction below, and nothing else:
+  every other R1, L1, U1, COMDAT, T1 and T2 rule, and the branch-to-next NOP (rule B1) that every
+  `armlink5-inline-branchnop` model applies, is inherited unchanged. T3 can remove one provably
   absent primary virtual destructor and its exclusive RTTI/own-unwind closure. Every remaining
   byte still needs ordinary placement and comparison. No default, selection or credit changes.
+  The first implementation commit `b1d3d8cd7` failed both sealed reviews on tests and gates text
+  (its logic and the frozen models were judged sound); the replacement needs its own two seals.
 - **v1.23** (2026-12-07, adopted on top of frozen v1.22 between seq 28 and the next finalized
   checkpoint; implementation `2fc99f3cb`, replayed on `main` as `f2b15bccd`..`f41e3bfb7` with
   identical tool, test and doc content; sealed independent approvals of `2fc99f3cb`:
@@ -434,7 +438,9 @@ focused tests and author audits cannot substitute for the recorded activation se
 
 Do not select v22 in a checkpoint until two independent sealed reviews of the exact committed
 implementation, tests and gates text pass under the existing reviewer/family rules, Main's
-integrated suite passes, and v1.24 is recorded **between** closed checkpoints. The drafts and
+integrated suite passes, and v1.24 is recorded **between** closed checkpoints. The first
+implementation commit (`b1d3d8cd7`) failed both reviews, so its replacement is a new commit that
+needs two new seals; no earlier seal carries over. The drafts and
 private author comparisons are not adoption evidence. A premature prepare must be discarded;
 never upgrade an in-flight prepare. Previously frozen models and receipts are not reinterpreted.
 A selection change reopens all affected R1, L1 and U1 owners as before and every credited
@@ -1347,18 +1353,56 @@ source/typed-contract/ABI obligation; affected R1 callers still require their pr
 visible [INFERENCE] notes and explicit QUALIFIED provenance rows. This text grants no
 credit and does not itself activate v18 or v20.
 
-### R1-F1 — complete arithmetic NZCV definition after a removed call (v22 only)
+### R1-F1 — per-flag NZCV data flow after a removed call (v22 only)
 
-In the original-code CFG's successor walk, the flag register covers **all** of NZCV. A32
-`SUBS` can have decoder `update_flags` set with no CPSR entry in `regs_access().writes`.
-For supported ordinary ADD/SUB/RSB/CMP/CMN encodings require both the actual S bit and
-`update_flags` before treating NZCV as defined. A write must be unconditional on that path.
-Check all inputs first: conditional execution, carry-consuming arithmetic, and an RRX operand
-read incoming flags. Logical and multiply-with-S instructions do not establish the whole
-register. A flag definition on just one incoming path does not discharge the other path.
-No change to argument definitions, replacement instruction, helper identity/shape, CFG,
-historical versions or byte comparison. Inspect the actual read/definition order under G6.
-The typed two-getter `func_001b5214` (352 bytes) is the motivating owner, not a special case.
+In the original-code CFG's successor walk (models `v3`..`v21`) the condition flags are one unit:
+an unconditional instruction defines **all** of NZCV if and only if the decoder lists CPSR among
+its writes, and every conditional instruction or CPSR read needs all four defined. Capstone 5.0.7
+lists CPSR only for `ADCS/SBCS/RSCS`, `CMP`, `CMN`, `TST`, `TEQ` and `VMRS APSR_nzcv` (FMSTAT);
+`SUBS/ADDS/RSBS`, the flag-setting logical, move and shift instructions and the multiplies write
+flags with no CPSR entry. v22 (`arithmetic_nzcv`) decides from the 32-bit A32 encoding, never from
+the decoder's lists, and tracks N, Z, C and V **separately**:
+
+- *Needed* before an instruction executes: the flags its condition tests (EQ/NE: Z; HS/LO: C;
+  MI/PL: N; VS/VC: V; HI/LS: C, Z; GE/LT: N, V; GT/LE: Z, N, V), the carry of ADC/SBC/RSC, and the
+  carry an RRX operand rotates in (a data-processing operand or a single load/store register offset).
+- *Defined*, only by an unconditional instruction and only on the path that executed it, with the
+  S bit set: ADD/ADC/SUB/SBC/RSB/RSC/CMP/CMN define N, Z, C and V; AND/EOR/TST/TEQ/ORR/MOV/BIC/MVN
+  and the shift aliases define N and Z, and C only when the shifter produces a carry-out (a rotated
+  immediate, or any shift or rotate by an immediate other than LSL #0; LSR/ASR #32 and RRX
+  included), never V; multiplies define N and Z (C and V are unchanged on ARMv5 and later);
+  `VMRS APSR_nzcv` defines all four. A predicated instruction defines nothing and every other
+  instruction defines no flag. A flow containing an instruction outside the modeled class set is
+  still refused first as `unresolved_control_flow`.
+- Each path carries the set of flags already defined. A needed flag outside it refuses
+  (`reads_flags`); a definition on one incoming path does not discharge another. A path ends at a
+  call, a return, a frame-proven tail exit, or once every caller-saved register **and** all four
+  flags are defined.
+
+Exact change relative to v21 (argument and register proof, helper identity and shape, replacement
+instruction, CFG recovery and byte comparison are untouched; `strict-v1`..`v21` keep the
+whole-register rule bit for bit):
+
+1. *Accepts more.* `SUBS/ADDS/RSBS` and the flag-setting logical, `MOV/MVN`, shift and multiply
+   instructions now define the flags they write (v21 credited none of them), and a conditional
+   instruction needs only the flags its condition tests instead of all four.
+2. *Accepts less.* `TST`/`TEQ` define N and Z, and C only with a shifter carry-out: no longer V,
+   no longer an arbitrary C. A path whose only definition is such a compare, followed by an
+   instruction that needs V (GE/LT/GT/LE/VS/VC) or an undefined C (HS/LO/HI/LS), is now refused;
+   v21 accepted it although that flag still held what the removed call left.
+3. Nothing else differs: `CMP`, `CMN`, `ADCS/SBCS/RSCS` (which also need C) and FMSTAT still
+   define all four.
+
+Catalogue census of the delta (`docs/LINKER.md` has the method and samples): over every `BL`/`BLX`
+site of the 4,536 catalogued ARM functions with four argument sets and the v21 policies (83,036
+contexts), 2,009 contexts that v21 refuses as `reads_flags` become `consistent`, 67 become
+`reads_arguments`, 1 stays `reads_flags`, and **no** context that v21 accepts is refused: no
+catalogued path has a `TST`/`TEQ`-only definition before a V or undefined-C read. Item 2 is
+therefore a rule change with no catalogued instance; a v21-to-v22 selection still re-runs R1 for
+every affected owner.
+
+Inspect the actual read/definition order under G6. The typed two-getter `func_001b5214`
+(352 bytes) is the motivating owner, not a special case.
 
 ### T3 — absent virtual destructor in a primary table (v22 only; proposed v1.24)
 
@@ -1384,17 +1428,28 @@ bytes into the candidate. The following conditions are conjunctive:
    at offset zero of the still-unmodified `this` register; no branch, conditional instruction
    or intervening register clobber can supply the evidence. Recompare its complete section,
    including literals, **and** the complete transformed table with retail.
-3. The removed member is an unbound whole A32 function section with verified mapping, no other
+3. The removed member is an unbound whole A32 function section with verified mapping (no name of
+   any erased section, its section and mapping symbols included, may be bound), no other
    entry/alias except an exact D2 alias of D1, no roots and no other allocated use (including
    headers, dependency-only sections, interior references, address-taking, and dead-to-dead
-   edges not explicitly allowed below). Reject any possible aligned placement in **the entire
-   executable mapping, including its page padding**, not merely known starts, callers or
-   symbolized functions. Compare only
-   invariant words; wildcard PC-dependent instructions, calls and unresolved relocation fields.
-   A zero-addend unconditional A32 tail branch to a bound ARM entry permits both ordinary B
-   and the v21 branch-to-next NOP. If any placement survives, refuse. This proves no surviving
-   instance of *this compiled body under the model*, not the historical identity or absence of
-   an arbitrarily different compilation. Lack of direct xrefs alone is never sufficient.
+   edges not explicitly allowed below), and no retained virtual call of its slot. The
+   `.arm_vfe_vcallinfo` record of every function that stays (a zero 16-byte header whose last
+   word counts the entries; per called type a zero type pointer, a word count n, n bitmap words
+   and two zero words; bit k is virtual slot k from the address point) is decoded. A record
+   naming this class or an ancestor on its single-base `_ZTI` chain with the erased slot's bit
+   set refuses, as does one naming any type while the object does not describe the whole chain;
+   an unrecognized record shape refuses T3. A record of the removed function goes with it.
+   Reject any possible aligned placement in **the entire executable mapping, including its page
+   padding**, not merely known starts, callers or symbolized functions. Compare only
+   invariant words: a word is a wildcard when its instruction reads PC, is a branch or call, or
+   carries any relocation. The one exception is a zero-addend unconditional `B` relocation
+   **to the retained witness destructor** (a bound ARM entry): it is matched as either the
+   ordinary `B` to that entry or, when that entry is the next word, the branch-to-next NOP
+   (`MOV r0, r0`, rule B1, which every `armlink5-inline-branchnop` model applies; it is not a
+   v21 addition). Every other relocated word is a wildcard that matches any value. If any
+   placement survives, refuse. This proves no surviving instance of *this compiled body under
+   the model*, not the historical identity or absence of an arbitrarily different compilation.
+   Lack of direct xrefs alone is never sufficient.
 4. A null RTTI header is a **separate proof**, never evidence that RTTI is normally zero: require
    the exact class `_ZTI`, exclusive whole COMDAT descriptors of class/single-public-base ABI shape,
    exact ABI vptr/addend, corresponding `_ZTS` and acyclic fully supplied base chain. Every
@@ -1407,7 +1462,10 @@ bytes into the candidate. The following conditions are conjunctive:
 5. **Composition is veto-only.** Authorize on the fresh original owning object and preserve its
    section identities. Before coalescing, inspect every other original input; reject overlapping
    affected COMDAT declarations, foreign references/definitions of the erased entities or
-   either witness, or a foreign definition expected to stay external by the proof. The aggregate
+   either witness, a foreign definition expected to stay external by the proof, and any foreign
+   `.arm_vfe_vcallinfo` record (read even from an input with no table) that names the class or
+   an ancestor with the erased slot's bit set, has an unrecognized shape, or sits in an input
+   without the recognized annotation header. The aggregate
    can never grant T3. Recompare both witnesses at their exact *owner/input-section*, address
    and complete extent after ordinary aggregate relocation; an equal copy elsewhere cannot help.
 
@@ -1416,8 +1474,9 @@ bytes into the candidate. The following conditions are conjunctive:
 offsets, vptr writer, text-search evidence, RTTI and unwind closures and the two independent
 aggregate comparisons with sizes and original/output hashes. Two fresh full receipts must agree
 on these proofs; bounded/private receipts do not qualify. Independently re-derive table bounds,
-class ownership, actual calls, original bindings (not circular slot guesses), unused function
-and RTTI evidence, foreign vetoes and both readbacks. Retain all ordinary source/ABI/credit checks.
+class ownership, actual calls (including each retained function's virtual-call record against
+the erased slot), original bindings (not circular slot guesses), unused function and RTTI
+evidence, foreign vetoes and both readbacks. Retain all ordinary source/ABI/credit checks.
 Reject steering declarations. No table, RTTI, metadata, erased function or data credit follows.
 
 **Primary source and limit.** The [Arm Compiler 5 armlink User Guide, `--vfemode=mode`](https://support.arm.com/documentation/dui0474/m/linker-command-line-options/--vfemode-mode)

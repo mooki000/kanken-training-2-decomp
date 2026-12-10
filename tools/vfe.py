@@ -25,7 +25,7 @@ def annotations(elf):
     headers = [s for s in secs if s.name == '.arm_vfe_header']
     if (len(headers) != 1 or headers[0]['sh_type'] != 'SHT_PROGBITS'
             or headers[0]['sh_flags'] or headers[0].data() != bytes(4)):
-        return {}, set()
+        return {}, set(), {i: None for i, s in enumerate(secs) if s.name.startswith('.arm_vfe_vcallinfo')}
     symtab = elf.get_section_index('.symtab')
     rels = {}
     for r in secs:
@@ -55,8 +55,10 @@ def annotations(elf):
                 and all(secs[symtab].get_symbol(e['r_info_sym'])['st_info']['type'] == 'STT_OBJECT'
                         and secs[symtab].get_symbol(e['r_info_sym'])['st_value'] == 0 for e in edges)):
             tables.setdefault(name, []).append((i, 4 * words[1], targets[28]))
+    calls = {i: call_record(s, rels.get(i, []), secs, symtab) for i, s in enumerate(secs)
+             if s.name.startswith('.arm_vfe_vcallinfo')}
     if not tables:
-        return {}, set()
+        return {}, set(), calls
     nonalloc = set()
     table_infos = {i for entries in tables.values() for i, _, _ in entries}
     for i, incoming in rels.items():
@@ -100,7 +102,68 @@ def annotations(elf):
                     elif off in fdes and not s['st_value'] and s['st_info']['type'] == 'STT_SECTION':
                         role = 'debug_fde:' + str(fdes[off])
                 nonalloc.add((s['st_shndx'], s.name, i, role))
-    return tables, nonalloc
+    return tables, nonalloc, calls
+
+
+def call_record(src, incoming, secs, symtab):
+    """(owner section index, ((type-info name, slot bitmap), ...)) of one `.arm_vfe_vcallinfo` record, else None.
+
+    The observed form (armcc 5.04): a zero 16-byte header whose last word counts the entries, then per
+    virtually called type (zero type-info pointer, n, n bitmap words, 0, 0). Bit k is virtual slot k
+    counted from the address point (`delete p` sets slot 1, `p->~B()` slot 0). The one relocation section
+    carries an ABS32 against the owning function's section symbol at 0 and one against the type at each entry.
+    """
+    data = src.data()
+    if (src['sh_type'] != 'SHT_PROGBITS' or src['sh_flags'] not in (0, 0x200) or len(data) < 16 or any(data[:12])
+            or len(incoming) != 1 or incoming[0].is_RELA() or incoming[0]['sh_link'] != symtab):
+        return None
+    entries, starts, pos = [], [0], 16
+    for _ in range(u32(data, 12)):
+        n = u32(data, pos + 4) if pos + 16 <= len(data) else 0
+        end = pos + 16 + 4 * n
+        if not n or end > len(data) or u32(data, pos) or u32(data, end - 8) or u32(data, end - 4):
+            return None
+        starts.append(pos)
+        entries.append((pos, sum(u32(data, pos + 8 + 4 * k) << 32 * k for k in range(n))))
+        pos = end
+    relocs = list(incoming[0].iter_relocations())
+    edges = {e['r_offset']: e for e in relocs}
+    if (pos != len(data) or len(edges) != len(relocs) or sorted(edges) != starts
+            or any(e['r_info_type'] != R_ARM_ABS32 for e in relocs)):
+        return None
+    table = secs[symtab]
+    owner = table.get_symbol(edges[0]['r_info_sym'])
+    if (owner['st_info']['type'] != 'STT_SECTION' or src.name != '.arm_vfe_vcallinfo' + owner.name
+            or not isinstance(owner['st_shndx'], int)):
+        return None
+    return owner['st_shndx'], tuple((table.get_symbol(edges[at]['r_info_sym']).name, bits) for at, bits in entries)
+
+
+def ancestry(obj, name):
+    """`_ZTI` names from a class up its single-base chain, and whether this object describes every link.
+
+    A descriptor this object defines gives its base (class type: none; si_class: the third word's target).
+    A base it does not define, or any other shape, leaves the further ancestry unknown.
+    """
+    defined = {s.name: s for s in obj.defined_globals() if s.kind == 'STT_OBJECT' and s.name.startswith('_ZTI')}
+    names = []
+    while name not in names:
+        names.append(name)
+        if name not in defined:
+            return names, False
+        edges = sorted(obj.sections[defined[name].shndx].relocs, key=lambda e: e.offset)
+        if len(edges) != 3:
+            return names, len(edges) == 2
+        name = edges[2].symbol.name
+    return names, False
+
+
+def may_call(entries, chain, known, slots):
+    """Does a call record (type-info name, slot bitmap) name one of `slots` of this class or an ancestor?
+
+    Only a type on the class's `_ZTI` chain can reach its table; with an incomplete chain any type might.
+    """
+    return any((typ in chain or not known) and any(bits >> slot & 1 for slot in slots) for typ, bits in entries)
 
 
 def absent(link, sec, retained):
@@ -253,6 +316,8 @@ def stage(link, obj, explicit):
         require(len(anns)==len(gs)==1 and anns[0][1]==table.size and set(gs[0].members)=={anns[0][0],table.index}
                 and table.comdat==vt.name and table.name=='.constdata_'+vt.name and table.align==4 and table.size%4==0,
                 'missing exact compiler table annotation/extent/COMDAT identity')
+        calls=getattr(obj,'vfe_calls',{})
+        require(None not in calls.values(), 'unsupported virtual-call annotation record')
         require(not any(table.data) and not u32(orig,0), 'not a primary table of zero-addend pointer cells (secondary groups unsupported)')
         edges={r.offset:r for r in table.relocs}
         require(len(edges)==len(table.relocs) and set(edges)==set(range(4,table.size,4)) and all(r.type==R_ARM_ABS32 and r.symbol.value==0 for r in edges.values()), 'missing, extra or non-entry table relocation')
@@ -317,6 +382,11 @@ def stage(link, obj, explicit):
         require(not dead.intersection(link._retained_sections), 'retention root in removed closure')
         require(not any(s.name and link.resolver.lookup(s.name) for s in obj.symbols if s.shndx in dead),
                 'bound alias in removed closure')
+        # A retained function's call record is the compiler's statement that it may call a slot of that type.
+        chain,known=ancestry(obj,'_ZTI'+cls)
+        for owner,entries in calls.values():
+            require(owner in dead or not may_call(entries,chain,known,[(off-8)//4 for off in nulls]),
+                    'a retained virtual-call record may use the eliminated slot')
         dead_names={s.name for s in obj.symbols if s.shndx in dead and s.name}
         type_names={s.name for s in obj.defined_globals() if s.shndx in rttis and s.name.startswith('_ZTI')}
         for i,n,src,role in obj.vfe_nonalloc_targets:

@@ -362,8 +362,8 @@ class ResolutionConsumerTest(unittest.TestCase):
             if key not in ("name", "complete_symbol_resolution"):
                 self.assertEqual(getattr(selected, key), value)
         self.assertTrue(selected.complete_symbol_resolution)
-        self.assertTrue(all(not model.complete_symbol_resolution for name, model in inplace.LINKER_MODELS.items()
-                            if name not in (MODEL, "armlink5-inline-branchnop-v15", "armlink5-inline-branchnop-v16",
-                                            "armlink5-inline-branchnop-v17", "armlink5-inline-branchnop-v18",
-                                            "armlink5-inline-branchnop-v20", "armlink5-inline-branchnop-v21")))
+        for name, policy in inplace.LINKER_MODELS.items():
+            if name == MODEL:
+                break  # Later successors inherit this policy.
+            self.assertFalse(policy.complete_symbol_resolution, name)
         self.assertEqual(inplace.DEFAULT_LINKER_MODEL, "armlink5-inline-branchnop-v2")

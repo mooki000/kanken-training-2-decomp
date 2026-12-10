@@ -41,7 +41,7 @@ class LinkerModel:
     indirect_tail_calls: bool = False  # v21: frame-proven unconditional `bx rN` exits in R1 caller CFGs
     switch_index_extensions: bool = False  # v21: modeled SXTB/SXTH/UXTB/UXTH effects and exact-range index identity
     witnessed_vfe: bool = False  # direct T3 proof, foreign vetoes and aggregate witness readback
-    arithmetic_nzcv: bool = False  # R1-F1: complete A32 arithmetic definition, not a partial flag kill
+    arithmetic_nzcv: bool = False  # R1-F1: N, Z, C and V tracked separately; a definition is exactly what the instruction writes
 
 
 LINKER_MODELS = {m.name: m for m in (

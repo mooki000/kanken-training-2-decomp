@@ -426,6 +426,68 @@ def _arm_switch_effects(insn, extensions: bool = False) -> tuple[frozenset[int],
     return frozenset(written), flags
 
 
+# R1-F1 (v22 only): NZCV is tracked per flag. Bit masks N=8, Z=4, C=2, V=1.
+_FLAG_N, _FLAG_Z, _FLAG_C, _FLAG_V = 8, 4, 2, 1
+_FLAGS_ALL = _FLAG_N | _FLAG_Z | _FLAG_C | _FLAG_V
+_ARM_CONDITION_FLAGS = {
+    cs_arm.ARM_CC_EQ: _FLAG_Z, cs_arm.ARM_CC_NE: _FLAG_Z,
+    cs_arm.ARM_CC_HS: _FLAG_C, cs_arm.ARM_CC_LO: _FLAG_C,
+    cs_arm.ARM_CC_MI: _FLAG_N, cs_arm.ARM_CC_PL: _FLAG_N,
+    cs_arm.ARM_CC_VS: _FLAG_V, cs_arm.ARM_CC_VC: _FLAG_V,
+    cs_arm.ARM_CC_HI: _FLAG_C | _FLAG_Z, cs_arm.ARM_CC_LS: _FLAG_C | _FLAG_Z,
+    cs_arm.ARM_CC_GE: _FLAG_N | _FLAG_V, cs_arm.ARM_CC_LT: _FLAG_N | _FLAG_V,
+    cs_arm.ARM_CC_GT: _FLAG_Z | _FLAG_N | _FLAG_V, cs_arm.ARM_CC_LE: _FLAG_Z | _FLAG_N | _FLAG_V,
+}
+_ARM_ARITHMETIC_OPCODES = frozenset((2, 3, 4, 5, 6, 7, 10, 11))  # SUB RSB ADD ADC SBC RSC CMP CMN
+
+
+def _arm_flag_effects(insn) -> tuple[int, int]:
+    """(needed, set) NZCV masks of one A32 instruction from its encoding, not from the decoder's lists.
+
+    `needed` is every flag read before the instruction executes: those its condition tests, the
+    carry consumed by ADC/SBC/RSC, and the carry an RRX operand shifts in (a data-processing operand
+    or the register offset of a single load/store). `set` is what it writes **if it executes**; the
+    caller ignores it for a conditional instruction. With S set:
+      - ADD/ADC/SUB/SBC/RSB/RSC/CMP/CMN write N, Z, C and V.
+      - AND/EOR/TST/TEQ/ORR/MOV/BIC/MVN and the shift aliases write N and Z, and C only when the
+        shifter produces a carry-out (an immediate with a non-zero rotation, or any shift or rotate
+        by an immediate other than LSL #0, RRX and the LSR/ASR #32 encodings included). They never
+        write V.
+      - Multiplies write N and Z; C and V are unchanged on ARMv5 and later.
+    VMRS APSR_nzcv (FMSTAT) writes all four. A class outside the modeled set needs every flag and
+    sets none; the walk refuses such flows first, so only a direct caller can see that.
+    """
+    if insn.id not in _ARM_SWITCH_MODELED_IDS and insn.id not in _ARM_SWITCH_EXTENSIONS:
+        return _FLAGS_ALL, 0
+    word = _arm_word(insn)
+    needed, defined = _ARM_CONDITION_FLAGS.get(insn.cc, 0), 0
+    if insn.id in _ARM_SWITCH_DP_OPS:
+        opcode = (word >> 21) & 15
+        if opcode in (5, 6, 7) or word & 0x02000FF0 == 0x60:  # ADC/SBC/RSC; RRX operand
+            needed |= _FLAG_C
+        if word & (1 << 20):
+            if opcode in _ARM_ARITHMETIC_OPCODES:
+                defined = _FLAGS_ALL
+            else:
+                defined = _FLAG_N | _FLAG_Z
+                if word & (1 << 25):
+                    carry = word & 0xF00  # rotate_imm == 0 leaves C unchanged
+                else:
+                    carry = not word & (1 << 4) and word & 0xFE0  # LSL #0 and register shifts leave C
+                if carry:
+                    defined |= _FLAG_C
+    elif insn.id in _ARM_SWITCH_SINGLE_MEMORY:
+        if word & 0x02000FF0 == 0x02000060:  # [Rn, +/-Rm, RRX]
+            needed |= _FLAG_C
+    elif insn.id in _ARM_SWITCH_MULTIPLY:
+        if word & (1 << 20):
+            defined = _FLAG_N | _FLAG_Z
+    elif insn.id in (cs_arm.ARM_INS_VMRS, cs_arm.ARM_INS_FMSTAT):
+        if (word >> 12) & 15 == 15:
+            defined = _FLAGS_ALL
+    return needed, defined
+
+
 def _arm_word(insn) -> int:
     return struct.unpack("<I", insn.bytes)[0]
 
@@ -802,6 +864,10 @@ def arm_call_abi_context(instructions: dict, site: int, arguments: set[int], con
     classes) and `indirect_tail_calls`: a frame-proven `bx rN` exit whose target is not PC-derived
     then ends its path like a call followed by a return, with no successor edge; its own register
     read is still checked. `words` also supplies the literals the PC-derived check reads.
+    Only v22's `arithmetic_nzcv` tracks N, Z, C and V separately (`_arm_flag_effects`): an instruction
+    defines exactly the flags it writes, a conditional instruction needs only the flags its condition
+    tests, and a definition counts only on the path that executed it unconditionally. Otherwise the
+    flags are one unit, defined by an unconditional instruction the decoder says writes CPSR.
     """
     if site not in instructions:
         return "arguments_not_materialised"
@@ -864,8 +930,9 @@ def arm_call_abi_context(instructions: dict, site: int, arguments: set[int], con
                     if not window:
                         return "arguments_not_materialised"
                 pending.append((previous, max(0, window - 1), unchanged))
-    pending = [(following, _ARM_CALLER_SAVED, False) for following in successors[site]]
+    pending = [(following, _ARM_CALLER_SAVED, 0) for following in successors[site]]
     seen = set()
+    flag_effects: dict[int, tuple[int, int]] = {}
     while pending:
         address, live, flags_defined = pending.pop()
         state = address, live, flags_defined
@@ -877,32 +944,24 @@ def arm_call_abi_context(instructions: dict, site: int, arguments: set[int], con
         if read & live:
             return "reads_arguments"
         conditional = insn.cc not in (cs_arm.ARM_CC_AL, cs_arm.ARM_CC_INVALID)
-        flags_read = cs_arm.ARM_REG_CPSR in read
-        flags_written = cs_arm.ARM_REG_CPSR in wrote
-        if arithmetic_nzcv and insn.id in _ARM_SWITCH_DP_OPS:
-            # Capstone can omit CPSR on ordinary SUBS. Conversely MOVS/TST and logical
-            # operations cannot establish V. ADC/SBC/RSC and an RRX shifter consume C first.
-            word = _arm_word(insn)
-            flags_read |= (insn.id in (cs_arm.ARM_INS_ADC, cs_arm.ARM_INS_SBC, cs_arm.ARM_INS_RSC)
-                           or word & 0x02000ff0 == 0x60)
-            flags_written = (insn.id in (cs_arm.ARM_INS_ADD, cs_arm.ARM_INS_SUB, cs_arm.ARM_INS_RSB,
-                                         cs_arm.ARM_INS_CMP, cs_arm.ARM_INS_CMN)
-                             and insn.update_flags and bool(word & (1 << 20))
-                             and _arm_switch_effects(insn) is not None)
-        elif arithmetic_nzcv and insn.id in _ARM_SWITCH_MULTIPLY:
-            flags_written = False  # multiply-with-S does not establish all NZCV
-        elif arithmetic_nzcv and insn.id in _ARM_SWITCH_SINGLE_MEMORY:
-            # A register-offset address with an RRX shifter consumes the old carry too.
-            flags_read |= _arm_word(insn) & 0x02000ff0 == 0x02000060
-        if (conditional or flags_read) and not flags_defined:
+        if arithmetic_nzcv:
+            # The decoder omits CPSR on SUBS/ADDS and lists all of it for TST/TEQ, so it is not evidence here.
+            if address not in flag_effects:
+                flag_effects[address] = _arm_flag_effects(insn)
+            flags_needed, flags_set = flag_effects[address]
+        else:
+            flags_needed = _FLAGS_ALL if conditional or cs_arm.ARM_REG_CPSR in read else 0
+            flags_set = _FLAGS_ALL if cs_arm.ARM_REG_CPSR in wrote else 0
+        if flags_needed & ~flags_defined:
             return "reads_flags"
         if not conditional:
             live = live - wrote
-            flags_defined |= flags_written
+            flags_defined |= flags_set
         flow = "call" if address in call_sites else flows[address]
         if flow == "unknown":
             return "unresolved_control_flow"
-        if flow in ("call", "tail_call") or flow == "return" and not conditional or not live and flags_defined:
+        if (flow in ("call", "tail_call") or flow == "return" and not conditional
+                or not live and flags_defined == _FLAGS_ALL):
             continue
         pending.extend((following, live, flags_defined) for following in successors[address])
     return "consistent"
@@ -1035,7 +1094,7 @@ class ObjectFile:
             self.input_section_count = elf.num_sections()
             if vfe_annotations:
                 from vfe import annotations
-                self.vfe_tables, self.vfe_nonalloc_targets = annotations(elf)
+                self.vfe_tables, self.vfe_nonalloc_targets, self.vfe_calls = annotations(elf)
             self.section_origins = {index: self.origin for index in range(self.input_section_count)}
             self.sections: dict[int, Section] = {}
             # Zero-sized allocated sections cannot be placed, but can still retain dependencies.

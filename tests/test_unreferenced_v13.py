@@ -240,11 +240,10 @@ class StructuralCompanionEdgesTest(unittest.TestCase):
             if key not in ("name", "structural_companion_edges"):
                 self.assertEqual(getattr(selected, key), value)
         self.assertTrue(selected.structural_companion_edges)
-        self.assertTrue(all(not model.structural_companion_edges for name, model in inplace.LINKER_MODELS.items()
-                            if name not in (MODEL, "armlink5-inline-branchnop-v14", "armlink5-inline-branchnop-v15",
-                                            "armlink5-inline-branchnop-v16", "armlink5-inline-branchnop-v17",
-                                            "armlink5-inline-branchnop-v18", "armlink5-inline-branchnop-v20",
-                                            "armlink5-inline-branchnop-v21")))
+        for name, policy in inplace.LINKER_MODELS.items():
+            if name == MODEL:
+                break  # Later successors inherit this policy.
+            self.assertFalse(policy.structural_companion_edges, name)
         self.assertEqual(inplace.DEFAULT_LINKER_MODEL, "armlink5-inline-branchnop-v2")
         self.assertEqual(inplace.DEFAULT_LITERAL_MODEL, "none")
 

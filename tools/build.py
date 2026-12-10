@@ -38,6 +38,7 @@ import inplace  # noqa: E402
 import linker_models  # noqa: E402
 import match as matcher  # noqa: E402
 import toolchain  # noqa: E402
+import vfe  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 MATCHES = ROOT / "config/matches.json"
@@ -134,6 +135,7 @@ def check_t3_composition(objects, plans):
         # Dependencies assumed external by RTTI/unwind recognition must stay external.
         external = {r.symbol.name for i in removed for r in original.sections[i].relocs
                     if r.symbol.shndx == "SHN_UNDEF" and r.symbol.name}
+        classes = [(vfe.ancestry(original, "_ZTI" + a["vtable"][4:]), a["slot_index"]) for a in actions]
         for other, foreign in enumerate(objects):
             if owner == other:
                 continue
@@ -141,6 +143,12 @@ def check_t3_composition(objects, plans):
                 raise BuildError("foreign linker directive or ELF entry prevents T3")
             if any(g.signature in groups for g in foreign.group_declarations):
                 raise BuildError("foreign COMDAT declaration overlaps a T3 proof")
+            calls = getattr(foreign, "vfe_calls", None)
+            if calls is None or None in calls.values():
+                raise BuildError("foreign virtual-call annotation record is missing or not understood; it prevents T3")
+            if any(vfe.may_call(entries, chain, known, [slot])
+                   for (chain, known), slot in classes for _, entries in calls.values()):
+                raise BuildError("foreign virtual-call record may use the eliminated slot; it vetoes T3")
             for s in foreign.symbols:
                 supplies_external = s.name in external and s.shndx != "SHN_UNDEF"
                 if not supplies_external and s.bind == "STB_LOCAL" and s.shndx != "SHN_UNDEF":
