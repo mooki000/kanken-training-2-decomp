@@ -50,7 +50,6 @@ extern "C" {
 #endif
 extern float func_0016702c(const struct InputRectangle *rectangle, float value);
 extern float func_00167000(const struct InputRectangle *rectangle, float value);
-extern void func_001670e4(struct InputRectangle *destination, float x, float y, float z, float w);
 extern FrameTiming bss_00495b30;
 extern void func_0015eaa8(struct AnimationDisplayObject *object, int index);
 extern float func_0017adb4(void);

@@ -11,10 +11,15 @@ struct CharacterPanel {
     unsigned char reserved79[3];
     int character_count;                    /* 0x7c */
     int minimum;                            /* 0x80 */
-    unsigned char reserved84[0x0c];
+    struct InputSnapshot *inputs[2];        /* 0x84: allocated by the constructor */
+    unsigned char input_enabled;            /* 0x8c: byte stores by the input-enable setters */
+    unsigned char reserved8d[3];
     int selected;                           /* 0x90 */
     unsigned reserved94;
     int answer_id;                          /* 0x98 */
+#ifdef __cplusplus
+    CharacterPanel();
+#endif
 };
 
 #ifdef __cplusplus

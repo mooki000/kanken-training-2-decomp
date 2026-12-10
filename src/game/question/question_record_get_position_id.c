@@ -11,6 +11,8 @@ unsigned func_001e3420(const struct RecordSet *set, int index)
     if (set->records == 0)
         return 0xffff;
     record = &set->records[index];
+    /* Output-shaping: the named unsigned locals before the OR set the register allocation;
+     * one combined expression mismatches at +0x18. */
     section = (record->reserved1e[3] - 1) & 0x1f;
     number = (record->reserved1e[4] - 1) & 0x3f;
     return number | (section << 6) | ((record->reserved1e[2] & 0x1f) << 11);

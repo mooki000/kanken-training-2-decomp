@@ -72,6 +72,8 @@ struct InputServiceConfiguration {
 struct InputRectangle {
     float x, y, width, height;
 #ifdef __cplusplus
+    InputRectangle() {}
+    InputRectangle(float x, float y, float width, float height);
     /* [INFERENCE] callee identity: inlined by armlink; bound to 0x0018f7f0
      * (empty BX LR) in config/names.json to model the erased destructor NOP at
      * func_001e8810+0x74. Historical destructor identity and call provenance
@@ -95,12 +97,37 @@ struct PointerState {
     bool tracking;
     unsigned char reserved19[3];
     struct InputPoint start_position;
+#ifdef __cplusplus
+    PointerState();
+    void clear();
+#endif
 };
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* Moved from game/animation.h (which includes this header) so the InputSnapshot
+ * constructor below can call it. */
+void func_001670e4(struct InputRectangle *destination, float x, float y, float z, float w);
+#ifdef __cplusplus
+}
+#endif
 
 struct InputSnapshot {
     struct PointerState pointer;
     struct InputRectangle rectangle;
     unsigned int state;
+#ifdef __cplusplus
+    /* [INFERENCE] Qualification: the retail constructor stores the rectangle twice.
+     * The first store is a four-float InputRectangle constructor whose returned
+     * this the caller consumes; armlink removed that 8-byte helper (R1; its
+     * definition is src/models/touch_panels/input_rectangle_ctor.cpp). The second
+     * is the retained setter func_001670e4. Both callee identities are inferred
+     * from the VFP inputs, the subobject offset and the store pattern. */
+    InputSnapshot() : rectangle(0, 0, 0, 0), state(0)
+    {
+        func_001670e4(&rectangle, 0, 0, 0, 0);
+    }
+#endif
 };
 
 struct InputMode {

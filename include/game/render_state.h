@@ -19,6 +19,28 @@ struct Framebuffer {
     struct Framebuffer *previous;
 };
 
+/* [INFERENCE] The single-texture and cube allocators share this parameter
+ * block and one binding layout; a cube owns six consecutive bindings. */
+struct TextureParameters {
+    unsigned min_filter, mag_filter;
+    unsigned wrap_s, wrap_t;
+    unsigned reserved10;
+    int lod_bias;
+    float reserved18, reserved1c, reserved20;
+    float minimum_lod, maximum_lod;
+    unsigned mode;
+    unsigned reserved30;
+};
+
+struct TextureBinding {
+    void *resource;
+    void *auxiliary;
+    unsigned size;
+    unsigned char reserved0c[0x30];
+    unsigned module;
+    unsigned identifier;
+};
+
 struct Renderbuffer {
     void *memory;
     unsigned reserved04[2];
@@ -214,6 +236,9 @@ extern struct GpuState *data_00242fd0;
 
 extern void func_0019b8e4(float red, float green, float blue, float alpha);
 extern void func_00196d18(unsigned target, unsigned handle);
+/* [INFERENCE] Framebuffer attachment query (target, attachment, parameter enum, output);
+ * defined in src/sdk/gx/gx_gl_get_framebuffer_attachment_parameter.c. */
+extern void func_00183ff8(unsigned target, unsigned attachment, unsigned parameter, int *value);
 extern void func_00130e24(unsigned handle, void **color_memory, void **depth_memory);
 extern unsigned func_0018f0ac(const void *address);
 extern unsigned data_00242fd4, data_00242fd8, data_00242fdc;

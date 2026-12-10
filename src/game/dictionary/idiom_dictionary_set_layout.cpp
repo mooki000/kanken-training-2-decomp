@@ -11,7 +11,7 @@
 /* Same byte as the accepted L034_set_input_enabled (panel_accessors.c). */
 static inline void set_input_enabled(CharacterPanel *panel, int enabled)
 {
-    panel->reserved84[8] = static_cast<unsigned char>(enabled);
+    panel->input_enabled = static_cast<unsigned char>(enabled);
 }
 
 static void refresh_rows(IdiomDictionaryScene *screen, int first_page);

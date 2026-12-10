@@ -5,7 +5,6 @@ union RenderbufferValue {
     void *memory;
 };
 
-extern void func_00183ff8(unsigned target, unsigned attachment, unsigned parameter, int *value);
 extern void func_0018dd48(unsigned target, unsigned handle);
 extern void func_0013d9ec(unsigned target, unsigned parameter, union RenderbufferValue *value);
 

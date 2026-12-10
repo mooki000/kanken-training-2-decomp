@@ -5,6 +5,7 @@
 #include "game/screen.h"
 #include "game/input.h"
 #include "game/resource_tables.h"
+#include "game/selection_collections.h"
 
 struct W11TextResource;
 struct PackedRecordSet;
@@ -17,13 +18,16 @@ struct TransformTarget;
  * supplies its reached count even though the input updater ignores that word. */
 struct W19SelectionPanel {
     struct WidgetController controller;
-    struct WidgetSlot *slots[25];
+    struct SelectionCell *slots[25];
     struct InputSnapshot *inputs[12];
     int selected, hovered, previous_hovered, value;
     int archive_index;
     int texture_slot;
     int enabled;
     int active;
+#ifdef __cplusplus
+    W19SelectionPanel();
+#endif
 };
 struct DeferredResourceEntry16 {
     unsigned key;

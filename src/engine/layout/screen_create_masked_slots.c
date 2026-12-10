@@ -28,8 +28,10 @@ static void create_slot(struct Screen *screen, int index)
         }
         table = bss_00244378[index];
         object = func_0017a818(&table->base, target_screen, active, 0.0f, 0.0f, z);
+        /* No null display reaches 0x0017a968: a failed creation faults inside the
+         * factory's own name binding for a named entry, and without one the label
+         * call returns before using the display. */
         if (table->count > 0)
-            /* ORIGINAL BUG: the label is set up even if func_0017a818 returned null. */
             func_0017a968(&object->bound.base, table, 0, 0);
         slot->object = object;
     }

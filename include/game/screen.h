@@ -416,6 +416,9 @@ struct WidgetSlot {
     unsigned short *label;
     unsigned short *formatted;
 #ifdef __cplusplus
+    /* [INFERENCE] CharacterPanel's constructor allocates each 0x34-byte slot with only
+     * the event pointer cleared. */
+    WidgetSlot() : object(0) {}
     void set_active(int enabled);
 #endif
 };
@@ -496,8 +499,11 @@ extern struct W8DisplaySet *func_001eade0(void);
 /* [INFERENCE] Accepts ResourceDescriptor or derived NameTable (kind==0 reads 0x14 B). */
 extern struct ResourceEvent *func_0017a818(const struct ResourceDescriptor *table,
     int screen, int active, float x, float y, float z);
+/* Display handle colour: four unsigned-byte channels, stored as bytes in the
+ * handle and forwarded unchanged to the byte-channel pane/text/material setters. */
 extern void func_00175ab8(struct W8DisplaySet *screen, int index,
-                         int red, int green, int blue, int alpha);
+                         unsigned char red, unsigned char green,
+                         unsigned char blue, unsigned char alpha);
 extern void func_00166eac(struct W8DisplaySet *screen, int index, float x, float y);
 extern void func_00175848(void);
 extern void func_001adabc(struct W19SelectionPanel *state);

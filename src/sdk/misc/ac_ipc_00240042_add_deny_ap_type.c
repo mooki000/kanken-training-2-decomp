@@ -19,6 +19,8 @@ CtrResult func_0013e2b8(const struct X03PendingCommand *input,
     command[2].word = ctrIpcStaticBufferDescriptor(sizeof(*input), 0);
     command[3].word = (unsigned)input;
 
+    /* Output-shaping: the request words are written before the static-buffer slot is saved and
+     * installed; installing the slot first compiles to 0x5c bytes against 0x60. */
     slot = (CtrIpcStaticBuffer *)ctrIpcStaticBufferWords();
     memcpy(&previous, slot, sizeof(previous));
     slot->descriptor = ctrIpcStaticBufferDescriptor(sizeof(*output), 0);

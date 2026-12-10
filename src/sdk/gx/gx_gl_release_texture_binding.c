@@ -1,15 +1,5 @@
 #include "game/render_state.h"
 
-/* [INFERENCE] Exact TextureBinding layout matching src/sdk/gx/gx_gl_alloc_texture_object.c. */
-struct TextureBinding {
-    void *resource;
-    void *auxiliary;
-    unsigned size;
-    unsigned char reserved0c[0x30];
-    unsigned module;
-    unsigned identifier;
-};
-
 static void release_device_memory(struct TextureBinding *binding, unsigned kind)
 {
     void (*release)(unsigned, unsigned, unsigned, void *) = data_002429f8;
@@ -30,7 +20,8 @@ static void release_host_memory(struct TextureBinding *binding, unsigned kind)
  * according to mode, then clears resource, auxiliary, and size. */
 void func_0018c9d4(int mode, struct TextureBinding *binding)
 {
-    /* ORIGINAL BUG: binding is not null-checked before dereferencing fields. */
+    /* No null check on binding. Its nine callers are not credited, so whether any
+     * can pass null is not established; no original defect is claimed. */
     switch (mode) {
     case 0x02010000:
         break;

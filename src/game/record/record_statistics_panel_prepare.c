@@ -9,9 +9,9 @@ void func_001ae2e4(struct W19SelectionPanel *panel)
     int index = 0;
     int word;
     int bit;
-    struct WidgetSlot *slot;
+    struct SelectionCell *slot;
     struct ResourceEvent *object;
-    struct WidgetSlot *radar_slot;
+    struct SelectionCell *radar_slot;
     struct RadarWidget *radar;
 
     for (word = 0; word < panel->controller.word_count; ++word) {
@@ -28,7 +28,8 @@ void func_001ae2e4(struct W19SelectionPanel *panel)
                 }
             }
             ++index;
-            /* ORIGINAL BUG: break only exits the inner bit loop; word_count > 1 would continue past index 12. */
+            /* The break exits only the inner bit loop. The constructor (func_001ae908)
+             * gives the panel one mask word, so the outer loop makes a single pass. */
             if (index >= 12)
                 break;
         }

@@ -1,18 +1,16 @@
-#include "game/control_triplet.h"
+#include "game/input.h"
 
-
-
-void ControlTriplet::clear()
+void PointerState::clear()
 {
-    enabled0 = 0;
-    active0 = 0;
-    x0 = 0.0f;
-    y0 = 0.0f;
-    enabled1 = 0;
-    active1 = 0;
-    x1 = 0.0f;
-    y1 = 0.0f;
-    enabled2 = 0;
-    x2 = 0.0f;
-    y2 = 0.0f;
+    active = false;
+    released = false;
+    position.x = 0.0f;
+    position.y = 0.0f;
+    previous_active = false;
+    previous_released = false;
+    previous_position.x = 0.0f;
+    previous_position.y = 0.0f;
+    tracking = false;
+    start_position.x = 0.0f;
+    start_position.y = 0.0f;
 }

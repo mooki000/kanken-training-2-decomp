@@ -1,23 +1,5 @@
 #include "game/render_state.h"
 
-struct TextureParameters {
-    unsigned min_filter, mag_filter;
-    unsigned wrap_s, wrap_t;
-    unsigned reserved10;
-    int lod_bias;
-    float reserved18, reserved1c, reserved20;
-    float minimum_lod, maximum_lod;
-    unsigned mode;
-    unsigned reserved30;
-};
-struct TextureBinding {
-    void *resource;
-    void *auxiliary;
-    unsigned size;
-    unsigned char reserved0c[0x30];
-    unsigned module;
-    unsigned identifier;
-};
 struct SingleTexture {
     struct TextureParameters parameters;
     struct TextureBinding binding;

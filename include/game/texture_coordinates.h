@@ -2,6 +2,7 @@
  * TextureFlipInfo from NintendoWare4Ctr, sources/libraries/lyt/lyt_Window.cpp,
  * commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd.
  * Modified 2026-12-07: external read-only use of the existing six-entry target table.
+ * Modified 2026-12-10: declare the right-top corner helper beside the two bottom-corner helpers.
  * See src/nw4c/LICENSE.txt and THIRD_PARTY.md.
  */
 #ifndef GAME_TEXTURE_COORDINATES_H
@@ -19,6 +20,7 @@ struct TextureFlipInfo {
 
 extern "C" {
 extern TextureFlipInfo data_002436dc[6];
+void func_00165420(math::VEC2 texCds[], const Size& polSize, const TexSize& texSize, u8 textureFlip);
 void func_001651b8(math::VEC2 texCds[], const Size& polSize, const TexSize& texSize, u8 textureFlip);
 void func_001652ec(math::VEC2 texCds[], const Size& polSize, const TexSize& texSize, u8 textureFlip);
 }
