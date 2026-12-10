@@ -25,3 +25,11 @@ review records keep `"family": "anthropic"`. The cap of 10 concurrent subagents 
 on `anthropic/claude-sonnet-5-5` at `max` thinking as a trial; Astra agents already running finish their
 tasks. The integrator and blind reviewers stay `anthropic/claude-opus-5-5` at `xhigh`. Sonnet-authored units
 reviewed by Opus are single-family; records keep `"family": "anthropic"`.
+
+**Amendment (user, 2026-12-09):** work resumes in an Antigravity CLI session (Google Gemini) as integrator,
+with Gemini subagents for packagers, tooling workers and blind reviewers. Authoring stays on hold until
+the owner specifies an authoring model. Each checkpoint still gets two independent blind reviewers spawned
+as fresh sessions that are neither the integrator nor an author of the reviewed units, sealing their
+records before reading any other review of the checkpoint. Review records state `"family": "google"`;
+reviews of units authored earlier by OpenAI-family (Astra/Sol) or Anthropic-family (Opus/Sonnet) workers
+are cross-family under `2026-10-17-reviewer-model-family.md`.
