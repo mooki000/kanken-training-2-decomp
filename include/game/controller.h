@@ -18,8 +18,9 @@ void func_00179a48(struct QuestionChoiceScene *scene, int active);
 void func_001799b4(struct QuestionChoiceScene *scene, int mode);
 /* [INFERENCE] Answer display refresh (twin of QuestionHandwritingScene's func_00168a4c). */
 void func_0017775c(struct QuestionChoiceScene *scene, int visible, int update);
-/* [INFERENCE] Hint/answer text controller (mode 1 = show). */
-void func_00179ad8(struct QuestionChoiceScene *scene, int mode);
+/* [INFERENCE] Hint/answer text controller: shows the current item's prompt and,
+ * when `reset` is set, rebuilds the counters, answer characters and choices. */
+void func_00179ad8(struct QuestionChoiceScene *scene, int reset);
 void func_0015feb4(struct QuestionChoiceScene *scene);
 void func_00160014(struct QuestionChoiceScene *scene);
 int func_0017a210(const struct AnimationState *state);

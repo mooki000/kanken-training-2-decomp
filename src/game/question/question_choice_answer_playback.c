@@ -153,6 +153,7 @@ start_context:
         value = scene->overlay_active;
         if (value != 0 && value != 3) {
             if (value == 1) {
+                /* Sharing this tail via goto retains the matching branch layout. */
                 goto start_context;
             }
             if (value == 2) {

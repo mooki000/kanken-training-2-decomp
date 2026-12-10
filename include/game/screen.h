@@ -185,9 +185,50 @@ struct ResourceRegistrationState {
     unsigned short reservedd62;
     unsigned count;
 };
-/* [INFERENCE] This option group exposes the six caller-owned display handles. */
+/* [INFERENCE] Each icon slot is a separate four-byte allocation containing one
+ * ResourceEvent pointer. Title singleton getters allocate six top slots and
+ * four bottom slots; they are different-sized owners, not padded variants. */
+struct AssetSlot { struct ResourceEvent *asset; };
 struct MenuOptionGroup {
-    struct DisplayHandle *handles[6];
+    struct AssetSlot *handles[6];
+#ifdef __cplusplus
+    ~MenuOptionGroup();
+#endif
+};
+struct TitleBottomLogoGroup {
+    struct AssetSlot *handles[4];
+#ifdef __cplusplus
+    ~TitleBottomLogoGroup();
+#endif
+};
+/* [INFERENCE] User select (three top, five bottom) and user setup (nineteen
+ * top, eighteen bottom) slot owners. Getters 0x001c3124, 0x001c357c, 0x001c37b8
+ * and 0x001c424c allocate four bytes per entry and register these destructors
+ * (0x001c3520, 0x001c375c, 0x001c39b0, 0x001c441c); the scenes keep the owner
+ * and pass its handles array to the per-slot load, show and release helpers. */
+struct UserSelectTopSlots {
+    struct AssetSlot *handles[3];
+#ifdef __cplusplus
+    ~UserSelectTopSlots();
+#endif
+};
+struct UserSelectBottomSlots {
+    struct AssetSlot *handles[5];
+#ifdef __cplusplus
+    ~UserSelectBottomSlots();
+#endif
+};
+struct UserSetupTopSlots {
+    struct AssetSlot *handles[19];
+#ifdef __cplusplus
+    ~UserSetupTopSlots();
+#endif
+};
+struct UserSetupBottomSlots {
+    struct AssetSlot *handles[18];
+#ifdef __cplusplus
+    ~UserSetupBottomSlots();
+#endif
 };
 struct Screen;
 struct W8DisplaySet;
@@ -440,7 +481,7 @@ extern void func_0015e3f4(struct DisplayPaneLink *surface, unsigned char red,
                         unsigned char green, unsigned char blue, unsigned char alpha);
 extern int func_0019efd0(void);
 extern void func_001b6c90(struct MenuOptionGroup *options);
-extern void func_001b7e9c(struct MenuOptionGroup *options);
+extern void func_001b7e9c(struct TitleBottomLogoGroup *options);
 extern void func_00176b24(struct TopBgPanel *selection);
 extern void func_0017697c(struct Screen *selection);
 extern void func_0015eac8(struct DisplayObject *object, int index, float value);

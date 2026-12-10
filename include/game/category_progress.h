@@ -12,7 +12,11 @@
 #include "game/scene_classes.h"
 
 struct L044TrainingFrame {
-    struct WidgetSlot *slots[17];
+    /* Five graph controls, twelve bars, then ten history icons. */
+    struct AssetSlot *slots[27];
+#ifdef __cplusplus
+    ~L044TrainingFrame();
+#endif
 };
 
 
@@ -21,6 +25,8 @@ extern "C" {
 #endif
 extern void func_00166ae8(struct RecordScene *screen, int state, int transition);
 extern int func_00166778(int category);
+extern struct L044TrainingFrame *func_001c10f4(void);
+extern void func_001c1578(struct L044TrainingFrame *frame);
 extern void func_001c144c(struct L044TrainingFrame *frame);
 extern void func_001c1590(struct L044TrainingFrame *frame);
 extern void func_0016bf90(struct L044TrainingFrame *frame, int index, int kind);

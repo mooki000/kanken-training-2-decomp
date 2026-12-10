@@ -14,6 +14,11 @@ extern "C" {
 extern void (*data_002434e4[2])(nw::gfx::res::ResLookupTable resource);
 extern void (*data_002437e0[2])(nw::gfx::res::ResTextureMapper resource);
 extern void (*data_00243510[5])(nw::gfx::res::ResTexture resource);
+/* [INFERENCE] ResTexture::Setup's five hooks (image, cube, reference, procedural,
+ * shadow, in the pinned public dispatch order): 001c7d00, 001c7b30, 001c80cc,
+ * 001c8890 and 001c7e1c. */
+extern void (*data_002434fc[5])(nw::gfx::res::ResTexture resource);
+void func_001c8890(nw::gfx::res::ResTexture resource);
 
 void func_001c6a34(nw::gfx::res::ResLookupTable resource);
 void func_001c7f10(nw::gfx::res::ResLookupTable resource);

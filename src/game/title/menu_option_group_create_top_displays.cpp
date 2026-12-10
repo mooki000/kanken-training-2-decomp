@@ -1,21 +1,24 @@
 #include "game/pane_descriptors.h"
 
-static void initializeDisplay(struct DisplayHandle *handle, int index, float depth)
+static void initializeDisplay(struct AssetSlot *handle, int index, float depth)
 {
     struct NameTable *table = bss_00290d54[index];
     struct ResourceEvent *object = func_0017a818(table, 3, 0, 0.0f, 0.0f, depth);
-    /* ORIGINAL BUG: label setup is not skipped if allocation fails. */
+    /* No null display reaches 0x0017a968: a failed creation faults inside the
+     * factory's own name binding for a named entry, and without one the label
+     * call returns before using the display. */
     if (table->count > 0)
-        func_0017a968(&object->bound.base, table, 0, 0);
-    handle->object = object;
+        func_0017a968(reinterpret_cast<DisplayObject *>(
+                          reinterpret_cast<BoundDisplayObject *>(object)), table, 0, 0);
+    handle->asset = object;
 }
 
 template <int Count>
-static void initialize_option_displays(struct DisplayHandle *(&handles)[Count])
+static void initialize_option_displays(struct AssetSlot *(&handles)[Count])
 {
     for (int i = 0; i < Count; ++i) {
-        struct DisplayHandle *handle = handles[i];
-        if (handle != 0 && handle->object == 0)
+        struct AssetSlot *handle = handles[i];
+        if (handle != 0 && handle->asset == 0)
             initializeDisplay(handle, i, 2.0f);
     }
 }

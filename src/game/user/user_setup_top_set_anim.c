@@ -1,9 +1,11 @@
 #include "game/screen.h"
 #include "game/property_descriptor.h"
 
-void func_001c3988(struct DisplayHandle *const *handles, int index, int value)
+/* [INFERENCE] Receives UserSetupScene::slots19->handles: nineteen four-byte
+ * AssetSlots allocated by getter 0x001c37b8; only the event pointer is read. */
+void func_001c3988(struct AssetSlot *const *slots, int index, int value)
 {
-    if (handles[index] != 0)
-        func_0017a968(handles[index]->object ? &handles[index]->object->bound.base : 0,
+    if (slots[index] != 0)
+        func_0017a968(slots[index]->asset ? &slots[index]->asset->bound.base : 0,
                      bss_002910b4[index], value, 1);
 }

@@ -62,8 +62,6 @@ extern const nw::ut::internal::RuntimeTypeInfo data_002437c8;
 extern const nw::ut::internal::RuntimeTypeInfo data_002437cc;
 extern const nw::ut::internal::RuntimeTypeInfo data_002437d4;
 extern const nw::ut::internal::RuntimeTypeInfo data_002438ac;
-extern nn::math::VEC3 bss_004b97ec;
-extern nn::math::VEC3 bss_004b97f8[2];
 extern nn::math::VEC4 bss_004b2aa4;
 struct RuntimeTypedObject;
 /* [INFERENCE] These accessors retain the unused object input; descriptor

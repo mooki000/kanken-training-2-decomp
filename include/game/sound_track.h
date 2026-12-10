@@ -4,7 +4,6 @@
 struct AudioVoiceGroup;
 struct BufferPosition;
 struct BufferedMemoryStream;
-struct EncodedByteCount;
 struct ExtendedState;
 struct FileStreamObject;
 struct ForwardedStream;
@@ -70,11 +69,6 @@ struct ForwardingStream {
 struct InitializedState {
     unsigned char reserved00[0x118];
     unsigned int initialized;
-};
-
-struct EncodedByteCount {
-    unsigned char reserved00[0x168];
-    unsigned char count_minus_one;
 };
 
 struct ResourceMember13c {
@@ -155,7 +149,6 @@ extern struct StorageArena *func_001da358(struct StorageArena *arena,
                                  unsigned int capacity);
 extern signed char func_001efe80(const struct ResourceFontView *font);
 extern unsigned short func_001efe9c(const struct ResourceFontView *font);
-extern unsigned char func_001f0320(const struct EncodedByteCount *object);
 extern void *func_001f1174(const struct ResourceMember13c *object, unsigned int index);
 extern bool func_001f1184(const struct ResourceMember13c *object);
 extern unsigned int func_001f18a8(const struct BufferPosition *buffer);

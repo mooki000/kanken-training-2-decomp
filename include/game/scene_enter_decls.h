@@ -24,19 +24,19 @@ extern void func_00171e44(struct SelectionSet2 *target);
 extern void func_0017539c(struct AnimationState *state);
 
 /* UserSelectScene & UserSetupScene setup/loader helpers */
-extern struct AssetSlot **func_001c3124(void);
-extern struct AssetSlot **func_001c357c(void);
+extern struct UserSelectTopSlots *func_001c3124(void);
+extern struct UserSelectBottomSlots *func_001c357c(void);
 extern struct TransformTarget **func_001c3a0c(void);
 extern void func_00174658(struct W11jItemController *panel, struct W11HandleB *const *values);
 extern void func_00172034(struct PairCollection *ctrl, struct W11HandleA *const *values);
 extern void func_001c38ac(struct AssetSlot **slots);
 extern void func_001c4340(struct AssetSlot **slots);
 /* [INFERENCE] UserSetupScene::onEnter loader pair for slots19 (+0x210) and slots18 (+0x214):
- * the getters return the tables that onEnter stores and passes to the two request helpers;
- * each helper only requests a fixed name table (bss_002910b4 / bss_0029101c) through
- * func_0017a7e4 and leaves its table argument unused. */
-extern struct AssetSlot **func_001c37b8(void);
-extern struct AssetSlot **func_001c424c(void);
+ * the getters return the owners that onEnter stores and whose handles it passes to the
+ * two request helpers; each helper only requests a fixed name table (bss_002910b4 /
+ * bss_0029101c) through func_0017a7e4 and leaves its table argument unused. */
+extern struct UserSetupTopSlots *func_001c37b8(void);
+extern struct UserSetupBottomSlots *func_001c424c(void);
 extern void func_001c395c(struct AssetSlot **slots);
 extern void func_001c43f0(struct AssetSlot **slots);
 extern struct ResourceEvent *func_0017060c(

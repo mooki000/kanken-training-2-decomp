@@ -4,6 +4,7 @@
 struct CalendarState;
 struct DateTime;
 struct DisplayHandle;
+struct W17SmallCollection;
 struct NameTable;
 struct ObjectPool;
 struct PoolLink;
@@ -86,7 +87,7 @@ extern void func_001c229c(struct CalendarState *calendar, int mode, int year, in
 extern unsigned int func_00181384(const struct ObjectPool *pool, unsigned int count);
 extern struct PoolLink *func_00191144(struct ObjectPool *pool, struct PoolLink *node);
 extern unsigned int func_001932d8(const struct SizedBufferHandle *handle);
-extern void func_001c1bf0(struct DisplayHandle **handles, int index, int value);
+extern void func_001c1bf0(struct W17SmallCollection *collection, int index, int value);
 extern void func_001c228c(struct CalendarState *calendar, int year, int month);
 #ifdef __cplusplus
 }

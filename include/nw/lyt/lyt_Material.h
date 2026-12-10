@@ -3,6 +3,10 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: public header unchanged except standalone relative include paths
+ * Modified 2026-12-10: define InitMatMemNums inline with the body of upstream
+ * sources/libraries/lyt/lyt_Material.cpp. [INFERENCE] from retail: Material::Init
+ * 0x0014e4cc clears both count groups with inline stores and no call; no project
+ * unit binds or calls an out-of-line copy.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #pragma once
@@ -208,7 +212,15 @@ protected:
 
 private:
     void Init();
-    void InitMatMemNums(internal::MatMemNums* ptr);
+    void InitMatMemNums(internal::MatMemNums* ptr)
+    {
+        ptr->texMap = 0;
+        ptr->texSRT = 0;
+        ptr->texCoordGen = 0;
+        ptr->tevStage = 0;
+        ptr->alpComp = 0;
+        ptr->blendMode = 0;
+    }
 
     AnimationList m_AnimList;
     ut::Color8 m_Colors[MatColorMax];

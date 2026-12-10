@@ -2,11 +2,14 @@
 #include "game/resource_runtime.h"
 #include "game/screen.h"
 
+/* Keep both initialization layers: flattening them changes register allocation. */
 static void initialize_slot(struct PairHandle *slot, int index, float depth)
 {
     struct NameTable *table = bss_00290e60[index];
     struct ResourceEvent *object = func_0017a818(&table->base, 3, 0, 0.0f, 0.0f, depth);
-    /* ORIGINAL BUG: the label setup is not skipped if allocation fails. */
+    /* No null display reaches 0x0017a968: a failed creation faults inside the
+     * factory's own name binding for a named entry, and without one the label
+     * call returns before using the display. */
     if (table->count > 0)
         func_0017a968(&object->bound.base, table, 0, 0);
     slot->object = object;

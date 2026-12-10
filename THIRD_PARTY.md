@@ -55,6 +55,15 @@ same pinned `ctrdecomp/NintendoWare4Ctr` commit
 per-file SPDX license identifier, verified upstream path, and modification
 notice; the upstream license remains in `src/nw4c/LICENSE.txt`.
 
+Two files outside `src/nw4c/` introduced or revised in `c045-astra-wave-r2` carry code from
+the same pinned `ctrdecomp/NintendoWare4Ctr` commit (`GPL-3.0-only`):
+`include/game/texture_coordinates.h` (the `TextureFlipInfo` table type and its six
+flip rules from `sources/libraries/lyt/lyt_Window.cpp`) and
+`src/checkpoint10/collect-r2/func_00215904.cpp` (the three `CameraViewUpdater`
+default-vector definitions from `sources/libraries/gfx/gfx_CameraViewUpdater.cpp`).
+Each retains its per-file SPDX license identifier, upstream path and dated
+modification notice; the upstream license remains in `src/nw4c/LICENSE.txt`.
+
 Policy: only sources whose license is compatible with GPL-3.0 are copied; attribution, the
 upstream license and modification notices stay with the copied code. Public repositories without a
 license grant (inspected 2026-10-17: standalone nnsdk, LibMessageStudio, 3DS sead) are not copied.

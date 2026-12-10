@@ -10,8 +10,8 @@ void UserSelectScene::onEnter()
     slots3 = func_001c3124();
     slots5 = func_001c357c();
     geometry = func_001c3a0c();
-    func_001c32c8(slots3);
-    func_001c3730(slots5);
+    func_001c32c8(slots3->handles);
+    func_001c3730(slots5->handles);
     if (geometry)
         func_001c3ce0(geometry);
 

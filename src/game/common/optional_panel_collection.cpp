@@ -17,6 +17,7 @@ static void reset_display(ScalarHandle *handle)
         handle->object = 0;
 }
 
+/* Keeping the handle loop in a helper preserves the matching register assignment. */
 static void clear_handles(HandleCollection<ScalarHandle, 10> *values)
 {
     for (int index = 0; index < 10; ++index) {

@@ -3,6 +3,11 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: public header unchanged except standalone relative include paths
+ * Modified 2026-12-10: define the constructor and destructor inline and empty.
+ * Upstream declares both and provides no body at the pinned commit. [INFERENCE]
+ * from retail: the game tag processor constructors 0x0015f590/0x001aff80 and
+ * destructors 0x0015f5a0/0x001aff90 (TagProcessorBase<wchar_t> subclasses) call
+ * no base constructor or destructor and store only their own final vptr.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #pragma once
@@ -47,8 +52,8 @@ public:
         NUM_OF_OPERATION
     };
 
-    TagProcessorBase();
-    virtual ~TagProcessorBase();
+    TagProcessorBase() {}
+    virtual ~TagProcessorBase() {}
 
     virtual Operation Process(u16 code, PrintContext<CharType>* pContext);
     virtual Operation CalcRect(ut::Rect* pRect, u16 code, PrintContext<CharType>* pContext);

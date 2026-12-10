@@ -31,7 +31,6 @@ struct ResourceControlState {
     int value;
 };
 
-struct AssetSlot { struct ResourceEvent *asset; };
 struct TransformTarget;
 
 struct DisplayResource4c {
@@ -153,8 +152,10 @@ extern void func_0016bda4(struct TransformTarget *const *geometry, int index, in
                           const wchar_t *name, float x, float y);
 extern void func_001c0f5c(struct ExamResultIconSlots *icons);
 extern void func_001c0fb8(struct ExamResultIconSlots *icons);
-extern void func_001c1cfc(struct WidgetSlot **slots);
-extern void func_001c1d4c(struct WidgetSlot **slots);
+struct DisplayRegistration;
+extern void func_001c1cfc(struct DisplayRegistration **slots);
+extern void func_001c1d4c(struct DisplayRegistration **slots);
+extern void func_001c1dc4(struct DisplayRegistration **slots);
 
 /* Base component singleton getters called by ScreenResourceManager::ScreenResourceManager (0x00174484). */
 extern struct RecordSet *func_001e3380(void);

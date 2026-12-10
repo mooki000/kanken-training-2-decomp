@@ -55,7 +55,6 @@ struct RenderModeCommands {
 
 #ifdef __cplusplus
 extern "C" {
-extern nw::lyt::Material *func_0017fe04(nw::lyt::Material *material);
 extern void func_0017fda4(struct DisplayPane *pane, nw::lyt::Material *material);
 extern void func_0014c5c4(struct DisplayPane *pane, nw::lyt::Material **material,
                           int resource, int replace);

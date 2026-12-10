@@ -3,7 +3,7 @@
 
 static float next_flow_y(const TextFlowState *state, float advance)
 {
-    return state->y + advance;
+    return state->position.y + advance;
 }
 
 extern "C" void func_0017a5f0(TextFlowState *state,
@@ -12,20 +12,20 @@ extern "C" void func_0017a5f0(TextFlowState *state,
 {
     float advance = state->advance_y * multiplier;
     float next_y, x;
-    if (state->flags & 2)
+    if (state->scaled_advance)
         advance = state->advance_y * state->multiplier;
     next_y = next_flow_y(state, advance);
-    x = state->x;
-    if (next_y > state->limit_y) {
+    x = state->position.x;
+    if (next_y > state->line_limit) {
         if (bounds) {
             bounds->left = x;
-            bounds->top = state->y;
+            bounds->top = state->position.y;
         } else {
             nw::font::WideTextWriter &target = *receiver->writer;
             x -= state->advance_x;
-            state->x = x;
+            state->position.x = x;
             float y = state->resetY();
-            state->y = y;
+            state->position.y = y;
             target.m_CursorPos.x = x;
             target.m_CursorPos.y = y;
         }
@@ -36,7 +36,7 @@ extern "C" void func_0017a5f0(TextFlowState *state,
         bounds->bottom = next_flow_y(state, advance);
     } else {
         nw::font::WideTextWriter *target = receiver->writer;
-        state->y = next_y;
+        state->position.y = next_y;
         target->m_CursorPos.x = x;
         target->m_CursorPos.y = next_y;
     }

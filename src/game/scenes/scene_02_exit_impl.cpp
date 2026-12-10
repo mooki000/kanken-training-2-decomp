@@ -6,8 +6,8 @@ void UserSelectScene::onExit()
     if (func_00177124(7))
         return;
     func_00177084();
-    func_001c31c0(slots3);
-    func_001c3618(slots5);
+    func_001c31c0(slots3->handles);
+    func_001c3618(slots5->handles);
     if (geometry)
         func_001c3c50(geometry);
     func_001dc0a4(review_index);

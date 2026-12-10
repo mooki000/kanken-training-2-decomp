@@ -33,8 +33,8 @@ void UserSelectScene::onInit()
     ranges[2] = -1;
     ranges[3] = -1;
     progress = 0.0f;
-    func_001c3218(slots3);
-    func_001c3670(slots5);
+    func_001c3218(slots3->handles);
+    func_001c3670(slots5->handles);
     /* [INFERENCE] callee identity: inlined by armlink. */
     if (geometry)
         initialize_user_geometry(geometry);

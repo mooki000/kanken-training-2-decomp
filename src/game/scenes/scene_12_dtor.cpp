@@ -10,6 +10,7 @@ static void close_overlay(QuestionChoiceScene *scene)
     }
 }
 
+/* Keeping the exit path in its own helper preserves the destructor prologue. */
 static void exit_question_choice(QuestionChoiceScene *scene)
 {
     if (func_00177124(7))

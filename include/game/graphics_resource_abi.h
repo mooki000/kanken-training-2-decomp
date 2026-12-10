@@ -12,30 +12,6 @@
 #include "game/render_state.h"
 
 namespace nw { namespace gfx { namespace res {
-/* [INFERENCE] Target-version serialized prefix: both original cube consumers
- * use six slot-relative offsets at +0x38. This is not the complete resource
- * extent and never substitutes for the public toImagesTables array at +0x50. */
-struct TargetCubeTextureB2KJData : ResPixelBasedTextureData {
-    nw::ut::Offset face_images[ResCubeTexture::MAX_CUBE_FACE];
-};
-class TargetCubeTextureB2KJ : public ResPixelBasedTexture {
-public:
-    enum { TYPE_INFO = ResCubeTexture::TYPE_INFO };
-    enum { MAX_CUBE_FACE = ResCubeTexture::MAX_CUBE_FACE };
-    typedef ResCubeTexture::CubeFace CubeFace;
-    NW_RES_CTOR_INHERIT(TargetCubeTextureB2KJ, ResPixelBasedTexture)
-    ResPixelBasedImage GetImage(CubeFace face)
-    {
-        return ResPixelBasedImage(ref().face_images[face].to_ptr());
-    }
-};
-inline ResPixelBasedImage target_cube_image(ResCubeTexture texture,
-                                           ResCubeTexture::CubeFace face)
-{
-    TargetCubeTextureB2KJ target(texture.ptr());
-    return target.GetImage(face);
-}
-
 extern "C" {
 void func_001c73cc(u32 buffer_id, ResVertexStreamBase stream, u32 load_flags);
 void func_001c7a24(ResVertexAttribute *attribute);

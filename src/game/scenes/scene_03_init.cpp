@@ -52,8 +52,8 @@ void UserSetupScene::onInit()
     field_222 = -1;
     field_224 = 0.0f;
 
-    func_001c38ac(slots19);
-    func_001c4340(slots18);
+    func_001c38ac(slots19->handles);
+    func_001c4340(slots18->handles);
 
     if (buttons != 0)
         func_00176b24(buttons);

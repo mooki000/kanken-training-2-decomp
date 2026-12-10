@@ -37,7 +37,7 @@ struct ChoiceDisplayHandle {
 };
 struct PairHandle {
     struct ResourceEvent *object;
-    unsigned reserved;
+    int active;  /* +4: tested by the exam action and visibility paths. */
 #ifdef __cplusplus
     PairHandle() : object(0) {}
 #endif
@@ -126,6 +126,9 @@ typedef char assert_choice_collection_size[sizeof(struct ChoiceCollection) == 0x
 typedef char assert_optional_panel_size[sizeof(struct R41169OptionalPanel) == 0x38 ? 1 : -1];
 extern "C" {
 #endif
+extern int func_001c0e7c(const struct ExamResultIconSlots *icons, int index);
+extern void func_00173dac(struct ExamResultIconSlots *icons, int index, int active);
+extern void func_001c1068(struct ExamResultIconSlots *icons);
 extern void func_00183208(struct ResourceEvent *event);
 extern struct SelectionSet2 *func_001aced0(struct SelectionSet2 *state);
 extern struct W6HandlePanel10 *func_001ad288(struct W6HandlePanel10 *controller);

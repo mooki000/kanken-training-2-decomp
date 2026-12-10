@@ -3,6 +3,11 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: public header unchanged except standalone relative include paths
+ * Modified 2026-12-07: target layout and override declaration order. The
+ * Material pointer precedes the frame count: Window::GetMaterial 0x001f01b8,
+ * GetMaterialNum 0x001f0320 and ~Window 0x001cf104 read the pointer at +0x164
+ * and the byte count at +0x168. GetVtxColor is the inherited override declared
+ * before the virtual destructor (key-function emission; vtable slots unchanged).
  * GNU GPL version 3; see LICENSE.txt.
  */
 #pragma once
@@ -51,9 +56,9 @@ public:
     Window(u8 contentTexNum,u8 frameLTTexNum,u8 frameRTTexNum,u8 frameRBTexNum,u8 frameLBTexNum);
     Window(u8 contentTexNum,u8 cornerLTTexNum,u8 cornerRTTexNum,u8 cornerRBTexNum,u8 cornerLBTexNum,u8 frameLTexNum,u8 frameTTexNum,u8 frameRTexNum,u8 frameBTexNum);
     Window(const res::Window* pBlock,const ResBlockSet& resBlockSet);
+    virtual const ut::Color8 GetVtxColor(u32 idx) const;
     virtual ~Window();
 
-    virtual const ut::Color8 GetVtxColor(u32 idx) const;
     virtual void SetVtxColor(u32 idx, ut::Color8 value);
 
     virtual u8 GetVtxColorElement(u32 idx) const;
@@ -113,8 +118,8 @@ protected:
     InflationLRTB m_ContentInflation;
     Content m_Content;
     Frame* m_Frames;
-    u8 m_FrameNum;
     Material* m_pMaterial;
+    u8 m_FrameNum;
 
 private:
     Window(const Window& other);

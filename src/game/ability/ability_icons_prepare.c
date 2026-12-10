@@ -3,7 +3,7 @@
 #include "game/screen.h"
 
 /* [INFERENCE] Initializes up to ten ability icon display handles in order. */
-static void initialize_ability_icon_display(struct DisplayHandle *handle,
+static void initialize_ability_icon_display(struct AssetSlot *handle,
                                             int index,
                                             float x,
                                             float z,
@@ -12,21 +12,21 @@ static void initialize_ability_icon_display(struct DisplayHandle *handle,
     struct NameTable *table = bss_00290e98[index];
     struct ResourceEvent *object =
         func_0017a818((const struct ResourceDescriptor *)table, 4, 0, x, y, z);
-    /* ORIGINAL BUG: table (bss_00290e98[index]) is not null-checked before
-     * table->count, and func_0017a818 may return NULL while func_0017a968 is
-     * still called when table->count > 0. */
+    /* The descriptor must be valid already: the creator consumes it before this
+     * count check. No null display reaches 0x0017a968: a failed creation faults
+     * inside the factory's own name binding for a named entry, and without one
+     * the label call returns before using the display. */
     if (table->count > 0)
         func_0017a968((struct DisplayObject *)object, table, 0, 0);
-    handle->object = object;
+    handle->asset = object;
 }
 
-static void initialize_ability_icon_displays(struct DisplayHandle *const *handles)
+static void initialize_ability_icon_displays(struct AssetSlot *const *handles)
 {
     int i;
-    /* ORIGINAL BUG: handles is not null-checked before indexing handles[i]. */
     for (i = 0; i < 10; ++i) {
-        struct DisplayHandle *handle = handles[i];
-        if (handle != 0 && handle->object == 0)
+        struct AssetSlot *handle = handles[i];
+        if (handle != 0 && handle->asset == 0)
             initialize_ability_icon_display(handle, i, 0.0f, 1.5f + (float)i * 0.05f, 0.0f);
     }
 }

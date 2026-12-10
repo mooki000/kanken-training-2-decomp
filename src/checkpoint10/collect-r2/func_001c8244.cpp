@@ -4,6 +4,9 @@
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: select assigned definitions; use canonical curated headers,
  * evidenced numeric allocation selectors, and address-bound retained calls.
+ * Modified 2026-12-10: read the six face images through the native
+ * ResCubeTexture::GetImage(face) (retail offsets at +0x38) instead of the retired
+ * project TargetCubeTextureB2KJ view; the by-value face helper is code-shaping.
  * GNU GPL version 3; see src/nw4c/LICENSE.txt.
  */
 #include <preinclude.h>
@@ -11,6 +14,13 @@
 #include <game/render_state.h>
 #include "game/graphics_resource_abi.h"
 namespace nw { namespace gfx { namespace res {
+/* ARMCC code shape: upstream calls texture.GetImage(face) directly; resolving
+ * each face through this by-value helper reproduces the retail register
+ * assignment of the whole function (the direct call allocates differently). */
+static inline ResPixelBasedImage cube_face_image(ResCubeTexture texture, ResCubeTexture::CubeFace face)
+{
+    return texture.GetImage(face);
+}
 enum
 {
     HEIGHT_SHIFT = 0,
@@ -75,7 +85,7 @@ void SetupTextureMapperCommand(ResPixelBasedTextureMapper mapper, ResCubeTexture
     
     for (int face = 0; face < ResCubeTexture::MAX_CUBE_FACE; ++face)
     {
-        ResPixelBasedImage resImage = target_cube_image(texture, static_cast<ResCubeTexture::CubeFace>(face));
+        ResPixelBasedImage resImage = cube_face_image(texture, static_cast<ResCubeTexture::CubeFace>(face));
         u32 addr = resImage.GetImageAddress();
         
         if (face == 0)

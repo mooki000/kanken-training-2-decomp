@@ -14,10 +14,7 @@ extern "C" void func_00181100(BoundDisplayObject *object, int resource, int repl
     DisplayPane *pane = binding->pane;
     if (*slot) {
         delete *slot;
-        nw::lyt::Material *material = static_cast<nw::lyt::Material *>(
-            ::operator new(sizeof(nw::lyt::Material), data_002232d5));
-        if (material)
-            material = func_0017fe04(material);
+        nw::lyt::Material *material = new (data_002232d5) nw::lyt::Material();
         *slot = material;
         /* ORIGINAL BUG: allocation failure is not checked before this access. */
         material->SetUserAllocated();

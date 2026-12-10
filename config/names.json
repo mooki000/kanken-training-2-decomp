@@ -2922,14 +2922,6 @@
       "address": 1798840,
       "evidence": "[INFERENCE] Wave B: Scene 06 (CreditsScene) D2 dtor (vtable slot[0])"
     },
-    "_ZN12MaterialInitC1Ev": {
-      "address": 1572356,
-      "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r4072/match/func_0017fe04/03-callback-middleware/func_0017fe04_external_color_callback.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
-    },
-    "_ZN12MaterialInitC2Ev": {
-      "address": 1572356,
-      "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r4072/match/func_0017fe04/03-callback-middleware/func_0017fe04_external_color_callback.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
-    },
     "_ZN12SlotBitOwnerD1Ev": {
       "address": 1855952,
       "evidence": "[INFERENCE] Native C++ name; Own emitted definition is rederived at its bound catalogue identity for c009. func_002136d0 registers this object callback as an ObjectDestructor; it releases the TLS-sized bitmask slot indexed by the object's leading unsigned word. Class identity is inferred."
@@ -11584,6 +11576,211 @@
       "address": 2041080,
       "kind": "unmatched_function",
       "evidence": "NW4C 15ddb56 snd/snd_RomSoundArchive.cpp:87: slot 5 of nw::snd::RomSoundArchive vtable 0x2247f0 (vptr set by its ctor func_00146f44 and dtor 0x1d40a8) = slot 5 of compiled upstream _ZTVN2nw3snd15RomSoundArchiveE. Re-keyed 2026-12-08 (c042-snd-native-family-r2) from _ZNK2nw3snd15RomSoundArchive13OpenExtStreamEPviPKcjj to the retail signature OpenExtStream(void* buffer, int size, const char* extFilePath, void* cacheBuffer, int cacheSize, u32 openFlags) const declared by the checkpoint's include/nw/snd/snd_RomSoundArchive.h and snd_SoundArchive.h (pure virtual): the pinned upstream declaration (void*, int, const char*, u32 begin, u32 length) has two trailing words, but 0x001f24f8 reads three stack words (add r1, sp, #0x28 at 0x001f2504; ldm r1, {r6, r7, r8} at 0x001f250c), switches on the third (cmp r8, #0/#1/#2 at 0x001f2568-0x001f2578) and passes the first two on together (mov r1, r6; mov r2, r7 at 0x001f25ec-0x001f25f0), the same three trailing words the credited SoundArchive::OpenExtStreamImpl (0x00143df4, same retail parameter list) copies at 0x00143e10-0x00143e14. [INFERENCE] parameter names. Uncredited."
+    },
+    "_ZN15MenuOptionGroupD1Ev": {
+      "address": 1797464,
+      "kind": "function",
+      "evidence": "[INFERENCE] Static MenuOptionGroup destructor: getter 001b6bf4 registers the entry; complete/base destructor aliases in the ARMCC object."
+    },
+    "_ZN15MenuOptionGroupD2Ev": {
+      "address": 1797464,
+      "kind": "function",
+      "evidence": "[INFERENCE] Static MenuOptionGroup destructor: getter 001b6bf4 registers the entry; complete/base destructor aliases in the ARMCC object."
+    },
+    "_ZN17L044TrainingFrameD1Ev": {
+      "address": 1840548,
+      "kind": "function",
+      "evidence": "[INFERENCE] Static L044TrainingFrame destructor: getter 001c10f4 registers the entry; complete/base destructor aliases in the ARMCC object."
+    },
+    "_ZN17L044TrainingFrameD2Ev": {
+      "address": 1840548,
+      "kind": "function",
+      "evidence": "[INFERENCE] Static L044TrainingFrame destructor: getter 001c10f4 registers the entry; complete/base destructor aliases in the ARMCC object."
+    },
+    "_ZN18W17SmallCollectionD1Ev": {
+      "address": 1842200,
+      "kind": "function",
+      "evidence": "[INFERENCE] Getter 0x001c1a20 (nine four-byte entries) loads the owner, this cleanup entry and __dso_handle at the erased registration site. ARMCC emits complete/base aliases at the same address."
+    },
+    "_ZN18W17SmallCollectionD2Ev": {
+      "address": 1842200,
+      "kind": "function",
+      "evidence": "[INFERENCE] Getter 0x001c1a20 (nine four-byte entries) loads the owner, this cleanup entry and __dso_handle at the erased registration site. ARMCC emits complete/base aliases at the same address."
+    },
+    "_ZN19ExamResultIconSlotsD1Ev": {
+      "address": 1839252,
+      "kind": "function",
+      "evidence": "[INFERENCE] Getter 0x001c0ec0 (three eight-byte entries) loads the owner, this cleanup entry and __dso_handle at the erased registration site. ARMCC emits complete/base aliases at the same address."
+    },
+    "_ZN19ExamResultIconSlotsD2Ev": {
+      "address": 1839252,
+      "kind": "function",
+      "evidence": "[INFERENCE] Getter 0x001c0ec0 (three eight-byte entries) loads the owner, this cleanup entry and __dso_handle at the erased registration site. ARMCC emits complete/base aliases at the same address."
+    },
+    "_ZN20TitleBottomLogoGroupD1Ev": {
+      "address": 1802084,
+      "kind": "function",
+      "evidence": "[INFERENCE] Getter 0x001b7e00 (four four-byte entries) loads the owner, this cleanup entry and __dso_handle at the erased registration site. ARMCC emits complete/base aliases at the same address."
+    },
+    "_ZN20TitleBottomLogoGroupD2Ev": {
+      "address": 1802084,
+      "kind": "function",
+      "evidence": "[INFERENCE] Getter 0x001b7e00 (four four-byte entries) loads the owner, this cleanup entry and __dso_handle at the erased registration site. ARMCC emits complete/base aliases at the same address."
+    },
+    "_ZN20W18DisplayCollectionD1Ev": {
+      "address": 1843452,
+      "kind": "function",
+      "evidence": "[INFERENCE] Static W18DisplayCollection destructor: getter 001c1f84 registers the entry; complete/base destructor aliases in the ARMCC object."
+    },
+    "_ZN20W18DisplayCollectionD2Ev": {
+      "address": 1843452,
+      "kind": "function",
+      "evidence": "[INFERENCE] Static W18DisplayCollection destructor: getter 001c1f84 registers the entry; complete/base destructor aliases in the ARMCC object."
+    },
+    "_ZN18UserSelectTopSlotsD1Ev": {
+      "address": 1848608,
+      "kind": "function",
+      "evidence": "[INFERENCE] Static UserSelectTopSlots destructor: getter 001c3124 (three four-byte entries, UserSelectScene+0x234) registers the entry; complete/base destructor aliases in the ARMCC object."
+    },
+    "_ZN18UserSelectTopSlotsD2Ev": {
+      "address": 1848608,
+      "kind": "function",
+      "evidence": "[INFERENCE] Static UserSelectTopSlots destructor: getter 001c3124 (three four-byte entries, UserSelectScene+0x234) registers the entry; complete/base destructor aliases in the ARMCC object."
+    },
+    "_ZN21UserSelectBottomSlotsD1Ev": {
+      "address": 1849180,
+      "kind": "function",
+      "evidence": "[INFERENCE] Static UserSelectBottomSlots destructor: getter 001c357c (five four-byte entries, UserSelectScene+0x238) registers the entry; complete/base destructor aliases in the ARMCC object."
+    },
+    "_ZN21UserSelectBottomSlotsD2Ev": {
+      "address": 1849180,
+      "kind": "function",
+      "evidence": "[INFERENCE] Static UserSelectBottomSlots destructor: getter 001c357c (five four-byte entries, UserSelectScene+0x238) registers the entry; complete/base destructor aliases in the ARMCC object."
+    },
+    "_ZN17UserSetupTopSlotsD1Ev": {
+      "address": 1849776,
+      "kind": "function",
+      "evidence": "[INFERENCE] Static UserSetupTopSlots destructor: getter 001c37b8 (nineteen four-byte entries, UserSetupScene+0x210) registers the entry; complete/base destructor aliases in the ARMCC object."
+    },
+    "_ZN17UserSetupTopSlotsD2Ev": {
+      "address": 1849776,
+      "kind": "function",
+      "evidence": "[INFERENCE] Static UserSetupTopSlots destructor: getter 001c37b8 (nineteen four-byte entries, UserSetupScene+0x210) registers the entry; complete/base destructor aliases in the ARMCC object."
+    },
+    "_ZN20UserSetupBottomSlotsD1Ev": {
+      "address": 1852444,
+      "kind": "function",
+      "evidence": "[INFERENCE] Static UserSetupBottomSlots destructor: getter 001c424c (eighteen four-byte entries, UserSetupScene+0x214) registers the entry; complete/base destructor aliases in the ARMCC object."
+    },
+    "_ZN20UserSetupBottomSlotsD2Ev": {
+      "address": 1852444,
+      "kind": "function",
+      "evidence": "[INFERENCE] Static UserSetupBottomSlots destructor: getter 001c424c (eighteen four-byte entries, UserSetupScene+0x214) registers the entry; complete/base destructor aliases in the ARMCC object."
+    },
+    "_ZN2nw3lyt4PaneD2Ev": {
+      "address": 1485208,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Base-subobject destruction at the end of Window::~Window calls 0x0016a998, already bound to Pane D1. Pane is the direct nonvirtual base; the address is shared by D1 and D2."
+    },
+    "_ZN2nw3lyt6WindowD2Ev": {
+      "address": 1896708,
+      "kind": "function",
+      "evidence": "[INFERENCE] The ARMCC game object emits complete/base Window destructor aliases for one section at the bound Window D1 entry 0x001cf104; it cleans the frame array, material and texture coordinates before calling Pane D2."
+    },
+    "_ZN2nw3lyt8Material14SetTevStageNumEh": {
+      "address": 1364132,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Input u8 count; initializes new 12-byte TevStage entries with the combiner defaults, then updates m_MemNum.tevStage."
+    },
+    "_ZN9NameTableC2Ev": {
+      "address": 1499244,
+      "kind": "function",
+      "evidence": "[INFERENCE] Base-object constructor alias emitted by ARMCC at the same entry as the bound complete-object constructor _ZN9NameTableC1Ev (0x0016e06c)."
+    },
+    "_ZN16RichTagProcessorC1Ev": {
+      "address": 1439120,
+      "kind": "function",
+      "evidence": "[INFERENCE] Game wide tag processor: the startup initializer calls 0x0015f590 and registers 0x0015f5a0; its vptr is 0x002234dc, where slot 0 is the destructor, slot 1 is null and slots 2/3 implement Process/CalcRect. The native complete/base aliases share one entry."
+    },
+    "_ZN16RichTagProcessorC2Ev": {
+      "address": 1439120,
+      "kind": "function",
+      "evidence": "[INFERENCE] Game wide tag processor: the startup initializer calls 0x0015f590 and registers 0x0015f5a0; its vptr is 0x002234dc, where slot 0 is the destructor, slot 1 is null and slots 2/3 implement Process/CalcRect. The native complete/base aliases share one entry."
+    },
+    "_ZN16RichTagProcessorD1Ev": {
+      "address": 1439136,
+      "kind": "function",
+      "evidence": "[INFERENCE] Game wide tag processor: the startup initializer calls 0x0015f590 and registers 0x0015f5a0; its vptr is 0x002234dc, where slot 0 is the destructor, slot 1 is null and slots 2/3 implement Process/CalcRect. The native complete/base aliases share one entry."
+    },
+    "_ZN16RichTagProcessorD2Ev": {
+      "address": 1439136,
+      "kind": "function",
+      "evidence": "[INFERENCE] Game wide tag processor: the startup initializer calls 0x0015f590 and registers 0x0015f5a0; its vptr is 0x002234dc, where slot 0 is the destructor, slot 1 is null and slots 2/3 implement Process/CalcRect. The native complete/base aliases share one entry."
+    },
+    "_ZN17PlainTagProcessorC1Ev": {
+      "address": 1769344,
+      "kind": "function",
+      "evidence": "[INFERENCE] Game wide tag processor: the startup initializer calls 0x001aff80 and registers 0x001aff90; its vptr is 0x002235f4, where slot 0 is the destructor, slot 1 is null and slots 2/3 implement Process/CalcRect. The native complete/base aliases share one entry."
+    },
+    "_ZN17PlainTagProcessorC2Ev": {
+      "address": 1769344,
+      "kind": "function",
+      "evidence": "[INFERENCE] Game wide tag processor: the startup initializer calls 0x001aff80 and registers 0x001aff90; its vptr is 0x002235f4, where slot 0 is the destructor, slot 1 is null and slots 2/3 implement Process/CalcRect. The native complete/base aliases share one entry."
+    },
+    "_ZN17PlainTagProcessorD1Ev": {
+      "address": 1769360,
+      "kind": "function",
+      "evidence": "[INFERENCE] Game wide tag processor: the startup initializer calls 0x001aff80 and registers 0x001aff90; its vptr is 0x002235f4, where slot 0 is the destructor, slot 1 is null and slots 2/3 implement Process/CalcRect. The native complete/base aliases share one entry."
+    },
+    "_ZN17PlainTagProcessorD2Ev": {
+      "address": 1769360,
+      "kind": "function",
+      "evidence": "[INFERENCE] Game wide tag processor: the startup initializer calls 0x001aff80 and registers 0x001aff90; its vptr is 0x002235f4, where slot 0 is the destructor, slot 1 is null and slots 2/3 implement Process/CalcRect. The native complete/base aliases share one entry."
+    },
+    "_ZN2nw3gfx23LookAtTargetViewUpdater6CreateEPNS_2os10IAllocatorE": {
+      "address": 1197520,
+      "kind": "function",
+      "evidence": "[INFERENCE] Called by camera setup with only an allocator; allocates exactly 16- and 32-byte native objects, installs existing LookAtTargetViewUpdater vtable, and initializes the same target and up vectors as the pinned native overload."
+    },
+    "_ZN2nw3gfx23LookAtTargetViewUpdaterD2Ev": {
+      "address": 1862396,
+      "kind": "function",
+      "evidence": "[INFERENCE] D2 and D1 share the same section and entry in ARMCC's native destructor object. Independently the public native vtable's slot zero binds D1, and the full code-plus-literal fingerprint is unique at 0x001c6afc. The null deleting slot is not an address binding."
+    },
+    "_ZN2nw3gfx17CameraViewUpdater20VIEW_TARGET_POSITIONE": {
+      "address": 4954092,
+      "kind": "bss",
+      "evidence": "[INFERENCE] Upstream gfx_CameraViewUpdater.cpp static member (0,0,-1): the static initializer 0x00215904 of that translation unit stores the root type record 0x002437c4, then (0,0,-1) here, (0,1,0) at 0x004b97f8 and (0,0,0) at 0x004b9804; LookAtTargetViewUpdater::Create (0x001245d0) copies it into the new resource's target position."
+    },
+    "_ZN2nw3gfx17CameraViewUpdater18VIEW_UPWARD_VECTORE": {
+      "address": 4954104,
+      "kind": "bss",
+      "evidence": "[INFERENCE] Upstream gfx_CameraViewUpdater.cpp static member (0,1,0), second 12-byte vector stored by the static initializer 0x00215904; LookAtTargetViewUpdater::Create (0x001245d0) copies it into the new resource's upward vector."
+    },
+    "_ZN2nw3gfx17CameraViewUpdater16VIEW_VIEW_ROTATEE": {
+      "address": 4954116,
+      "kind": "bss",
+      "evidence": "[INFERENCE] Upstream gfx_CameraViewUpdater.cpp static member (0,0,0), third 12-byte vector stored by the static initializer 0x00215904 in upstream declaration order."
+    },
+    "_ZN2nw3lyt8MaterialC1Ev": {
+      "address": 1572356,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] NW4C Material::Material(): installs the Material vptr, constructs the seven Color8 elements through the EABI vector constructor, calls the bound Material::Init (0x0014e4cc) and clears the name; func_00181100 calls it from a placement new-expression after operator new. Body not credited."
+    },
+    "_ZN2nw3lyt8MaterialC2Ev": {
+      "address": 1572356,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Base-object alias of the Material C1 entry 0x0017fe04 in the ARMCC object."
+    },
+    "_ZTV16RichTagProcessor": {
+      "address": 2241748,
+      "kind": "rodata",
+      "evidence": "[INFERENCE] Game wide tag processor: the startup initializer calls 0x0015f590 and registers 0x0015f5a0; its vptr is 0x002234dc, where slot 0 is the destructor, slot 1 is null and slots 2/3 implement Process/CalcRect. The vtable symbol names the eight-byte ABI header before that address point."
+    },
+    "_ZTV17PlainTagProcessor": {
+      "address": 2242028,
+      "kind": "rodata",
+      "evidence": "[INFERENCE] Game wide tag processor: the startup initializer calls 0x001aff80 and registers 0x001aff90; its vptr is 0x002235f4, where slot 0 is the destructor, slot 1 is null and slots 2/3 implement Process/CalcRect. The vtable symbol names the eight-byte ABI header before that address point."
     }
   }
 }

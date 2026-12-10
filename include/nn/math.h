@@ -18,9 +18,14 @@ namespace nn { namespace math {
  * nw/math/math_Types.h imports nn::math. See src/nw4c/FACTS-HEADER-GAPS.json.
  */
 enum PivotDirection { PIVOT_NONE = 0 };
+/* [INFERENCE] VEC2() and VEC3() are no-work default constructors, like VEC4()
+ * below: the game tag processor constructors 0x0015f590/0x001aff80 build their
+ * VEC2 coordinate members, and LookAtTargetViewUpdater::Create 0x001245d0 its
+ * VEC3 resource vectors, with no constructor call and no default stores. No
+ * project unit binds or calls an out-of-line copy. Components stay unspecified. */
 struct VEC2 {
     f32 x, y;
-    VEC2();
+    VEC2() {}
     VEC2(f32 a, f32 b): x(a), y(b) {}
     VEC2& Set(f32 a, f32 b) { x=a; y=b; return *this; }
     operator f32*() { return &x; }
@@ -31,7 +36,7 @@ struct VEC2 {
 };
 struct VEC3 {
     f32 x, y, z;
-    VEC3();
+    VEC3() {}
     VEC3(f32 a, f32 b, f32 c): x(a), y(b), z(c) {}
     VEC3& Set(f32 a, f32 b, f32 c) { x=a; y=b; z=c; return *this; }
     VEC3& Set(const VEC3& value) { *this = value; return *this; }
@@ -54,7 +59,10 @@ bool operator==(const VEC3&, const VEC3&);
 bool operator!=(const VEC3&, const VEC3&);
 struct VEC4 {
     f32 x, y, z, w;
-    VEC4();
+    /* [INFERENCE] The RectDrawer color normalizer fills default-constructed
+     * vectors component by component; it emits no constructor call or stores
+     * of default components before the source colors have been normalized. */
+    VEC4() {}
     VEC4(f32 a, f32 b, f32 c, f32 d): x(a), y(b), z(c), w(d) {}
     VEC4& Set(f32 a, f32 b, f32 c, f32 d) { x=a; y=b; z=c; w=d; return *this; }
     operator f32*() { return &x; }

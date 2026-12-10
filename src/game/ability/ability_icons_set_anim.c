@@ -4,13 +4,12 @@
 
 void func_00170fc4(struct W18DisplayCollection *objects, int index, int value)
 {
-    /* ORIGINAL BUG: index < 0, objects == NULL, and bss_00290e98[index] == NULL
-     * are not checked before indexing handles[index] / table->count ([INFERENCE]
-     * gameplay reachability unproved). */
+    /* The caller supplies the collection and a nonnegative index. The
+     * original checks only the upper bound and the selected slot. */
     if (index < 10 && objects->handles[index] != 0) {
         const struct NameTable *table = bss_00290e98[index];
         if (table->count > 0)
-            func_0017a968(objects->handles[index]->object ? &objects->handles[index]->object->bound.base : 0,
+            func_0017a968(objects->handles[index]->asset ? &objects->handles[index]->asset->bound.base : 0,
                          table, value, 1);
     }
 }

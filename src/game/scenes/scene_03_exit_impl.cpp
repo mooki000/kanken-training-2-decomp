@@ -6,8 +6,8 @@ void UserSetupScene::onExit()
     if (func_00177124(7))
         return;
     func_00177084();
-    func_001c3854(slots19);
-    func_001c42e8(slots18);
+    func_001c3854(slots19->handles);
+    func_001c42e8(slots18->handles);
     if (first_asset)
         func_00183208(first_asset);
     if (second_asset)

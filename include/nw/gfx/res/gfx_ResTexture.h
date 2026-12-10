@@ -5,6 +5,12 @@
  * Modified 2026-10-17: normalize standalone includes/UTF-8; omit unevidenced SDK
  * area enumerators; keep default-flag constructors declaration-only. Field
  * order, types and all remaining public algorithms are unchanged.
+ * Modified 2026-12-10: the six cube-face offsets at +0x38 are one array that
+ * GetImage(face) indexes, as the retail cube cleanup 0x001c7d7c and the cube
+ * mapper command builder 0x001c8244 both do (word loads at +0x38 + 4 * face);
+ * upstream declares six named members there and indexes toImagesTables at
+ * +0x50 instead. The named face accessors read the same words as upstream.
+ * The array name toFaceImages is [INFERENCE]; toImagesTables is unchanged.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #pragma once
@@ -72,12 +78,7 @@ struct ResCubeTextureData : public ResPixelBasedTextureData
         MAX_CUBE_FACE = 6
     };
 
-    nw::ut::Offset toPositiveXImage;
-    nw::ut::Offset toNegativeXImage;
-    nw::ut::Offset toPositiveYImage;
-    nw::ut::Offset toNegativeYImage;
-    nw::ut::Offset toPositiveZImage;
-    nw::ut::Offset toNegativeZImage;
+    nw::ut::Offset toFaceImages[MAX_CUBE_FACE];
     nw::ut::Offset toImagesTables[MAX_CUBE_FACE];
 };
 
@@ -316,36 +317,36 @@ public:
     NW_RES_CTOR_INHERIT(ResCubeTexture, ResPixelBasedTexture)
 
 
-    ResPixelBasedImage GetPositiveXImage() { return ResPixelBasedImage(ref().toPositiveXImage.to_ptr()); }
-    const ResPixelBasedImage GetPositiveXImage() const { return ResPixelBasedImage(ref().toPositiveXImage.to_ptr()); }
+    ResPixelBasedImage GetPositiveXImage() { return ResPixelBasedImage(ref().toFaceImages[CUBE_FACE_POSITIVE_X].to_ptr()); }
+    const ResPixelBasedImage GetPositiveXImage() const { return ResPixelBasedImage(ref().toFaceImages[CUBE_FACE_POSITIVE_X].to_ptr()); }
 
-    ResPixelBasedImage GetNegativeXImage() { return ResPixelBasedImage(ref().toNegativeXImage.to_ptr()); }
-    const ResPixelBasedImage GetNegativeXImage() const { return ResPixelBasedImage(ref().toNegativeXImage.to_ptr()); }
+    ResPixelBasedImage GetNegativeXImage() { return ResPixelBasedImage(ref().toFaceImages[CUBE_FACE_NEGATIVE_X].to_ptr()); }
+    const ResPixelBasedImage GetNegativeXImage() const { return ResPixelBasedImage(ref().toFaceImages[CUBE_FACE_NEGATIVE_X].to_ptr()); }
 
-    ResPixelBasedImage GetPositiveYImage() { return ResPixelBasedImage(ref().toPositiveYImage.to_ptr()); }
-    const ResPixelBasedImage GetPositiveYImage() const { return ResPixelBasedImage(ref().toPositiveYImage.to_ptr()); }
+    ResPixelBasedImage GetPositiveYImage() { return ResPixelBasedImage(ref().toFaceImages[CUBE_FACE_POSITIVE_Y].to_ptr()); }
+    const ResPixelBasedImage GetPositiveYImage() const { return ResPixelBasedImage(ref().toFaceImages[CUBE_FACE_POSITIVE_Y].to_ptr()); }
 
-    ResPixelBasedImage GetNegativeYImage() { return ResPixelBasedImage(ref().toNegativeYImage.to_ptr()); }
-    const ResPixelBasedImage GetNegativeYImage() const { return ResPixelBasedImage(ref().toNegativeYImage.to_ptr()); }
+    ResPixelBasedImage GetNegativeYImage() { return ResPixelBasedImage(ref().toFaceImages[CUBE_FACE_NEGATIVE_Y].to_ptr()); }
+    const ResPixelBasedImage GetNegativeYImage() const { return ResPixelBasedImage(ref().toFaceImages[CUBE_FACE_NEGATIVE_Y].to_ptr()); }
 
-    ResPixelBasedImage GetPositiveZImage() { return ResPixelBasedImage(ref().toPositiveZImage.to_ptr()); }
-    const ResPixelBasedImage GetPositiveZImage() const { return ResPixelBasedImage(ref().toPositiveZImage.to_ptr()); }
+    ResPixelBasedImage GetPositiveZImage() { return ResPixelBasedImage(ref().toFaceImages[CUBE_FACE_POSITIVE_Z].to_ptr()); }
+    const ResPixelBasedImage GetPositiveZImage() const { return ResPixelBasedImage(ref().toFaceImages[CUBE_FACE_POSITIVE_Z].to_ptr()); }
 
-    ResPixelBasedImage GetNegativeZImage() { return ResPixelBasedImage(ref().toNegativeZImage.to_ptr()); }
-    const ResPixelBasedImage GetNegativeZImage() const { return ResPixelBasedImage(ref().toNegativeZImage.to_ptr()); }
+    ResPixelBasedImage GetNegativeZImage() { return ResPixelBasedImage(ref().toFaceImages[CUBE_FACE_NEGATIVE_Z].to_ptr()); }
+    const ResPixelBasedImage GetNegativeZImage() const { return ResPixelBasedImage(ref().toFaceImages[CUBE_FACE_NEGATIVE_Z].to_ptr()); }
 
     s32 GetCubeFaceCount() const { return MAX_CUBE_FACE; }
 
     ResPixelBasedImage GetImage(CubeFace face)
     {
         NW_ASSERT(0 <= face && face < MAX_CUBE_FACE);
-        return ResPixelBasedImage(ref().toImagesTables[face].to_ptr());
+        return ResPixelBasedImage(ref().toFaceImages[face].to_ptr());
     }
 
     const ResPixelBasedImage GetImage(CubeFace face) const
     {
         NW_ASSERT(0 <= face && face < MAX_CUBE_FACE);
-        return ResPixelBasedImage(ref().toImagesTables[face].to_ptr());
+        return ResPixelBasedImage(ref().toFaceImages[face].to_ptr());
     }
 
     u32  GetLocationAddress(CubeFace face) const { return this->GetImage(face).GetLocationAddress(); }

@@ -32,8 +32,8 @@ void UserSetupScene::onEnter()
     func_0019eb48();
     slots19 = func_001c37b8();
     slots18 = func_001c424c();
-    func_001c395c(slots19);
-    func_001c43f0(slots18);
+    func_001c395c(slots19->handles);
+    func_001c43f0(slots18->handles);
     option = 0;
     func_001db964(3, 0, &option, 0, 0);
     func_0016f55c(3, 0, 0, 0.0f, 0.0f, 0, 0);

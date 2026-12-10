@@ -5,8 +5,8 @@ static __forceinline void exit_user_setup(UserSetupScene *scene)
 {
     if (!func_00177124(7)) {
         func_00177084();
-        func_001c3854(scene->slots19);
-        func_001c42e8(scene->slots18);
+        func_001c3854(scene->slots19->handles);
+        func_001c42e8(scene->slots18->handles);
         if (scene->first_asset)
             func_00183208(scene->first_asset);
         if (scene->second_asset)

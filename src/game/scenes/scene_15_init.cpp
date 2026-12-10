@@ -25,6 +25,7 @@ static void hide_info_item(KanjiDictionaryScene *screen, int index)
     func_00170e50(screen->navigation, index);
 }
 
+/* Keeping this wrapper changes ARMCC scheduling versus three direct reset calls. */
 static void enable_control_reset(KanjiDictionaryScene *screen, int index)
 {
     func_0016f930(screen->controls, index);

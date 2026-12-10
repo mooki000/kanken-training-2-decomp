@@ -5,8 +5,8 @@ static __forceinline void exit_user_select(UserSelectScene *scene)
 {
     if (!func_00177124(7)) {
         func_00177084();
-        func_001c31c0(scene->slots3);
-        func_001c3618(scene->slots5);
+        func_001c31c0(scene->slots3->handles);
+        func_001c3618(scene->slots5->handles);
         if (scene->geometry)
             func_001c3c50(scene->geometry);
         func_001dc0a4(scene->review_index);

@@ -3,6 +3,11 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: standalone UTF-8 and relative include normalization.
+ * Modified 2026-12-10: define the private constructor inline with the body of
+ * upstream sources/libraries/gfx/gfx_LookAtTargetViewUpdater.cpp. [INFERENCE]
+ * from retail: the allocator-only Create 0x001245d0 performs the base and
+ * resource initialization inline with no constructor call; no project unit
+ * binds or calls an out-of-line copy.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #pragma once
@@ -58,7 +63,9 @@ public:
     }
     
 private:
-    LookAtTargetViewUpdater(nw::os::IAllocator* pAllocator,bool isDynamic,ResLookAtTargetViewUpdater resUpdater);
+    LookAtTargetViewUpdater(nw::os::IAllocator* pAllocator,bool isDynamic,ResLookAtTargetViewUpdater resUpdater)
+        : CameraViewUpdater(pAllocator, isDynamic),
+          m_Resource(resUpdater) {}
     virtual ~LookAtTargetViewUpdater();
 
     ResLookAtTargetViewUpdater m_Resource;
