@@ -95,7 +95,14 @@ struct Transform2 { VEC2 scale; f32 rotate; VEC2 translate; };
 struct Transform3 { VEC3 scale, rotate, translate; Transform3(); Transform3(const VEC3&, const VEC3&, const VEC3&); };
 template <typename T> T Min(T, T);
 template <typename T> T Max(T, T);
-template <typename T> T Clamp(T, T, T);
+/* CTR-SDK clamp, written for this project: a plain (non-inline) function template, so ARMCC's
+ * automatic inliner expands it; with the `inline` keyword the two accepted users
+ * (nw::ut::FloatColor::ToPicaU32 at 0x0019576c, FloatColor::operator Color8 inside
+ * nw::gfx::RenderContext::ActivateFog at 0x0013f19c) schedule the clamps differently and mismatch. */
+template <typename T> T Clamp(T x, T low, T high)
+{
+    return (x > high) ? high : ((x < low) ? low : x);
+}
 /* Independently expressed integral alignment; the mixed-type signature follows
  * public NW4C calls with unsigned sizes and integer literal alignments. */
 template <typename T, typename A> inline T RoundUp(T value, A alignment) {

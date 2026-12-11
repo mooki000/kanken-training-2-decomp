@@ -10,9 +10,9 @@
  * pointer produces a different schedule under ARMCC 5.04.
  *
  * The shared header declares the cursor as a byte pointer; the word stores
- * below use the same (unsigned *) view of it that accepted callers use
- * (src/checkpoint10/func_001306c8.c passes (unsigned *)data_00242fc8 to
- * func_0018423c). No local word pointer or helper is introduced. */
+ * below use an (unsigned *) view of it, the word type nw::gfx gives the same
+ * object (__cb_current_command_buffer, include/nw/gfx/gfx_GlImplement.h).
+ * No local word pointer or helper is introduced. */
 #include "game/command_buffer.h"
 
 void func_00193a8c(void)

@@ -15,7 +15,6 @@ extern const nw::ut::internal::RuntimeTypeInfo data_00242da8;
 extern const nw::ut::internal::RuntimeTypeInfo data_00242e1c;
 extern const nw::ut::internal::RuntimeTypeInfo data_00242e20;
 extern const nw::ut::internal::RuntimeTypeInfo data_00242e24;
-extern const nw::ut::internal::RuntimeTypeInfo data_00242e28;
 extern const nw::ut::internal::RuntimeTypeInfo data_00242e2c;
 extern const nw::ut::internal::RuntimeTypeInfo data_00242f94;
 extern const nw::ut::internal::RuntimeTypeInfo data_00242fa0;

@@ -7544,9 +7544,10 @@
       "address": 2179984,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/v9a06/match/func_00214390/final-game/func_00214390.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
     },
-    "__sti___17_func_002143bc_cpp_4e0d8d74": {
+    "__sti___17_func_002143bc_cpp_2e5c4683": {
       "address": 2180028,
-      "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/v9a06/match/func_002143bc/final-overlay-game/func_002143bc.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
+      "kind": "function",
+      "evidence": "Static initializer of the revised src/checkpoint10/collect-r2/func_002143bc.cpp (defines nw::gfx::SkeletalModel::s_TypeInfo instead of data_00242e28); replaces __sti___17_func_002143bc_cpp_4e0d8d74, same address, all 0x18 bytes MATCH (opus-lane2)."
     },
     "__sti___17_func_002143d4_cpp_b2b40508": {
       "address": 2180052,
@@ -11781,6 +11782,56 @@
       "address": 2242028,
       "kind": "rodata",
       "evidence": "[INFERENCE] Game wide tag processor: the startup initializer calls 0x001aff80 and registers 0x001aff90; its vptr is 0x002235f4, where slot 0 is the destructor, slot 1 is null and slots 2/3 implement Process/CalcRect. The vtable symbol names the eight-byte ABI header before that address point."
+    },
+    "_ZN2nw3gfx12MeshRenderer23RenderSeparateDataShapeEPNS0_5ModelENS0_3res20ResSeparateDataShapeEi": {
+      "address": 1195632,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 gfx/gfx_MeshRenderer.cpp:105 MeshRenderer::RenderSeparateDataShape(Model*, ResSeparateDataShape, s32): the upstream body (with the shape test spelled shape.ptr()==NULL) compiles to all 0x1b8 bytes at 0x00123e70 (opus-lane2 match)."
+    },
+    "_ZN2nw3gfx13RenderContext15RenderPrimitiveENS0_3res12ResPrimitiveE": {
+      "address": 1246920,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 gfx/gfx_RenderContext.cpp:690 RenderContext::RenderPrimitive(ResPrimitive): the upstream body compiles to all 0xf0 bytes at 0x001306c8 and is the call target of gfx_MeshRenderer.cpp:153. Replaces the C view src/checkpoint10/func_001306c8.c."
+    },
+    "_ZN2nw3gfx13RenderContext30SetModelMatrixForSkeletalModelEPNS0_13SkeletalModelE": {
+      "address": 1247392,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 gfx/gfx_MeshRenderer.cpp:121 call target (skeletal branch) in the matched MeshRenderer::RenderSeparateDataShape at 0x00123e70; declared gfx_RenderContext.h."
+    },
+    "_ZN2nw3gfx13RenderContext22SetModelMatrixForModelEPNS0_5ModelE": {
+      "address": 1247160,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 gfx/gfx_MeshRenderer.cpp:124 call target (non-skeletal branch) in the matched MeshRenderer::RenderSeparateDataShape at 0x00123e70; declared gfx_RenderContext.h."
+    },
+    "_ZN2nw3gfx12MeshRenderer16SetMatrixPaletteEPNS0_13SkeletalModelENS0_3res15ResPrimitiveSetEi": {
+      "address": 1246120,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 gfx/gfx_MeshRenderer.cpp:150 call target in the matched MeshRenderer::RenderSeparateDataShape at 0x00123e70; defined at gfx_MeshRenderer.cpp:359."
+    },
+    "_ZN2nw3gfx8internal17NWCopyVec3ReverseEPfPKf": {
+      "address": 1630804,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 include/nw/gfx/gfx_CommandUtil.h:241 declaration; called from internal::NWSetVertexUniform3fv (gfx_CommandUtil.h:354) inlined into the matched RenderSeparateDataShape at 0x00123e70."
+    },
+    "_ZN2nw3gfx8internal21NWCopyMtx34WithHeaderEPfPKfj": {
+      "address": 1630596,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 include/nw/gfx/gfx_CommandUtil.h:238 declaration; called from ShaderProgram::SetUniversal(int, const MTX34&) inlined into the matched RenderSeparateDataShape at 0x00123e70."
+    },
+    "_ZN2nw3gfx8internal17FastWordCopyAsm_6EPjS2_": {
+      "address": 1589820,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 include/nw/gfx/gfx_MemoryUtil.h:13-14 DECL_SUB macro, :18 DECL_SUB(6) (asm u32* nw::gfx::internal::FastWordCopyAsm_6(u32*, u32*)); reached from ShaderProgram::FlushUniform -> NWUseCmdlist<24> -> FastWordCopy in the matched RenderContext::RenderPrimitive at 0x001306c8 (call relocation to 0x0018423c). Assembly routine: name only, not credited as C."
+    },
+    "_ZN2nw3gfx13SkeletalModel10s_TypeInfoE": {
+      "address": 2371112,
+      "kind": "data",
+      "evidence": "NW4C 15ddb56 include/nw/gfx/gfx_SkeletalModel.h NW_UT_RUNTIME_TYPEINFO; the type walk of ut::DynamicCast<SkeletalModel*> (gfx_MeshRenderer.cpp:115) in the matched 0x00123e70 compares against this object; replaces the C definition data_00242e28 in src/checkpoint10/collect-r2/func_002143bc.cpp."
+    },
+    "_ZN2nw3gfx13RenderContext11ActivateFogEv": {
+      "address": 1307036,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 gfx/gfx_RenderContext.cpp:409 RenderContext::ActivateFog(): the unchanged upstream body compiles to all 0x1a8 bytes at 0x0013f19c (fable-lane2 match); it tail-calls nw::gfx::GraphicsDevice::ActivateLookupTable(lut, LUT_TARGET_FOG) at 0x001820d4."
     }
   }
 }
