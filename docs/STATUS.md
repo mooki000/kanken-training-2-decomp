@@ -2,6 +2,14 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-10 — `c047-fable-wave1` accepted (seq 40 — 3,251 functions / 445.1 KB live)
+
+**Accepted:** **3,251 / 4,545 functions (`71.53%`) / 445,124 / 1,120,082 B (`39.74%`)** through seq 40 (`c047-fable-wave1`, `+10` brand-new functions / `+1,320 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`). First checkpoint authored by Claude Fable 5.2 search lanes (one function from an Opus lane), reviewed by Opus.
+- **What landed:** eight CTR-SDK lock and event functions on one shared exclusive-access header (the accepted mutex unit now uses it too); `nw::gfx::RenderContext::ActivateFog` with a single shared `nn::math::Clamp`; `nw::gfx::MeshRenderer::RenderSeparateDataShape` with `RenderContext::RenderPrimitive` moved from a C view to native code and `SkeletalModel::s_TypeInfo` defined natively. Every one of the 850 units that include a changed header re-matched.
+- **Reviews & known issues:** `claude-c047-a` and `claude-c047-b` both `PASS_WITH_QUALIFICATIONS`, 0 blockers, 0 majors. Open, no byte effect: the SVC 0x22 wrapper is declared under its project label `CTR_SVC_ArbitrateAddress` rather than its address name; two different unit-local helpers share the name `negate_counter`; a stale source path in a comment (`docs/known-issues-c047-fable-wave1.md`, post-review corrections).
+- **Readability:** rehomed `2,405 / 3,166` units (`75.96%`), descriptive filenames `78.24%`, semantic names `1,973 / 4,545` (`43.41%`).
+- **Next:** `c048-snd-native-views` (+2 functions, ten sound functions moved off C views), linker model v22 r3 under sealed review.
+
 ## 2026-12-10 — `c046-wave6` accepted (seq 39 — 3,241 functions / 443.8 KB live)
 
 **Accepted:** **3,241 / 4,545 functions (`71.31%`) / 443,804 / 1,120,082 B (`39.62%`)** through seq 39 (`c046-wave6`, `+9` brand-new functions / `+1,824 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "Accepted ledger as of checkpoint c046-wave6.",
+ "note": "Accepted ledger as of checkpoint c047-fable-wave1.",
  "units": [
   {
    "source": "src/pilot/pilot_b.c",
@@ -4501,14 +4501,6 @@
     "func_00193168"
    ],
    "author": "r4035"
-  },
-  {
-   "source": "src/checkpoint10/func_001306c8.c",
-   "profile": "game",
-   "functions": [
-    "func_001306c8"
-   ],
-   "author": "r4036"
   },
   {
    "source": "src/checkpoint10/c5f4_final2.cpp",
@@ -25991,6 +25983,105 @@
    "functions": [],
    "author": "c046 packager",
    "reason": "Uncredited candidate-only four-float InputRectangle constructor removed by the linker model (R1) in the InputSnapshot construction of func_001ae908/func_001b6310"
+  },
+  {
+   "source": "src/sdk/os/os_critical_section_initialize.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0012e560"
+   ],
+   "author": "fable-lane1",
+   "reason": "CTR-SDK lock word reset to 1 (free, no waiters) through the shared exclusive-access helpers of game/exclusive_access.h; names.json keeps its label CTR_OS_CriticalSectionInitialize, defined under the address name of the sound_controller.h prototype"
+  },
+  {
+   "source": "src/sdk/os/os_func_0012e620.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0012e620"
+   ],
+   "author": "fable-lane1",
+   "reason": "[INFERENCE] CTR-SDK lock word atomically cleared to 0 (shared exclusive-access helpers)"
+  },
+  {
+   "source": "src/sdk/os/os_func_00136714.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00136714"
+   ],
+   "author": "fable-lane1",
+   "reason": "[INFERENCE] byte-identical twin of func_0012e560 (lock word atomically set to 1); no include/ prototype or accepted caller"
+  },
+  {
+   "source": "src/sdk/os/os_func_00186424.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00186424"
+   ],
+   "author": "fable-lane1",
+   "reason": "[INFERENCE] CTR-SDK lock try-enter: a free word (1) becomes -1 and reports 1, anything else reports 0 (shared exclusive-access helpers)"
+  },
+  {
+   "source": "src/sdk/os/os_light_event_try_wait.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0019ec14"
+   ],
+   "author": "fable-lane1",
+   "reason": "[INFERENCE] CTR-SDK LightEvent try-wait (compare-and-swap updater over the shared helpers); names.json keeps its label CTR_OS_LightEventTryWait, defined under the address name of the command_group.h prototype"
+  },
+  {
+   "source": "src/sdk/os/os_func_00145da8.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00145da8"
+   ],
+   "author": "fable-lane1",
+   "reason": "[INFERENCE] CTR-SDK lock count step toward zero; wakes every waiter through CTR_SVC_ArbitrateAddress when the word reads -1"
+  },
+  {
+   "source": "src/sdk/os/os_critical_section_leave.cpp",
+   "profile": "sdk",
+   "functions": [
+    "func_00182280"
+   ],
+   "author": "fable-lane1",
+   "reason": "[INFERENCE] CTR-SDK lock leave: negates the held count and wakes one waiter when waiters remain; names.json keeps its label CTR_OS_CriticalSectionLeave, defined under its address name"
+  },
+  {
+   "source": "src/sdk/os/os_critical_section_release_all.cpp",
+   "profile": "sdk",
+   "functions": [
+    "func_001863b0"
+   ],
+   "author": "fable-lane1",
+   "reason": "[INFERENCE] CTR-SDK lock release that wakes every waiter (service_lock.h prototype)"
+  },
+  {
+   "source": "src/nw4c/gfx/gfx_RenderContext_ActivateFog.cpp",
+   "profile": "game",
+   "functions": [
+    "func_0013f19c"
+   ],
+   "author": "fable-lane2",
+   "reason": "NEW: nw::gfx::RenderContext::ActivateFog() (pinned upstream gfx_RenderContext.cpp:409, body unchanged) against the one shared nn::math::Clamp definition in include/nn/math.h; binding _ZN2nw3gfx13RenderContext11ActivateFogEv"
+  },
+  {
+   "source": "src/nw4c/gfx/gfx_MeshRenderer_RenderSeparateDataShape.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00123e70"
+   ],
+   "author": "opus-lane2",
+   "reason": "NEW: nw::gfx::MeshRenderer::RenderSeparateDataShape(Model*, ResSeparateDataShape, s32) (pinned upstream gfx_MeshRenderer.cpp:105); calls the native RenderContext::RenderPrimitive and compares against SkeletalModel::s_TypeInfo"
+  },
+  {
+   "source": "src/nw4c/gfx/gfx_RenderContext_RenderPrimitive.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001306c8"
+   ],
+   "author": "opus-lane2",
+   "reason": "MOVED: native nw::gfx::RenderContext::RenderPrimitive(ResPrimitive) (pinned upstream gfx_RenderContext.cpp:690) replaces the accepted C view src/checkpoint10/func_001306c8.c (file-local struct RenderContext); same credit, no new function"
   }
  ]
 }

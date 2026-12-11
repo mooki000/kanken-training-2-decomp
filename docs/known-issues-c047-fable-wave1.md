@@ -292,3 +292,12 @@ Three changed or new headers; unique transitive includers in the candidate build
 | `include/game/exclusive_access.h` (new) | 9 |
 
 The full per-header lists are in the packager's private `scratch/pk/c047/includers.json`.
+
+## Post-review corrections (seq 40 finalize)
+
+Both blind reviews (`claude-c047-a`, `claude-c047-b`) returned `PASS_WITH_QUALIFICATIONS` with no blocker or major finding. Open items, none with a byte effect, fixed in a following checkpoint:
+
+- **b-F01:** `include/game/exclusive_access.h` declares the CTR-SDK svc 0x22 wrapper at `0x00185108` under its project label `CTR_SVC_ArbitrateAddress`, and three units reference that symbol; it should be declared as `func_00185108` like the other SDK internals here.
+- **a-F02:** two different unit-local helpers are both named `negate_counter` (`os_critical_section_leave.cpp` returns the value, `os_critical_section_release_all.cpp` returns nothing); one is renamed.
+- **a-F03:** the rewritten comment in `func_0011359c.cpp` cites `src/sdk/func_0010be14.c`, which the r002 re-homing moved to `src/sdk/os/os_mutex_try_lock.c`.
+- **Notes:** the caller-contract note count is 590, not 592; the R1 table repeats its header row; the base text describes seq 37/38, while the landed parent is the seq 39 finalize; two notices say debug assertions are omitted although some are kept, and the MeshRenderer upstream line range is off by one; the `StepUpdater` comment says "toward zero" although 0 becomes −1 (the wake case); `func_0011359c` keeps its accepted `(unsigned *)` cast despite the header's "no pointer casts" comment, and `func_0010be58.c` keeps a duplicate `extern` of `data_00243128`; three newly credited addresses keep `CTR_OS_*` labels marked `unmatched_function` in `config/names.json`, as 84 credited addresses already do.
