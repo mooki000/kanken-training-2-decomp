@@ -1,6 +1,23 @@
 # Gate design — frozen v1.24 (2026-12-10)
 
 Revisions:
+- **v1.25 proposal — not adopted:** opt-in `armlink5-inline-branchnop-v23` = adopted v22 plus
+  seven rules, each behind its own `LinkerModel` flag that no earlier model sets, and nothing else:
+  **R1-C** (an R1 argument may be defined under the removed call's own condition), **U2** (an
+  unreferenced, unbound function section that the whole executable text provably lacks is
+  dropped) and five refinements of **T3** (T3-A every single-inheritance table annotation form;
+  T3-B a vptr store through a plain copy of `this`; T3-C a D2-named complete-destructor cell that
+  is D1's exact alias; T3-D call-record entries only against zero-value `_ZTI` objects, answering
+  `claude-v22r3-b` F01; T3-E a foreign `_ZTI` reference made only by function call records is no
+  veto). It also corrects the R1-F1 path-end wording (`claude-v22r3-a` F01; the code was the
+  sound one and is unchanged) and adds the two tests both v22 r3 seals asked for (a conditional
+  non-call removed site, `claude-v22r3-b` F02; the flag walk ending at an unconditional call,
+  `claude-v22r3-a` F02). `strict-v1`..`v22` are unchanged in behaviour (whole-catalogue R1
+  census, per-unit links and ledger builds; `docs/LINKER.md`). Three requested rules were
+  examined and are **not** proposed (both destructor cells null; null cells beside out-of-line
+  inline virtuals; inlined `svc` wrappers): see "Items examined for v23 and not adopted" below.
+  Implementation on branch `vfe-gate-v23` (`c597ecbdf`, `242400564`, `f2f1717b3`, on top of
+  `72d28430b`); it needs two new sealed reviews. No default, selection or credit changes.
 - **v1.24** (2026-12-10, adopted on top of frozen v1.23 between seq 41 and the next finalized
   checkpoint; implementation `72d28430b`, replayed on `main` as `b6220adf9`..`07ff78b75` with
   identical tool, test and doc content; sealed independent approvals of `72d28430b`:
@@ -460,6 +477,18 @@ never upgrade an in-flight prepare. Previously frozen models and receipts are no
 A selection change reopens all affected R1, L1 and U1 owners as before and every credited
 function in a T3-owning unit, with its headers and evidence. A removed body earns no credit.
 
+### V23 adoption sequencing (proposed v1.25, pending)
+
+Do not select v23 in a checkpoint until two independent sealed reviews of the exact committed
+implementation, tests and gates text pass under the existing reviewer/family rules, Main's
+integrated suite passes, and v1.25 is recorded **between** closed checkpoints. A premature prepare
+must be discarded; never upgrade an in-flight prepare. Previously frozen models and receipts,
+v22 included, are not reinterpreted. A v22-to-v23 selection reopens every affected R1 caller (R1-C
+admits 213 catalogued call contexts that v22 refuses), every credited function in a T3- or
+U2-owning unit, and every unit whose header set changes, with their evidence. A removed body
+earns no credit; the units this proposal was measured with (`docs/LINKER.md`) are evidence of the
+rules, not credit, and enter the ledger only through an ordinary checkpoint.
+
 ## Author loop (no gate, private)
 
 `tools/packet.py` → C/C++ → `tools/match.py --profile game` until `MATCH`. Per-function oracle:
@@ -642,6 +671,11 @@ sequence, R1 also admits the distinct `armlink5-inline-branchnop-v21` identifier
 adopted corrected-v4/v6/v8/v18/v20 R1, alias, retention, comparison, own-unwind and review
 obligations, plus only the T1/T2 call-context refinements in condition 4.
 
+v1.25 (proposed, not adopted): after its separate independent approval and adoption sequence, R1
+also admits the distinct `armlink5-inline-branchnop-v23` identifier, inheriting every adopted v22
+obligation, plus only the R1-C argument refinement in condition 4 (`R1-C` below). U2 and the T3
+refinements are separate removal rules, not R1 call proofs.
+
 A credited caller may use R1 only when all the following conditions hold:
 
 1. The complete callee section is compiled from supplied source under a frozen
@@ -673,7 +707,8 @@ A credited caller may use R1 only when all the following conditions hold:
    input is defined within the preceding four straight-line words on every
    incoming path, is an unmodified actual incoming caller argument, or is an
    unmodified actual r0/r1 result of a preceding unconditional call on every
-   path. Conditional definitions/calls alone do not establish input provenance.
+   path. Conditional definitions/calls alone do not establish input provenance
+   (v23 alone admits one conditional definition, under `R1-C` below).
    Entry forwarding does not waive the outgoing check. All decoded successors,
    including both conditional arms and every resolved branch/table target, are
    checked for reads of r1–r3/r12/flags before unconditional definitions up to
@@ -1392,12 +1427,16 @@ tracks N, Z, C and V **separately**:
   still refused first as `unresolved_control_flow`.
 - Each path carries the set of flags already defined. A needed flag outside it refuses
   (`reads_flags`); a definition on one incoming path does not discharge another. A path ends at a
-  call, a return, a frame-proven tail exit, or once every caller-saved register **and** all four
-  flags are defined, with one exception: a *conditional* call reached before all four flags are
-  defined does not end the flags. On the path where it is not taken it changes no flag, so every
-  flag this path has not defined still holds what the removed call left; the walk continues past
-  it with the flags this path defined, and a later read of any other flag refuses. Registers are
-  not followed past any call, conditional or not, exactly as in every older model.
+  call (a `BL`/`BLX`, or another candidate site of the same caller whatever its instruction), an
+  **unconditional** return, a frame-proven tail exit, or once every caller-saved register **and** all
+  four flags are defined. A *conditional* return is an ordinary conditional instruction: it needs
+  the flags its condition tests, and its not-taken successor continues with the path's registers
+  and flags (v1.25 corrects the v1.24 text, which said "a return"; the v22 code always ended only
+  unconditional returns, and nothing changes). One exception: a *conditional* call reached before
+  all four flags are defined does not end the flags. On the path where it is not taken it changes
+  no flag, so every flag this path has not defined still holds what the removed call left; the walk
+  continues past it with the flags this path defined, and a later read of any other flag refuses.
+  Registers are not followed past any call, conditional or not, exactly as in every older model.
 - *Assumption, inherited from v21.* `VMRS APSR_nzcv` counts as defining all four flags whatever
   FPSCR holds (v21 credits it through the decoder's CPSR write). AAPCS32 does not preserve the
   FPSCR condition flags across a public interface, so such a `VMRS` with no `VCMP`/`VCMPE` after
@@ -1530,6 +1569,136 @@ and [Elimination of unused virtual functions](https://support.arm.com/documentat
 describe compiler VFE information and whole-section elimination of unused virtual functions and
 RTTI. `force_no_rtti` is not a reason to remove virtual functions. The manual does not identify
 this title's command line or prove a particular zero cell: T3 is the narrower image-tested model.
+
+### R1-C — an argument defined under the removed call's own condition (v23 only; proposed v1.25)
+
+R1 condition 4 accepts an input only from an unconditional definition in the preceding four
+straight-line words on every incoming path. v23 (`conditional_arguments`) adds exactly one case,
+for a candidate `BL` whose condition c is not AL: on an incoming path, an instruction of that
+window that writes the input register and carries **exactly** c counts as its definition on that
+path when neither it nor any instruction between it and the site **may** write a flag c tests.
+"May write" is read from the A32 encoding as in R1-F1, whatever the instruction's own condition
+(a predicated `ADDSLS` may write all four); an instruction outside the modelled classes may write
+any flag (it already refuses the caller's CFG as `unresolved_control_flow`). Then c has the same
+value at the definition and at the call, so whenever the call executes the definition executed
+before it; when c fails neither runs, and R1's replacement carries c as before. Everything else is
+v22: the window, the per-path walk (a path that skips the definition, or enters the window past it,
+still refuses), the successor walk with R1-F1, the replacement, helper identity and comparison.
+An unconditional call, another condition, a flag-setting definition or any possible writer of a
+tested flag in between refuses as before. A flag write that c does not test changes nothing.
+
+Census (`docs/LINKER.md`): of 83,036 catalogued call contexts, 213 that v22 refuses as
+`arguments_not_materialised` become `consistent` and 1 becomes `reads_arguments`; no context any
+model accepted changes, and `strict-v1`..`v22` agree with the base tree on all 102,388 contexts of
+every policy. A v22-to-v23 selection reopens the affected R1 callers. The motivating owner is
+`SequenceTrack::NoteOn` (784 bytes), whose inlined one-instruction setter runs under the same
+condition that set its argument.
+
+### U2 — an unreferenced, unbound function section absent from the image (v23 only; proposed v1.25)
+
+**Authorization.** Only after ordinary placement with no T3 or U2 fails (T3 is still tried first
+when the unit has a table candidate), on one fresh direct compiler object with complete v20
+provenance and no explicit address override (never a combined object, archive, bundle or the
+aggregate). The object defines a function that no binding names. Roots are every allocated section
+of the object that is neither such an unbound function section nor an unwind table; from the
+roots follow every relocation (not `R_ARM_V4BX`), every `SHF_LINK_ORDER` and `SHF_INFO_LINK`
+dependency, and the unwind tables of every reached section. An unbound function that is reached
+keeps its ordinary unresolved-symbol error; an R1 candidate-only callee stays R1's. Each unreached
+unbound function section is removed whole only when all of the following hold:
+
+1. It is a sole A32 function section `i.<name>`: the named function at offset zero, other function
+   symbols only zero-size aliases at offset zero, otherwise only local section and mapping symbols;
+   mapping `$a`, or `$a` then `$d` exactly at the end of the instruction extent; size a multiple of
+   four; executable, allocated, `SHT_PROGBITS`, not writable, no link order or entry size,
+   alignment at least four, flags exactly `AX` (plus `GROUP` in a COMDAT group), no address, link
+   or info. U1's destructor-mapping check passes. It is not a retention root and no catalogued
+   function or entry carries any of its names.
+2. **Absence.** T3 condition 3's whole-text search, with no exemption: at every 4-aligned address of
+   the entire executable mapping, page padding included, the body's instruction words must differ
+   from the image in at least one word that does not read PC, is not a branch or call and carries
+   no relocation. Any surviving placement refuses. This proves no surviving instance of this
+   compiled body under the model; it does not identify what the original source contained.
+3. Its own unwind entries go with it under the v8/v18 own-unwind closure; every COMDAT group it
+   belongs to lies wholly inside the removed closure; no section that stays references the
+   closure by relocation or dependency.
+4. A non-allocated relocation may name the removed closure only as the function's own
+   `.debug_frame` FDE (a zero word relocated against its section, with an address range from one
+   byte to its size) or as the owner word of its own `.arm_vfe_vcallinfo` record. Any other
+   non-allocated reference, or one the census cannot classify, refuses.
+5. **Composition is veto-only.** Before coalescing, every other original input is inspected: a
+   linker directive or ELF entry, a COMDAT declaration overlapping a removed group, a reference to
+   or definition of a removed name, or a definition of a name the removed unwind entries take as
+   external (their personality routine) refuses. A
+   removed body's own calls are wildcards of its absence proof and expect nothing external. The
+   aggregate never grants U2.
+
+**G4/G6.** Receipts carry per unit `u2_authorization_count` and `u2_actions` (including zero):
+section, size, index, symbols, owning object and input kind, the absence proof (text address and
+size, alignment, instruction prefix, invariant word count, zero surviving placements) and the
+removed unwind sections; inputs carry `u2_stage: direct-absence-proof-foreign-veto`, and both fresh
+builds must agree on them (`t3_identity` includes them when present). Reviewers re-derive the
+reachability, the absence search and the foreign vetoes. No credit follows for the removed body;
+a unit's other functions are compared as usual. The cases this exists for are compiler-emitted
+copies nothing calls: a member the compiler expanded into every caller and still emitted out of
+line, and a non-virtual thunk no table or call uses.
+
+### T3 under v23 (proposed v1.25)
+
+v23 keeps every v22 T3 condition and changes exactly the following, each behind its own flag:
+
+- **T3-A, `vtable_chain_annotations` (condition 1).** Every single-inheritance
+  `.arm_vfe_vtableinfo` form is decoded: a zero word relocated against the table, the table's
+  word count, an entry count, then entries that are exactly the suffixes of one chain from the root
+  class to the table's class, in any order; each type is a zero word relocated (zero-addend
+  `R_ARM_ABS32`) against a zero-value `_ZTI` object, followed by `(0, 1)` when another type follows
+  and by `(1, 2, 0)` at the class. The chain must end at the table's own class and repeat no type.
+  armcc 4.1 and 5.04 emit the class-first 56-byte form for a base defined elsewhere, the base-first
+  56-byte form for a base defined in the same unit, and a 28-byte form for a class with no base;
+  the immediate base must equal the RTTI descriptor's base pointer, and a class with no base needs
+  the 8-byte no-base descriptor. Multiple-inheritance and any other shape still refuse.
+- **T3-B, `receiver_copies` (condition 2).** The vptr may be stored through a register an
+  unconditional plain `MOV rN, rM` (register, no shift, no S, N below 13) copied from the entry
+  `r0` or from such a copy before either was written; any other write removes a register from
+  that set, and `r0` may then be reloaded (armcc 4.1 writes `mov r5, r0; ldr r0, =vt+8;
+  str r0, [r5]`). Every other v22 restriction of the store stands.
+- **T3-C, `alias_destructor_cells` (conditions 1 and 3).** The complete-object cell may name D2
+  when D1 is an exact alias of it (same section, offset zero, function symbol): armcc 4.1 names
+  such sections `i.<D2>` and sizes D2. The cell's name must be bound to the retained entry as a D1
+  cell's must, both names are erased together when the D2-named destructor is the absent one,
+  and a `B` to either name is the witness branch of the absence search.
+- **T3-D, `typed_call_records` (condition 3; `claude-v22r3-b` F01).** Every type entry of a call
+  record must be relocated against a zero-value `_ZTI` object (`STT_OBJECT`); any other target
+  makes the record unrecognized, which refuses. Records are decoded at any bitmap length, so a
+  function record that names an erased type only for slots T3 keeps is a structural reference
+  (v22 refused such a long-form record unread).
+- **T3-E, `record_only_type_references` (condition 5).** An undefined `_ZTI` reference in another
+  input that names an erased descriptor no longer vetoes when every use of it there is a type entry
+  of that input's **function** call records (read under condition 3, so a record that may call the
+  erased slot still vetoes) and no allocated or dependency relocation names it. A member-pointer
+  record, a definition, an allocated reference, a reference with no record, an unrecognized record
+  or a missing annotation header still veto. This is the shape that kept the RenderContext
+  destructor (0x1c6440) from linking: another unit's call record names the base type for another slot.
+
+### Items examined for v23 and not adopted
+
+- **Both destructor cells null** (the `MmlParser` class whose `CommandProc` is 3,428 bytes,
+  `Channel::Disposer`, `DisposeCallback`). Erasing both cells needs both bodies proved absent,
+  and these bodies are one instruction (`bx lr`) or a single relocated branch: the whole-text search
+  treats a relocated branch as a wildcard and finds the return-only word at over a thousand aligned
+  addresses, several of them branch targets of other functions. No image fact separates an
+  eliminated copy from a retained one, so the proof is unsound and the rule is dropped. The
+  `CommandProc` body itself matches when the unit declares the destructor without defining it (so it
+  emits no table; fable-lane2's `.nokey` experiment); whether that source shape may land is a source
+  ruling, not a linker rule.
+- **Null cells beside out-of-line copies of in-class inline virtuals** (`MemoryFileStream` and the
+  file-stream tables near it). Both destructor cells of these tables are null too, so the same
+  absence problem applies; dropped. A probe of the sound-archive destructor (a table that keeps one
+  destructor) reaches T3 under v23 and stops at its source: the probe's empty destructor compiles
+  to a bare return where the image stores the vptr first.
+- **Inlining the SDK's one-instruction `svc` wrappers.** No C or C++ spelling under the frozen
+  profiles yields the two-word `svc` stub (armcc's `__svc` form saves and restores a register, and
+  assembly sources are outside the ledger), and an `svc` reads registers no decoder list states,
+  so R1's argument proof would be vacuous without an external per-call table. Dropped.
 
 ## Primary sources and review qualifications
 

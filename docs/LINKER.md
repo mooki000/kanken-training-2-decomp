@@ -35,6 +35,8 @@ separate per-flag R1-F1 correction below to v21, and nothing else. Revision r1 (
 sealed reviews (tests and text) and r2 (`1b5fa57dc`) one of its two (a conditional call's not-taken path);
 r3 (`72d28430b`, replayed on `main` as `b6220adf9`..`07ff78b75`) carries two sealed approvals, see
 `docs/GATES.md`. Checkpoints select v22 explicitly; selection defaults and historical builds are unchanged.
+Proposed gates **v1.25** (not adopted) add `armlink5-inline-branchnop-v23`: v22 plus R1-C, U2 and five
+T3 refinements, each behind its own flag ([v23 below](#v23-r1-c-u2-and-t3-for-armcc-41-objects-proposed-gates-v125)).
 Original model: ArmlinkInline, 2026-10-16; removed-callee extension: LinkerRemovedCallee, 2026-10-17.
 
 The public toolchain has armcc but no armlink, so the original link step cannot be rerun. The
@@ -97,6 +99,7 @@ The older v3 review fixes below preceded its adoption. V4 never changes v3's fro
 | `armlink5-inline-branchnop-v20` | frozen opt-in, adopted gates v1.22 (`51a18362a`) | v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols defined in non-allocated members of checked `GRP_COMDAT` groups (`sh_size % 4 == 0`, `sh_flags == 0`, `sh_addr == 0`, zero or power-of-two `sh_addralign`, `sh_entsize == 4`, `sh_link == .symtab`, non-empty signature, group header preceding all members, member `sh_addr == 0` and zero or power-of-two `sh_addralign`, no outside `sh_link`/`SHF_INFO_LINK`/flagged-`SHT_REL`/`SHT_RELA` `sh_info`, unflagged `SHT_REL` `sh_info` tolerated, same `(group_signature, section_name, sh_type, sh_flags)`, e.g. ARMCC 4.1/5.04 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` inside COMDAT group `__ARM_common_memcpy4_5`), tracked by per-symbol object identity; allocated relocations targeting any non-allocated group member refuse |
 | `armlink5-inline-branchnop-v21` | frozen opt-in, adopted gates v1.23 (2026-12-07; sealed `2fc99f3cb`, replayed as `f41e3bfb7`) | v20 verbatim plus T1 (an unconditional `BX r0`–`BX r12` whose every incoming path restores SP, r4–r11, s16–s31 and the entry return address in lr or the target register, and whose target is not PC-derived on any path, is a tail exit, not a successor edge) and T2 (`SXTB`/`SXTH`/`UXTB`/`UXTH` modeled effects; an unrotated same-register extension of a switch index only within its identity range); see "Frame-proven indirect exits and extended switch indexes (v21)" |
 | `armlink5-inline-branchnop-v22` | frozen opt-in, adopted gates v1.24 (2026-12-10; r1 `b1d3d8cd7` and r2 `1b5fa57dc` failed review; r3 sealed `72d28430b`, replayed as `07ff78b75`) | v21 verbatim plus exactly two additions: T3 (absent primary destructor with full ownership, retained virtual-call veto, foreign vetoes and aggregate readback) and R1-F1 (per-flag N/Z/C/V tracking in the removed-call successor walk). Every other rule, including the branch-to-next NOP (B1) shared by all `armlink5-inline-branchnop` models, is inherited unchanged |
+| `armlink5-inline-branchnop-v23` | proposed opt-in, gates v1.25 (**not adopted**; branch `vfe-gate-v23`, on top of `72d28430b`) | v22 verbatim plus seven flagged rules and nothing else: R1-C (an argument defined under the removed call's own condition), U2 (an unreferenced, unbound function section the whole text provably lacks) and T3-A..E (every single-inheritance table annotation form, a vptr store through a plain copy of `this`, a D2-named destructor cell aliasing D1, typed call-record entries, record-only foreign `_ZTI` references) |
 
 ## Function-entry alias identity (introduced in v6, inherited by v8–v20)
 
@@ -2345,3 +2348,145 @@ The `func_001b5214` regression is the typed character-panel answer checker with 
 getters; its count-getter site is at +0x78. A private v22 replay matched its entire 352-byte
 extent; the native RenderContext D1 separately matched 360 bytes with T3. Neither is credit.
 
+## v23: R1-C, U2 and T3 for armcc 4.1 objects (proposed gates v1.25)
+
+The rules are [normative in GATES.md](GATES.md#r1-c--an-argument-defined-under-the-removed-calls-own-condition-v23-only-proposed-v125).
+v23 is v22 with seven `LinkerModel` flags set that no earlier model sets; every code path a flag
+guards is read only under it, so `strict-v1`..`v22` run exactly the v22 code (evidence below). An
+annotated object keeps v22's `vfe_tables`/`vfe_nonalloc_targets`/`vfe_calls` for v22 and gains a
+separate `vfe23` view that only v23 reads.
+
+| Flag | Rule | Where |
+|---|---|---|
+| `conditional_arguments` | R1-C | `arm_call_abi_context(conditional_arguments=, call_condition=)`, `_arm_may_set_flags`; `_removed_call_rewrites` passes the BL's condition |
+| `unreferenced_functions` | U2 | `vfe.stage_unreferenced`; `InPlaceLinker._u2_candidate`, `link`, `prepare_unit_u1`; `build.check_t3_composition`; receipts; `accept.u2_unit_valid`, `t3_identity`, `model_use_summary` |
+| `vtable_chain_annotations` | T3-A | `vfe.table_chains`, `vfe.annotations_v23`, `InPlaceLinker._t3_candidate`, `vfe.stage` |
+| `receiver_copies` | T3-B | `vfe.writer(copies=True)` |
+| `alias_destructor_cells` | T3-C | `vfe.stage` (D2-named cell), `vfe.absent` (either name is the witness) |
+| `typed_call_records` | T3-D | `vfe.call_record(typed=True)`; foreign records in `build.check_t3_composition` |
+| `record_only_type_references` | T3-E | `build.record_only_type_reference`, `build.check_t3_composition` |
+
+**Why these.** The sound-player and sequence-track family is compiled with the 4.1 profile, whose
+objects differ from the 5.04 shape v22 was built on: destructor sections are named for D2 with D1
+a zero-size alias, the table annotation lists the base first when the base is defined in the same
+unit (or is a single 28-byte entry when there is no base), and destructors copy `this` before
+storing the vptr. Two compiler habits left functions the linker cannot place: armcc expands a
+small member into every caller yet still emits it out of line (`CloseTrack`, `ParseNextTick` beside
+`UpdateTick`/`SkipTick`), and it emits a non-virtual thunk for every override in a class with a
+secondary base even when no table or call uses it (`_ZThn12_` thunks of the data managers). The
+retail image has none of these copies. Finally `NoteOn` calls a one-instruction setter under the
+same condition that computed its argument, which R1 refused because the definition is conditional.
+
+### R1-C
+
+The backward argument walk carries, besides the window and the "still the incoming parameter"
+bit, the set of flags an instruction between the current point and the site may write. A window
+definition with exactly the BL's condition is accepted when that set, together with the flags the
+definition itself may write, misses every flag the condition tests (`_ARM_CONDITION_FLAGS`). The
+"may write" set is `_arm_flag_effects`' defined set read without the instruction's own condition,
+or all four for a class outside the modelled set; such a class cannot occur here, because it
+already makes the caller's CFG `unresolved_control_flow` (a test pins that).
+
+**Census.** `census_v23.py` reruns the R1 call-context census of v22 (every catalogued ARM
+function's entry and `BL`/`BLX` sites, four argument sets, the CFG exactly as
+`_removed_call_rewrites` builds it, each site's own condition as `call_condition`) with the base
+tree `72d28430b` and the v23 tree. On all 102,388 contexts the `v3`, `v4`..`v20`, `v21` and `v22`
+policies give the same result in both trees. v23 against v22, over the 83,036 `BL`/`BLX` contexts
+of the 2,544 kind-`function` entries that have such a site: 213 `arguments_not_materialised`
+become `consistent` and 1 becomes `reads_arguments` (the argument is now defined, a successor read
+remains); 54,543 `consistent`, 18,851 `arguments_not_materialised`, 7,684
+`unresolved_control_flow`, 1,743 `reads_arguments` and 1 `reads_flags` stay. No context that v22
+accepts changes. The 213 sit in 92 functions; by call condition `blne` 148, `bleq` 34, `blxne` 18,
+`blls` 6, `bllt` 4, `blgt` 2, `blle` 2 (the census counts `BLX` sites too; R1 itself only removes
+`BL` callees).
+
+### U2
+
+U2 runs where T3 runs: after the ordinary link (v22's rules with no T3 and no U2) fails, on the
+direct object. Reachability is computed over the object's own sections from every allocated
+section that is not an unbound function or an unwind table, so a function that any kept code,
+data, link-order or own-unwind entry names stays and keeps its ordinary unresolved-symbol error.
+Each unreached function then needs the T3 absence search with no exemption (`vfe.absent(link,
+section, None)`), its own unwind companions (`_removed_unwind_sections`) and a closed COMDAT group.
+The removed body's own calls are wildcards of the search, so composition treats only the
+personality routine its unwind entries name as an expected external. A per-unit link that fails
+U2 reports the U2 reason (as a failed T3 does): of the 3,166 ledger units, two define an unbound
+event-dispatch method that U2 finds retained in the image, and v23 refuses them with "possible
+retained placement" where v22 says "unresolved symbol"; neither links alone under either model.
+
+### T3 refinements
+
+- **T3-A.** `table_chains` decodes the record into its chain and cross-checks it with the RTTI
+  descriptor: the immediate base is the descriptor's base pointer, and a class with no base has
+  the 8-byte descriptor. `CompiledAnnotationFormsTest` compiles made-up classes with each frozen
+  profile and pins the three forms they emit (class-first and base-first 56-byte, and 28-byte)
+  and that multiple inheritance is not decoded.
+- **T3-B.** `writer` keeps a set of registers that still hold the entry `r0`. A plain
+  `MOV rN, rM` from a member adds rN; any other write removes; with copies enabled `r0` may be
+  overwritten (armcc 4.1 reloads it with the table literal). The store must go through a member.
+  Capstone decodes every shifted register move as `LSL`/`LSR`/`ASR`/`ROR`/`RRX`, none of which the
+  writer admits, so a shifted copy ends the scan before the copy test sees it.
+- **T3-C.** With the cell naming D2, `stage` requires D1 to be a function symbol at offset zero of
+  the same section and treats the pair as one entity; the absence search accepts a `B` to either
+  name as the witness branch.
+- **T3-D.** `call_record(typed=True)` refuses an entry whose relocation symbol is not a zero-value
+  `_ZTI` object (v22 matched names). `TypedCallRecordTest` shows v22 accepting the forms
+  `claude-v22r3-b` built (an entry against the table, a section symbol, an untyped or valued
+  symbol) and v23 refusing them, and that correct records decode identically.
+- **T3-E.** `record_only_type_reference` reads the foreign input's non-allocated role census: every
+  relocation naming the descriptor must be a type entry of a function call record, and no
+  allocated or dependency section may name it.
+
+### Evidence (`scratch/workers/vfe-gate-v23/`)
+
+- **Per-unit equivalence** (`perunit_v23.py`, `perunit-compare.json`): every one of the 3,166 units of
+  the finalized `c047-fable-wave1` ledger, linked alone and staged through `prepare_unit_u1`, under
+  all 19 frozen models and both literal models: the 120,308 results of the base tree and of the v23
+  tree are identical (outputs, rewrites, removals and every T3/U2 decision hashed). v23 equals v22
+  on 6,328 of the 6,332 v23 jobs and on every U1 preparation; the 4 others are the two units above,
+  refused by both.
+- **Census**: above (`census_v23.py`, `census_compare.py`, `census-compare.json`).
+- **Annotation decoding** (`scan_v23.py`, `scan-*.json`): v22's `annotations` against v23's
+  `annotations_v23` over every compiled object of `c048-snd-native-views` (3,167) and `c041` (3,122):
+  no ledger object defines a table, and all 189 and 165 call records (13 of them member-pointer
+  records in each) decode identically, so typed decoding changes no compiled record. Over the target
+  units above, v23 decodes two tables, the RenderContext chain exactly as v22 does and the 28-byte
+  base-less SequenceTrack form that v22 does not read.
+- **Ledger builds** (`e2e_v23.py`, `ledger/*.json.gz`): the real `tools/build.py` path over the 3,167
+  units of `c048-snd-native-views` (recorded objects, `.d` files re-rooted, nothing recompiled) with
+  fable-lane2's staged and experiment header set, adding compiled target units, under v22 and v23:
+
+  | Added to the ledger | v22 | v23 |
+  |---|---|---|
+  | nothing | PASS, 3,253 functions, 445,608 B | PASS, the same `code.bin` and credit |
+  | RenderContext D1 (0x1c6440, test-local header) | veto: foreign `_ZTIN2nw3gfx9GfxObjectE` | PASS, T3 (T3-E), +360 B |
+  | SequenceTrack `Close`, `FreeAllChannel`, `ReleaseAllChannel`, D1 (replacing three C views) | U1: D0 still referenced | PASS, T3 (T3-A/B/C), +120 B |
+  | `UpdateTick`, `SkipTick`, `GetPlayerTrack` (replacing one C view) | unresolved `CloseTrack` | PASS, U2 ×2 (68 and 184 B, each with its exidx), +968 B |
+  | `NoteOn` and its `SetSustain` helper unit | removed callee still referenced | PASS, R1-C (`inline_insn`), +784 B |
+  | `SoundDataManager::GetFileAddressFromTable` (replacing its C view) | unresolved `_ZThn12_` thunk | PASS, U2 (44-byte thunk), ±0 |
+  | `PlayerHeapDataManager::GetFileAddressFromTable` (replacing its C view) | unresolved thunk | PASS, U2 (96 B), ±0 |
+  | `SoundDataManager` thunk of `SetFileAddressToTable` (replacing its C view) | unresolved primary | PASS, U2 (the unused 36-byte primary), ±0 |
+  | all of the above | refused | PASS, 3,258 functions, 447,840 B (+5, +2,232 B) |
+
+  Every PASS receipt satisfies `build_receipt_scope_valid` for its model, and the two separately
+  named builds of the last row agree on `t3_identity` (that comparison found that U2's unwind rows
+  carried their object path; `f2f1717b3` drops it, with a test). The bindings of the native names
+  are an in-memory overlay; the RenderContext unit uses a test-local copy of its header that
+  declares the destructor, as v22's `RenderContextTest` does. These are proofs of the rules, not
+  credit: the units need the header rulings fable-lane2 records before any checkpoint can carry them.
+- **Mutation** (`mutants_v23.py`, `mutrun.py`, `mutants-v23.json`): 63 single-point mutants of the v23
+  code, each run against `tests.test_linker_v23`, `_v22` and `_v21`; 59 are killed. By rule: R1-C
+  9 of 10, U2 20 of 22, T3-A 7 of 7, T3-B 7 of 8, T3-C 5 of 5, T3-D 4 of 4, T3-E 7 of 7. The four
+  survivors are equivalent or a second check: an unmodelled flag writer already refuses the CFG
+  (C07); capstone never reports a shifted move as `MOV` (R03); a section that stays and names a
+  removed function was reached, so the function is not removed, and only a reference to a removed
+  function's own unwind table, which no compiler emits, would reach the final reference check (U11,
+  kept); a combined object has no `object` origin, so the scope test already refuses it (U15, the
+  same predicate T3's scope check uses).
+- **Tests**: `tests/test_linker_v23.py` (policy registry; R1-C walk and link; U2 fixture with every
+  refusal, composition and receipt; the whole v22 portable T3 suite rerun under v23 with the
+  differences stated; receiver copies; D2 cells; typed records; record-only references; annotation
+  chains, synthetic and compiled). `tests/test_linker_v22.py` adds the two r3-seal pins.
+
+Not adopted, with reasons: both destructor cells null, null cells beside out-of-line inline
+virtuals, and inlined `svc` wrappers ([GATES](GATES.md#items-examined-for-v23-and-not-adopted)).
