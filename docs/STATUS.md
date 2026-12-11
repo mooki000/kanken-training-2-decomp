@@ -2,6 +2,14 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-10 — `c045-astra-wave-r2` accepted (seq 38 — 3,232 functions / 442.0 KB live)
+
+**Accepted:** **3,232 / 4,545 functions (`71.11%`) / 441,980 / 1,120,082 B (`39.46%`)** through seq 38 (`c045-astra-wave-r2`, `+29` brand-new functions / `+3,372 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).
+- **What landed:** 29 functions (scene setup and teardown, text and layout helpers, graphics resources) and the object models they needed, now native: cube textures through `nw::gfx::ResCubeTexture`, the camera view-updater vectors, `Window` material accessors, the user-select and user-setup slot collections as real owner classes; shared inline members moved into their headers. 69 accepted units revised in place, all re-matched with every includer of the 34 changed headers.
+- **Reviews & known issues:** `claude-c045r2-a` and `claude-c045r2-b` both `PASS_WITH_QUALIFICATIONS`, 0 blockers (r1 failed on a cube-texture project class and two binders typing string pointers as floats). Open, no byte effect, fixed in the next functions checkpoint: two remaining second models (`DisplayData`/`DisplayPart` for `0x0015e998`/`0x0015e96c`; the `ScreenActionOwner` view for `0x0016c0f8`), uncommented output-shaping spellings in four units, one unreachable `ORIGINAL BUG:` (`docs/known-issues-c045-astra-wave-r2.md`, post-review corrections).
+- **Readability:** rehomed `2,386 / 3,147` units (`75.82%`), descriptive filenames `78.07%`, semantic names `1,965 / 4,545` (`43.23%`).
+- **Next:** `c046-wave6` (+9 functions, plus the fixes above), `c047-fable-wave1` (+10).
+
 ## 2026-12-10 — native sound-archive readers `c042-snd-native-family-r3` accepted (seq 37 — 3,203 functions / 438.6 KB live)
 
 **Accepted:** **3,203 / 4,545 functions (`70.47%`) / 438,608 / 1,120,082 B (`39.16%`)** through seq 37 (`c042-snd-native-family-r3`, `+12` brand-new functions / `+3,436 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).

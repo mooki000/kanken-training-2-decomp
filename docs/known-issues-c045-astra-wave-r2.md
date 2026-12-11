@@ -699,3 +699,14 @@ header were revised to include the unified contract.
 - `src/wave8/` — `func_00125a5c.cpp`, `func_00164d5c.cpp`, `func_001834a4.cpp`, `func_001cfd94.cpp`, `func_001cfdac.cpp`, `func_001cff50.cpp`, `func_001d3148.cpp`, `func_001d3a08.cpp`, `func_001d4b78.cpp`, `func_001d4b80.cpp`, `func_001d4cf4.cpp`, `func_001d4d54.cpp`, `func_001d99cc.cpp`, `func_001d9b94.cpp`, `func_001f0000.cpp`, `func_001f0164.cpp`, `func_001f01a0.cpp`, `func_001f01a8.cpp`, `func_001f01b0.cpp`
 
 </details>
+
+## Post-review corrections (seq 38 finalize)
+
+Both blind reviews (`claude-c045r2-a`, `claude-c045r2-b`) returned `PASS_WITH_QUALIFICATIONS` with no blocker. Open items, none with a byte effect; the two majors and the minors are fixed in `c046-wave6`, the next functions checkpoint:
+
+- **a-F01 (major):** `func_0015e998` is typed through `DisplayData`/`DisplayPart`, a second model of `BoundDisplayObject`/`DisplayBinding`; its only caller `0x001eb95c` passes the same object to four accepted `BoundDisplayObject *` functions. A version typed on `BoundDisplayObject`/`DisplayBinding` matches (0x44); the accepted sibling `func_0015e96c` moves with it.
+- **a-F02 / b-F02 (major):** `func_0016c0f8` still takes the `ScreenActionOwner` partial view of `UserSetupScene`, and r2 added a `top_slots` field duplicating `UserSetupScene::slots19`. Taking `UserSetupScene *` and testing `profile.code & 1` matches (0x58); the view is retired. The statement above that the view must stay until `profile.code` is understood is withdrawn.
+- **a-F03 / b-F03:** `0x001177a0`, `0x0015e998`, `0x00170f20`, `0x001e3420` (and per b also `0x00102474`, `0x0013e2b8`, `0x001f5944`) use spellings listed above as output-shaping whose sources carry no comment saying so.
+- **b-F01:** `func_0017697c` (`screen_create_masked_slots.c`) still carries the unreachable "label is set up even if func_0017a818 returned null" `ORIGINAL BUG:` claim; withdrawn with the others.
+- **a-F04:** `func_00215904` defines the native camera vectors but keeps `CameraViewUpdater::s_TypeInfo` as the game global `data_002437c4` (and the text calls it `typeInfo`); the upstream definition with a name binding at `0x002437c4` matches (0x5c) but touches three accepted RTTI units, so it waits for a type-info checkpoint.
+- **b-F04 / notes:** the candidates description says 31 proposed functions (29 is right) and lists the Color8 constructor among drops (`0x0014b438` was never proposed); this document names the parent `d5ee8b23b` (the landed parent is the seq 37 finalize `eae251c62`); `X03PendingCommand` lives in `sound_controller.h`, not `sound_track.h`; the empty procedural-texture hook body is upstream's, not a project choice; `toFaceImages` is an `[INFERENCE]` array name inside a pinned library header.
