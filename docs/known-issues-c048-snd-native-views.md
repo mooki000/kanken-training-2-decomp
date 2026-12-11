@@ -418,3 +418,12 @@ has an issue or a note (all are C++ units, unchecked, or uncalled C callee sites
 - Linker model v22 (in progress): would be the place for a rule that drops an unreferenced emitted non-virtual thunk
   (the two `GetFileAddressFromTable` members) and for the VFE-stripped vtables behind the `MemoryFileStream`/
   `RomFileStream` inline virtuals and the `RomSoundArchive`/`SoundArchive` destructors; neither is attempted here.
+
+## Post-review corrections (seq 41 finalize)
+
+Both blind reviews (`claude-c048-a`, `claude-c048-b`) returned `PASS_WITH_QUALIFICATIONS` with no blocker or major finding. Open items, none with a byte effect, for the next sound-library checkpoint:
+
+- **b-F01:** the `ORIGINAL BUG:` rule above is not yet applied family-wide: `ReadNoteInfo` (`0x00185764`) has no label although its sibling `ReadWaveSoundInfo` (`0x001f2700`) keeps one for the same out-of-range trigger, and `GetInstrument` (`0x001f44bc`) reads `item[programNo]` before any range check without one.
+- **a-F01 / b-F02:** at `0x0016a888` the unchecked `ReadWaveArchiveInfo` result is left unlabelled on a false premise: `detail_GetFileAddressByItemId` also resolves sound, bank and group ids, so a mismatched file makes the read fail (harmlessly: the reader marks it invalid and `GetWaveFile` returns NULL). By the rule the label stays, with an `[INFERENCE]` note; the accepted `0x0016a708` uses the same wording and changes with it.
+- **b-F03:** `ResetState001d4850` is still a second model of `SoundArchiveFileReader`; the statement above that replacing it would add alias rows is wrong — the D1 destructor view with a native reader and a native `Finalize()` call matches under `game`, and a native `Finalize` matches under `game` and `middleware`.
+- **a-F02 / b notes:** the bytes prove two vtable slots before `GetFileAddress`, not that they are a destructor; the notice in `snd_SoundDataManager.h` is marked `[INFERENCE]`. `func_00146d98` has no provider in the ledger although the text says it does; the base text still describes c047 as being prepared (it is seq 40); the "outside the review scope" includer count includes 9 in-scope R1 units; `bl 0x1f2b90` calls `GetWaveArchiveCount`, not `GetSoundArchive`; the `SetExternalFileRoot` caller comment should also name `\` as a path separator.

@@ -2,6 +2,14 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-10 — `c048-snd-native-views` accepted (seq 41 — 3,253 functions / 445.6 KB live)
+
+**Accepted:** **3,253 / 4,545 functions (`71.57%`) / 445,608 / 1,120,082 B (`39.78%`)** through seq 41 (`c048-snd-native-views`, `+2` brand-new functions / `+484 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).
+- **What landed:** `SoundDataManager::InvalidateData` and `SoundArchive::SetExternalFileRoot`; ten accepted sound-archive functions moved off project C views to native `nw::snd` code (the archive file reader's constructor, `Initialize` and `SetInfoBlock`, the file-header block getters, the data manager's file lookups, the wave-sound `Util::IsLoadedWaveArchive`); two functions previously named as game event dispatchers re-identified as `SoundDataManager::GetFileAddressImpl` and its thunk; one stated `ORIGINAL BUG:` rule for the sound family.
+- **Reviews & known issues:** `claude-c048-a` and `claude-c048-b` both `PASS_WITH_QUALIFICATIONS`, 0 blockers, 0 majors. Open, no byte effect: the `ORIGINAL BUG:` rule still misses `ReadNoteInfo` and `GetInstrument` and is argued from caller inference at `0x0016a888`; `ResetState001d4850` remains a second model of the archive reader although a native form matches; the `SoundFileManager` destructor slot is `[INFERENCE]` (`docs/known-issues-c048-snd-native-views.md`, post-review corrections).
+- **Readability:** rehomed `2,414 / 3,167` units (`76.22%`), descriptive filenames `78.47%`, semantic names `1,974 / 4,545` (`43.43%`).
+- **Next:** linker model v22 adoption (gates v1.24), `c049-wave7` (+12 functions), `c050-snd-sequence-model`.
+
 ## 2026-12-10 — `c047-fable-wave1` accepted (seq 40 — 3,251 functions / 445.1 KB live)
 
 **Accepted:** **3,251 / 4,545 functions (`71.53%`) / 445,124 / 1,120,082 B (`39.74%`)** through seq 40 (`c047-fable-wave1`, `+10` brand-new functions / `+1,320 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`). First checkpoint authored by Claude Fable 5.2 search lanes (one function from an Opus lane), reviewed by Opus.
