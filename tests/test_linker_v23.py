@@ -370,6 +370,27 @@ class UnreferencedFunctionTest(unittest.TestCase):
             with self.subTest(label), self.assertRaisesRegex(build.BuildError, 'vetoes T3|prevents T3'):
                 check(foreign)
 
+    def test_two_builds_agree_on_every_u2_decision_but_the_physical_object(self):
+        _, plan = self.plan(exidx=True)
+        stable = dict(source='unit.cpp', source_sha256='1' * 64, headers_sha256={}, profile='game', flags=[],
+                      compiler='armcc', functions=['kept'], t3_actions=[], t3_witness_comparisons=[])
+
+        def receipt(edit=lambda a: None):
+            actions = json.loads(json.dumps(plan['u2_actions']))
+            edit(actions[0])
+            return {'inputs': {'linker_model': MODEL}, 'units': [{**stable, 'u2_authorization_count': 1, 'u2_actions': actions}]}
+        self.assertTrue(receipt()['units'][0]['u2_actions'][0]['unwind_sections'][0]['object'])
+
+        def moved(a):  # the second build's directory
+            a['object'] = '/elsewhere/unit.o'
+            a['unwind_sections'][0]['object'] = '/elsewhere/unit.o'
+        self.assertEqual(accept.t3_identity(receipt()), accept.t3_identity(receipt(moved)))
+        for label, edit in {'another proof': lambda a: a['absence'].update(fixed_words=2),
+                            'another unwind section': lambda a: a['unwind_sections'][0].update(section_index=99),
+                            'another section': lambda a: a.update(section='i.other')}.items():
+            with self.subTest(label):
+                self.assertNotEqual(accept.t3_identity(receipt()), accept.t3_identity(receipt(edit)))
+
     def test_the_receipt_states_each_removal_and_its_proof(self):
         _, plan = self.plan()
         unit_row = {'source': 'unit.cpp', 'u2_authorization_count': 1, 'u2_actions': plan['u2_actions']}

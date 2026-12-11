@@ -301,12 +301,15 @@ def t3_identity(receipt: dict) -> tuple:
 
     The raw ELF and .d file embed the distinct build directory. Both must have their
     own valid digests; comparing those two digests across builds is not reproducible.
+    A U2 action also names the object of each removed unwind section; only that path is dropped.
     """
     stable = ("source", "source_sha256", "headers_sha256", "profile", "flags", "compiler", "functions")
+    u2 = lambda a: {k: [{j: w for j, w in row.items() if j != "object"} for row in v] if k == "unwind_sections" else v
+                    for k, v in a.items() if k != "object"}
     return receipt["inputs"], [
         (tuple(u[k] for k in stable), [{k: v for k, v in a.items() if k != "object"} for a in u["t3_actions"]],
          u["t3_witness_comparisons"],
-         *([[{k: v for k, v in a.items() if k != "object"} for a in u["u2_actions"]]] if "u2_actions" in u else []))
+         *([[u2(a) for a in u["u2_actions"]]] if "u2_actions" in u else []))
         for u in receipt["units"]]
 
 
