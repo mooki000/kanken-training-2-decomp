@@ -30,12 +30,11 @@ full suite 1,214 tests / 0 failed modules) admits **`armlink5-inline-branchnop-v
 checked non-allocated `GRP_COMDAT` member sections, carried by per-symbol object identity
 without altering frozen models). Defaults remain `v2`/`none`, and aggregation never authorizes U1.
 Frozen gates **v1.23** adopted `armlink5-inline-branchnop-v21` (T1/T2; adoption `38bd57cf4`).
-**Proposed, not adopted:** `armlink5-inline-branchnop-v22` adds exactly T3 and the separate per-flag R1-F1
-correction below to v21, and nothing else. Revision r1 (`b1d3d8cd7`) failed both sealed reviews
-(tests and text) and r2 (`1b5fa57dc`) one of its two (a conditional call's not-taken path); r3 needs
-its own two seals.
-The v1.24 sequencing in `docs/GATES.md` is binding: no checkpoint may select v22 before
-recorded adoption. Selection defaults and historical builds are unchanged.
+Frozen gates **v1.24** (2026-12-10) adopt `armlink5-inline-branchnop-v22`, which adds exactly T3 and the
+separate per-flag R1-F1 correction below to v21, and nothing else. Revision r1 (`b1d3d8cd7`) failed both
+sealed reviews (tests and text) and r2 (`1b5fa57dc`) one of its two (a conditional call's not-taken path);
+r3 (`72d28430b`, replayed on `main` as `b6220adf9`..`07ff78b75`) carries two sealed approvals, see
+`docs/GATES.md`. Checkpoints select v22 explicitly; selection defaults and historical builds are unchanged.
 Original model: ArmlinkInline, 2026-10-16; removed-callee extension: LinkerRemovedCallee, 2026-10-17.
 
 The public toolchain has armcc but no armlink, so the original link step cannot be rerun. The
@@ -97,7 +96,7 @@ The older v3 review fixes below preceded its adoption. V4 never changes v3's fro
 | `armlink5-inline-branchnop-v19` (`1cecd2e13`) | **retired**, never adopted | nested `ObjectFile.combine()` collided `UNALLOCATED_` keys and reused declined 2026-10-25 Thumb `v19` label; sealed FAIL in `scratch/review/linker-v19/{claude,codex}/SEAL.json` |
 | `armlink5-inline-branchnop-v20` | frozen opt-in, adopted gates v1.22 (`51a18362a`) | v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols defined in non-allocated members of checked `GRP_COMDAT` groups (`sh_size % 4 == 0`, `sh_flags == 0`, `sh_addr == 0`, zero or power-of-two `sh_addralign`, `sh_entsize == 4`, `sh_link == .symtab`, non-empty signature, group header preceding all members, member `sh_addr == 0` and zero or power-of-two `sh_addralign`, no outside `sh_link`/`SHF_INFO_LINK`/flagged-`SHT_REL`/`SHT_RELA` `sh_info`, unflagged `SHT_REL` `sh_info` tolerated, same `(group_signature, section_name, sh_type, sh_flags)`, e.g. ARMCC 4.1/5.04 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` inside COMDAT group `__ARM_common_memcpy4_5`), tracked by per-symbol object identity; allocated relocations targeting any non-allocated group member refuse |
 | `armlink5-inline-branchnop-v21` | frozen opt-in, adopted gates v1.23 (2026-12-07; sealed `2fc99f3cb`, replayed as `f41e3bfb7`) | v20 verbatim plus T1 (an unconditional `BX r0`–`BX r12` whose every incoming path restores SP, r4–r11, s16–s31 and the entry return address in lr or the target register, and whose target is not PC-derived on any path, is a tail exit, not a successor edge) and T2 (`SXTB`/`SXTH`/`UXTB`/`UXTH` modeled effects; an unrotated same-register extension of a switch index only within its identity range); see "Frame-proven indirect exits and extended switch indexes (v21)" |
-| `armlink5-inline-branchnop-v22` | proposal only, gates v1.24 pending; r1 `b1d3d8cd7` and r2 `1b5fa57dc` failed review, r3 needs two new seals | v21 verbatim plus exactly two additions: T3 (absent primary destructor with full ownership, retained virtual-call veto, foreign vetoes and aggregate readback) and R1-F1 (per-flag N/Z/C/V tracking in the removed-call successor walk). Every other rule, including the branch-to-next NOP (B1) shared by all `armlink5-inline-branchnop` models, is inherited unchanged |
+| `armlink5-inline-branchnop-v22` | frozen opt-in, adopted gates v1.24 (2026-12-10; r1 `b1d3d8cd7` and r2 `1b5fa57dc` failed review; r3 sealed `72d28430b`, replayed as `07ff78b75`) | v21 verbatim plus exactly two additions: T3 (absent primary destructor with full ownership, retained virtual-call veto, foreign vetoes and aggregate readback) and R1-F1 (per-flag N/Z/C/V tracking in the removed-call successor walk). Every other rule, including the branch-to-next NOP (B1) shared by all `armlink5-inline-branchnop` models, is inherited unchanged |
 
 ## Function-entry alias identity (introduced in v6, inherited by v8–v20)
 

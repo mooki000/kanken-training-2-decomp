@@ -1,7 +1,17 @@
-# Gate design — frozen v1.23 (2026-12-07)
+# Gate design — frozen v1.24 (2026-12-10)
 
 Revisions:
-- **v1.24 proposal — not adopted:** opt-in `armlink5-inline-branchnop-v22` = adopted v21 plus
+- **v1.24** (2026-12-10, adopted on top of frozen v1.23 between seq 41 and the next finalized
+  checkpoint; implementation `72d28430b`, replayed on `main` as `b6220adf9`..`07ff78b75` with
+  identical tool, test and doc content; sealed independent approvals of `72d28430b`:
+  `scratch/review/linker-v22-r3/claude-v22r3-a/SEAL.json` **PASS_WITH_QUALIFICATIONS** and
+  `scratch/review/linker-v22-r3/claude-v22r3-b/SEAL.json` **PASS_WITH_QUALIFICATIONS** (both
+  Anthropic-family, single-family under `docs/rulings/2026-12-07-claude-opus-subagents.md`; open
+  qualifications carried to the next model: the per-flag paragraph below says a path ends at "a
+  return" where the code ends it only at an *unconditional* return (the code is the sound one);
+  call-record entries are matched by symbol name and are not yet required to be zero-value `_ZTI`
+  objects, a form armcc never emits; no test yet pins a conditional non-call removed site or the
+  end of the flag walk at an unconditional call): opt-in `armlink5-inline-branchnop-v22` = adopted v21 plus
   **T3** and the separate **R1-F1** per-flag NZCV data-flow correction below, and nothing else:
   every other R1, L1, U1, COMDAT, T1 and T2 rule, and the branch-to-next NOP (rule B1) that every
   `armlink5-inline-branchnop` model applies, is inherited unchanged. T3 can remove one provably
@@ -12,7 +22,7 @@ Revisions:
   `scratch/review/linker-v22-r2/claude-v22r2-a/SEAL.json` **FAIL** (the per-flag walk ended the
   flags at a conditional call, so its not-taken path was never checked) and
   `scratch/review/linker-v22-r2/claude-v22r2-b/SEAL.json` **PASS_WITH_QUALIFICATIONS**.
-  Revision r3 answers every finding of both; it needs two new seals, and no earlier seal carries over.
+  Revision r3 answers every finding of both and carries the two seals above; no earlier seal carries over.
 - **v1.23** (2026-12-07, adopted on top of frozen v1.22 between seq 28 and the next finalized
   checkpoint; implementation `2fc99f3cb`, replayed on `main` as `f2b15bccd`..`f41e3bfb7` with
   identical tool, test and doc content; sealed independent approvals of `2fc99f3cb`:
