@@ -2,6 +2,14 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-11 — `c049-wave7` accepted (seq 42 — 3,265 functions / 447.4 KB live); gates v1.24 adopted
+
+**Accepted:** **3,265 / 4,545 functions (`71.84%`) / 447,376 / 1,120,082 B (`39.94%`)** through seq 42 (`c049-wave7`, `+12` brand-new functions / `+1,768 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`). Gates **v1.24** adopted `armlink5-inline-branchnop-v22` between seq 41 and seq 42 (T3 witnessed elimination of an unused virtual destructor; per-flag NZCV tracking for removed calls; r3 sealed by two reviewers).
+- **What landed:** `nw::ut::FrameHeap::Alloc` and `RecordState` (with three `ut_Inlines.h` templates made non-`inline`, proven necessary by all eight combinations); eight screen-component singleton getters, with five accepted destructor C views moved to native destructors; a text display buffer initializer and the command-capture element constructor; the post-review fixes carried from seq 39 and 40.
+- **Reviews & known issues:** `claude-c049-a` and `claude-c049-b` both `PASS_WITH_QUALIFICATIONS`, 0 blockers, 0 majors. Open, no byte effect: `cleanup_registry.h` still declares `FrameHeap::Alloc` as a C function for one accepted caller (a native form matches); a false sentence in the `ut_Inlines.h` notice; stale base text and includer counts (`docs/known-issues-c049-wave7.md`, post-review corrections).
+- **Readability:** rehomed `2,420 / 3,173` units (`76.27%`), descriptive filenames `78.51%`, semantic names `1,979 / 4,545` (`43.54%`).
+- **Next:** `c051-exam-controller` (the 3,396-byte exam scene stage controller), `c050-snd-sequence-model`.
+
 ## 2026-12-10 — `c048-snd-native-views` accepted (seq 41 — 3,253 functions / 445.6 KB live)
 
 **Accepted:** **3,253 / 4,545 functions (`71.57%`) / 445,608 / 1,120,082 B (`39.78%`)** through seq 41 (`c048-snd-native-views`, `+2` brand-new functions / `+484 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).

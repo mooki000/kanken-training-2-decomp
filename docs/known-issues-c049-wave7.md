@@ -371,3 +371,13 @@ without the change, except the units these lanes replace. The per-header lists a
 - c044-linklist-native (HELD): no shared header.
 - Linker model v22 (in progress): `FrameHeap`'s `inline` qualification is the out-of-line-copy elimination that
   armlink performed; a rule dropping unreferenced emitted functions would let the upstream text stand.
+
+## Post-review corrections (seq 42 finalize)
+
+Both blind reviews (`claude-c049-a`, `claude-c049-b`) returned `PASS_WITH_QUALIFICATIONS` with no blocker or major finding. Open items, none with a byte effect:
+
+- **a-F02:** `0x001383e8` is now the native `nw::ut::FrameHeap::Alloc`, but `game/cleanup_registry.h` still declares it as the C function `func_001383e8(struct FrameHeap *, …)` and the accepted `func_001d995c` calls it that way; the native form (`context->heap->Alloc(...)` with an `nw::ut::FrameHeap *` field) matches in all three affected units and replaces the declaration in the next functions checkpoint.
+- **a-F01:** the `ut_Inlines.h` notice says no accepted unit expands the three templates; `func_00183d3c`, `func_0014077c` and `func_00146678` do, and match with and without the keyword.
+- **a-F03 / b-F01:** the base text describes c048 as staged on seq 40 (the base is seq 41 plus the v1.24 adoption); `func_0011481c`'s "game/sdk: 18 rows" is the sdk count (game gives 22); the getters' `__aeabi_atexit` target is `0x00164ebc`, not `0x00164e3c`.
+- **b-F02:** the includer count is 1,291 units (`ut_Inlines.h` 736 compile-time includers, not 1,351), and the "outside the review scope" figure counts 50 in-scope R1 caller units.
+- **Notes:** `func_001c218c` is a compiler-generated element constructor (the static initializer `func_001f5258` passes it to `__aeabi_vec_ctor_nocookie_nodtor`); FrameHeap's "upstream body unchanged" omits the LockHeap/UnlockHeap → project-hook substitution, and the out-of-class `inline` on AllocFromHead/AllocFromTail is ill-formed (no diagnostic required) in other units that include the header; `TopBgPanel : HandleCollection<SelectionCell, 24>` also matches `func_0015eae0`, so the per-class two-step constructors are a choice; `CommandCapture` +0/+4 play parallel roles; `ResetStateData` keeps its old tag and field names while modelling the whole display-string buffer header.
