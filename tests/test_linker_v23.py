@@ -7,6 +7,7 @@ frozen profiles to pin the table annotation forms the compilers emit; it reads n
 from __future__ import annotations
 
 import io
+import json
 import struct
 import unittest
 from pathlib import Path
@@ -89,6 +90,9 @@ class ConditionalArgumentWalkTest(unittest.TestCase):
         ):
             with self.subTest(label):
                 self.assertEqual(walk(words, site, condition), refused)
+        # `msr cpsr_f, r1` may write any flag; like every instruction outside the modelled classes, it refuses the
+        # caller's CFG before any argument is looked at.
+        self.assertEqual(walk([CMP, MOV_R1, ADDLS, 0xe128f001, STRLS, RET], 16), 'unresolved_control_flow')
 
     def test_the_definition_may_be_anywhere_in_the_window(self):
         self.assertEqual(walk([CMP, ADDLS, NOP, NOP, MOV_R1, STRLS, RET], 20), 'consistent')
@@ -274,10 +278,24 @@ class UnreferencedFunctionTest(unittest.TestCase):
         self.assertEqual(fx.linker.t3_members, [])
 
     def test_a_function_something_that_stays_reaches_keeps_its_ordinary_error(self):
+        def ordered(p):  # an allocated section ordered after the helper (SHF_LINK_ORDER) keeps it
+            p.section('.helper_order', word(0), link_order=True, linked_section=p.helper.index)
+
+        def unwinds(p):  # the kept function's own unwind entry names the helper
+            index = p.section('.ARM.exidx', word(0, 0x80b0b0b0), elf_type='SHT_ARM_EXIDX', link_order=True,
+                              linked_section=p.kept.index)
+            index.relocs.append(inplace.Reloc(0, inplace.R_ARM_PREL31, p.symbol(p.kept.name, 0, 'STT_SECTION', p.kept.index, 'STB_LOCAL')))
+            index.relocs.append(inplace.Reloc(0, inplace.R_ARM_NONE, p.helper_fn))
         for label, options in {'called by the kept function': dict(kept_calls=True),
-                               'its address in a data section': dict(pointer=True)}.items():
+                               'its address in a data section': dict(pointer=True),
+                               'a section ordered after it': dict(tweak=ordered),
+                               'the unwind entry of the kept function': dict(tweak=unwinds)}.items():
             with self.subTest(label):
-                self.refuses("unresolved symbol 'helper'", **options)
+                fx = unit(**options)
+                with self.assertRaises(inplace.LinkError) as caught:
+                    fx.linker.link(fx.obj)
+                self.assertRegex(str(caught.exception), "^(?!U2).*('helper'|no address binding|unresolved)")
+                self.assertEqual(fx.linker.u2_members, [])
 
     def test_an_absence_proof_is_required(self):
         self.refuses('U2: i.helper has a possible retained placement', image_helper=True)
@@ -304,10 +322,15 @@ class UnreferencedFunctionTest(unittest.TestCase):
         ):
             with self.subTest(label):
                 self.refuses(regex, **options)
-        # A catalogued name or a binding is a claim that the function exists.
+        # A catalogued name is a claim that the function exists.
+        fx = unit()
+        fx.funcs[FN]['name'] = 'helper'
+        with self.assertRaisesRegex(inplace.LinkError, 'U2: a name in the section is catalogued'):
+            fx.linker.link(fx.obj)
+        # So is a binding: a bound alias in the section is not one of the unbound functions U2 may take.
         fx = unit(bind={'helper_alias': {'address': HELPER_AT}},
                   tweak=lambda p: p.symbol('helper_alias', 0, 'STT_FUNC', p.helper.index))
-        with self.assertRaisesRegex(inplace.LinkError, 'U2: a name in the section is bound|removed callee must have no original address'):
+        with self.assertRaisesRegex(inplace.LinkError, 'U2: unrecognized symbol|removed callee must have no original address'):
             fx.linker.link(fx.obj)
 
     def test_scope_is_one_direct_object_without_explicit_addresses(self):
@@ -423,6 +446,24 @@ class PortableT3UnderV23Test(v22.PortableT3Test):
         with self.assertRaisesRegex(inplace.LinkError, 'nonallocated relocation is not a structural'):
             v22.staged(fx)
 
+    def test_two_fresh_receipts_agree_and_every_bound_field_is_required(self):
+        # v22's two-build check, run with v23; its receipts must also carry U2's stage and per-unit fields.
+        receipts, real = [], build.build
+        with patch.object(build, 'build', side_effect=lambda *a, **k: receipts.append(real(*a, **k)) or receipts[-1]):
+            super().test_two_fresh_receipts_agree_and_every_bound_field_is_required()
+        receipt = receipts[0]
+        self.assertEqual((receipt['inputs']['u2_stage'], receipt['units'][0]['u2_authorization_count']),
+                         ('direct-absence-proof-foreign-veto', 0))
+        self.assertTrue(accept.build_receipt_scope_valid(receipt, MODEL))
+        for label, edit in {'no U2 stage name': lambda i, u: i.pop('u2_stage'),
+                            'another U2 stage name': lambda i, u: i.update(u2_stage='direct'),
+                            'no U2 actions': lambda i, u: u.pop('u2_actions'),
+                            'a U2 count without its actions': lambda i, u: u.update(u2_authorization_count=1)}.items():
+            forged = json.loads(json.dumps(receipt))
+            edit(forged['inputs'], forged['units'][0])
+            with self.subTest(label):
+                self.assertFalse(accept.build_receipt_scope_valid(forged, MODEL))
+
 
 def v23_twig(**options):
     fx = v22.twig(**options)
@@ -518,9 +559,16 @@ class AliasCellTest(unittest.TestCase):
 
         def sized_d1(p):  # the alias exists, but the section is still D1's, as armcc 5.04 writes it
             next(r for r in p.table.relocs if r.offset == 8).symbol = next(s for s in p.symbols if s.name == '_ZN4TwigD2Ev')
+
+        def offset_alias(p):  # the armcc 4.1 shape, but D1 four bytes into the D2 section
+            AliasCellTest.armcc41(p)
+            next(s for s in p.symbols if s.name == '_ZN4TwigD1Ev').value = 4
+        bound = {'_ZN4TwigD2Ev': {'address': FN}}
         for label, options, regex in (('another section', dict(tweak=separate), 'wrong class or nonadjacent D1/D0 pair'),
                                       ('no definition', dict(tweak=undefined), 'wrong class or nonadjacent D1/D0 pair'),
-                                      ('the section named for D1', dict(d2=True, tweak=sized_d1, bind={'_ZN4TwigD2Ev': {'address': FN}}),
+                                      ('D1 at another offset', dict(d2=True, tweak=offset_alias, bind=bound),
+                                       'wrong class or nonadjacent D1/D0 pair'),
+                                      ('the section named for D1', dict(d2=True, tweak=sized_d1, bind=bound),
                                        'not a sole A32 function')):
             with self.subTest(label):
                 result, frozen = link_both(**options)
@@ -611,6 +659,7 @@ class RecordOnlyForeignReferenceTest(unittest.TestCase):
             ('an allocated reference beside the record', allocated(v22.callers((('_ZTI4Leaf', 0x1),))), "foreign reference or definition '_ZTI4Leaf'"),
             ('a name, not a descriptor', named(('_ZTS4Leaf', 'SHN_UNDEF')), "'_ZTS4Leaf'"),
             ('a definition', named(('_ZTI4Leaf', 1)), "'_ZTI4Leaf'"),
+            ('a definition beside a record', named(('_ZTI4Leaf', 1), entries=(('_ZTI4Leaf', 0x1),)), "'_ZTI4Leaf'"),
             ('a reference with no record', named(('_ZTI4Leaf', 'SHN_UNDEF')), "'_ZTI4Leaf'"),
             ('a record without the annotation header', v22.callers((('_ZTI4Leaf', 0x1),), header=False), 'not understood'),
         ]:

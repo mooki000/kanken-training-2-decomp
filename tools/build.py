@@ -177,7 +177,7 @@ def check_t3_composition(objects, plans, model=None):
                 if not supplies_external and s.bind == "STB_LOCAL" and s.shndx != "SHN_UNDEF":
                     continue
                 if supplies_external or s.name in erased or s.name in kept:
-                    if (record_only and actions and not supplies_external and s.name not in kept
+                    if (record_only and actions and not supplies_external
                             and s.shndx == "SHN_UNDEF" and s.name.startswith("_ZTI")
                             and record_only_type_reference(foreign, s.name)):
                         continue  # its call records were read above: they may not call the eliminated slot

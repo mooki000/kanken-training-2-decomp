@@ -212,7 +212,7 @@ def annotations_v23(elf):
     tables: {table name: [(vtableinfo index, table bytes, immediate base `_ZTI` or None, type offsets, chain)]}
     calls: {record index: (owner section or None, ((type name, bitmap), ...)) or None}, decoded with `typed`
     nonalloc: {(target section, target name, source section, role)} with role 'tableinfo', 'callinfo' (a type of a
-    function record), 'callinfo_owner', 'pmf' (a type of a member-pointer record), 'debug_fde:<FDE length>' or ''.
+    function record), 'callinfo_owner', 'pmf' (a type of a member-pointer record), 'debug_fde:<FDE address range>' or ''.
     Without the one recognized `.arm_vfe_header` no table or record is decoded (every record is None), and the
     census still classifies debug frames.
     """
@@ -602,8 +602,8 @@ def stage_unreferenced(link, obj, explicit):
     armlink's unused-section elimination removes when no other input references it either (for example, a member
     the compiler expanded into every caller but still emitted). Every allocated section that is neither such a
     function nor an unwind table is a root; a root's relocations and header dependencies, and the unwind tables
-    of a reached function, are followed. Each unreached function must be a sole, unrooted A32 section with no bound
-    or catalogued name, its COMDAT group and own unwind entries must go with it, only structural non-allocated
+    of a reached function, are followed. Each unreached function must be a sole, unrooted A32 section with no
+    catalogued name, its COMDAT group and own unwind entries must go with it, only structural non-allocated
     compiler records may name it, and no aligned placement of its body may exist anywhere in executable text.
     Composition later lets another input only veto. Returns (projected object, actions).
     """
@@ -637,8 +637,7 @@ def stage_unreferenced(link, obj, explicit):
         targets += [index for _, index in link._section_dependency_edges(obj, sections[i])]
         targets += [j for j, s in sections.items() if unwind(s) and s.link_order and s.linked_section == i]
         pending.extend(t for t in targets if isinstance(t, int))
-    if (set(unbound) - r1) & live:
-        return obj, []  # a reached unbound function needs a binding: the ordinary error stands
+    # A reached unbound function stays unbound: the ordinary link error names it.
     unbound = {index: functions for index, functions in unbound.items() if index not in live}
     named = {r.get(k) for f in link.functions.values() for r in (f, *f.get('entries', [])) for k in ('symbol', 'name') if r.get(k)}
     rows = {}
@@ -652,8 +651,7 @@ def stage_unreferenced(link, obj, explicit):
                        s.kind == 'STT_SECTION' and s.name in ('', sec.name) and not s.value and s.size in (0, sec.size)
                        or s.kind == 'STT_NOTYPE' and not s.size and (s.value, s.name) in sec.mapping) for s in symbols),
                    'unrecognized symbol in the section')
-        require_u2(not any(s.name and (s.name in explicit or link.resolver.lookup(s.name) or s.name in named) for s in symbols),
-                   'a name in the section is bound or catalogued')
+        require_u2(not any(s.name in named for s in symbols if s.name), 'a name in the section is catalogued')
         require_u2(sec.executable and not sec.nobits and len(sec.data) == sec.size and sec.elf_type == 'SHT_PROGBITS'
                    and not sec.writable and not sec.link_order and not sec.entsize and sec.align >= 4
                    and sec.index not in link._retained_sections, 'rooted or unmodelled section')
