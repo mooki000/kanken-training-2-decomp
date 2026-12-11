@@ -3,8 +3,6 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: public header unchanged except standalone relative include paths
- * Modified 2026-12-07: WaveSoundInfo gains the retail option-bit-2 fields (claude-snd provider
- *   adoption).
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_WAVE_SOUND_FILE_READER_H_
@@ -49,11 +47,6 @@ struct WaveSoundInfo
     u8 surroundPan;
     u8 mainSend;
     u8 fxSend[AUX_BUS_NUM];
-    // Retail fields filled from WaveSoundFile::WaveSoundInfo option bit 2 by ReadWaveSoundInfo
-    // (0x001f2700), defaults 64/0/0 for files older than 0x01000100. [INFERENCE] names.
-    u8 lpfFreq;
-    u8 biquadType;
-    u8 biquadValue;
 };
 
 struct WaveSoundNoteInfo

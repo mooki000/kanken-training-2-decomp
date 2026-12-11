@@ -1,14 +1,13 @@
-#include <preinclude.h>
-#include <nw/snd/snd_SoundArchive.h>
+#include "game/archive.h"
 
 struct SoundRuntime;
 
 
-extern "C" unsigned func_00144088(const SoundRuntime *runtime, const nw::snd::SoundArchive *archive)
+extern "C" unsigned func_00144088(const SoundRuntime *runtime, const SoundArchive *archive)
 {
-    nw::snd::SoundArchive::SoundArchivePlayerInfo info;
+    SoundPlayerResult info;
     unsigned count = 0;
-    if (archive->ReadSoundArchivePlayerInfo(&info))
-        count = info.streamChannelMax;
+    if (func_00181334(archive, &info))
+        count = info.stream_buffer_count;
     return count * 0xa000;
 }

@@ -5,7 +5,7 @@
 
 struct W24eSoundLoader {
     const void *vtable;
-    const void *archive; /* native nw::snd::SoundArchive, not accessed here */
+    struct SoundArchivePlayerView *player;
 };
 struct W24eSoundLoadContext {
     unsigned char reserved00[0x0c];

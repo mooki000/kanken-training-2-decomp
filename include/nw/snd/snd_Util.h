@@ -3,11 +3,6 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: public header unchanged except standalone relative include paths
- * Modified 2026-12-07: BitFlag::GetValue is declared here and defined out of line
- *   (src/nw4c/snd_Util__BitFlag_GetValue.cpp): the original calls one shared copy at 0x0018279c
- *   from its option accessors.
- * Modified 2026-12-08: the bank-file IsLoadedWaveArchive overload takes the retail parameters and
- *   result of 0x0016a708 (src/nw4c/snd_Util__IsLoadedWaveArchive.cpp).
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_UTIL_H_
@@ -48,10 +43,7 @@ public:
     static const void* GetWaveFile(u32 waveArchiveId, u32 waveIndex, const SoundArchive& arc, const SoundArchivePlayer& player);
     static const void* GetWaveFile(u32 waveArchiveId, u32 waveIndex, const SoundArchive& arc, const PlayerHeapDataManager* mgr);
     static bool IsLoadedWaveArchive(const void* wsdFile, u32 index, const SoundArchive& arc, const SoundArchiveLoader& mgr);
-    // Retail (0x0016a708): the upstream overload's bankFile, arc and mgr, preceded by two out
-    // parameters, with an int status. [INFERENCE] out-parameter names.
-    static int IsLoadedWaveArchive(LoadItemInfo* loadedWarc, bool* isLoadIndividual,
-        const void* bankFile, const SoundArchive& arc, const SoundArchiveLoader& mgr);
+    static bool IsLoadedWaveArchive(const void* bankFile, const SoundArchive& arc, const SoundArchiveLoader& mgr);
 
     static bool IsDeviceMemory(uptr memory, size_t size)
     {
@@ -235,7 +227,18 @@ public:
     {
         nw::ut::ResU32 bitFlag;
 
-        bool GetValue(u32* value, u32 bitNumber) const;
+        bool GetValue(u32* value, u32 bitNumber) const
+        {
+            u32 count = GetTrueCount(bitNumber);
+
+            if (count == 0)
+            {
+                return false;
+            }
+
+            *value = *reinterpret_cast<const nw::ut::ResU32*>(ut::AddOffsetToPtr(this, (count * sizeof(nw::ut::ResU32))));
+            return true;
+        }
 
         bool GetValueF32(f32* value, u32 bitNumber) const
         {

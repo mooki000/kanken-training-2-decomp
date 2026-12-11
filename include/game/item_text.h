@@ -1,19 +1,36 @@
 #ifndef GAME_ITEM_TEXT_H
 #define GAME_ITEM_TEXT_H
 
+struct ArchiveIndex;
+struct ArchiveResourceTable;
+struct BankInstrumentInfo;
 struct ItemPage;
 struct ItemPageSet;
 struct MenuItem;
+struct SoundArchiveReader;
+struct SoundRecord;
 struct QuestionHandwritingScene;
 struct W12cGlyphMetrics;
 struct QuestionChoiceScene;
 struct W12cRegionData;
 struct W12cRegionReader;
+struct W12cSoundDetail;
+struct W12cSoundOption;
+struct W12cSoundOptionResult;
 
 #include "game/runtime.h"
 #include "game/text.h"
 #include "game/item_pages.h"
 #include "game/archive.h"
+
+/* [INFERENCE] Descriptive names; widths and offsets follow matching clients. */
+struct W12cSoundDetail {
+    unsigned signature;
+    struct RelativeReference contents;
+    unsigned reserved0c[3];
+    struct RelativeReference option;
+};
+
 
 struct W12cGlyphMetrics {
     const void *texture;
@@ -31,6 +48,7 @@ struct W12cGlyphMetrics {
     void **texture_cache;
 };
 
+
 struct W12cRegionData {
     unsigned char reserved00;
     signed char value01;
@@ -47,6 +65,20 @@ struct W12cRegionReader {
     const struct W12cRegionData *data;
 };
 
+
+struct W12cSoundOption {
+    unsigned flags;
+    unsigned first;
+    unsigned second;
+};
+
+struct W12cSoundOptionResult {
+    unsigned char enabled;
+    unsigned char reserved01[3];
+    unsigned first;
+    unsigned second;
+};
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -57,6 +89,12 @@ extern unsigned short *func_0015de60(unsigned short *destination, unsigned capac
                              const unsigned short *source, int count);
 extern int func_0016992c(int group, int index, int mask, int value);
 extern int func_001dd504(int group, int index, int variant);
+extern const unsigned *func_001f22ac(const struct ArchiveResourceTable *info);
+extern const struct W12cSoundDetail *func_001f23ec(const struct SoundRecord *record);
+extern const struct W12cSoundOption *func_001f22e0(const struct W12cSoundDetail *detail);
+extern bool func_001f23b8(const struct BankInstrumentInfo *info);
+extern unsigned func_001f2354(const struct BankInstrumentInfo *info);
+extern unsigned func_001f2334(const struct BankInstrumentInfo *info);
 extern unsigned short *func_00168e80(struct QuestionHandwritingScene *state);
 extern unsigned short *func_001790a8(struct QuestionChoiceScene *state);
 extern void func_001db138(struct W12cGlyphMetrics *metrics);
@@ -68,6 +106,9 @@ extern unsigned func_001efe90(const struct W12cRegionReader *reader);
 extern unsigned func_001f0028(const struct W12cRegionReader *reader);
 extern unsigned func_001f0034(const struct W12cRegionReader *reader);
 extern unsigned func_001f0040(const struct W12cRegionReader *reader);
+extern unsigned func_001f2b98(struct ArchiveIndex *reader);
+extern int func_001f2e3c(const struct SoundArchiveReader *reader, unsigned sound_id,
+                  struct W12cSoundOptionResult *out);
 #ifdef __cplusplus
 }
 #endif
