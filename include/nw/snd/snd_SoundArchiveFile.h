@@ -3,6 +3,9 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: public header unchanged except standalone relative include paths
+ * Modified 2026-12-07: retail StreamSoundInfo layout with StreamSoundExtension and
+ *   LegacyStreamSoundInfo (with GetTrackInfoTable accessors); SoundInfo::GetLegacyStreamSoundInfo; InfoBlockBody::GetItemPrefetchFileId;
+ *   SoundArchivePlayerInfo::streamBufferTimes (claude-snd provider adoption).
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_SOUND_ARCHIVE_FILE_H_
@@ -165,6 +168,9 @@ struct SoundArchiveFile
 
         SoundArchive::FileId    GetItemFileId( SoundArchive::ItemId id ) const;
         SoundArchive::StringId  GetItemStringId( SoundArchive::ItemId id ) const;
+        // Retail: the prefetch file of a stream sound (StreamSoundInfo::prefetchFileId), else
+        // INVALID_ID (0x00139174). [INFERENCE] name.
+        SoundArchive::FileId    GetItemPrefetchFileId( SoundArchive::ItemId id ) const;
 
     private:
         const Util::ReferenceTable& GetSoundInfoReferenceTable() const;
@@ -184,6 +190,8 @@ struct SoundArchiveFile
 
 
     struct StreamSoundInfo;
+    struct LegacyStreamSoundInfo;
+    struct StreamSoundExtension;
     struct WaveSoundInfo;
     struct SequenceSoundInfo;
     struct Sound3DInfo;
@@ -200,6 +208,9 @@ struct SoundArchiveFile
 
         SoundArchive::SoundType     GetSoundType() const;
         const StreamSoundInfo&      GetStreamSoundInfo() const;
+        // Retail: the same detail record viewed in the layout of archives older than
+        // 0x02030100 (0x001f23f8; GetStreamSoundInfo is 0x001f23ec). [INFERENCE] name.
+        const LegacyStreamSoundInfo& GetLegacyStreamSoundInfo() const;
         const WaveSoundInfo&        GetWaveSoundInfo() const;
         const SequenceSoundInfo&    GetSequenceSoundInfo() const;
         const Sound3DInfo*          GetSound3DInfo() const;
@@ -213,11 +224,52 @@ struct SoundArchiveFile
         bool        IsFrontBypass() const;
     };
 
+    // Retail layout of the stream sound detail record (type 0x2201) for archive version
+    // 0x02030100 and later, from SoundArchiveFileReader::ReadStreamSoundInfo (0x001f2bac) and
+    // ReadStreamSoundInfo2 (0x001f2e3c). [INFERENCE] names past allocChannelCount; the field
+    // between pitch and toStreamSoundExtension is read by 0x001f22b8 only.
     struct StreamSoundInfo
     {
-        ut::ResU16 allocTrackCount;
-        ut::ResU16 allocChannelCount;
-        Util::BitFlag optionParameter;
+        ut::ResU16      allocTrackCount;
+        ut::ResU16      allocChannelCount;
+        Util::Reference toTrackInfoTable;
+        ut::ResF32      pitch;
+        Util::Reference toSendValue;
+        Util::Reference toStreamSoundExtension;
+        ut::ResU32      prefetchFileId;     // archive version 0x02030200 and later
+
+        // NULL unless the reference is valid and has type 0x2210 (0x001f22e0).
+        const StreamSoundExtension* GetStreamSoundExtension() const;
+        // NULL unless the reference has type 0x0101 (0x001f22c4). [INFERENCE] name
+        const void* GetTrackInfoTable() const;
+    };
+
+    // Retail: record of type 0x2210 referenced by StreamSoundInfo. Byte 0 of the first word is
+    // the stream type, byte 1 the loop flag (1 = loop). [INFERENCE] names.
+    struct StreamSoundExtension
+    {
+        ut::ResU32      streamTypeInfo;
+        ut::ResU32      loopStartFrame;
+        ut::ResU32      loopEndFrame;
+    };
+
+    // Retail: the stream sound detail record of archives older than 0x02030100, whose option
+    // word follows the track table reference (0x001f2374, 0x001f23b8, 0x001f2354, 0x001f2334).
+    // [INFERENCE] names; the three words between the references are not read.
+    struct LegacyStreamSoundInfo
+    {
+        ut::ResU16      allocTrackCount;
+        ut::ResU16      allocChannelCount;
+        Util::Reference toTrackInfoTable;
+        ut::ResU32      reserved[3];
+        Util::BitFlag   optionParameter;
+
+        // NULL unless the reference has type 0x0101 (0x001f239c). [INFERENCE] name
+        const void* GetTrackInfoTable() const;
+        u8   GetStreamType() const;
+        bool IsLoop() const;
+        u32  GetLoopStartFrame() const;
+        u32  GetLoopEndFrame() const;
     };
 
     struct WaveSoundInfo
@@ -383,7 +435,8 @@ struct SoundArchiveFile
         nw::ut::ResU16  streamChannelMax;
         nw::ut::ResU16  waveSoundMax;
         nw::ut::ResU16  waveTrackmax;
-        u16             padding;
+        u8              streamBufferTimes;  // retail; read from archive version 0x02030200 (0x0014a3c4). [INFERENCE] name
+        u8              padding;
         nw::ut::ResU32  options;
     };
 

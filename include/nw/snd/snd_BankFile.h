@@ -3,6 +3,8 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: public header unchanged except standalone relative include paths
+ * Modified 2026-12-07: BankFile::DEFAULT_ADSHR_CURVE shared default envelope (claude-snd provider
+ *   adoption).
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_BANK_FILE_H_
@@ -18,6 +20,11 @@ namespace internal {
 
 struct BankFile
 {
+    // Shared default envelope (127, 127, 127, 127, 127) returned by VelocityRegion::GetAdshrCurve;
+    // retail object 0x002437f8, constructed by the static initializer at 0x00210900.
+    // [INFERENCE] spelling: the pinned commit defines no BankFile default envelope.
+    static const AdshrCurve DEFAULT_ADSHR_CURVE;
+
     struct InfoBlockBody;
     struct InfoBlock;
     struct FileHeader : public Util::SoundFileHeader
