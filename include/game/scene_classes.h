@@ -213,7 +213,9 @@ struct ExamScene {
     int selected;                      /* +0xb0 (onSubUpdate 0x001632ac resets it to -1) */
     int secondary_selection;           /* +0xb4 [INFERENCE] name from the MyKankenScene/TrainingScene twin
                                         * field; onInit 0x001a0250 reads it (0x001a0280) to pick its stage */
-    int field_b8;                      /* +0xb8 [INFERENCE] role unknown; word cleared by onInit 0x001a0250 */
+    int field_b8;                      /* +0xb8 [INFERENCE] role unknown; word cleared by onInit 0x001a0250;
+                                        * func_00178154 stores func_001743d8(data_0023ecf4), the page set's
+                                        * item total, on entering stage 14 */
     int resource;                      /* +0xbc */
     int first;                         /* +0xc0 */
     int first_value;                   /* +0xc4 */
@@ -615,8 +617,10 @@ extern void func_0015fae4(struct QuestionChoiceScene *state);
 extern void func_00160298(struct QuestionChoiceScene *screen);
 extern int func_001601bc(struct QuestionChoiceScene *state, int step);
 extern void func_001608b4(struct QuestionChoiceScene *scene);
-/* [INFERENCE] Exam scene selection/footer refresh (entered = 1 from onInit). */
-extern void func_00178154(struct ExamScene *scene, int entered);
+/* [INFERENCE] Tears down the panels of previous_stages[0], then sets up those
+ * of stages[0]. onInit passes reset = 1, which first resets the navigation,
+ * control and number panels; onSubUpdate passes 0. Twin of func_001a2fc4. */
+extern void func_00178154(struct ExamScene *scene, int reset);
 #ifdef __cplusplus
 }
 #endif

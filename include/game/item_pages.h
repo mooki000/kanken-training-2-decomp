@@ -69,6 +69,8 @@ extern void func_001e5dac(struct ItemPageSet *set, int index);
  * and historical call graph are not recovered. It earns no separate credit. */
 extern signed char item_page_kind(const struct ItemPage *page);
 extern int func_00173078(const struct ItemPageSet *set, int kind);
+extern unsigned func_001730ec(struct ItemPageSet *set, int category);
+extern int func_001743d8(const struct ItemPageSet *list);
 extern const struct ItemPageVTable data_00223508;
 extern void func_0015f5e4(struct ItemPage *page);
 extern void func_0015f890(struct ItemPage *page);

@@ -56,6 +56,7 @@ void initialize_category_panel(struct R41169OptionalPanel *panel);
 extern int func_0017fe60(int slot, uintptr_t resource, int index, int format, int options);
 extern int func_0017fe98(int slot, const void *data, int format, int options);
 extern int func_001dd364(int category, int item);
+extern int func_001dd388(int category);
 extern int func_001dc4a4(int group);
 extern void func_001c134c(struct L044TrainingFrame *frame, const int *values,
                           int count, float height);
