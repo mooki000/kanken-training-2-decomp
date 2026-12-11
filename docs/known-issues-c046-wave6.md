@@ -350,3 +350,13 @@ counts overlap): **1,951 units**.
 `animation.h`; that accounts for the one extra includer of each. It was already counted through `screen.h`.
 
 The full per-header lists are in the packager's private `scratch/pk/c046/includers.json`.
+
+## Post-review corrections (seq 39 finalize)
+
+Both blind reviews (`claude-c046-a`, `claude-c046-b`) returned `PASS_WITH_QUALIFICATIONS` with no blocker or major finding. Open items, none with a byte effect:
+
+- **a-F01 / b-F01:** `func_00175ab8` has two output-shaping spellings that are neither commented nor listed above: it dispatches the stored `handle->color[i]` bytes instead of the incoming arguments (the argument spelling compiles to 0xd0 against 0xd4), and keeping the helper separate (inlining it mismatches at +0x15).
+- **b-F02:** the extension list above omits two reopened post-review units: `func_0013e2b8` (CP15 thread-local register, `__svc(0x32)`, `__schedule_barrier`, forced-inline IPC helpers) and `func_001f5944` (`__schedule_barrier`).
+- **a-F03 / b-F03:** the caller-contract audit gives 103 issues / 60 flagged / 591 notes, not 593. `func_001670e4`'s "s2 not observed" note was not moved to `input.h`; it disappeared because the new constructors' call sites now supply s0–s3.
+- **a-F02 / b-F05:** `func_00193a8c` casts the project's byte alias of the command-buffer cursor; the pinned `gfx_GlImplement.h` declares the native `__cb_current_command_buffer` as `unsigned *`, and the cast-free native form matches once `0x00242fcc` is bound to `__cb_current_max_command_buffer`. That retyping is left to a later packet. The remark above that the native view is used only by `font_RectDrawer.cpp` is wrong: that file declares its own upstream `int *` copy.
+- **Notes:** `func_00165420` uses `static_cast<f32>` where its twins use `static_cast<u32>` (both match); `CharacterPanel` now has a C++ constructor while its destructor stays the C function `func_001b63ec`; the `PointerState` at +0x0c lives in the list group (`W6ListGroup`), not `W6ListItem`; `AllocationSystem` overlaps the separate `data_002429f8` declaration (`[INFERENCE]` upstream `__dmpgl_allocator`/`__dmpgl_deallocator`); `func_00130e24` keeps its local `RenderbufferValue` union.

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "Accepted ledger as of checkpoint c045-astra-wave-r2.",
+ "note": "Accepted ledger as of checkpoint c046-wave6.",
  "units": [
   {
    "source": "src/pilot/pilot_b.c",
@@ -25911,6 +25911,86 @@
    ],
    "author": "packager",
    "reason": "Setup-table slot 3 takes the native ResTexture value like its four siblings, replacing the void * receiver."
+  },
+  {
+   "source": "src/sdk/apt/apt_capture_tile_24bit.c",
+   "profile": "middleware",
+   "functions": [
+    "func_0014b358"
+   ],
+   "author": "mid-nm5",
+   "reason": "APT framebuffer capture: reorders one 8x8 tile of packed 24-bit pixels (callback selected by the transfer dispatcher func_00180a4c beside the accepted 16-bit sibling func_0014b2e8)"
+  },
+  {
+   "source": "src/game/extra/prompt_manager_finalize.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001c1970"
+   ],
+   "author": "mid-nm5",
+   "reason": "PromptManager teardown registered by the accepted getter func_0016e270 through register_prompt_manager_cleanup; returns its receiver"
+  },
+  {
+   "source": "src/sdk/gx/gx_gl_get_framebuffer_attachment_parameter.c",
+   "profile": "middleware",
+   "functions": [
+    "func_00183ff8"
+   ],
+   "author": "big-nm1",
+   "reason": "GL framebuffer attachment query over the existing Framebuffer/FramebufferAttachment model (render_state.h)"
+  },
+  {
+   "source": "src/sdk/gx/gx_frame_buffer_flush_invalidate.c",
+   "profile": "game",
+   "functions": [
+    "func_00193a8c"
+   ],
+   "author": "mid-nm3",
+   "reason": "Queues the PICA frame-buffer flush (0x111) and invalidate (0x110) register writes on the shared GPU command cursor"
+  },
+  {
+   "source": "src/nw4c/lyt/window_right_top_texcoords.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00165420"
+   ],
+   "author": "big-nm1",
+   "reason": "Right-top twin of the c045-r2 bottom-corner Window texture-coordinate helpers (address name; declared beside them in texture_coordinates.h)"
+  },
+  {
+   "source": "src/engine/layout/display_set_handle_color.c",
+   "profile": "game",
+   "functions": [
+    "func_00175ab8"
+   ],
+   "author": "mid-nm3",
+   "reason": "Display handle colour setter: stores four byte channels in the handle and dispatches them by display type (screen.h prototype now takes unsigned char channels)"
+  },
+  {
+   "source": "src/sdk/gx/gx_gl_alloc_cube_texture.c",
+   "profile": "middleware",
+   "functions": [
+    "func_0018c874"
+   ],
+   "author": "mid-nm5",
+   "reason": "GL driver cube texture object allocation: shared sampler parameter header plus six face bindings (layouts moved into render_state.h from the two accepted sibling units)"
+  },
+  {
+   "source": "src/game/common/touch_panel_constructors.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001ae908",
+    "func_001b6310"
+   ],
+   "author": "big-nm1",
+   "reason": "W19SelectionPanel and CharacterPanel constructors (stale W22ResourceGroup/W22LargeResourceGroup names replaced by the panel types their getters publish)"
+  },
+  {
+   "source": "src/models/touch_panels/input_rectangle_ctor.cpp",
+   "profile": "game",
+   "functions": [],
+   "author": "c046 packager",
+   "reason": "Uncredited candidate-only four-float InputRectangle constructor removed by the linker model (R1) in the InputSnapshot construction of func_001ae908/func_001b6310"
   }
  ]
 }

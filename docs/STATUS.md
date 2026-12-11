@@ -2,6 +2,14 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-10 — `c046-wave6` accepted (seq 39 — 3,241 functions / 443.8 KB live)
+
+**Accepted:** **3,241 / 4,545 functions (`71.31%`) / 443,804 / 1,120,082 B (`39.62%`)** through seq 39 (`c046-wave6`, `+9` brand-new functions / `+1,824 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).
+- **What landed:** nine functions (GL framebuffer and cube-texture helpers, the APT capture tile, the prompt manager teardown, a Window texture-coordinate helper, the display colour setter, and the selection and character panel constructors, renamed from placeholder resource-group names to the panels they build); `ControlTriplet` retired in favour of one `PointerState` model; the seq 38 post-review fixes (two display setters on `BoundDisplayObject`, `UserSetupScene` instead of the `ScreenActionOwner` view, output-shaping comments, withdrawn `ORIGINAL BUG:`s).
+- **Reviews & known issues:** `claude-c046-a` and `claude-c046-b` both `PASS_WITH_QUALIFICATIONS`, 0 blockers, 0 majors. Open, no byte effect: two uncommented output-shaping spellings in `func_00175ab8`, two units missing from the extension list, the byte-cursor alias of the command buffer (a native `unsigned *` form matches once its limit pointer has a bound name), `DisplayData`/`DisplayPart` still used by four accepted units (`docs/known-issues-c046-wave6.md`, post-review corrections).
+- **Readability:** rehomed `2,394 / 3,156` units (`75.86%`), descriptive filenames `78.14%`, semantic names `1,965 / 4,545` (`43.23%`).
+- **Next:** `c047-fable-wave1` (+10 functions), `c048-snd-native-views` (+2, ten sound functions moved off C views).
+
 ## 2026-12-10 — `c045-astra-wave-r2` accepted (seq 38 — 3,232 functions / 442.0 KB live)
 
 **Accepted:** **3,232 / 4,545 functions (`71.11%`) / 441,980 / 1,120,082 B (`39.46%`)** through seq 38 (`c045-astra-wave-r2`, `+29` brand-new functions / `+3,372 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).
