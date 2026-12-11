@@ -3,9 +3,17 @@
 #include "game/functions.h"
 #include "game/item_text.h"
 #include "game/selection.h"
-#include "game/selection_components.h"
 #include "game/sequence.h"
 #include "game/training_screen.h"
+
+struct CategorySummaryEntry {
+    int category;
+    int total;
+    int cleared;
+};
+
+extern void func_001ae75c(struct W19SelectionPanel *panel, int category,
+                          struct CategorySummaryEntry *entries, int mode);
 
 int func_001ed464(struct RecordScene *state)
 {

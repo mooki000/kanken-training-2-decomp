@@ -35,27 +35,10 @@ struct DeferredResourceEntry16 {
     unsigned key;
     unsigned fields[3];
 };
-/* One row of the category summary func_001ae75c shows on the statistics panel:
- * category id, item total and cleared count (record and exam scenes). */
-struct CategorySummaryEntry {
-    int category;
-    int total;
-    int cleared;
-};
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-/* Accessors of the statistics panel (ScreenResourceManager +0x88). They were
- * declared on SelectionOwner, a 0xc0-byte shadow of this panel in
- * game/sound_track.h (selection = selected +0xa0, identifier = value +0xac,
- * flags = active +0xbc), retired in c051. */
-extern int func_001ada74(const struct W19SelectionPanel *panel);
-extern void func_001adac8(struct W19SelectionPanel *panel, int selected_index);
-/* [INFERENCE] Not yet credited; the body uses all four arguments and walks
- * panel->slots. Callers: func_001ed464 (mode 0), func_00178154 (mode 1). */
-extern void func_001ae75c(struct W19SelectionPanel *panel, int category,
-                          struct CategorySummaryEntry *entries, int mode);
 extern void func_001adc0c(struct W19SelectionPanel *panel, int index);
 extern void func_0016bde0(struct TransformTarget *const *objects, int index,
     int mode, float x, float y);

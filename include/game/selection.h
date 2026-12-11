@@ -182,10 +182,6 @@ extern void func_00173e48(struct SelectionSet2 *panel, int active);
 extern void func_00173ef4(struct R41169OptionalPanel *panel);
 extern int func_00174444(void);
 extern int func_00174470(void);
-/* [INFERENCE] Not yet credited: a twelve-bit category mask from the working
- * save (g_active_user_save): the bits below its short at +0x38, all twelve
- * when that short is -1. Takes no argument. */
-extern unsigned func_0017418c(void);
 extern void func_0017a034(struct W11jVisualOwner *owner, int index, int value);
 struct R41169OptionalPanel;
 extern void func_001b472c(struct R41169OptionalPanel *panel, int index);
@@ -196,11 +192,7 @@ extern void func_00171a98(struct TrainingScene *screen, int use_active);
 extern void func_001a78a4(struct MyKankenScene *screen, int use_active);
 extern void func_001a2a78(struct TrainingScene *screen, int from_list);
 extern void func_001a7494(struct MyKankenScene *screen, int from_list);
-extern void func_00163488(struct ExamScene *screen, int from_list);
 extern void func_001a00f8(struct ExamScene *screen);
-/* [INFERENCE] Not yet credited; the body reads only the scene argument. */
-extern void func_001642ec(struct ExamScene *screen);
-extern void func_001732b4(struct ExamScene *state);
 extern void func_0016c55c(struct AbilityDetourScene *state);
 extern void func_001bdb70(struct AbilityDetourScene *state);
 extern void func_001bda14(struct AbilityDetourScene *state);

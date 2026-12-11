@@ -185,10 +185,6 @@ extern "C" {
 #endif
 extern int func_001c0e7c(const struct ExamResultIconSlots *icons, int index);
 extern void func_00173dac(struct ExamResultIconSlots *icons, int index, int active);
-/* [INFERENCE] Shows and places one of the three result icons: the body rejects
- * index >= 3, reads icons->slots[index] and its object, and takes a mode word
- * and two float coordinates. Not yet credited. */
-extern void func_00173160(struct ExamResultIconSlots *icons, int index, int mode, float x, float y);
 extern void func_001c1068(struct ExamResultIconSlots *icons);
 extern void func_00183208(struct ResourceEvent *event);
 extern struct PairCollection *func_001b6400(void);

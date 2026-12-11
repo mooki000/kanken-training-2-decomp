@@ -1415,10 +1415,10 @@
       "kind": "function",
       "evidence": "[INFERENCE] ExamScene::onInit, slot[3] (CallbackTarget::onInit) of the ExamScene vtable at address point 0x00223544: cell 0x00223550 = 0x00223544 + 0x0c holds 0x001a0250, its only reference (no direct call); slot[0] (0x00223544) holds 0x001a2a18, the bound _ZN9ExamSceneD1Ev. Credited by c041-drift-wave (src/game/scenes/scene_07_init.cpp). Replaces the readability label ExamScene_Prepare."
     },
-    "ExamScene_ApplyStageChange": {
+    "Exam_MainController": {
       "address": 1540436,
-      "kind": "function",
-      "evidence": "[INFERENCE] Scene 7 (ExamScene) stage change, twin of TrainingScene_ApplyPhaseChange: with reset (1 from _ZN9ExamScene6onInitEv) first resets the navigation, control and number panels by secondary_selection; then switches on previous_stages[0] (1-4, 14, 15) to hide the panels of the stage being left and on stages[0] (1-4, 9, 14, 15) to set up the panels of the stage being entered; 2 call sites (_ZN9ExamScene6onInitEv, _ZN9ExamScene11onSubUpdateEv); src/game/exam/exam_scene_apply_stage_change.cpp. Credited 2026-12-11 (c051); was Exam_MainController (kind unmatched_function -> function)."
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Scene 7 (Kentei Exam) primary screen/state controller (3,396 B; called only by Scene 7 Prepare 0x1a0250 and SubDispatch 0x1632ac)."
     },
     "Exam_SelectGradeController": {
       "address": 1455984,
@@ -9285,7 +9285,7 @@
     "UserSave_CountSelectionPairs": {
       "address": 1951812,
       "kind": "function",
-      "evidence": "[INFERENCE] Counts the filled pairs (both halves not -1) in one row of the working profile's primary (150) or secondary (50) selection table; caller ExamScene_ApplyStageChange."
+      "evidence": "[INFERENCE] Counts the filled pairs (both halves not -1) in one row of the working profile's primary (150) or secondary (50) selection table; caller Exam_MainController."
     },
     "UserSave_ExportSlot": {
       "address": 1333264,
@@ -9320,7 +9320,7 @@
     "UserSave_GetSelectionPair": {
       "address": 1521480,
       "kind": "function",
-      "evidence": "[INFERENCE] Reads an (i16, i16) pair from the working profile's primary [12][150] or secondary [12][50] selection table into optional out-pointers; callers ExamScene_ApplyStageChange, Exam_SelectGradeController, func_001e612c, func_001e6df8."
+      "evidence": "[INFERENCE] Reads an (i16, i16) pair from the working profile's primary [12][150] or secondary [12][50] selection table into optional out-pointers; callers Exam_MainController, Exam_SelectGradeController, func_001e612c, func_001e6df8."
     },
     "UserSave_GetSlot": {
       "address": 1577508,
@@ -9515,7 +9515,7 @@
     "AppSelection_GetPrevious": {
       "address": 1521184,
       "kind": "function",
-      "evidence": "[INFERENCE] Returns the 'previous' field of the global app selection state g_app_selection_state (bss_0028c1f0); 10 call sites (Exam_SelectGradeController, ExamScene_ApplyStageChange, +5); src/game/common/app_selection_get_previous.c."
+      "evidence": "[INFERENCE] Returns the 'previous' field of the global app selection state g_app_selection_state (bss_0028c1f0); 10 call sites (Exam_SelectGradeController, Exam_MainController, +5); src/game/common/app_selection_get_previous.c."
     },
     "AppSelection_GetSuccesses": {
       "address": 1950048,
@@ -9905,7 +9905,7 @@
     "ExamScene_SelectResourceAndApplyNumberFields": {
       "address": 1520308,
       "kind": "function",
-      "evidence": "[INFERENCE] Selects state->resource on base.selector; unless it is 19 or 24, applies the position and value of each of first/second that isn't -1 to base.numbers; 3 call sites (Exam_SelectGradeController, ExamScene_ApplyStageChange); src/game/exam/exam_restore_panel_state.c."
+      "evidence": "[INFERENCE] Selects state->resource on base.selector; unless it is 19 or 24, applies the position and value of each of first/second that isn't -1 to base.numbers; 3 call sites (Exam_SelectGradeController, Exam_MainController); src/game/exam/exam_restore_panel_state.c."
     },
     "ExamScene_SetNewIconActive": {
       "address": 1842796,
@@ -9915,17 +9915,17 @@
     "ExamScene_UpdateGradeOptionDisplay": {
       "address": 1455240,
       "kind": "function",
-      "evidence": "[INFERENCE] Picks the selected option, sets the selector state from mode/flags, then positions numbers widget 3 at (x, 96.0f) and shows the selection; 2 call sites (Exam_SelectGradeController, ExamScene_ApplyStageChange); src/game/exam/exam_grade_option_update.c."
+      "evidence": "[INFERENCE] Picks the selected option, sets the selector state from mode/flags, then positions numbers widget 3 at (x, 96.0f) and shows the selection; 2 call sites (Exam_SelectGradeController, Exam_MainController); src/game/exam/exam_grade_option_update.c."
     },
-    "W19SelectionPanel_ClearActiveBit": {
+    "Exam_ClearSelectionFlag": {
       "address": 1759944,
       "kind": "function",
-      "evidence": "[INFERENCE] Clears bit selected_index of the W19SelectionPanel's active mask (panel->active &= ~(1u << selected_index)); 1 call site (Exam_SelectGradeController); src/game/record/w19_selection_panel_clear_active_bit.c. Renamed in c051 from Exam_ClearSelectionFlag (c040 b-F01): the receiver is the statistics panel W19SelectionPanel, formerly reached through the retired SelectionOwner view."
+      "evidence": "[INFERENCE] Clears bit selected_index in owner->flags via owner->flags &= ~(1u << selected_index); only caller listed is Exam_SelectGradeController; 1 call site (Exam_SelectGradeController); src/game/exam/exam_selection_clear_bit.c."
     },
-    "W19SelectionPanel_GetSelectedValue": {
+    "Exam_GetSelectedId": {
       "address": 1759860,
       "kind": "function",
-      "evidence": "[INFERENCE] Returns -1 when the W19SelectionPanel's selected is -1, otherwise its value; 2 call sites (Exam_SelectGradeController, ExamScene_ApplyStageChange); src/game/record/w19_selection_panel_get_selected_value.c. Renamed in c051 from Exam_GetSelectedId (c040 b-F01): the receiver is the statistics panel W19SelectionPanel, formerly reached through the retired SelectionOwner view."
+      "evidence": "[INFERENCE] Returns -1 when owner->selection is -1, otherwise returns owner->identifier; 2 call sites (Exam_SelectGradeController, Exam_MainController); src/game/exam/exam_selection_get_id.c."
     },
     "GraphicsResources_CreateResources": {
       "address": 1085332,
@@ -9995,7 +9995,7 @@
     "ItemPageSet_GetPatternItemTotal": {
       "address": 1955064,
       "kind": "function",
-      "evidence": "[INFERENCE] Returns func_001dd504(set->group, index, set->variant): for pattern `index` of question category set->group it sums values[variant][0] * values[variant][1] over the items whose kinds are that pattern's members [callee uncredited, read from the image]; 2 call sites (Exam_SelectGradeController, ExamScene_ApplyStageChange); src/game/exam/exam_item_text_lookup_thunk.c."
+      "evidence": "[INFERENCE] Returns func_001dd504(set->group, index, set->variant): for pattern `index` of question category set->group it sums values[variant][0] * values[variant][1] over the items whose kinds are that pattern's members [callee uncredited, read from the image]; 2 call sites (Exam_SelectGradeController, Exam_MainController); src/game/exam/exam_item_text_lookup_thunk.c."
     },
     "ItemPageSet_Init": {
       "address": 1472608,
@@ -10660,7 +10660,7 @@
     "UserSave_IsFlag80Set": {
       "address": 1521160,
       "kind": "function",
-      "evidence": "[INFERENCE] Returns 1 if bit 0x80 of the flags field in g_active_user_save is set, else 0; 18 call sites (ExamScene_ApplyStageChange, func_001a3978, +8); src/game/user/user_settings_get_flag_80.c."
+      "evidence": "[INFERENCE] Returns 1 if bit 0x80 of the flags field in g_active_user_save is set, else 0; 18 call sites (Exam_MainController, func_001a3978, +8); src/game/user/user_settings_get_flag_80.c."
     },
     "UserSave_ResetTransformEntry": {
       "address": 1521200,
@@ -10775,7 +10775,7 @@
     "W11jVisualOwner_DeactivateAllNodes": {
       "address": 1523636,
       "kind": "function",
-      "evidence": "[INFERENCE] Calls set_all_active(controller, 0) to run func_00166f20 on groups 0-71, passing 0 to type-3/6/5 handlers for non-null objects[0..9] of each non-null group; 19 call sites (ExamScene_ApplyStageChange, func_001a2fc4, +6); src/game/common/visual_owner_activation.c."
+      "evidence": "[INFERENCE] Calls set_all_active(controller, 0) to run func_00166f20 on groups 0-71, passing 0 to type-3/6/5 handlers for non-null objects[0..9] of each non-null group; 19 call sites (Exam_MainController, func_001a2fc4, +6); src/game/common/visual_owner_activation.c."
     },
     "W11jVisualOwner_LayoutNodeRow": {
       "address": 2008792,
@@ -10800,7 +10800,7 @@
     "W11jVisualOwner_SetNumber": {
       "address": 1548340,
       "kind": "function",
-      "evidence": "[INFERENCE] Shows value in visual node index: func_00166f20(owner, index, 0), then (when nodes[index] exists) dispatches value by formats[index].kind to the W11jNumberFormat handler func_001ea314, func_001ea1cc or func_001ea0cc, then func_00166f20(owner, index, 1); 97 call sites (func_001642ec, ExamScene_ApplyStageChange, +26); src/game/common/visual_owner_draw_number.c."
+      "evidence": "[INFERENCE] Shows value in visual node index: func_00166f20(owner, index, 0), then (when nodes[index] exists) dispatches value by formats[index].kind to the W11jNumberFormat handler func_001ea314, func_001ea1cc or func_001ea0cc, then func_00166f20(owner, index, 1); 97 call sites (func_001642ec, Exam_MainController, +26); src/game/common/visual_owner_draw_number.c."
     },
     "W17SmallCollection_ReleaseResources": {
       "address": 1841852,
@@ -10935,7 +10935,7 @@
     "W6ListController_SetItemEnabled": {
       "address": 1547592,
       "kind": "function",
-      "evidence": "[INFERENCE] Clears item flag 0x8 when enabled and sets it when not, then sets the item's display active (forced off while flag 0x8 is set) by type: 3 Display_UpdateSlotFlag, 5 Display_SetLinkActive, 6 Display_SetPaneVisible; no-op if the list, items or item is null; 100 call sites (func_00177c58, ExamScene_ApplyStageChange, +16); src/engine/layout/animation_owner_update_element.c."
+      "evidence": "[INFERENCE] Clears item flag 0x8 when enabled and sets it when not, then sets the item's display active (forced off while flag 0x8 is set) by type: 3 Display_UpdateSlotFlag, 5 Display_SetLinkActive, 6 Display_SetPaneVisible; no-op if the list, items or item is null; 100 call sites (func_00177c58, Exam_MainController, +16); src/engine/layout/animation_owner_update_element.c."
     },
     "W6ListController_SetItemPosition": {
       "address": 1514936,

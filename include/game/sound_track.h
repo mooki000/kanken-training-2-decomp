@@ -16,6 +16,7 @@ struct ObjectPool;
 struct PoolLink;
 struct ResourceFontView;
 struct ResourceMember13c;
+struct SelectionOwner;
 struct SoundTrack;
 struct SoundTrackPool;
 struct StorageArena;
@@ -81,6 +82,15 @@ struct BufferPosition {
     unsigned int position;
 };
 
+struct SelectionOwner {
+    unsigned char reserved00[0xa0];
+    int selection;
+    unsigned char reserveda4[8];
+    int identifier;
+    unsigned char reservedb0[0x0c];
+    unsigned flags;
+};
+
 struct ModeTableState {
     unsigned char reserved00[0x2c];
     unsigned char mode;
@@ -143,6 +153,8 @@ extern void *func_001f1174(const struct ResourceMember13c *object, unsigned int 
 extern bool func_001f1184(const struct ResourceMember13c *object);
 extern unsigned int func_001f18a8(const struct BufferPosition *buffer);
 extern void func_0018eef0(int enabled);
+extern int func_001ada74(const struct SelectionOwner *owner);
+extern void func_001adac8(struct SelectionOwner *owner, int selected_index);
 extern unsigned short func_001c5b40(const unsigned short **cursor);
 extern unsigned char func_001c5b54(const unsigned char **cursor);
 extern unsigned char *func_001cfd40(const struct ModeTableState *state);

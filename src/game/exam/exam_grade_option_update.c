@@ -2,6 +2,8 @@
 #include "game/scene_classes.h"
 #include "game/selection.h"
 
+extern unsigned func_0017418c(void);
+
 void func_00163488(struct ExamScene *screen, int from_list)
 {
     unsigned flags = func_0017418c();
