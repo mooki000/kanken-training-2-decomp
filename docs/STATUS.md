@@ -2,6 +2,14 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-10 — native sound-archive readers `c042-snd-native-family-r3` accepted (seq 37 — 3,203 functions / 438.6 KB live)
+
+**Accepted:** **3,203 / 4,545 functions (`70.47%`) / 438,608 / 1,120,082 B (`39.16%`)** through seq 37 (`c042-snd-native-family-r3`, `+12` brand-new functions / `+3,436 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).
+- **What landed:** the NintendoWare sound library's archive, bank-file and wave-sound-file readers as native `nw::snd` C++: 12 new functions, 117 accepted functions moved out of project C views into native provider units, 4 revised in place, 63 removed-helper callers re-checked; names `+122 / −8`, 96 of them exact upstream declarations.
+- **Reviews & known issues:** `claude-c042r3-a` and `claude-c042r3-b` both `PASS_WITH_QUALIFICATIONS`, 0 blockers (r1 failed on a shadow output struct, r2 on project names for a library constructor). Open, no byte effect: 19 retail-only library members carry labelled project names because no upstream name exists; five more inherited C views of these classes remain to retire; `ORIGINAL BUG:` labels on malformed-file and asserted-index conditions to be made consistent (`docs/known-issues-c042-snd-native-family-r3.md`, post-review corrections).
+- **Readability:** rehomed `2,364 / 3,134` units (`75.43%`), descriptive filenames `77.70%`, semantic names `1,949 / 4,545` (`42.88%`).
+- **Next:** `c045-astra-wave-r2` (+29 functions), `c046-wave6` (+9).
+
 ## 2026-12-10 — names and re-homing `c040-names-rehome-r4` accepted (seq 36 — 3,191 functions / 435.2 KB live)
 
 **Accepted:** seq 36 (`c040-names-rehome-r4`) is a readability checkpoint: no new functions, credit unchanged at **3,191 / 4,545 functions (`70.21%`) / 435,172 / 1,120,082 B (`38.85%`)**.

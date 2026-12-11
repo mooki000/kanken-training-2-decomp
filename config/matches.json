@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "Accepted ledger as of checkpoint c040-names-rehome-r4.",
+ "note": "Accepted ledger as of checkpoint c042-snd-native-family-r3.",
  "units": [
   {
    "source": "src/pilot/pilot_b.c",
@@ -731,14 +731,6 @@
    "author": "w6b"
   },
   {
-   "source": "src/wave6/func_0016a938.cpp",
-   "profile": "game",
-   "functions": [
-    "func_0016a938"
-   ],
-   "author": "w6f"
-  },
-  {
    "source": "src/wave6/func_001822fc.c",
    "profile": "game",
    "functions": [
@@ -791,14 +783,6 @@
    "profile": "game",
    "functions": [
     "func_00144088"
-   ],
-   "author": "w7c"
-  },
-  {
-   "source": "src/wave7/func_0014a378.cpp",
-   "profile": "game",
-   "functions": [
-    "func_0014a378"
    ],
    "author": "w7c"
   },
@@ -1163,14 +1147,6 @@
    "author": "w8g"
   },
   {
-   "source": "src/wave8/func_001d4174.c",
-   "profile": "game",
-   "functions": [
-    "func_001d4174"
-   ],
-   "author": "w8g"
-  },
-  {
    "source": "src/wave8/func_001d4b78.cpp",
    "profile": "game",
    "functions": [
@@ -1361,70 +1337,6 @@
     "func_00126324"
    ],
    "author": "w9c"
-  },
-  {
-   "source": "src/wave9/func_00131928.c",
-   "profile": "game",
-   "functions": [
-    "func_00131928"
-   ],
-   "author": "w9h"
-  },
-  {
-   "source": "src/wave9/func_00138fa4.c",
-   "profile": "game",
-   "functions": [
-    "func_00138fa4"
-   ],
-   "author": "w9f"
-  },
-  {
-   "source": "src/wave9/func_00138fb0.c",
-   "profile": "game",
-   "functions": [
-    "func_00138fb0"
-   ],
-   "author": "w9f"
-  },
-  {
-   "source": "src/wave9/func_00139020.c",
-   "profile": "game",
-   "functions": [
-    "func_00139020"
-   ],
-   "author": "w9f"
-  },
-  {
-   "source": "src/wave9/func_0013905c.c",
-   "profile": "game",
-   "functions": [
-    "func_0013905c"
-   ],
-   "author": "w9f"
-  },
-  {
-   "source": "src/wave9/func_00139084.c",
-   "profile": "game",
-   "functions": [
-    "func_00139084"
-   ],
-   "author": "w9f"
-  },
-  {
-   "source": "src/wave9/func_001390b0.c",
-   "profile": "game",
-   "functions": [
-    "func_001390b0"
-   ],
-   "author": "w9f"
-  },
-  {
-   "source": "src/wave9/func_0013914c.c",
-   "profile": "game",
-   "functions": [
-    "func_0013914c"
-   ],
-   "author": "w9f"
   },
   {
    "source": "src/wave9/func_00146dfc.cpp",
@@ -1957,22 +1869,6 @@
    "author": "integrator-recheck41"
   },
   {
-   "source": "src/sdk2/func_00138fe4.c",
-   "profile": "middleware",
-   "functions": [
-    "func_00138fe4"
-   ],
-   "author": "profiles"
-  },
-  {
-   "source": "src/sdk2/func_00140e14.c",
-   "profile": "sdk",
-   "functions": [
-    "func_00140e14"
-   ],
-   "author": "integrator-recheck41"
-  },
-  {
    "source": "src/sdk2/func_00143b28.cpp",
    "profile": "sdk",
    "functions": [
@@ -1989,14 +1885,6 @@
    "author": "integrator-recheck41"
   },
   {
-   "source": "src/sdk2/func_0014a298.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_0014a298"
-   ],
-   "author": "integrator-recheck41"
-  },
-  {
    "source": "src/sdk2/func_0014b698.cpp",
    "profile": "sdk",
    "functions": [
@@ -2005,26 +1893,10 @@
    "author": "integrator-recheck41"
   },
   {
-   "source": "src/sdk2/func_0015276c.cpp",
-   "profile": "sdk",
-   "functions": [
-    "func_0015276c"
-   ],
-   "author": "integrator-recheck41"
-  },
-  {
    "source": "src/sdk2/func_00153cc4.cpp",
    "profile": "middleware",
    "functions": [
     "func_00153cc4"
-   ],
-   "author": "integrator-recheck41"
-  },
-  {
-   "source": "src/sdk2/func_00181334.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_00181334"
    ],
    "author": "integrator-recheck41"
   },
@@ -2258,22 +2130,6 @@
    "author": "nw4c3"
   },
   {
-   "source": "src/nw4c/snd_SoundArchiveLoader__2d4f33d2d29a.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_00125460"
-   ],
-   "author": "nw4c3"
-  },
-  {
-   "source": "src/nw4c/snd_SoundArchiveLoader__b94b2919de9e.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_001311c4"
-   ],
-   "author": "nw4c3"
-  },
-  {
    "source": "src/nw4c/snd_SoundArchiveLoader__d01f03425073.cpp",
    "profile": "middleware",
    "functions": [
@@ -2374,14 +2230,6 @@
    "profile": "game",
    "functions": [
     "func_001f0040"
-   ],
-   "author": "w12c"
-  },
-  {
-   "source": "src/wave12/func_001f2e3c.c",
-   "profile": "middleware",
-   "functions": [
-    "func_001f2e3c"
    ],
    "author": "w12c"
   },
@@ -3066,22 +2914,6 @@
    "author": "r315"
   },
   {
-   "source": "src/retries/func_001392b0.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_001392b0"
-   ],
-   "author": "r316"
-  },
-  {
-   "source": "src/retries/func_00139358.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_00139358"
-   ],
-   "author": "r317"
-  },
-  {
    "source": "src/retries/func_001d995c.cpp",
    "profile": "sdk",
    "functions": [
@@ -3136,14 +2968,6 @@
     "func_001d3c78"
    ],
    "author": "r327"
-  },
-  {
-   "source": "src/retries/func_001f2700.c",
-   "profile": "sdk",
-   "functions": [
-    "func_001f2700"
-   ],
-   "author": "r328"
   },
   {
    "source": "src/wave14/func_0010b92c.cpp",
@@ -3226,34 +3050,10 @@
    "author": "r305"
   },
   {
-   "source": "src/retries/func_00183eb0.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_00183eb0"
-   ],
-   "author": "r310"
-  },
-  {
-   "source": "src/retries/func_00131824.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_00131824"
-   ],
-   "author": "r311"
-  },
-  {
    "source": "src/retries/func_0014bd20.cpp",
    "profile": "middleware",
    "functions": [
     "func_0014bd20"
-   ],
-   "author": "r311"
-  },
-  {
-   "source": "src/retries/func_00185aec.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_00185aec"
    ],
    "author": "r311"
   },
@@ -3811,14 +3611,6 @@
    "author": "c009-wave16"
   },
   {
-   "source": "src/wave16/func_001d4124.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_001d4124"
-   ],
-   "author": "c009-wave16"
-  },
-  {
    "source": "src/wave16/func_001d4324.cpp",
    "profile": "game",
    "functions": [
@@ -4108,14 +3900,6 @@
    "author": "w18b"
   },
   {
-   "source": "src/wave18/func_00138edc.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_00138edc"
-   ],
-   "author": "w18g"
-  },
-  {
    "source": "src/wave18/func_00143190.cpp",
    "profile": "game",
    "functions": [
@@ -4170,30 +3954,6 @@
     "func_001819f4"
    ],
    "author": "c009-wave18"
-  },
-  {
-   "source": "src/wave18/func_00185820.c",
-   "profile": "game",
-   "functions": [
-    "func_00185820"
-   ],
-   "author": "w18g"
-  },
-  {
-   "source": "src/wave18/func_00185884.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_00185884"
-   ],
-   "author": "w18g"
-  },
-  {
-   "source": "src/wave18/func_00185b44.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_00185b44"
-   ],
-   "author": "w18g"
   },
   {
    "source": "src/wave18/func_0019b574.c",
@@ -4765,22 +4525,6 @@
     "func_0015f6ec"
    ],
    "author": "r4025"
-  },
-  {
-   "source": "src/checkpoint10/func_001858dc_recovery.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_001858dc"
-   ],
-   "author": "r4027"
-  },
-  {
-   "source": "src/checkpoint10/func_001f16f8_recovery.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_001f16f8"
-   ],
-   "author": "r4027"
   },
   {
    "source": "src/checkpoint10/func_0010e230.cpp",
@@ -5633,14 +5377,6 @@
    "author": "v9a02"
   },
   {
-   "source": "src/checkpoint10/collect-r2/func_00210900.cpp",
-   "profile": "game",
-   "functions": [
-    "func_00210900"
-   ],
-   "author": "v9a04"
-  },
-  {
    "source": "src/checkpoint10/collect-r2/func_00210948.cpp",
    "profile": "game",
    "functions": [
@@ -5845,14 +5581,6 @@
    "profile": "game",
    "functions": [
     "func_00214424"
-   ],
-   "author": "v9a07"
-  },
-  {
-   "source": "src/checkpoint10/collect-r2/func_0021443c.cpp",
-   "profile": "game",
-   "functions": [
-    "func_0021443c"
    ],
    "author": "v9a07"
   },
@@ -6346,14 +6074,6 @@
    "author": "c011-integration"
   },
   {
-   "source": "src/checkpoint11/archive_stream_property-r6.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_00139174"
-   ],
-   "author": "c011-integration"
-  },
-  {
    "source": "src/checkpoint11/shape_setup-r6.cpp",
    "profile": "game",
    "functions": [
@@ -6531,14 +6251,6 @@
    "author": "nm35"
   },
   {
-   "source": "src/checkpoint12/intake-r17/068-nf220/func_001f1af4_shared.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_0018279c"
-   ],
-   "author": "C012IntakeCodex canonical contract migration"
-  },
-  {
    "source": "src/checkpoint12/intake-r17/func_001dac84/func_001dac84.c",
    "profile": "game",
    "functions": [
@@ -6687,16 +6399,6 @@
     "func_0016f08c"
    ],
    "author": "C012IntakeCodex round-three exact intake"
-  },
-  {
-   "source": "src/checkpoint12/intake-r32/archive_player_counts/func_0014a380.cpp",
-   "profile": "sdk",
-   "functions": [
-    "func_0014a380",
-    "func_0014a394",
-    "func_0014a3c4"
-   ],
-   "author": "tu1149 canonical archive reader rehome"
   },
   {
    "source": "src/checkpoint12/intake-r34/attribute_initializer/func_00214ef4.cpp",
@@ -12744,14 +12446,6 @@
    "author": "c011-integration"
   },
   {
-   "source": "src/nw4c/snd/snd_BankFile_VelocityRegion_GetAdshrCurve.c",
-   "profile": "game",
-   "functions": [
-    "func_001f4538"
-   ],
-   "author": "w9i"
-  },
-  {
    "source": "src/nw4c/snd/snd_ChannelManager_GetInstance.c",
    "profile": "game",
    "functions": [
@@ -12856,14 +12550,6 @@
    "author": "w10b"
   },
   {
-   "source": "src/nw4c/snd/snd_SoundArchivePlayer_SequenceNoteOnCallback_NoteOn.c",
-   "profile": "middleware",
-   "functions": [
-    "func_001d1c10"
-   ],
-   "author": "w24e"
-  },
-  {
    "source": "src/nw4c/snd/snd_SoundSystem_Finalize.c",
    "profile": "game",
    "functions": [
@@ -12901,14 +12587,6 @@
     "func_00180418"
    ],
    "author": "w13a"
-  },
-  {
-   "source": "src/nw4c/snd/snd_WaveSoundFile_GetDefaultAdshrCurve.c",
-   "profile": "game",
-   "functions": [
-    "func_001f1a20"
-   ],
-   "author": "w9f"
   },
   {
    "source": "src/nw4c/snd/snd_aux_channel_helper_a.c",
@@ -13007,30 +12685,6 @@
    "author": "w8b"
   },
   {
-   "source": "src/nw4c/snd/snd_func_00131920.c",
-   "profile": "game",
-   "functions": [
-    "func_00131920"
-   ],
-   "author": "w6f"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00131948.c",
-   "profile": "middleware",
-   "functions": [
-    "func_00131948"
-   ],
-   "author": "r41216"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00131950.c",
-   "profile": "game",
-   "functions": [
-    "func_00131950"
-   ],
-   "author": "c009-wave15"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_001342f4.c",
    "profile": "game",
    "functions": [
@@ -13071,30 +12725,6 @@
    "author": "w8j"
   },
   {
-   "source": "src/nw4c/snd/snd_func_00139214.c",
-   "profile": "game",
-   "functions": [
-    "func_00139214"
-   ],
-   "author": "w8h"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0013923c.c",
-   "profile": "game",
-   "functions": [
-    "func_0013923c"
-   ],
-   "author": "w9h"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0013931c.c",
-   "profile": "game",
-   "functions": [
-    "func_0013931c"
-   ],
-   "author": "w9h"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_00140904.c",
    "profile": "middleware",
    "functions": [
@@ -13103,196 +12733,12 @@
    "author": "r41220"
   },
   {
-   "source": "src/nw4c/snd/snd_func_001409cc.c",
-   "profile": "game",
-   "functions": [
-    "func_001409cc"
-   ],
-   "author": "w8h"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00140b9c.c",
-   "profile": "game",
-   "functions": [
-    "func_00140b9c"
-   ],
-   "author": "w9h"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00140bc4.c",
-   "profile": "game",
-   "functions": [
-    "func_00140bc4"
-   ],
-   "author": "w9h"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00140bf0.c",
-   "profile": "game",
-   "functions": [
-    "func_00140bf0"
-   ],
-   "author": "w9h"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00140c50.c",
-   "profile": "game",
-   "functions": [
-    "func_00140c50"
-   ],
-   "author": "w7a"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00140c70.c",
-   "profile": "game",
-   "functions": [
-    "func_00140c70"
-   ],
-   "author": "w9h"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00140ccc.c",
-   "profile": "game",
-   "functions": [
-    "func_00140ccc"
-   ],
-   "author": "w7a"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00140cf0.c",
-   "profile": "game",
-   "functions": [
-    "func_00140cf0"
-   ],
-   "author": "w9h"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00140d1c.c",
-   "profile": "game",
-   "functions": [
-    "func_00140d1c"
-   ],
-   "author": "w7a"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00140d40.c",
-   "profile": "game",
-   "functions": [
-    "func_00140d40"
-   ],
-   "author": "w9h"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00140d6c.c",
-   "profile": "game",
-   "functions": [
-    "func_00140d6c"
-   ],
-   "author": "w9h"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00140d78.c",
-   "profile": "game",
-   "functions": [
-    "func_00140d78"
-   ],
-   "author": "w9h"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00140da0.c",
-   "profile": "game",
-   "functions": [
-    "func_00140da0"
-   ],
-   "author": "w9h"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00140e88.c",
-   "profile": "sdk",
-   "functions": [
-    "func_00140e88"
-   ],
-   "author": "integrator-recheck41"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00140ec4.c",
-   "profile": "game",
-   "functions": [
-    "func_00140ec4"
-   ],
-   "author": "w7a"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00140fc0.c",
-   "profile": "game",
-   "functions": [
-    "func_00140fc0"
-   ],
-   "author": "w9i"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_00143b08.c",
    "profile": "game",
    "functions": [
     "func_00143b08"
    ],
    "author": "r4009"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00143f04.c",
-   "profile": "game",
-   "functions": [
-    "func_00143f04"
-   ],
-   "author": "w7b"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00144114.c",
-   "profile": "game",
-   "functions": [
-    "func_00144114"
-   ],
-   "author": "w8i"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00144140.c",
-   "profile": "game",
-   "functions": [
-    "func_00144140"
-   ],
-   "author": "w7a"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0014417c.c",
-   "profile": "game",
-   "functions": [
-    "func_0014417c"
-   ],
-   "author": "w9h"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00144188.c",
-   "profile": "game",
-   "functions": [
-    "func_00144188"
-   ],
-   "author": "w7a"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001441a8.c",
-   "profile": "sdk",
-   "functions": [
-    "func_001441a8"
-   ],
-   "author": "integrator-recheck41"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001441f8.c",
-   "profile": "middleware",
-   "functions": [
-    "func_001441f8"
-   ],
-   "author": "r301"
   },
   {
    "source": "src/nw4c/snd/snd_func_00144960.c",
@@ -13368,22 +12814,6 @@
    "reason": "Replace ManagerCallbackView with the real ObjectManager callback/context members and preserve the exact ServiceWorker void(void *) provider interface."
   },
   {
-   "source": "src/nw4c/snd/snd_func_0014a35c.c",
-   "profile": "game",
-   "functions": [
-    "func_0014a35c"
-   ],
-   "author": "w7b"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0014a364.c",
-   "profile": "game",
-   "functions": [
-    "func_0014a364"
-   ],
-   "author": "w10a"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_0014b85c.c",
    "profile": "game",
    "functions": [
@@ -13391,46 +12821,6 @@
    ],
    "author": "r41225",
    "reason": "Exact generic ServiceWorker update callback, with its original ObjectManager context and real sample/count/enable fields; second FrameTimingState model retired."
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0014c23c.c",
-   "profile": "game",
-   "functions": [
-    "func_0014c23c"
-   ],
-   "author": "w7a"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0014c25c.c",
-   "profile": "game",
-   "functions": [
-    "func_0014c25c"
-   ],
-   "author": "w7c"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0014c298.c",
-   "profile": "game",
-   "functions": [
-    "func_0014c298"
-   ],
-   "author": "w10a"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0014c2a4.c",
-   "profile": "game",
-   "functions": [
-    "func_0014c2a4"
-   ],
-   "author": "w7c"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0014c2b0.c",
-   "profile": "game",
-   "functions": [
-    "func_0014c2b0"
-   ],
-   "author": "w10a"
   },
   {
    "source": "src/nw4c/snd/snd_func_0014d288.c",
@@ -13953,14 +13343,6 @@
    "author": "Wave4Author1"
   },
   {
-   "source": "src/nw4c/snd/snd_func_00182760.c",
-   "profile": "game",
-   "functions": [
-    "func_00182760"
-   ],
-   "author": "w9h"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_0018290c.c",
    "profile": "game",
    "functions": [
@@ -13975,14 +13357,6 @@
     "func_00182aa8"
    ],
    "author": "r41246"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0018341c.c",
-   "profile": "game",
-   "functions": [
-    "func_0018341c"
-   ],
-   "author": "w9h"
   },
   {
    "source": "src/nw4c/snd/snd_func_0018371c.c",
@@ -14023,22 +13397,6 @@
     "func_00183f18"
    ],
    "author": "w11d"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00185a6c.c",
-   "profile": "game",
-   "functions": [
-    "func_00185a6c"
-   ],
-   "author": "w7a"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0018d850.c",
-   "profile": "game",
-   "functions": [
-    "func_0018d850"
-   ],
-   "author": "w6f"
   },
   {
    "source": "src/nw4c/snd/snd_func_0018f7f0.c",
@@ -14409,54 +13767,6 @@
    "author": "Wave4Author2"
   },
   {
-   "source": "src/nw4c/snd/snd_func_001f1904.c",
-   "profile": "game",
-   "functions": [
-    "func_001f1904"
-   ],
-   "author": "w9f"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f1910.c",
-   "profile": "game",
-   "functions": [
-    "func_001f1910"
-   ],
-   "author": "w7a"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f1a58.c",
-   "profile": "game",
-   "functions": [
-    "func_001f1a58"
-   ],
-   "author": "w9f"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f1a80.c",
-   "profile": "game",
-   "functions": [
-    "func_001f1a80"
-   ],
-   "author": "w9f"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f1aa8.c",
-   "profile": "game",
-   "functions": [
-    "func_001f1aa8"
-   ],
-   "author": "w9f"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f1ad0.c",
-   "profile": "game",
-   "functions": [
-    "func_001f1ad0"
-   ],
-   "author": "w7a"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_001f1f64.c",
    "profile": "middleware",
    "functions": [
@@ -14471,110 +13781,6 @@
     "func_001f1f80"
    ],
    "author": "w14h"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f2030.c",
-   "profile": "game",
-   "functions": [
-    "func_001f2030"
-   ],
-   "author": "w8i"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f206c.c",
-   "profile": "game",
-   "functions": [
-    "func_001f206c"
-   ],
-   "author": "c009-large"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f22ac.c",
-   "profile": "game",
-   "functions": [
-    "func_001f22ac"
-   ],
-   "author": "w12c"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f22c4.c",
-   "profile": "middleware",
-   "functions": [
-    "func_001f22c4"
-   ],
-   "author": "w14h"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f22e0.c",
-   "profile": "game",
-   "functions": [
-    "func_001f22e0"
-   ],
-   "author": "c009-wave17"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f2308.c",
-   "profile": "sdk",
-   "functions": [
-    "func_001f2308"
-   ],
-   "author": "c009-wave17"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f2334.c",
-   "profile": "game",
-   "functions": [
-    "func_001f2334"
-   ],
-   "author": "w7a"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f2354.c",
-   "profile": "game",
-   "functions": [
-    "func_001f2354"
-   ],
-   "author": "w7a"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f2374.c",
-   "profile": "game",
-   "functions": [
-    "func_001f2374"
-   ],
-   "author": "w22b"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f239c.c",
-   "profile": "middleware",
-   "functions": [
-    "func_001f239c"
-   ],
-   "author": "w14h"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f23b8.c",
-   "profile": "game",
-   "functions": [
-    "func_001f23b8"
-   ],
-   "author": "w22b"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f23ec.c",
-   "profile": "game",
-   "functions": [
-    "func_001f23ec"
-   ],
-   "author": "w12c"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f23f8.c",
-   "profile": "game",
-   "functions": [
-    "func_001f23f8"
-   ],
-   "author": "w12d"
   },
   {
    "source": "src/nw4c/snd/snd_func_001f2404.c",
@@ -14609,30 +13815,6 @@
    "author": "r4003"
   },
   {
-   "source": "src/nw4c/snd/snd_func_001f2ac8.c",
-   "profile": "game",
-   "functions": [
-    "func_001f2ac8"
-   ],
-   "author": "w22h"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f2b90.c",
-   "profile": "game",
-   "functions": [
-    "func_001f2b90"
-   ],
-   "author": "w8i"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f2b98.c",
-   "profile": "game",
-   "functions": [
-    "func_001f2b98"
-   ],
-   "author": "w12c"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_001f2ef8.c",
    "profile": "game",
    "functions": [
@@ -14663,70 +13845,6 @@
     "func_001f2f40"
    ],
    "author": "w8d"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f4500.c",
-   "profile": "game",
-   "functions": [
-    "func_001f4500"
-   ],
-   "author": "w9i"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f450c.c",
-   "profile": "game",
-   "functions": [
-    "func_001f450c"
-   ],
-   "author": "w9i"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f4574.c",
-   "profile": "game",
-   "functions": [
-    "func_001f4574"
-   ],
-   "author": "w9i"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f459c.c",
-   "profile": "middleware",
-   "functions": [
-    "func_001f459c"
-   ],
-   "author": "profiles"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f45c8.c",
-   "profile": "game",
-   "functions": [
-    "func_001f45c8"
-   ],
-   "author": "w9i"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f45e0.c",
-   "profile": "game",
-   "functions": [
-    "func_001f45e0"
-   ],
-   "author": "w9i"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f460c.c",
-   "profile": "game",
-   "functions": [
-    "func_001f460c"
-   ],
-   "author": "w9i"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f46a8.c",
-   "profile": "game",
-   "functions": [
-    "func_001f46a8"
-   ],
-   "author": "w9i"
   },
   {
    "source": "src/nw4c/snd/snd_func_001f478c.c",
@@ -19954,15 +19072,6 @@
    "reason": "Discharged held-contract residue using canonical SoundSubsystem.master_volume fields in game/audio_voice.h (zero header edits)."
   },
   {
-   "source": "src/nw4c/snd/snd_sound_type1_is_enabled.c",
-   "profile": "middleware",
-   "functions": [
-    "func_00140c98"
-   ],
-   "author": "c019-harvest:wave-dei-held",
-   "reason": "Discharged held-contract residue reconciled to canonical const struct SoundType1Details* in game/sound_format.h (zero header edits)."
-  },
-  {
    "source": "src/nw4c/snd/snd_stream_buffer_release.c",
    "profile": "middleware",
    "functions": [
@@ -20205,24 +19314,6 @@
    ],
    "author": "unlock-excluded-40kb:nw4c-big-never-matched",
    "reason": "NW4C FxReverb::FxReverb() via orthogonal retail Param fields in include/nw/snd/snd_FxReverb.h (0 _ZTV/_ZTI/_ZTS emitted)."
-  },
-  {
-   "source": "src/nw4c/snd/snd_sound_archive_read_stream_ext_info.c",
-   "profile": "middleware",
-   "functions": [
-    "func_001f17a8"
-   ],
-   "author": "unlock-excluded-40kb:wave-dei-held",
-   "reason": "Discharged held-contract residue via read_extension slot in orthogonal include/game/archive.h."
-  },
-  {
-   "source": "src/nw4c/snd/snd_sound_archive_read_stream_info.c",
-   "profile": "middleware",
-   "functions": [
-    "func_001f1750"
-   ],
-   "author": "unlock-excluded-40kb:wave-dei-held",
-   "reason": "Discharged held-contract residue via read_stream slot in orthogonal include/game/archive.h."
   },
   {
    "source": "src/nw4c/snd/snd_voice_state_init.c",
@@ -21035,16 +20126,6 @@
    ],
    "author": "c022-r2-remediation",
    "reason": "Rebound func_001470d0 onto canonical ObjectManager frame-sampling fields (codex-c022 F01)"
-  },
-  {
-   "source": "src/nw4c/snd/snd_sound_archive_open_stream.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_00143df4",
-    "func_00181eac"
-   ],
-   "author": "c022-r2-remediation",
-   "reason": "Unified func_00143df4 and func_00181eac into one SoundArchiveFull TU (codex-c022 F03)"
   },
   {
    "source": "src/nw4c/snd/snd_counted_list_count.c",
@@ -25551,6 +24632,1143 @@
    ],
    "author": "w10j",
    "reason": "rehome of the accepted unit to a descriptive path for UserSave_GetWritingMode (moved from src/game/user/user_settings_get_writing_mode.c); source text unchanged"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveLoader__LoadSequenceSound.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001252b0",
+    "func_00125460"
+   ],
+   "author": "nw4c-names",
+   "reason": "NEW: nw::snd::internal::SoundArchiveLoader::LoadSoundGroup(unsigned int, nw::snd::SoundMemoryAllocatable*, unsigned int, unsigned int); revised: adds LoadSoundGroup (0x1252b0, authored by Nw4cNames) beside the non-inline LoadSequenceSound"
+  },
+  {
+   "source": "src/nw4c/snd_WaveSoundFile__FileHeader_GetInfoBlock.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00138f38"
+   ],
+   "author": "claude-snd",
+   "reason": "NEW: nw::snd::internal::WaveSoundFile::FileHeader::GetInfoBlock() const"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveLoader__LoadWaveArchiveTable.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014077c"
+   ],
+   "author": "claude-snd",
+   "reason": "NEW: nw::snd::internal::SoundArchiveLoader::LoadWaveArchiveTable(unsigned int, nw::snd::SoundMemoryAllocatable*, unsigned int)"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveLoader__detail_GetFileAddressByItemId.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0016a29c"
+   ],
+   "author": "claude-snd",
+   "reason": "NEW: nw::snd::internal::SoundArchiveLoader::detail_GetFileAddressByItemId(unsigned int) const"
+  },
+  {
+   "source": "src/nw4c/snd_Util__IsLoadedWaveArchive.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0016a708"
+   ],
+   "author": "claude-snd",
+   "reason": "NEW: nw::snd::internal::Util::IsLoadedWaveArchive(LoadItemInfo*, bool*, const void* bankFile, const SoundArchive&, const SoundArchiveLoader&), the retail form of upstream snd_Util.cpp:656 (two out parameters, int status); out parameter typed as the native LoadItemInfo (c042 review F01)"
+  },
+  {
+   "source": "src/nw4c/snd_BankFileReader__BankFileReader.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00185a88"
+   ],
+   "author": "claude-snd",
+   "reason": "NEW: nw::snd::internal::BankFileReader::BankFileReader(void const*)"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveLoader__LoadWaveArchiveImpl.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0018d51c",
+    "func_001d417c",
+    "func_001311c4"
+   ],
+   "author": "claude-snd",
+   "reason": "NEW: nw::snd::internal::SoundArchiveLoader::LoadBank(unsigned int, nw::snd::SoundMemoryAllocatable*, unsigned int, unsigned int); NEW: nw::snd::internal::SoundArchiveLoader::detail_LoadWaveArchiveByBankFile(void const*, nw::snd::SoundMemoryAllocatable*); revised: adds LoadBank (0x18d51c) and detail_LoadWaveArchiveByBankFile (0x1d417c), which inline LoadWaveArchiveImpl"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveLoader__LoadImpl.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0018d728"
+   ],
+   "author": "claude-snd",
+   "reason": "NEW: nw::snd::internal::SoundArchiveLoader::LoadImpl(unsigned int, nw::snd::SoundMemoryAllocatable*, unsigned int, bool)"
+  },
+  {
+   "source": "src/nw4c/snd_WaveSoundFile__WaveSoundInfo_GetSendValue.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f1934"
+   ],
+   "author": "nw4c-names",
+   "reason": "NEW: nw::snd::internal::WaveSoundFile::WaveSoundInfo::GetSendValue(unsigned char*, unsigned char*, unsigned char) const"
+  },
+  {
+   "source": "src/nw4c/snd_BankFileReader__ReadVelocityRegionInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f1b64"
+   ],
+   "author": "claude-snd",
+   "reason": "NEW: nw::snd::internal::BankFileReader::ReadVelocityRegionInfo(nw::snd::internal::VelocityRegionInfo*, int, int, int) const"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__ReadGroupInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f2b04"
+   ],
+   "author": "claude-snd",
+   "reason": "NEW: nw::snd::internal::SoundArchiveFileReader::ReadGroupInfo(unsigned int, nw::snd::SoundArchive::GroupInfo*) const"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__detail_ReadSoundGroupInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00131824"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::detail_ReadSoundGroupInfo(unsigned int, nw::snd::SoundArchive::SoundGroupInfo*) const replacing the accepted C-view provider src/retries/func_00131824.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__GetSoundType.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00131920"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::GetSoundType(unsigned int) const replacing the accepted C provider src/nw4c/snd/snd_func_00131920.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__GetSoundType.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00131928"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFileReader::GetSoundType(unsigned int) const replacing the accepted C provider src/wave9/func_00131928.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__GetItemPrefetchFileId.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00131948"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::GetItemPrefetchFileId(unsigned int) const replacing the accepted C provider src/nw4c/snd/snd_func_00131948.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__GetItemPrefetchFileId.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00131950"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFileReader::GetItemPrefetchFileId(unsigned int) const replacing the accepted C provider src/nw4c/snd/snd_func_00131950.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__detail_ReadFileInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00138edc"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::detail_ReadFileInfo(unsigned int, nw::snd::SoundArchive::FileInfo*) const replacing the accepted C-view provider src/wave18/func_00138edc.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_WaveSoundFile__InfoBlockBody_GetWaveIdTable.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00138fa4"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::WaveSoundFile::InfoBlockBody::GetWaveIdTable() const replacing the accepted C provider src/wave9/func_00138fa4.c"
+  },
+  {
+   "source": "src/nw4c/snd_WaveSoundFile__InfoBlockBody_GetWaveSoundData.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00138fb0"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::WaveSoundFile::InfoBlockBody::GetWaveSoundData(unsigned int) const replacing the accepted C provider src/wave9/func_00138fb0.c"
+  },
+  {
+   "source": "src/nw4c/snd_WaveSoundFile__WaveSoundData_GetNoteInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00138fe4"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::WaveSoundFile::WaveSoundData::GetNoteInfo(unsigned int) const replacing the accepted C provider src/sdk2/func_00138fe4.c"
+  },
+  {
+   "source": "src/nw4c/snd_WaveSoundFile__NoteInfo_GetAdshrCurve.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00139020"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::WaveSoundFile::NoteInfo::GetAdshrCurve() const replacing the accepted C provider src/wave9/func_00139020.c"
+  },
+  {
+   "source": "src/nw4c/snd_WaveSoundFile__NoteInfo_GetOriginalKey.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0013905c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::WaveSoundFile::NoteInfo::GetOriginalKey() const replacing the accepted C provider src/wave9/func_0013905c.c"
+  },
+  {
+   "source": "src/nw4c/snd_WaveSoundFile__NoteInfo_GetSurroundPan.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00139084"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::WaveSoundFile::NoteInfo::GetSurroundPan() const replacing the accepted C provider src/wave9/func_00139084.c"
+  },
+  {
+   "source": "src/nw4c/snd_WaveSoundFile__NoteInfo_GetPan.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001390b0"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::WaveSoundFile::NoteInfo::GetPan() const replacing the accepted C provider src/wave9/func_001390b0.c"
+  },
+  {
+   "source": "src/nw4c/snd_WaveSoundFile__NoteInfo_GetVolume.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0013914c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::WaveSoundFile::NoteInfo::GetVolume() const replacing the accepted C provider src/wave9/func_0013914c.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetItemPrefetchFileId.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00139174"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetItemPrefetchFileId(unsigned int) const replacing the accepted C-view provider src/checkpoint11/archive_stream_property-r6.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__ReadBankInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00139214"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFileReader::ReadBankInfo(unsigned int, nw::snd::SoundArchive::BankInfo*) const replacing the accepted C provider src/nw4c/snd/snd_func_00139214.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__ReadSoundInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0013923c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFileReader::ReadSoundInfo(unsigned int, nw::snd::SoundArchive::SoundInfo*) const replacing the accepted C provider src/nw4c/snd/snd_func_0013923c.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__ReadWaveSoundInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001392b0"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFileReader::ReadWaveSoundInfo(unsigned int, nw::snd::SoundArchive::WaveSoundInfo*) const replacing the accepted C-view provider src/retries/func_001392b0.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__ReadSoundGroupInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0013931c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFileReader::ReadSoundGroupInfo(unsigned int, nw::snd::SoundArchive::SoundGroupInfo*) const replacing the accepted C provider src/nw4c/snd/snd_func_0013931c.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__ReadSequenceSoundInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00139358"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFileReader::ReadSequenceSoundInfo(unsigned int, nw::snd::SoundArchive::SequenceSoundInfo*) const replacing the accepted C-view provider src/retries/func_00139358.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetBankInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001409cc"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetBankInfo(unsigned int) const replacing the accepted C provider src/nw4c/snd/snd_func_001409cc.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__WaveSoundInfo_GetChannelPriority.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00140b9c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::WaveSoundInfo::GetChannelPriority() const replacing the accepted C provider src/nw4c/snd/snd_func_00140b9c.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__WaveSoundInfo_GetIsReleasePriorityFix.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00140bc4"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::WaveSoundInfo::GetIsReleasePriorityFix() const replacing the accepted C provider src/nw4c/snd/snd_func_00140bc4.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__SequenceSoundInfo_GetBankIds.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00140bf0"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::SequenceSoundInfo::GetBankIds(unsigned int*) const replacing the accepted C provider src/nw4c/snd/snd_func_00140bf0.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__SequenceSoundInfo_GetStartOffset.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00140c50"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::SequenceSoundInfo::GetStartOffset() const replacing the accepted C provider src/nw4c/snd/snd_func_00140c50.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__SequenceSoundInfo_GetChannelPriority.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00140c70"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::SequenceSoundInfo::GetChannelPriority() const replacing the accepted C provider src/nw4c/snd/snd_func_00140c70.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__SequenceSoundInfo_IsReleasePriorityFix.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00140c98"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::SequenceSoundInfo::IsReleasePriorityFix() const replacing the accepted C provider src/nw4c/snd/snd_sound_type1_is_enabled.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__SoundInfo_GetPanMode.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00140ccc"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::SoundInfo::GetPanMode() const replacing the accepted C provider src/nw4c/snd/snd_func_00140ccc.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__SoundInfo_GetPanCurve.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00140cf0"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::SoundInfo::GetPanCurve() const replacing the accepted C provider src/nw4c/snd/snd_func_00140cf0.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__SoundInfo_IsFrontBypass.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00140d1c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::SoundInfo::IsFrontBypass() const replacing the accepted C provider src/nw4c/snd/snd_func_00140d1c.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__SoundInfo_GetActorPlayerId.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00140d40"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::SoundInfo::GetActorPlayerId() const replacing the accepted C provider src/nw4c/snd/snd_func_00140d40.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__SoundInfo_GetWaveSoundInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00140d6c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::SoundInfo::GetWaveSoundInfo() const replacing the accepted C provider src/nw4c/snd/snd_func_00140d6c.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__SoundInfo_GetPlayerPriority.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00140d78"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::SoundInfo::GetPlayerPriority() const replacing the accepted C provider src/nw4c/snd/snd_func_00140d78.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__SoundInfo_GetSequenceSoundInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00140da0"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::SoundInfo::GetSequenceSoundInfo() const replacing the accepted C provider src/nw4c/snd/snd_func_00140da0.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__ReadFileInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00140e14"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFileReader::ReadFileInfo(unsigned int, nw::snd::SoundArchive::FileInfo*, int) const replacing the accepted C provider src/sdk2/func_00140e14.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__ReadWaveArchiveInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00140e88"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFileReader::ReadWaveArchiveInfo(unsigned int, nw::snd::SoundArchive::WaveArchiveInfo*) const replacing the accepted C provider src/nw4c/snd/snd_func_00140e88.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__detail_GetWaveArchiveIdTable.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00140ec4"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::detail_GetWaveArchiveIdTable(unsigned int) const replacing the accepted C provider src/nw4c/snd/snd_func_00140ec4.c"
+  },
+  {
+   "source": "src/nw4c/snd_BankFile__InfoBlockBody_GetWaveIdTable.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00140fc0"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::BankFile::InfoBlockBody::GetWaveIdTable() const replacing the accepted C provider src/nw4c/snd/snd_func_00140fc0.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__OpenExtStreamImpl.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00143df4"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::OpenExtStreamImpl(void*, int, char const*, void*, int, unsigned int) const replacing the accepted C-view provider src/nw4c/snd/snd_sound_archive_open_stream.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetFileInfo.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00144114"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetFileInfo(unsigned int) const replacing the accepted C provider src/nw4c/snd/snd_func_00144114.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetWaveArchiveInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00144140"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetWaveArchiveInfo(unsigned int) const replacing the accepted C provider src/nw4c/snd/snd_func_00144140.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetSoundGroupInfoReferenceTable.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014417c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetSoundGroupInfoReferenceTable() const replacing the accepted C provider src/nw4c/snd/snd_func_0014417c.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__WaveArchiveInfo_GetWaveCount.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00144188"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::WaveArchiveInfo::GetWaveCount() const replacing the accepted C provider src/nw4c/snd/snd_func_00144188.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__FileInfo_GetExternalFileInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001441a8"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::FileInfo::GetExternalFileInfo() const replacing the accepted C provider src/nw4c/snd/snd_func_001441a8.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__FileInfo_GetInternalFileInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001441f8"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::FileInfo::GetInternalFileInfo() const replacing the accepted C provider src/nw4c/snd/snd_func_001441f8.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__ReadPlayerInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014a298"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::ReadPlayerInfo(unsigned int, nw::snd::SoundArchive::PlayerInfo*) const replacing the accepted C-view provider src/sdk2/func_0014a298.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__detail_GetFileCount.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014a35c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::detail_GetFileCount() const replacing the accepted C provider src/nw4c/snd/snd_func_0014a35c.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__GetFileCount.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014a364"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFileReader::GetFileCount() const replacing the accepted C provider src/nw4c/snd/snd_func_0014a364.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__GetPlayerCount.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014a378"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::GetPlayerCount() const replacing the accepted C-view provider src/wave7/func_0014a378.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__GetPlayerCount.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014a380"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFileReader::GetPlayerCount() const replacing the accepted C-view provider src/checkpoint12/intake-r32/archive_player_counts/func_0014a380.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__ReadPlayerInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014a394"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFileReader::ReadPlayerInfo(unsigned int, nw::snd::SoundArchive::PlayerInfo*) const replacing the accepted C-view provider src/checkpoint12/intake-r32/archive_player_counts/func_0014a380.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__ReadSoundArchivePlayerInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014a3c4"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFileReader::ReadSoundArchivePlayerInfo(nw::snd::SoundArchive::SoundArchivePlayerInfo*) const replacing the accepted C-view provider src/checkpoint12/intake-r32/archive_player_counts/func_0014a380.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__PlayerInfo_GetPlayerHeapSize.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014c23c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::PlayerInfo::GetPlayerHeapSize() const replacing the accepted C provider src/nw4c/snd/snd_func_0014c23c.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetPlayerInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014c25c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetPlayerInfo(unsigned int) const replacing the accepted C provider src/nw4c/snd/snd_func_0014c25c.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetFileInfoReferenceTable.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014c298"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetFileInfoReferenceTable() const replacing the accepted C provider src/nw4c/snd/snd_func_0014c298.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetSoundArchivePlayerInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014c2a4"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetSoundArchivePlayerInfo() const replacing the accepted C provider src/nw4c/snd/snd_func_0014c2a4.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetPlayerInfoReferenceTable.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014c2b0"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetPlayerInfoReferenceTable() const replacing the accepted C provider src/nw4c/snd/snd_func_0014c2b0.c"
+  },
+  {
+   "source": "src/nw4c/snd_BankFileReader__Initialize.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0015276c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::BankFileReader::Initialize(void const*) replacing the accepted C-view provider src/sdk2/func_0015276c.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__GetItemLabel.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0016a938"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::GetItemLabel(unsigned int) const replacing the accepted C-view provider src/wave6/func_0016a938.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__ReadSoundArchivePlayerInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00181334"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::ReadSoundArchivePlayerInfo(nw::snd::SoundArchive::SoundArchivePlayerInfo*) const replacing the accepted C-view provider src/sdk2/func_00181334.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__detail_OpenFileStream.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00181eac"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::detail_OpenFileStream(unsigned int, void*, int, void*, int, char const*, unsigned int) replacing the accepted C-view provider src/nw4c/snd/snd_sound_archive_open_stream.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetSoundGroupInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00182760"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetSoundGroupInfo(unsigned int) const replacing the accepted C provider src/nw4c/snd/snd_func_00182760.c"
+  },
+  {
+   "source": "src/nw4c/snd_Util__BitFlag_GetValue.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0018279c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::Util::BitFlag::GetValue(unsigned int*, unsigned int) const replacing the accepted C-view provider src/checkpoint12/intake-r17/068-nf220/func_001f1af4_shared.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetSoundInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0018341c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetSoundInfo(unsigned int) const replacing the accepted C provider src/nw4c/snd/snd_func_0018341c.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__ReadWaveArchiveInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00183eb0"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::ReadWaveArchiveInfo(unsigned int, nw::snd::SoundArchive::WaveArchiveInfo*) const replacing the accepted C-view provider src/retries/func_00183eb0.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_WaveSoundFileReader__WaveSoundFileReader.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00185820"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::WaveSoundFileReader::WaveSoundFileReader(void const*) replacing the accepted C provider src/wave18/func_00185820.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__detail_ReadWaveSoundInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00185884"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::detail_ReadWaveSoundInfo(unsigned int, nw::snd::SoundArchive::WaveSoundInfo*) const replacing the accepted C-view provider src/wave18/func_00185884.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__ReadSoundInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001858dc"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::ReadSoundInfo(unsigned int, nw::snd::SoundArchive::SoundInfo*) const replacing the accepted C-view provider src/checkpoint10/func_001858dc_recovery.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_BankFileReader__GetWaveIdTable.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00185a6c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::BankFileReader::GetWaveIdTable() const replacing the accepted C provider src/nw4c/snd/snd_func_00185a6c.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__ReadBankInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00185aec"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::ReadBankInfo(unsigned int, nw::snd::SoundArchive::BankInfo*) const replacing the accepted C-view provider src/retries/func_00185aec.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__ReadSequenceSoundInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00185b44"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::ReadSequenceSoundInfo(unsigned int, nw::snd::SoundArchive::SequenceSoundInfo*) const replacing the accepted C-view provider src/wave18/func_00185b44.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__IsAvailable.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0018d850"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::IsAvailable() const replacing the accepted C provider src/nw4c/snd/snd_func_0018d850.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__detail_ReadGroupInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f16f8"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::detail_ReadGroupInfo(unsigned int, nw::snd::SoundArchive::GroupInfo*) const replacing the accepted C-view provider src/checkpoint10/func_001f16f8_recovery.cpp"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__detail_ReadStreamSoundInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f1750"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::detail_ReadStreamSoundInfo(unsigned int, nw::snd::SoundArchive::StreamSoundInfo*) const replacing the accepted C provider src/nw4c/snd/snd_sound_archive_read_stream_info.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__detail_ReadStreamSoundInfo2.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f17a8"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::detail_ReadStreamSoundInfo2(unsigned int, nw::snd::SoundArchive::StreamSoundInfo2*) const replacing the accepted C provider src/nw4c/snd/snd_sound_archive_read_stream_ext_info.c"
+  },
+  {
+   "source": "src/nw4c/snd_WaveSoundFile__WaveSoundData_GetWaveSoundInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f1904"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::WaveSoundFile::WaveSoundData::GetWaveSoundInfo() const replacing the accepted C provider src/nw4c/snd/snd_func_001f1904.c"
+  },
+  {
+   "source": "src/nw4c/snd_WaveSoundFile__WaveSoundInfo_GetLpfFreq.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f1910"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::WaveSoundFile::WaveSoundInfo::GetLpfFreq() const replacing the accepted C provider src/nw4c/snd/snd_func_001f1910.c"
+  },
+  {
+   "source": "src/nw4c/snd_WaveSoundFile__WaveSoundInfo_GetAdshrCurve.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f1a20"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::WaveSoundFile::WaveSoundInfo::GetAdshrCurve() const replacing the accepted C provider src/nw4c/snd/snd_WaveSoundFile_GetDefaultAdshrCurve.c"
+  },
+  {
+   "source": "src/nw4c/snd_WaveSoundFile__WaveSoundInfo_GetBiquadType.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f1a58"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::WaveSoundFile::WaveSoundInfo::GetBiquadType() const replacing the accepted C provider src/nw4c/snd/snd_func_001f1a58.c"
+  },
+  {
+   "source": "src/nw4c/snd_WaveSoundFile__WaveSoundInfo_GetBiquadValue.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f1a80"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::WaveSoundFile::WaveSoundInfo::GetBiquadValue() const replacing the accepted C provider src/nw4c/snd/snd_func_001f1a80.c"
+  },
+  {
+   "source": "src/nw4c/snd_WaveSoundFile__WaveSoundInfo_GetSurroundPan.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f1aa8"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::WaveSoundFile::WaveSoundInfo::GetSurroundPan() const replacing the accepted C provider src/nw4c/snd/snd_func_001f1aa8.c"
+  },
+  {
+   "source": "src/nw4c/snd_WaveSoundFile__WaveSoundInfo_GetPan.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f1ad0"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::WaveSoundFile::WaveSoundInfo::GetPan() const replacing the accepted C provider src/nw4c/snd/snd_func_001f1ad0.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetGroupInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f2030"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetGroupInfo(unsigned int) const replacing the accepted C provider src/nw4c/snd/snd_func_001f2030.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetItemStringId.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f206c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetItemStringId(unsigned int) const replacing the accepted C provider src/nw4c/snd/snd_func_001f206c.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__InfoBlockBody_GetWaveArchiveInfoReferenceTable.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f22ac"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::InfoBlockBody::GetWaveArchiveInfoReferenceTable() const replacing the accepted C provider src/nw4c/snd/snd_func_001f22ac.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__StreamSoundInfo_GetTrackInfoTable.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f22c4"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::StreamSoundInfo::GetTrackInfoTable() const replacing the accepted C provider src/nw4c/snd/snd_func_001f22c4.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__StreamSoundInfo_GetStreamSoundExtension.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f22e0"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::StreamSoundInfo::GetStreamSoundExtension() const replacing the accepted C provider src/nw4c/snd/snd_func_001f22e0.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__StringBlockBody_GetString.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f2308"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::StringBlockBody::GetString(unsigned int) const replacing the accepted C provider src/nw4c/snd/snd_func_001f2308.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__LegacyStreamSoundInfo_GetLoopEndFrame.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f2334"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::LegacyStreamSoundInfo::GetLoopEndFrame() const replacing the accepted C provider src/nw4c/snd/snd_func_001f2334.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__LegacyStreamSoundInfo_GetLoopStartFrame.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f2354"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::LegacyStreamSoundInfo::GetLoopStartFrame() const replacing the accepted C provider src/nw4c/snd/snd_func_001f2354.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__LegacyStreamSoundInfo_GetStreamType.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f2374"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::LegacyStreamSoundInfo::GetStreamType() const replacing the accepted C provider src/nw4c/snd/snd_func_001f2374.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__LegacyStreamSoundInfo_GetTrackInfoTable.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f239c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::LegacyStreamSoundInfo::GetTrackInfoTable() const replacing the accepted C provider src/nw4c/snd/snd_func_001f239c.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__LegacyStreamSoundInfo_IsLoop.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f23b8"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::LegacyStreamSoundInfo::IsLoop() const replacing the accepted C provider src/nw4c/snd/snd_func_001f23b8.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__SoundInfo_GetStreamSoundInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f23ec"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::SoundInfo::GetStreamSoundInfo() const replacing the accepted C provider src/nw4c/snd/snd_func_001f23ec.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__SoundInfo_GetLegacyStreamSoundInfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f23f8"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFile::SoundInfo::GetLegacyStreamSoundInfo() const replacing the accepted C provider src/nw4c/snd/snd_func_001f23f8.c"
+  },
+  {
+   "source": "src/nw4c/snd_WaveSoundFileReader__ReadWaveSoundInfo.cpp",
+   "profile": "sdk",
+   "functions": [
+    "func_001f2700"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::WaveSoundFileReader::ReadWaveSoundInfo(nw::snd::internal::WaveSoundInfo*, unsigned int) const replacing the accepted C provider src/retries/func_001f2700.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__GetItemLabel.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f2ac8"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFileReader::GetItemLabel(unsigned int) const replacing the accepted C provider src/nw4c/snd/snd_func_001f2ac8.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__GetWaveArchiveCount.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f2b90"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::SoundArchive::GetWaveArchiveCount() const replacing the accepted C provider src/nw4c/snd/snd_func_001f2b90.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__GetWaveArchiveCount.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f2b98"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFileReader::GetWaveArchiveCount() const replacing the accepted C provider src/nw4c/snd/snd_func_001f2b98.c"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__ReadStreamSoundInfo2.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f2e3c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::SoundArchiveFileReader::ReadStreamSoundInfo2(unsigned int, nw::snd::SoundArchive::StreamSoundInfo2*) const replacing the accepted C provider src/wave12/func_001f2e3c.c"
+  },
+  {
+   "source": "src/nw4c/snd_BankFile__InfoBlockBody_GetInstrumentReferenceTable.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f4500"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::BankFile::InfoBlockBody::GetInstrumentReferenceTable() const replacing the accepted C provider src/nw4c/snd/snd_func_001f4500.c"
+  },
+  {
+   "source": "src/nw4c/snd_BankFile__VelocityRegion_GetKeyGroup.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f450c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::BankFile::VelocityRegion::GetKeyGroup() const replacing the accepted C provider src/nw4c/snd/snd_func_001f450c.c"
+  },
+  {
+   "source": "src/nw4c/snd_BankFile__VelocityRegion_GetAdshrCurve.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f4538"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::BankFile::VelocityRegion::GetAdshrCurve() const replacing the accepted C provider src/nw4c/snd/snd_BankFile_VelocityRegion_GetAdshrCurve.c"
+  },
+  {
+   "source": "src/nw4c/snd_BankFile__VelocityRegion_GetOriginalKey.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f4574"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::BankFile::VelocityRegion::GetOriginalKey() const replacing the accepted C provider src/nw4c/snd/snd_func_001f4574.c"
+  },
+  {
+   "source": "src/nw4c/snd_BankFile__VelocityRegion_IsIgnoreNoteOff.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f459c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::BankFile::VelocityRegion::IsIgnoreNoteOff() const replacing the accepted C provider src/nw4c/snd/snd_func_001f459c.c"
+  },
+  {
+   "source": "src/nw4c/snd_BankFile__VelocityRegion_GetRegionParameter.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f45c8"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::BankFile::VelocityRegion::GetRegionParameter() const replacing the accepted C provider src/nw4c/snd/snd_func_001f45c8.c"
+  },
+  {
+   "source": "src/nw4c/snd_BankFile__VelocityRegion_GetInterpolationType.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f45e0"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::BankFile::VelocityRegion::GetInterpolationType() const replacing the accepted C provider src/nw4c/snd/snd_func_001f45e0.c"
+  },
+  {
+   "source": "src/nw4c/snd_BankFile__VelocityRegion_GetPan.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f460c"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::BankFile::VelocityRegion::GetPan() const replacing the accepted C provider src/nw4c/snd/snd_func_001f460c.c"
+  },
+  {
+   "source": "src/nw4c/snd_BankFile__VelocityRegion_GetVolume.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f46a8"
+   ],
+   "author": "claude-snd",
+   "reason": "nw::snd::internal::BankFile::VelocityRegion::GetVolume() const replacing the accepted C provider src/nw4c/snd/snd_func_001f46a8.c"
+  },
+  {
+   "source": "src/nw4c/snd_BankFile__DEFAULT_ADSHR_CURVE.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00210900"
+   ],
+   "author": "v9a04",
+   "reason": "revised: defines the shared BankFile::DEFAULT_ADSHR_CURVE (was a SoundEnvelope data_002437f8); profile game -> middleware; initializer renamed __sti___17_func_00210900_cpp"
+  },
+  {
+   "source": "src/nw4c/snd_WaveSoundFile__DEFAULT_ADSHR_CURVE.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0021443c"
+   ],
+   "author": "v9a07",
+   "reason": "revised: defines the shared WaveSoundFile::DEFAULT_ADSHR_CURVE (was a SoundEnvelope data_0024380a); profile game -> middleware; initializer renamed __sti___17_func_0021443c_cpp"
+  },
+  {
+   "source": "src/nw4c/snd_SoundDataManager__GetRequiredMemSize.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00143f04"
+   ],
+   "author": "PackSnd",
+   "reason": "nw::snd::SoundDataManager::GetRequiredMemSize(const SoundArchive*) const (upstream body; name bound by c043) replacing the accepted C provider src/nw4c/snd/snd_func_00143f04.c, whose C view SoundChannelState stood for this SoundDataManager"
+  },
+  {
+   "source": "src/nw4c/snd/snd_SoundArchivePlayer_SequenceNoteOnCallback_NoteOn.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001d1c10"
+   ],
+   "author": "w24e",
+   "reason": "revised: -> .cpp; calls SoundArchive::IsAvailable (was C func_0018d850 over SoundArchivePlayerView)"
+  },
+  {
+   "source": "src/nw4c/snd_PlayerHeapDataManager__Initialize.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001d4124"
+   ],
+   "author": "PackSnd",
+   "reason": "nw::snd::internal::PlayerHeapDataManager::Initialize(const SoundArchive*) (upstream body; name bound by c043-nw4c-names-r3) replacing the accepted C-view provider src/wave16/func_001d4124.cpp (CachedSoundLoaderState view)"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveLoader__SetSoundArchive.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001d4174"
+   ],
+   "author": "PackSnd",
+   "reason": "nw::snd::internal::SoundArchiveLoader::SetSoundArchive(const SoundArchive*) (upstream body) replacing the accepted C provider src/wave8/func_001d4174.c (SoundArchiveRequestState/ArchiveHandle view), which the native name already bound"
   }
  ]
 }

@@ -874,3 +874,13 @@ delta is now `+122` / `-8`.
 Other r3 changes: the candidate file and this document carry the `-r3` suffix
 (`config/candidates/c042-snd-native-family-r3.json`, same `126` units and `117` moves; checkpoint name and
 description updated).
+
+## Post-review corrections (seq 37 finalize)
+
+Both blind reviews (`claude-c042r3-a`, `claude-c042r3-b`) returned `PASS_WITH_QUALIFICATIONS` with no blocker or major finding. Open items, none with a byte effect:
+
+- **a-F02 (qualification):** 19 of the 122 added `config/names.json` keys are project-chosen names on retail-only `nw::snd` members and data that the pinned upstream does not declare (the `GetItemPrefetchFileId` members, `ReadStreamSoundInfo2`, the `LegacyStreamSoundInfo` getters, `BankFileReader::Initialize`, the two `DEFAULT_ADSHR_CURVE` objects and their siblings). A native member definition needs a symbol to link; each entry's evidence says "retail-only member; project name". Recorded as a qualification of this checkpoint: the seq 36 rule (no project names on library internals) applies where an upstream name exists.
+- **b-F01:** the inherited C-views table also misses `SoundArchiveFileReader::SoundArchiveFileReader()` at `0x00149374` (`StreamDecodeState`), `SoundDataManager::GetFileAddressFromTable` at `0x001f1864` (`PointerTableOwner`), `PlayerHeapDataManager::GetFileAddressFromTable` at `0x001f27c0` (`ObjectLookupW19G`), the `MemorySoundArchive::MemoryFileStream` Tell/CanRead/CanSeek/GetSize views (`MemoryInputStream`), and the four `RomSoundArchive::RomFileStream` Read/Seek/Tell/GetSize views (which name `+0x40` four different ways). They are retired with the next sound-library checkpoint.
+- **a-F01:** `ORIGINAL BUG:` labels follow two rules: `func_0016a888`'s was withdrawn for an asserted index, while `func_001f2700` keeps one for the same trigger and `func_00185a88` / `func_0015276c` keep theirs for malformed files. One rule is chosen and applied to all four in the next sound-library checkpoint.
+- **a-F03:** a native `const void *Util::IsLoadedWaveArchive(...)` for `0x0016a888` matches `0xa4` under `middleware` with one names key, so the disclosed two-model qualification can be removed then too.
+- **b notes:** the two `__sti___` initializer entries keep c010's stale "Native spelling" wording; seq 36 did add game names at 12 of the reopened R1 callers (the doc says it touches none); three R1 callers are C functions at addresses that carry native `nw::snd` names from seq 34; `func_00192ec8`'s prototype in `func_0010a704` misnames LoadData's last two parameters. `scene_12_init.cpp` re-matches with both `removed_initializers.c` and `training_initialize_grouped_reset.cpp` as extra sources.
