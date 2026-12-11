@@ -3,6 +3,10 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: standalone UTF-8 and relative include normalization.
+ * Modified 2026-12-10: internal::SoundFileManager has a virtual destructor ahead of GetFileAddress,
+ *   as in the retail build: SoundDataManager::GetFileAddressImpl (0x001f1800 and its this-adjusting
+ *   copy 0x001f4dd8) calls m_pFileManager->GetFileAddress through vtable offset 8
+ *   (ldr r2, [r1, #8] at 0x001f181c / 0x001f4df4), after the two destructor slots.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_SOUND_DATA_MANAGER_H_
@@ -23,6 +27,7 @@ namespace internal {
 class SoundFileManager
 {
 public:
+    virtual ~SoundFileManager() {}
     virtual const void* GetFileAddress(SoundArchive::FileId fileId) const = 0;
     virtual const void* GetFileWaveDataAddress(SoundArchive::FileId fileId) const = 0;
 };

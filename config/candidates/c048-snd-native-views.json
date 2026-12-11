@@ -1,0 +1,159 @@
+{
+ "schema_version": 1,
+ "checkpoint": "c048-snd-native-views",
+ "description": "Native nw::snd archive/reader views (on c047-fable-wave1 129820e66 over c046-wave6 / c045-astra-wave-r2 / finalized seq 37): +2 new functions (SoundDataManager::InvalidateData 0x1d01dc, SoundArchive::SetExternalFileRoot 0x1469cc; 484 B) and 10 accepted functions moved from C views and game names to native nw::snd members: SoundArchiveFileReader ctor/Initialize/SetInfoBlock, SoundArchiveFile::FileHeader::GetInfoBlockSize/Offset, SoundDataManager::detail_GetFileAddress and GetFileAddressImpl (with its thunk; were EventDispatcher/EventRoute::dispatch), the wave-sound Util::IsLoadedWaveArchive (0x16a888, second model retired) and the RomSoundArchive::LoadHeader C view retyped onto the native reader. Retires the StreamDecodeState, SoundFileProvider, SoundArchiveHeader, SoundContainerFile, MemoryFileReaderW9J/MemoryFileHeaderW9J and EventDispatcher/EventRoute views; one ORIGINAL BUG rule for the snd reader units.",
+ "units": [
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__SoundArchiveFileReader.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00149374"
+   ],
+   "author": "SndViews",
+   "reason": "moved: native nw::snd::internal::SoundArchiveFileReader::SoundArchiveFileReader() replacing the accepted C view over StreamDecodeState"
+  },
+  {
+   "source": "src/nw4c/snd_SoundDataManager__detail_GetFileAddress.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0016a92c"
+   ],
+   "author": "SndViews",
+   "reason": "moved: native nw::snd::SoundDataManager::detail_GetFileAddress(u32) const replacing the accepted extern \"C\" view over SoundFileProvider"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__Initialize.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00147054"
+   ],
+   "author": "SndViews",
+   "reason": "moved: native nw::snd::internal::SoundArchiveFileReader::Initialize(const void*) replacing the accepted view over SoundArchiveHeader"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__FileHeader_GetInfoBlockSize.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014766c"
+   ],
+   "author": "SndViews",
+   "reason": "moved: native nw::snd::internal::SoundArchiveFile::FileHeader::GetInfoBlockSize() const replacing the accepted view over SoundContainerFile"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFile__FileHeader_GetInfoBlockOffset.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001476ac"
+   ],
+   "author": "SndViews",
+   "reason": "moved: native nw::snd::internal::SoundArchiveFile::FileHeader::GetInfoBlockOffset() const replacing the accepted view over SoundContainerFile"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchiveFileReader__SetInfoBlock.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001470bc"
+   ],
+   "author": "SndViews",
+   "reason": "moved: native nw::snd::internal::SoundArchiveFileReader::SetInfoBlock(const void*) replacing the accepted C view over MemoryFileReaderW9J"
+  },
+  {
+   "source": "src/nw4c/snd/snd_RomSoundArchive_LoadHeader.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00143b28"
+   ],
+   "author": "SndViews",
+   "reason": "moved and revised: the RomSoundArchive::LoadHeader C view reads the native SoundArchiveFileReader embedded in its object (was a union pun of SoundContainerFile and MemoryFileReaderW9J) and calls FileHeader::GetInfoBlockOffset/GetInfoBlockSize and SetInfoBlock natively; profile sdk -> middleware (the retyped body MISMATCHes under sdk and game)"
+  },
+  {
+   "source": "src/nw4c/snd_Util__IsLoadedWaveArchive_WaveSoundFile.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0016a888"
+   ],
+   "author": "SndViews",
+   "reason": "moved: native nw::snd::internal::Util::IsLoadedWaveArchive(const void*, u32, const SoundArchive&, const SoundArchiveLoader&) with its retail const void* result, replacing the C-linkage func_0016a888 (second model retired)"
+  },
+  {
+   "source": "src/nw4c/snd_SoundDataManager__GetFileAddressImpl.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f1800",
+    "func_001f4dd8"
+   ],
+   "author": "SndViews",
+   "reason": "moved: native nw::snd::SoundDataManager::GetFileAddressImpl(u32) const and its non-virtual thunk, replacing the game-named views EventDispatcher::dispatch / EventRoute::dispatch (src/wave14/func_001f1800.cpp, src/wave14/func_001f4dd8.cpp)"
+  },
+  {
+   "source": "src/nw4c/snd_SoundDataManager__InvalidateData.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001d01dc"
+   ],
+   "author": "SndViews",
+   "reason": "NEW: nw::snd::SoundDataManager::InvalidateData(const void*, const void*) (retail body)"
+  },
+  {
+   "source": "src/nw4c/snd_SoundArchive__SetExternalFileRoot.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001469cc"
+   ],
+   "author": "SndViews",
+   "reason": "NEW: nw::snd::SoundArchive::SetExternalFileRoot(const char*) (upstream body)"
+  }
+ ],
+ "moves": [
+  {
+   "function": "func_00143b28",
+   "from": "src/sdk2/func_00143b28.cpp",
+   "to": "src/nw4c/snd/snd_RomSoundArchive_LoadHeader.cpp"
+  },
+  {
+   "function": "func_00147054",
+   "from": "src/checkpoint11/sound_archive_header-r5.cpp",
+   "to": "src/nw4c/snd_SoundArchiveFileReader__Initialize.cpp"
+  },
+  {
+   "function": "func_001470bc",
+   "from": "src/nw4c/snd/snd_func_001470bc.c",
+   "to": "src/nw4c/snd_SoundArchiveFileReader__SetInfoBlock.cpp"
+  },
+  {
+   "function": "func_0014766c",
+   "from": "src/wave9/func_0014766c.cpp",
+   "to": "src/nw4c/snd_SoundArchiveFile__FileHeader_GetInfoBlockSize.cpp"
+  },
+  {
+   "function": "func_001476ac",
+   "from": "src/wave9/func_001476ac.cpp",
+   "to": "src/nw4c/snd_SoundArchiveFile__FileHeader_GetInfoBlockOffset.cpp"
+  },
+  {
+   "function": "func_00149374",
+   "from": "src/nw4c/snd/snd_func_00149374.c",
+   "to": "src/nw4c/snd_SoundArchiveFileReader__SoundArchiveFileReader.cpp"
+  },
+  {
+   "function": "func_0016a888",
+   "from": "src/checkpoint10/func_0016a888.cpp",
+   "to": "src/nw4c/snd_Util__IsLoadedWaveArchive_WaveSoundFile.cpp"
+  },
+  {
+   "function": "func_0016a92c",
+   "from": "src/wave8/func_0016a92c.cpp",
+   "to": "src/nw4c/snd_SoundDataManager__detail_GetFileAddress.cpp"
+  },
+  {
+   "function": "func_001f1800",
+   "from": "src/wave14/func_001f1800.cpp",
+   "to": "src/nw4c/snd_SoundDataManager__GetFileAddressImpl.cpp"
+  },
+  {
+   "function": "func_001f4dd8",
+   "from": "src/wave14/func_001f4dd8.cpp",
+   "to": "src/nw4c/snd_SoundDataManager__GetFileAddressImpl.cpp"
+  }
+ ]
+}

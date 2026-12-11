@@ -40,12 +40,6 @@ extern "C" {
 SoundLoaderState *func_001d4324(SoundLoaderState *loader);
 void func_001d0324(DirectSoundLoaderState *owner);
 extern const SoundLoaderVTable data_00224810;
-/* [INFERENCE] The wave loader looks the wave archive up through the native loader.
- * The wave-archive reader, the WaveSoundFileReader constructor and ReadNoteInfo,
- * and SoundArchive::ReadWaveArchiveInfo it calls are native providers. */
-const void *func_0016a888(const void *file, unsigned index,
-                         const nw::snd::SoundArchive *archive,
-                         const nw::snd::internal::SoundArchiveLoader *loader);
 }
 #endif
 

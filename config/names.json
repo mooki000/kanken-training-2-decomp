@@ -2806,10 +2806,6 @@
       "address": 2355132,
       "evidence": "c039: guard of the native local static bss_00290cb8 in func_001aff94 (src/game/dictionary/dictionary_choice_collection.cpp): its pool word 0x001b0044 holds 0x0023efbc and is loaded at 0x001aff94, 0x001affa8 and 0x001b0030 (guard test, __cxa_guard_acquire argument, released guard); the whole-function MATCH retains this guard-section relocation. [INFERENCE] Native local-static identity."
     },
-    "_ZN10EventRoute8dispatchEP11RoutedEvent": {
-      "address": 2051544,
-      "evidence": "scratch/integrator/c008/match-pre-merge/func_001f4dd8/func_001f4dd8.result.json: native definition MATCH at the bound address; class name [INFERENCE]."
-    },
     "_ZN10LayerOwner10initializeEv": {
       "address": 2010184,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r4064/match/func_001eac48/paired_ordered/game/func_001eac48.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
@@ -3313,10 +3309,6 @@
     "_ZN14W17TexturePane7destroyEv": {
       "address": 1899644,
       "evidence": "[INFERENCE] Native C++ name; Own emitted definition is rederived at its bound catalogue identity for c009. The original nondeleting texture-pane destructor assigns its class dispatch table and returns the result of base destruction; method naming is [INFERENCE]."
-    },
-    "_ZN15EventDispatcher8dispatchEP11RoutedEvent": {
-      "address": 2037760,
-      "evidence": "scratch/integrator/c008/match-pre-merge/func_001f1800/func_001f1800.result.json: native definition MATCH at the bound address; class name [INFERENCE]."
     },
     "_ZN15LargeEventOwnerD1Ev": {
       "address": 2029592,
@@ -4853,8 +4845,8 @@
     },
     "_ZN2nw3snd12SoundArchive19SetExternalFileRootEPKc": {
       "address": 1337804,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SoundArchive.cpp:226: strlen, copies into the external-root buffer and appends / when missing - SoundArchive::SetExternalFileRoot; called with the directory part of the path at the end of RomSoundArchive::Open."
+      "kind": "function",
+      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SoundArchive.cpp:226: strlen, copies into the external-root buffer and appends / when missing - SoundArchive::SetExternalFileRoot; called with the directory part of the path at the end of RomSoundArchive::Open. Credited 2026-12-10 (c048) by src/nw4c/snd_SoundArchive__SetExternalFileRoot.cpp (upstream body); sole caller bl at 0x00143d0c in RomSoundArchive::Open (0x00143bd0); kind unmatched_function -> function."
     },
     "_ZN2nw3snd12SoundArchive8FinalizeEv": {
       "address": 1900900,
@@ -4908,8 +4900,8 @@
     },
     "_ZN2nw3snd16SoundDataManager14InvalidateDataEPKvS3_": {
       "address": 1901020,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 snd/snd_SoundDataManager.cpp:105: slot 2 of nw::snd::SoundDataManager vtable 0x2244f4 (vptr set by named SoundDataManager::SoundDataManager()) = slot 2 of compiled upstream _ZTVN2nw3snd16SoundDataManagerE."
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 snd/snd_SoundDataManager.cpp:105: slot 2 of nw::snd::SoundDataManager vtable 0x2244f4 (vptr set by named SoundDataManager::SoundDataManager()) = slot 2 of compiled upstream _ZTVN2nw3snd16SoundDataManagerE. Credited 2026-12-10 (c048) by src/nw4c/snd_SoundDataManager__InvalidateData.cpp (retail body: upstream's file-table pass, then a pass over every individually loaded wave archive: bl 0x001f2b90 GetWaveArchiveCount, bl 0x00183eb0 ReadWaveArchiveInfo, GetFileAddressFromTable through vtable slot 4 (ldr r2, [r0, #0x10] at 0x001d0294), WaveArchiveFileReader(file, true) (bl 0x00183c84), GetWaveFile/SetWaveFile (bl 0x00183bfc / 0x00183bc8)); kind unmatched_function -> function."
     },
     "_ZN2nw3snd16SoundDataManagerC1Ev": {
       "address": 1325084,
@@ -11832,6 +11824,21 @@
       "address": 1307036,
       "kind": "function",
       "evidence": "NW4C 15ddb56 gfx/gfx_RenderContext.cpp:409 RenderContext::ActivateFog(): the unchanged upstream body compiles to all 0x1a8 bytes at 0x0013f19c (fable-lane2 match); it tail-calls nw::gfx::GraphicsDevice::ActivateLookupTable(lut, LUT_TARGET_FOG) at 0x001820d4."
+    },
+    "_ZN2nw3snd8internal4Util19IsLoadedWaveArchiveEPKvjRKNS0_12SoundArchiveERKNS1_18SoundArchiveLoaderE": {
+      "address": 1484936,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::snd::internal::Util::IsLoadedWaveArchive(const void* wsdFile, u32 index, const SoundArchive&, const SoundArchiveLoader&): the member is declared in upstream include/nw/snd/snd_Util.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd with a bool result (body snd_Util.cpp:691); the retail result is the note's wave file (WaveArchiveFileReader::GetWaveFile, NULL when its wave archive is not loaded), project-declared in include/nw/snd/snd_Util.h. Body: WaveSoundFileReader on the wave-sound file, ReadNoteInfo of note 0, mgr.detail_GetFileAddressByItemId (bl 0x0016a29c), arc.ReadWaveArchiveInfo (bl 0x00183eb0) and WaveArchiveFileReader::GetWaveFile. Callers: bl at 0x001d5720 and 0x001d575c in WaveSound::DataLoadTask::Execute (0x001d5694; upstream snd_WaveSound.cpp:177 calls the member there) and bl at 0x001d0530 in 0x001d03b0; each passes r0/r1 = file/index, r2 = the archive, r3 = the SoundArchiveLoader base and tests the pointer result. Credited as func_0016a888 by src/nw4c/snd_Util__IsLoadedWaveArchive_WaveSoundFile.cpp (c048; was the C-linkage func_0016a888 in src/checkpoint10/func_0016a888.cpp)."
+    },
+    "_ZNK2nw3snd16SoundDataManager18GetFileAddressImplEj": {
+      "address": 2037760,
+      "kind": "function",
+      "evidence": "[INFERENCE] nw::snd::SoundDataManager::GetFileAddressImpl(SoundArchive::FileId) const: declared in upstream include/nw/snd/snd_SoundDataManager.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd (body snd_SoundDataManager.cpp:142). Primary vtable slot 5 of nw::snd::SoundDataManager (vtable 0x002244ec, cell 0x00224508 = 0x001f1800); the body asks m_pFileManager (+0x21c) through its vtable (ldr r2, [r1, #8] at 0x001f181c), then SoundArchiveLoader::GetFileAddressFromSoundArchive on the loader base (add r0, r4, #0xc; bl 0x001f261c at 0x001f1834/0x001f1838), then tail-calls GetFileAddressFromTable through vtable slot 4 (ldr r2, [r0, #0x10] at 0x001f1850), as upstream. Re-keyed 2026-12-10 (c048) from the game name EventDispatcher::dispatch(RoutedEvent*) (c008, class name [INFERENCE]). Credited by src/nw4c/snd_SoundDataManager__GetFileAddressImpl.cpp."
+    },
+    "_ZThn12_NK2nw3snd16SoundDataManager18GetFileAddressImplEj": {
+      "address": 2051544,
+      "kind": "function",
+      "evidence": "[INFERENCE] non-virtual thunk to nw::snd::SoundDataManager::GetFileAddressImpl(SoundArchive::FileId) const (this - 12, the SoundArchiveLoader base): secondary vtable slot 4 of nw::snd::SoundDataManager (cell 0x00224524 = 0x001f4dd8, after the offset-to-top word 0xfffffff4 at 0x0022450c); ARMCC emits it with the member definition as a full copy of the body on the adjusted object (sub r4, r0, #0xc), the same instructions as 0x001f1800. Re-keyed 2026-12-10 (c048) from the game name EventRoute::dispatch(RoutedEvent*) (c008, class name [INFERENCE]). Credited by src/nw4c/snd_SoundDataManager__GetFileAddressImpl.cpp."
     }
   }
 }

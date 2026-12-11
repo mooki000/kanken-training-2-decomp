@@ -10,6 +10,8 @@
  *   result of 0x0016a708 (src/nw4c/snd_Util__IsLoadedWaveArchive.cpp).
  * Modified 2026-12-10: the wave-sound IsLoadedWaveArchive overload returns the retail result of
  *   0x0016a888 (a wave-file pointer), which keeps its address name (src/checkpoint10/func_0016a888.cpp).
+ * Modified 2026-12-10 (c048): that overload is now defined natively at 0x0016a888
+ *   (src/nw4c/snd_Util__IsLoadedWaveArchive_WaveSoundFile.cpp); its comment below is updated.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_UTIL_H_
@@ -49,9 +51,9 @@ public:
 
     static const void* GetWaveFile(u32 waveArchiveId, u32 waveIndex, const SoundArchive& arc, const SoundArchivePlayer& player);
     static const void* GetWaveFile(u32 waveArchiveId, u32 waveIndex, const SoundArchive& arc, const PlayerHeapDataManager* mgr);
-    // Retail ([INFERENCE] 0x0016a888, defined under its address name): the upstream wsdFile/index overload
-    // returns WaveArchiveFileReader::GetWaveFile of the note's wave (NULL when its archive is not
-    // loaded) instead of bool.
+    // Retail (0x0016a888): the upstream wsdFile/index overload returns
+    // WaveArchiveFileReader::GetWaveFile of the note's wave (NULL when its archive is not loaded)
+    // instead of bool.
     static const void* IsLoadedWaveArchive(const void* wsdFile, u32 index, const SoundArchive& arc, const SoundArchiveLoader& mgr);
     // Retail (0x0016a708): the upstream overload's bankFile, arc and mgr, preceded by two out
     // parameters, with an int status. [INFERENCE] out-parameter names.

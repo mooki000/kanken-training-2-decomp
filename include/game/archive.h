@@ -50,11 +50,6 @@ extern unsigned func_001f1f4c(const struct ArchiveFile *file);
 extern bool func_001f1ebc(const struct ArchiveFile *file);
 extern bool func_001f1ed8(const struct ArchiveFile *file);
 
-struct SoundContainerFile {
-    unsigned char reserved00[0x14];
-    struct ArchiveBlockReference blocks[3];
-};
-
 struct ArchiveBlockHeader {
     unsigned signature;                    /* 0x00 */
     unsigned char reserved04[4];
@@ -80,9 +75,6 @@ struct WordPair {
 
 /* ARMCC C++ clients use these fixed prefixes only. C's zero-size flexible tails
  * describe the following serialized storage without changing either ABI layout. */
-
-extern unsigned func_0014766c(const struct SoundContainerFile *file);
-extern unsigned func_001476ac(const struct SoundContainerFile *file);
 
 /* [INFERENCE] Natural callers consume the returned result-object pointer. */
 extern struct WordPair *func_00194a34(struct WordPair *out, unsigned result);

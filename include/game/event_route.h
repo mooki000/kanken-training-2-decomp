@@ -9,12 +9,7 @@ struct BinaryVersionReader;
 struct CommandVector;
 struct DrawCommandState;
 struct DrawTextureBinding;
-struct EventDispatcher;
-struct EventReceiver;
-struct EventRoute;
-struct PrimaryEventDispatcher;
 struct RelativeReference;
-struct RoutedEvent;
 union SecondaryCommandBuffer;
 union VertexCommandBuffer;
 
@@ -96,53 +91,12 @@ struct BinaryVersionReader {
 };
 
 #ifdef __cplusplus
-class EventReceiver {
-public:
-    virtual void slot00();
-    virtual void slot01();
-    virtual bool receive(RoutedEvent *event);
-};
-#endif
-
-#ifdef __cplusplus
-class EventRoute {
-public:
-    virtual void slot00();
-    EventReceiver *receiver;
-    void dispatch(RoutedEvent *event);
-};
-#endif
-
-#ifdef __cplusplus
-class PrimaryEventDispatcher {
-public:
-    virtual void slot00();
-    virtual void slot01();
-    virtual void slot02();
-    virtual void slot03();
-    virtual void receive(RoutedEvent *event);
-    unsigned char reserved04[8];
-};
-#endif
-
-#ifdef __cplusplus
-class EventDispatcher : public PrimaryEventDispatcher, public EventRoute {
-public:
-    unsigned char reserved14[0x208];
-    EventReceiver *priority_receiver;
-    void dispatch(RoutedEvent *event);
-    void deliver(RoutedEvent *event);
-};
-#endif
-
-#ifdef __cplusplus
 extern "C" {
 #endif
 extern unsigned *func_0016b42c(struct DrawCommandState *state, unsigned *commands);
 extern unsigned *func_0016b27c(struct DrawCommandState *state, unsigned *commands, const struct DrawTextureBinding *binding, unsigned reset);
 extern unsigned *func_001dad48(struct DrawCommandState *state, unsigned *commands, unsigned flags);
 extern const unsigned data_0021c2d8[];
-bool func_001f261c(struct EventRoute *route, struct RoutedEvent *event);
 extern unsigned *func_00165684(struct DrawCommandState *state, unsigned *commands);
 extern unsigned *func_001dacf8(struct DrawCommandState *state, unsigned *commands, unsigned flags);
 extern const struct BinaryReferenceTable *func_001f1f64(const struct BinaryTableBlock *block);

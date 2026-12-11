@@ -11,7 +11,6 @@ struct ResourceFontView;
 struct ResourceOwner;
 struct ResourceState001d0164;
 struct StreamCriticalSection;
-struct StreamDecodeState;
 struct StreamMutex;
 struct X03PendingCommand;
 
@@ -26,13 +25,6 @@ struct X03PendingCommand {
     unsigned words[128];
 };
 
-
-struct StreamDecodeState {
-    unsigned char reserved00[0x38];
-    unsigned first;
-    unsigned second;
-    unsigned third;
-};
 
 #ifdef __cplusplus
 class ForwardedFileStream {
@@ -98,7 +90,6 @@ extern struct ResourceState001d0164 *func_001d017c(struct ResourceState001d0164 
 extern unsigned func_0012d40c(unsigned *detail);
 extern unsigned func_0012d424(struct X03PendingCommand *command);
 extern void func_0014856c(struct InputSessionContext *object);
-extern struct StreamDecodeState *func_00149374(struct StreamDecodeState *state);
 extern void func_00180860(struct AudioTaskManager *manager);
 extern bool func_001f1fe0(const struct ForwardingFileStream *object);
 extern bool func_001f1ff0(const struct ForwardingFileStream *object);

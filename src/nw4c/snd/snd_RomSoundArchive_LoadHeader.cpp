@@ -4,11 +4,16 @@ static inline Result access_result(const SoundArchiveLoaderStateW9J *state)
     return state->file.result;
 }
 
+/* [INFERENCE] nw::snd::RomSoundArchive::LoadHeader(void*, unsigned long) (named in
+ * config/names.json), kept as a C view of its object (game/sound_archive_loader.h; the native
+ * class does not compile here). The INFO block's offset and size come from the native archive
+ * reader's file header (SoundArchiveFile::FileHeader::GetInfoBlockOffset/GetInfoBlockSize), and
+ * the loaded block is handed to SoundArchiveFileReader::SetInfoBlock. */
 extern "C" int func_00143b28(SoundArchiveLoaderW9J *loader, void *buffer,
                               unsigned capacity)
 {
-    unsigned offset = func_001476ac(&loader->state.container.info);
-    unsigned size = func_0014766c(&loader->state.container.info);
+    s32 offset = loader->state.reader.GetInfoBlockOffset();
+    u32 size = loader->state.reader.GetInfoBlockSize();
     if (size > capacity)
         return 0;
     int seek_ok = func_00146dfc(&loader->state.file, offset, 0);
@@ -24,7 +29,6 @@ extern "C" int func_00143b28(SoundArchiveLoaderW9J *loader, void *buffer,
     }
     if (transferred != size)
         return 0;
-    func_001470bc(&loader->state.container.memory,
-        static_cast<const MemoryFileHeaderW9J *>(buffer));
+    loader->state.reader.SetInfoBlock(buffer);
     return 1;
 }
