@@ -2,6 +2,14 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-10 — names and re-homing `c040-names-rehome-r4` accepted (seq 36 — 3,191 functions / 435.2 KB live)
+
+**Accepted:** seq 36 (`c040-names-rehome-r4`) is a readability checkpoint: no new functions, credit unchanged at **3,191 / 4,545 functions (`70.21%`) / 435,172 / 1,120,082 B (`38.85%`)**.
+- **What landed:** 120 accepted units (125 functions, 13,912 B) moved from legacy folders to descriptive `src/{sdk,hwr,engine,game}/<area>/` paths as byte-identical renames; +315 evidence-backed `[INFERENCE]` names and 6 renames of accepted names so each receiver type has one prefix. Across four rounds 59 proposed names were dropped, every one that sat on a NintendoWare or CTR-SDK internal among them; library code keeps address names or exact upstream names only.
+- **Reviews & known issues:** `claude-c040r4-a` and `claude-c040r4-b` both `PASS_WITH_QUALIFICATIONS`, 0 blockers; names read against source 203 and 321, error rates 0/203 and 3/321 (prefix inconsistencies only). Open, no byte effect: two synthetic owner views (`SelectionOwner`, `ChoiceGridState`) still give one receiver a second prefix; twin `func_0010264c` unnamed (`docs/known-issues-c040-names-rehome-r4.md`, post-review corrections).
+- **Readability:** rehomed `2,317 / 3,122` units (`74.22%`), descriptive filenames `76.52%`, semantic names `1,836 / 4,545` (`40.40%`).
+- **Next:** `c042-snd-native-family-r2` (+12 functions), `c045-astra-wave-r2` (+29), `c046-wave6` (+9), all composed on this checkpoint.
+
 ## 2026-12-07 — header-drift re-ports `c041-drift-wave` accepted (seq 35 — 3,191 functions / 435.2 KB live)
 
 **Accepted:** **3,191 / 4,545 functions (`70.21%`) / 435,172 / 1,120,082 B (`38.85%`)** through seq 35 (`c041-drift-wave`, `+24` brand-new functions / `+12,704 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).
