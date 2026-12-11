@@ -1028,3 +1028,14 @@ No `ORIGINAL BUG:` comment is added or changed. The moved units carry their acce
 - Candidate build `pk-c040-names-rehome-r4-try1` (`--fresh --jobs 6`, machine-wide heavy lock): **PASS**. All `3,191` credited functions (`435,172 B`) match; `code.bin` and ExeFS `.code` are identical to the originals. The receipt binds this tree's names overlay and its composed ledger.
 - `git diff --check` clean; no ROM bytes, keys, disassembly or compilers are committed (ledgers, argcheck JSON and
   builds stay in git-ignored `scratch/` and `build/`).
+
+## Post-review corrections (seq 36 finalize)
+
+Both blind reviews (`claude-c040r4-a`, `claude-c040r4-b`) returned `PASS_WITH_QUALIFICATIONS` with no blocker or major finding. Corrections and open items, none with a byte effect:
+
+- **b-F03:** the list of dropped library-function units already sitting in `src/engine/` misses two earlier drops, `func_001409c0` (`src/engine/layout/animation_resource_get_count.c`) and `func_00182744` (`src/engine/system/sys_safe_memcpy.c`); the true count is 13, not 11. Both return to library folders with a later re-homing pass.
+- **b-F01 / b-F02:** `Exam_GetSelectedId` and `Exam_ClearSelectionFlag` act on the `W19SelectionPanel` component through the synthetic `SelectionOwner` view, and `ChoiceGrid_ActivateEntryObjects` acts on `W11jItemController` through the synthetic `ChoiceGridState` view; each receiver therefore carries a second prefix. They are renamed when the views are retired (c046-wave6 already retires `SelectionOwner` in favour of `W19SelectionPanel`).
+- **a-F05 / b note:** the byte-identical twins `func_0010264c` (of `ResourceEventPool_Destroy`) and `func_0015d6bc` (of `Notification_Post`) are still unnamed.
+- **a-F04:** three `Display_` wrapper statements say "no catalogued call site" although the preceding function falls through into each; `WindowMotion_InitDescriptorTables` also fills `data_00246a28`. Evidence wording only.
+- **a-F06:** the file-rename rule does not explain why 10 `user_settings_*` files and `widget_controller_set_slot_enabled.c` keep their names; they are left as they are.
+- **a-F07 / b note:** five moved units (`func_0016de90` among them) and three new names match only under the older SDK/middleware compiler profiles; both reviewers judged their bodies game or engine code.
