@@ -280,7 +280,8 @@ def model_use_summary(receipt: dict) -> dict:
         removed = unit.get("removed_callees", [])
         special = unit.get("removed_special_members", [])
         t3 = unit.get("t3_actions", [])
-        if callers or pools or removed or special or t3:
+        u2 = unit.get("u2_actions", [])
+        if callers or pools or removed or special or t3 or u2:
             uses[unit["source"]] = {
                 "r1_callers": callers,
                 "l1_functions": sorted(unit.get("functions", [])) if pools else [],
@@ -290,6 +291,7 @@ def model_use_summary(receipt: dict) -> dict:
                     "removed_special_members": special,
                     "linker_section_rewrites": unit.get("linker_section_rewrites", [])} if special else {}),
                 **({"t3_functions": sorted(unit.get("functions", [])), "t3_actions": t3} if t3 else {}),
+                **({"u2_functions": sorted(unit.get("functions", [])), "u2_actions": u2} if u2 else {}),
             }
     return uses
 
@@ -303,7 +305,9 @@ def t3_identity(receipt: dict) -> tuple:
     stable = ("source", "source_sha256", "headers_sha256", "profile", "flags", "compiler", "functions")
     return receipt["inputs"], [
         (tuple(u[k] for k in stable), [{k: v for k, v in a.items() if k != "object"} for a in u["t3_actions"]],
-         u["t3_witness_comparisons"]) for u in receipt["units"]]
+         u["t3_witness_comparisons"],
+         *([[{k: v for k, v in a.items() if k != "object"} for a in u["u2_actions"]]] if "u2_actions" in u else []))
+        for u in receipt["units"]]
 
 
 def t3_unit_valid(unit: dict, digest) -> bool:
@@ -361,6 +365,37 @@ def t3_unit_valid(unit: dict, digest) -> bool:
                 or not digest(row.get("sha256")) or row["sha256"] != row.get("original_sha256")):
             return False
     return True
+
+
+def u2_unit_valid(unit: dict) -> bool:
+    """v23 U2 receipt structure: one well-formed absence-proved action per removed function section."""
+    count, actions = unit.get("u2_authorization_count"), unit.get("u2_actions")
+    if type(count) is not int or not isinstance(actions, list) or len(actions) != count:
+        return False
+    indices = []
+    for a in actions:
+        proof = a.get("absence") if isinstance(a, dict) else None
+        if (not isinstance(proof, dict) or a.get("action") != "U2_unreferenced" or a.get("unit") != unit["source"]
+                or a.get("input_kind") != "object" or not isinstance(a.get("object"), str) or not a["object"]
+                or not isinstance(a.get("section"), str) or not a["section"].startswith("i.")
+                or not isinstance(a.get("symbols"), list) or a["section"][2:] not in a["symbols"]
+                or not all(isinstance(s, str) and s for s in a["symbols"])
+                or not all(type(a.get(k)) is int and a[k] > 0 for k in ("size", "section_index"))
+                or proof.get("possible_placements") != 0 or proof.get("alignment") != 4
+                or not all(type(proof.get(k)) is int and proof[k] > 0
+                           for k in ("text_size", "instruction_prefix", "text_address"))
+                or proof.get("bound_tail_fields") != 0 or type(proof.get("fixed_words")) is not int
+                or not 0 < proof["fixed_words"] <= proof["instruction_prefix"] // 4
+                or not proof["instruction_prefix"] <= a["size"] <= proof["text_size"]
+                or not isinstance(a.get("unwind_sections", []), list)):
+            return False
+        indices.append(a["section_index"])
+        for row in a.get("unwind_sections", []):
+            if (not isinstance(row, dict) or type(row.get("section_index")) is not int or row["section_index"] <= 0
+                    or type(row.get("size")) is not int or row["size"] <= 0 or not isinstance(row.get("section"), str)):
+                return False
+            indices.append(row["section_index"])
+    return len(indices) == len(set(indices))
 
 
 def build_receipt_scope_valid(receipt: dict, model: str, *, allow_legacy_full: bool = False) -> bool:
@@ -430,6 +465,10 @@ def build_receipt_scope_valid(receipt: dict, model: str, *, allow_legacy_full: b
                 or not all(digest(inputs["harness_sha256"].get(path))
                            for path in linker_models.V22_BUILD_HARNESS)
                 or not all(unit.get("cache_hit") is False and t3_unit_valid(unit, digest) for unit in units)):
+            return False
+    if linker_models.LINKER_MODELS[model].unreferenced_functions:
+        if (inputs.get("u2_stage") != "direct-absence-proof-foreign-veto"
+                or not all(u2_unit_valid(unit) for unit in units)):
             return False
     if not linker_models.LINKER_MODELS[model].per_unit_u1:
         return True
@@ -621,10 +660,12 @@ def prepare(name: str, candidates_path: Path, allow_unchecked_cpp: bool = False,
         fn: {"source": source, "rules": [
             rule for rule, functions in (("R1", use["r1_callers"]), ("L1", use["l1_functions"]),
                                          ("U1", use.get("u1_functions", [])),
-                                         ("T3", use.get("t3_functions", []))) if fn in functions]}
+                                         ("T3", use.get("t3_functions", [])),
+                                         ("U2", use.get("u2_functions", []))) if fn in functions]}
         for source, use in model_uses.items() if model_changes
         for fn in sorted(set(use["r1_callers"]) | set(use["l1_functions"])
-                         | set(use.get("u1_functions", [])) | set(use.get("t3_functions", [])))
+                         | set(use.get("u1_functions", [])) | set(use.get("t3_functions", []))
+                         | set(use.get("u2_functions", [])))
     }
     changed_units = set(candidates_sources) | set(revised_units)
     linker_rewrites, dependency_reviews = linker_review_summary(

@@ -488,6 +488,15 @@ def _arm_flag_effects(insn) -> tuple[int, int]:
     return needed, defined
 
 
+def _arm_may_set_flags(insn) -> int:
+    """R1-C (v23): every NZCV flag one A32 instruction may write if it executes, whatever its condition.
+
+    A class outside the modeled set may write any flag; `_arm_flag_effects` gives the rest."""
+    if insn.id not in _ARM_SWITCH_MODELED_IDS and insn.id not in _ARM_SWITCH_EXTENSIONS:
+        return _FLAGS_ALL
+    return _arm_flag_effects(insn)[1]
+
+
 def _arm_word(insn) -> int:
     return struct.unpack("<I", insn.bytes)[0]
 
@@ -849,7 +858,8 @@ def arm_call_abi_context(instructions: dict, site: int, arguments: set[int], con
                          entries: set[int] | None = None, call_sites: set[int] | None = None,
                          words: dict[int, int] | None = None, *, bounded_switches: bool = False,
                          indirect_tail_calls: bool = False, switch_index_extensions: bool = False,
-                         arithmetic_nzcv: bool = False) -> str:
+                         arithmetic_nzcv: bool = False, conditional_arguments: bool = False,
+                         call_condition: int = cs_arm.ARM_CC_AL) -> str:
     """Conservative whole-caller CFG filter, not evidence of a historical helper's identity.
 
     An input is defined in the preceding four straight-line words on every incoming path,
@@ -870,6 +880,10 @@ def arm_call_abi_context(instructions: dict, site: int, arguments: set[int], con
     call reached before all four flags are defined also continues to its not-taken successor with the
     flags that path defined (registers still end there, as in every older model). Otherwise the
     flags are one unit, defined by an unconditional instruction the decoder says writes CPSR.
+    Only v23's `conditional_arguments` (R1-C) lets the candidate's conditional BL (`call_condition`) take an
+    argument from a setup-window instruction carrying exactly that condition, when neither it nor any
+    instruction between it and the site may write a flag the condition tests: the call then runs exactly
+    when the definition did.
     """
     if site not in instructions:
         return "arguments_not_materialised"
@@ -900,13 +914,16 @@ def arm_call_abi_context(instructions: dict, site: int, arguments: set[int], con
     for address in reachable:
         for following in successors[address]:
             predecessors[following].append(address)
+    tested = (_ARM_CONDITION_FLAGS.get(call_condition, 0)
+              if conditional_arguments and call_condition not in (cs_arm.ARM_CC_AL, cs_arm.ARM_CC_INVALID) else 0)
     for argument in arguments:
         # remaining counts the bounded straight-line setup window; clean tracks whether the
-        # register could still be the caller's own incoming parameter after that window ends.
-        pending, seen = [(site, 4, True)], set()
+        # register could still be the caller's own incoming parameter after that window ends;
+        # touched (R1-C only) collects the flags an instruction between this point and the site may write.
+        pending, seen = [(site, 4, True, 0)], set()
         while pending:
-            address, remaining, clean = pending.pop()
-            state = address, remaining, clean
+            address, remaining, clean, touched = pending.pop()
+            state = address, remaining, clean, touched
             if state in seen:
                 continue
             seen.add(state)
@@ -925,13 +942,16 @@ def arm_call_abi_context(instructions: dict, site: int, arguments: set[int], con
                 window = remaining if flow == "other" and previous + insn.size == address else 0
                 wrote = set(insn.regs_access()[1])
                 unchanged = clean
+                may_set = _arm_may_set_flags(insn) if tested else 0
                 if argument in wrote:
                     if window and insn.cc in (cs_arm.ARM_CC_AL, cs_arm.ARM_CC_INVALID):
                         continue  # this definition dominates this incoming path within the window
+                    if window and tested and insn.cc == call_condition and not (touched | may_set) & tested:
+                        continue  # R1-C: the same condition on the same flags, so defined whenever the call runs
                     unchanged = False
                     if not window:
                         return "arguments_not_materialised"
-                pending.append((previous, max(0, window - 1), unchanged))
+                pending.append((previous, max(0, window - 1), unchanged, touched | may_set))
     pending = [(following, _ARM_CALLER_SAVED, 0) for following in successors[site]]
     seen = set()
     flag_effects: dict[int, tuple[int, int]] = {}
@@ -1098,8 +1118,9 @@ class ObjectFile:
                 raise LinkError(f"{path}: not an ARM relocatable object")
             self.input_section_count = elf.num_sections()
             if vfe_annotations:
-                from vfe import annotations
+                from vfe import annotations, annotations_v23
                 self.vfe_tables, self.vfe_nonalloc_targets, self.vfe_calls = annotations(elf)
+                self.vfe23 = annotations_v23(elf)  # read only by v23 rules; v22 reads the three fields above
             self.section_origins = {index: self.origin for index in range(self.input_section_count)}
             self.sections: dict[int, Section] = {}
             # Zero-sized allocated sections cannot be placed, but can still retain dependencies.
@@ -1718,6 +1739,7 @@ class InPlaceLinker:
         self.removed_special_members: list[dict] = []
         self._unreferenced_sections: dict[int, dict] = {}
         self.t3_members: list[dict] = []
+        self.u2_members: list[dict] = []  # v23 U2 removals, beside T3's in the same projection
         self.t3_removed: set[int] = set()
         self._t3_projection: ObjectFile | None = None
 
@@ -2909,7 +2931,10 @@ class InPlaceLinker:
                                                     call_sites, words, bounded_switches=self.model.bounded_switches,
                                                     indirect_tail_calls=self.model.indirect_tail_calls,
                                                     switch_index_extensions=self.model.switch_index_extensions,
-                                                    arithmetic_nzcv=self.model.arithmetic_nzcv) != "consistent"
+                                                    arithmetic_nzcv=self.model.arithmetic_nzcv,
+                                                    conditional_arguments=self.model.conditional_arguments,
+                                                    call_condition=next(_ARM.disasm(struct.pack("<I", word), site, 1)).cc
+                                                    ) != "consistent"
                             or next((kind for offset, kind in reversed(section.mapping) if offset <= rel.offset), "$a") != "$a"):
                         decision = None
                 if decision is None:
@@ -2931,11 +2956,13 @@ class InPlaceLinker:
 
     def _t3_candidate(self, obj: ObjectFile) -> bool:
         """Cheap dispatch only: unbound tables and groups without zero virtuals need no direct probe."""
-        if not self.model.witnessed_vfe or not getattr(obj, "vfe_tables", None):
+        tables = (getattr(obj, "vfe23", {}).get("tables") if self.model.vtable_chain_annotations
+                  else getattr(obj, "vfe_tables", None))
+        if not self.model.witnessed_vfe or not tables:
             return False
         ro = self.image.layout.rodata
         for symbol in obj.defined_globals():
-            if symbol.name not in obj.vfe_tables or symbol.kind != "STT_OBJECT":
+            if symbol.name not in tables or symbol.kind != "STT_OBJECT":
                 continue
             binding = self.resolver.lookup(symbol.name)
             if binding is not None and ro.address <= binding.address <= ro.address + ro.size - symbol.size:
@@ -2944,6 +2971,12 @@ class InPlaceLinker:
                     return True
         return False
 
+    def _u2_candidate(self, obj: ObjectFile, names: dict[str, int]) -> bool:
+        """Cheap dispatch only (v23 U2): the object defines a function no binding names."""
+        return (self.model.unreferenced_functions and getattr(obj, "vfe23", None) is not None
+                and any(fn.name not in names and self.resolver.lookup(fn.name) is None
+                        for fn in obj.defined_functions()))
+
     def prepare_unit_u1(self, obj: ObjectFile) -> tuple[ObjectFile, set[int]]:
         """Decide removals only on the owning direct object, never on the combined graph."""
         if not self.model.per_unit_u1:
@@ -2951,10 +2984,10 @@ class InPlaceLinker:
         if (not isinstance(getattr(obj, "origin", None), ObjectOrigin) or obj.origin.kind != "object"
                 or getattr(obj, "combination_depth", None) != 0):
             raise LinkError("U1 refused by scope: per-unit preparation requires its own direct compiled object")
-        self.t3_members, self.t3_removed = [], set()
-        if self._t3_candidate(obj):
+        self.t3_members, self.t3_removed, self.u2_members = [], set(), []
+        if self._t3_candidate(obj) or self._u2_candidate(obj, {}):
             # A unit may rely on other units for ordinary placement. Only a complete, successful
-            # direct T3 link may change its inputs; a failed probe grants no elimination.
+            # direct T3/U2 link may change its inputs; a failed probe grants no elimination.
             probe = InPlaceLinker(self.image, self.functions, self.resolver, self.bss, self.model,
                                   self.literal_model, self.retention_roots)
             try:
@@ -2965,7 +2998,7 @@ class InPlaceLinker:
                 projection = probe._t3_projection
                 if projection is not None:
                     self.t3_removed = obj.sections.keys() - projection.sections.keys()
-                    self.t3_members = probe.t3_members
+                    self.t3_members, self.u2_members = probe.t3_members, probe.u2_members
                     obj = projection
         self.rewrites, self.removed_callees, self.removed_special_members = [], [], []
         self._removed_sections, self._removed_unwind, self._unreferenced_sections = {}, {}, {}
@@ -3000,11 +3033,13 @@ class InPlaceLinker:
         the caller can report per-function differences. Branches the linker model rewrote instead of
         relocating are listed in `self.rewrites` (reset by each call).
         """
-        self._t3_projection, self.t3_members = None, []
+        self._t3_projection, self.t3_members, self.u2_members = None, [], []
         baseline_error = None
-        if self._t3_candidate(obj):
+        t3_candidate = self._t3_candidate(obj)
+        if t3_candidate or self._u2_candidate(obj, names_to_address or {}):
             baseline = InPlaceLinker(self.image, self.functions, self.resolver, self.bss,
-                                     replace(self.model, witnessed_vfe=False), self.literal_model, self.retention_roots)
+                                     replace(self.model, witnessed_vfe=False, unreferenced_functions=False),
+                                     self.literal_model, self.retention_roots)
             try:
                 linked = baseline.link(obj, names_to_address)
             except LinkError as error:
@@ -3021,11 +3056,14 @@ class InPlaceLinker:
         if self.model.complete_symbol_resolution:
             obj = obj.resolve_definitions(nonallocated_comdat_signatures=self.model.nonallocated_comdat_signatures)
         self._retained_sections = self._retention_sections(obj) if self.model.removed_inline else {}
-        t3 = []
+        t3, u2 = [], []
         if baseline_error is not None:
-            from vfe import stage
-            obj, t3 = stage(self, obj, names_to_address or {})
-            if not t3:
+            from vfe import stage, stage_unreferenced
+            if t3_candidate:
+                obj, t3 = stage(self, obj, names_to_address or {})
+            if self.model.unreferenced_functions:
+                obj, u2 = stage_unreferenced(self, obj, names_to_address or {})
+            if not t3 and not u2:
                 raise baseline_error
         self._unreferenced_sections = self._unreferenced_destructors(obj, names_to_address or {})
         self._removed_sections = self._candidate_only_callees(obj, names_to_address or {})
@@ -3101,8 +3139,9 @@ class InPlaceLinker:
                     or len(witness[1]) != action["witness_size"]
                     or witness[1] != self._read_original(witness[0].base, len(witness[1]), "T3 retained destructor")):
                 raise LinkError("T3: retained destructor differs in bytes or complete extent")
-        if t3:
-            self._t3_projection, self.t3_members = obj, t3
+        if t3 or u2:
+            self._t3_projection, self.t3_members, self.u2_members = obj, t3, u2
         self.removed_special_members.extend(t3)
+        self.removed_special_members.extend(u2)
         self.rewrites.extend(SectionElimination(row["section_index"], row) for row in self.removed_special_members)
         return linked

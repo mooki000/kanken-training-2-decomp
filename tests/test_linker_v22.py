@@ -287,6 +287,26 @@ class PerFlagWalkTest(unittest.TestCase):
                     if policy.removed_inline and not policy.arithmetic_nzcv:
                         self.assertEqual(walk(words, model), frozen, model)
 
+    def test_an_unconditional_call_ends_the_flags_and_any_conditional_removed_site_is_a_conditional_call(self):
+        # claude-v22r3-a F02: an ordinary call that stays ends the flag walk, as it ends registers.
+        movs, tst, bl, ldrsbne = 0xe1b05000, 0xe3100001, 0xeb000010, 0x11d000d0
+        rows = [('movs; bl; bcs', [LD, movs, bl, branch(2), RET, RET], set(), 'consistent', 'consistent')]
+        # claude-v22r3-b F02: a second candidate site is a call barrier whatever its instruction; conditional, its
+        # not-taken path keeps only what this path defined (`ldrsbne r0, [r0]` is the inlined getter word).
+        rows += [('movs; ldrsbne site; bcs', [LD, movs, ldrsbne, branch(2), RET, RET], {base.BASE + 8}, 'reads_flags', 'reads_flags'),
+                 ('tst; ldrsbne site; bgt', [LD, tst, ldrsbne, branch(12), RET, RET], {base.BASE + 8}, 'reads_flags', 'consistent'),
+                 ('movs; ldrsbne site; beq', [LD, movs, ldrsbne, branch(0), RET, RET], {base.BASE + 8}, 'consistent', 'reads_flags')]
+        for label, words, sites, v22, frozen in rows:
+            for model, policy in inplace.LINKER_MODELS.items():
+                if not policy.removed_inline:
+                    continue
+                with self.subTest(label, model=model):
+                    self.assertEqual(inplace.arm_call_abi_context(
+                        decode(words), base.BASE, {R0}, AL, None, {base.BASE, *sites}, {},
+                        bounded_switches=policy.bounded_switches, indirect_tail_calls=policy.indirect_tail_calls,
+                        switch_index_extensions=policy.switch_index_extensions, arithmetic_nzcv=policy.arithmetic_nzcv),
+                        v22 if policy.arithmetic_nzcv else frozen)
+
 
 class RemovedCallLinkTest(unittest.TestCase):
     """R1-F1 through the public linker: the removed signed getter links only where its flag proof holds."""

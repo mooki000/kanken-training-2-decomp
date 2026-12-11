@@ -119,22 +119,43 @@ def check_u1_group_closure(objects: list, units: list[dict], plans: list[dict], 
     checker._check_destructor_group_copies(original_combined, affected)
 
 
-def check_t3_composition(objects, plans):
-    """A foreign original input may veto a direct T3 proof, never complete one."""
+def record_only_type_reference(foreign, name):
+    """v23: an input names `name` only as a type of its recognized function call records (`.arm_vfe_vcallinfo`)."""
+    census = (getattr(foreign, "vfe23", None) or {}).get("nonalloc")
+    if census is None:
+        return False
+    for section in (foreign.sections | getattr(foreign, "dependency_sections", {})).values():
+        for relocation in section.relocs:
+            if name in (relocation.symbol.name, getattr(relocation.reference, "name", None)):
+                return False
+    roles = [role for _, target, _, role in census if target == name]
+    return bool(roles) and all(role == "callinfo" for role in roles)
+
+
+def check_t3_composition(objects, plans, model=None):
+    """A foreign original input may veto a direct T3 or U2 proof, never complete one."""
+    typed = model is not None and model.typed_call_records
+    record_only = model is not None and model.record_only_type_references
     for owner, (original, plan) in enumerate(zip(objects, plans)):
-        actions = plan["t3_actions"]
-        if not actions:
+        actions, unreferenced = plan["t3_actions"], plan.get("u2_actions", [])
+        if not actions and not unreferenced:
             continue
         removed = plan["t3_removed"]
+        u2_removed = {row["section_index"] for a in unreferenced
+                      for row in ({"section_index": a["section_index"]}, *a.get("unwind_sections", []))}
         protected = removed | {a[k] for a in actions for k in ("table_section", "witness_section")}
         groups = {original.sections[i].comdat for i in protected} - {None}
         erased = {s.name for s in original.symbols if s.shndx in removed and s.name
                   and s.bind in ("STB_GLOBAL", "STB_WEAK")}
         kept = {s.name for s in original.symbols if s.shndx in protected - removed and s.name
                 and s.bind in ("STB_GLOBAL", "STB_WEAK")}
-        # Dependencies assumed external by RTTI/unwind recognition must stay external.
-        external = {r.symbol.name for i in removed for r in original.sections[i].relocs
+        # Dependencies assumed external by RTTI/unwind recognition must stay external. A U2 body's calls are
+        # wildcards of its absence proof, so only its own unwind companions' personality references count.
+        external = {r.symbol.name for i in removed - u2_removed for r in original.sections[i].relocs
                     if r.symbol.shndx == "SHN_UNDEF" and r.symbol.name}
+        external |= {r.symbol.name for a in unreferenced for row in a.get("unwind_sections", [])
+                     for r in original.sections[row["section_index"]].relocs
+                     if r.symbol.shndx == "SHN_UNDEF" and r.symbol.name}
         classes = [(vfe.ancestry(original, "_ZTI" + a["vtable"][4:]), a["slot_index"]) for a in actions]
         for other, foreign in enumerate(objects):
             if owner == other:
@@ -143,17 +164,23 @@ def check_t3_composition(objects, plans):
                 raise BuildError("foreign linker directive or ELF entry prevents T3")
             if any(g.signature in groups for g in foreign.group_declarations):
                 raise BuildError("foreign COMDAT declaration overlaps a T3 proof")
-            calls = getattr(foreign, "vfe_calls", None)
-            if calls is None or None in calls.values():
-                raise BuildError("foreign virtual-call annotation record is missing or not understood; it prevents T3")
-            if any(vfe.may_call(entries, chain, known, [slot])
-                   for (chain, known), slot in classes for _, entries in calls.values()):
-                raise BuildError("foreign virtual-call record may use the eliminated slot; it vetoes T3")
+            if actions:
+                calls = ((getattr(foreign, "vfe23", None) or {}).get("calls") if typed
+                         else getattr(foreign, "vfe_calls", None))
+                if calls is None or None in calls.values():
+                    raise BuildError("foreign virtual-call annotation record is missing or not understood; it prevents T3")
+                if any(vfe.may_call(entries, chain, known, [slot])
+                       for (chain, known), slot in classes for _, entries in calls.values()):
+                    raise BuildError("foreign virtual-call record may use the eliminated slot; it vetoes T3")
             for s in foreign.symbols:
                 supplies_external = s.name in external and s.shndx != "SHN_UNDEF"
                 if not supplies_external and s.bind == "STB_LOCAL" and s.shndx != "SHN_UNDEF":
                     continue
                 if supplies_external or s.name in erased or s.name in kept:
+                    if (record_only and actions and not supplies_external and s.name not in kept
+                            and s.shndx == "SHN_UNDEF" and s.name.startswith("_ZTI")
+                            and record_only_type_reference(foreign, s.name)):
+                        continue  # its call records were read above: they may not call the eliminated slot
                     raise BuildError(f"foreign reference or definition {s.name!r} vetoes T3")
 
 
@@ -204,6 +231,8 @@ def prepare_unit_objects(objects: list, units: list[dict], image, functions: dic
                       "actions": [rewrite.record() for rewrite in local.rewrites]})
         if model.witnessed_vfe:
             plans[-1].update(t3_actions=local.t3_members, t3_removed=local.t3_removed)
+            if model.unreferenced_functions:
+                plans[-1].update(u2_actions=local.u2_members)
     defined_names = {symbol.name for obj in objects for symbol in obj.defined_symbols()}
     for owner, (original, plan) in enumerate(zip(objects, plans)):
         if not plan["removed"]:
@@ -231,7 +260,7 @@ def prepare_unit_objects(objects: list, units: list[dict], image, functions: dic
     if model.closed_u1_composition:
         check_u1_group_closure(objects, units, plans, image, functions, resolver, model, literal_model)
     if model.witnessed_vfe:
-        check_t3_composition(objects, plans)
+        check_t3_composition(objects, plans, model)
     return prepared, plans
 
 
@@ -413,6 +442,8 @@ def build(name: str, matches_path: Path = MATCHES, fresh: bool = False, jobs: in
                 "t3_actions": plans[owner]["t3_actions"],
                 "t3_witness_comparisons": t3_witnesses(plans[owner], by_input, all_linked, owner, image)}
                if linker.model.witnessed_vfe else {}),
+            **({"u2_authorization_count": len(plans[owner]["u2_actions"]), "u2_actions": plans[owner]["u2_actions"]}
+               if linker.model.unreferenced_functions else {}),
             **({
                 "removed_special_members": [row for row in linker.removed_special_members
                                             if combined.section_owners[row["section_index"]] == owner],
@@ -464,6 +495,7 @@ def build(name: str, matches_path: Path = MATCHES, fresh: bool = False, jobs: in
             "harness_sha256": {p: sha256_file(ROOT / p) for p in
                                (linker_models.V22_BUILD_HARNESS if linker.model.witnessed_vfe else HARNESS)},
             **({"t3_stage": "direct-proof-foreign-veto-aggregate-readback"} if linker.model.witnessed_vfe else {}),
+            **({"u2_stage": "direct-absence-proof-foreign-veto"} if linker.model.unreferenced_functions else {}),
             "linker_model": linker.model.name,
             "literal_model": linker.literal_model,
             "compilers": {c: sha256_file(toolchain.armcc_exe(c)) for c in used},

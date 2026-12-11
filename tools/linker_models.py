@@ -42,6 +42,13 @@ class LinkerModel:
     switch_index_extensions: bool = False  # v21: modeled SXTB/SXTH/UXTB/UXTH effects and exact-range index identity
     witnessed_vfe: bool = False  # direct T3 proof, foreign vetoes and aggregate witness readback
     arithmetic_nzcv: bool = False  # R1-F1: N, Z, C and V tracked separately; a definition is exactly what the instruction writes
+    vtable_chain_annotations: bool = False  # v23 T3: every single-inheritance table annotation (no base, any depth, any order)
+    receiver_copies: bool = False  # v23 T3: the vptr store may go through a plain unconditional `MOV rN, r0` copy of this
+    alias_destructor_cells: bool = False  # v23 T3: a complete-destructor cell may name D2 when D1 is its exact alias
+    typed_call_records: bool = False  # v23 T3: a call-record entry must relocate against a zero-value `_ZTI` STT_OBJECT
+    record_only_type_references: bool = False  # v23 T3: a foreign reference to an erased `_ZTI` only from its call records is no veto
+    conditional_arguments: bool = False  # v23 R1-C: an argument defined under the call's own condition, flags unchanged since
+    unreferenced_functions: bool = False  # v23 U2: drop unbound, unreferenced function sections absent from the image
 
 
 LINKER_MODELS = {m.name: m for m in (
@@ -121,6 +128,11 @@ LINKER_MODELS = {m.name: m for m in (
 _v22 = replace(LINKER_MODELS["armlink5-inline-branchnop-v21"], name="armlink5-inline-branchnop-v22",
                witnessed_vfe=True, arithmetic_nzcv=True)
 LINKER_MODELS[_v22.name] = _v22
+_v23 = replace(_v22, name="armlink5-inline-branchnop-v23", vtable_chain_annotations=True, receiver_copies=True,
+               alias_destructor_cells=True,
+               typed_call_records=True, record_only_type_references=True, conditional_arguments=True,
+               unreferenced_functions=True)
+LINKER_MODELS[_v23.name] = _v23
 DEFAULT_LINKER_MODEL = "armlink5-inline-branchnop-v2"
 # Names recorded by earlier artifacts whose rules are withdrawn: never run again (docs/LINKER.md).
 RETIRED_LINKER_MODELS = {
