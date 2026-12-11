@@ -97,6 +97,8 @@ extern void func_00154f78(struct HandleManager *router, int index,
 extern int func_001672dc(const struct QuestionTable *table, int index);
 extern void func_0016bf80(struct BoundDisplayObject *object, int index, float speed);
 extern void func_00173d90(struct DisplayRegistration *const *slots, int index, int active);
+/* Defined in src/game/exam/exam_new_badge_show.c; no shared declaration existed. */
+extern void func_001c1ddc(struct DisplayRegistration *const *panel, int index, float x, float y);
 extern void func_00177740(const struct MenuItem *metadata, int *first, int *second);
 extern void func_001810e4(struct BoundDisplayObject *object, int index);
 #ifdef __cplusplus

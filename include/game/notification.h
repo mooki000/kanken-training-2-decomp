@@ -124,6 +124,8 @@ extern void func_0016fccc(int selection);
 extern int func_001758d4(void);
 extern void func_001dbb70(int track, unsigned char category, unsigned short x,
                          unsigned short y, unsigned char kind);
+extern int func_001dbaac(unsigned index);
+extern int func_001dc844(int category, int index);
 /* [INFERENCE] Calendar key is a full word, compared with the serialized day. */
 extern int func_00183070(int year, int month, int day);
 extern unsigned char func_001dc100(int year, int month, int day);

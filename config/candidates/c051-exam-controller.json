@@ -1,0 +1,38 @@
+{
+ "schema_version": 1,
+ "checkpoint": "c051-exam-controller",
+ "description": "fable-lane1's second-assignment match packaged on c049-wave7 (58b8c67ab, staged) over finalized seq 40 + c048: +1 frozen-profile function / +3,396 B, ExamScene_ApplyStageChange (func_00178154, was the unmatched label Exam_MainController), and 2 moves (40 B). The SelectionOwner view (a 0xc0-byte shadow of W19SelectionPanel in game/sound_track.h) is retired: its two accepted accessors take W19SelectionPanel and are renamed W19SelectionPanel_GetSelectedValue / W19SelectionPanel_ClearActiveBit (c040 b-F01) with their files. The controller's callee declarations go to their natural headers (item_pages.h, category_progress.h, notification.h, selection.h, selection_components.h, selection_collections.h, display_animation.h): four [INFERENCE] declarations of uncredited callees (func_001642ec, func_0017418c, func_001ae75c, func_00173160) and CategorySummaryEntry, formerly private to record_category_loader_step.c. Output-shaping source spellings (one reused scratch local, case-15 locals, a five-number helper, a goto out of case 3) are commented in the unit.",
+ "units": [
+  {
+   "source": "src/game/exam/exam_scene_apply_stage_change.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00178154"
+   ],
+   "author": "fable-lane1",
+   "reason": "NEW: [INFERENCE] ExamScene_ApplyStageChange (func_00178154, 3,396 B; twin of TrainingScene_ApplyPhaseChange): hides the panels of previous_stages[0] and sets up those of stages[0]; extern \"C\" definition of the accepted game/scene_classes.h declaration. Output-shaping spellings commented in the unit (one scratch local reused as zero, show flags and case-4 mask; case-15 locals; the five-number helper; goto out of case 3 of the first switch). 1 branchnop rewrite (v20)."
+  },
+  {
+   "source": "src/game/record/w19_selection_panel_get_selected_value.c",
+   "profile": "game",
+   "functions": [
+    "func_001ada74"
+   ],
+   "author": "w13e",
+   "reason": "MOVED from src/game/exam/exam_selection_get_id.c and renamed W19SelectionPanel_GetSelectedValue (was Exam_GetSelectedId; c040 b-F01): the receiver is W19SelectionPanel (selected +0xa0, value +0xac), replacing the retired SelectionOwner view (selection, identifier); same bytes"
+  },
+  {
+   "source": "src/game/record/w19_selection_panel_clear_active_bit.c",
+   "profile": "game",
+   "functions": [
+    "func_001adac8"
+   ],
+   "author": "w13e",
+   "reason": "MOVED from src/game/exam/exam_selection_clear_bit.c and renamed W19SelectionPanel_ClearActiveBit (was Exam_ClearSelectionFlag; c040 b-F01): the receiver is W19SelectionPanel (active +0xbc), replacing the retired SelectionOwner view (flags); same bytes"
+  }
+ ],
+ "moves": [
+  {"function": "func_001ada74", "from": "src/game/exam/exam_selection_get_id.c", "to": "src/game/record/w19_selection_panel_get_selected_value.c"},
+  {"function": "func_001adac8", "from": "src/game/exam/exam_selection_clear_bit.c", "to": "src/game/record/w19_selection_panel_clear_active_bit.c"}
+ ]
+}
