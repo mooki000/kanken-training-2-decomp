@@ -1,8 +1,8 @@
 """R1-F1 (per-flag NZCV in the removed-call proof) and T3 (witnessed virtual-function elimination).
 
 Authored A32 words and synthetic ELF objects (`twig`, `callers`) exercise every proof condition and veto
-without armcc or any game byte. `RenderContextTest` compiles the public RenderContext destructor (and
-variants that delete or destroy through it, whose real call records it reads) and binds its D1, D2 and
+without armcc or any game byte. `RenderContextTest` compiles the public RenderContext destructor (and variants that
+delete or destroy through it, or take virtual member pointers, whose real call records it reads) and binds its D1, D2 and
 `_ZTV` names to retail addresses in a test-local names overlay; nothing is installed in config/names.json,
 the catalogue or the ledger.
 """
@@ -214,11 +214,13 @@ class PerFlagWalkTest(unittest.TestCase):
         # A register offset without RRX reads nothing.
         for word in (0xe7945006, 0xe7945106, 0xe5945004, 0xe5945060):
             self.assertEqual(walk([LD, word, RET]), 'consistent')
-        # Frozen v21 sees only the carry reads the decoder lists: ADC/SBC/RSC, not an RRX operand.
+        # Frozen v21 sees only the carry reads the decoder lists: ADC/SBC/RSC, not an RRX operand. After TST it
+        # believes all four flags defined, so every reader passes there.
         for name, word in readers.items():
             with self.subTest(frozen=name):
                 self.assertEqual(walk([LD, word, RET], PREVIOUS),
                                  'reads_flags' if name in ('adc', 'sbc', 'rsc', 'adcs') else 'consistent')
+                self.assertEqual(walk([LD, tst_no_carry, word, RET], PREVIOUS), 'consistent')
 
     def test_a_carry_read_before_the_definition_is_not_rescued_by_it(self):
         # ldr [r4, r6, rrx] shifts the incoming carry in, even though the next SUBS defines everything.
@@ -266,6 +268,24 @@ class PerFlagWalkTest(unittest.TestCase):
         self.assertEqual(walk([LD, RET]), 'consistent')
         self.assertEqual(walk([LD, 0xe1b05000, 0x112fff1e, RET]), 'consistent')  # movs; bxne lr
         self.assertEqual(walk([LD, 0x112fff1e, RET]), 'reads_flags')  # a conditional return still tests Z
+
+    def test_a_conditional_call_that_is_not_taken_keeps_the_flags_of_its_path(self):
+        # Not taken, BLNE changes no flag: what the path has not defined is still what the removed call left.
+        movs, tst, cmp_, blne, adc = 0xe1b05000, 0xe3100001, 0xe3500001, 0x1b000010, 0xe2a44000
+        for label, words, v22, frozen in [
+            ('movs; blne; bcs', [LD, movs, blne, branch(2), RET, RET], 'reads_flags', 'reads_flags'),
+            ('tst; blne; bgt', [LD, tst, blne, branch(12), RET, RET], 'reads_flags', 'consistent'),
+            ('tst; blne; adc', [LD, tst, blne, adc, RET], 'reads_flags', 'consistent'),
+            ('movs; blne; blne; bcs', [LD, movs, blne, blne, branch(2), RET, RET], 'reads_flags', 'reads_flags'),
+            ('movs; blne; beq reads only the Z MOVS defined', [LD, movs, blne, branch(0), RET, RET], 'consistent', 'reads_flags'),
+            ('movs; blne; cmp; bcs defines C first', [LD, movs, blne, cmp_, branch(2), RET, RET], 'consistent', 'reads_flags'),
+            ('cmp; blne; bgt: all four defined', [LD, cmp_, blne, branch(12), RET, RET], 'consistent', 'consistent'),
+        ]:
+            with self.subTest(label):
+                self.assertEqual(walk(words), v22)
+                for model, policy in inplace.LINKER_MODELS.items():
+                    if policy.removed_inline and not policy.arithmetic_nzcv:
+                        self.assertEqual(walk(words, model), frozen, model)
 
 
 class RemovedCallLinkTest(unittest.TestCase):
@@ -331,6 +351,26 @@ class RemovedCallLinkTest(unittest.TestCase):
             with self.subTest(case):
                 self.assert_refused(tail, MODEL)
 
+    def test_a_conditional_call_that_is_not_taken_does_not_define_the_flags(self):
+        # On the path where BLNE is not taken, BCS reads a C that MOVS without a shift never defines, and BGT a V that
+        # TST never defines: only the removed call can have left them. v21 already refuses the first (MOVS defines
+        # nothing there) and accepts the second (TST defines everything there).
+        movs, tst, blne = 0xe1b05000, 0xe3100001, 0x1b000010
+        self.assert_refused([movs, blne, branch(2), RET, RET], MODEL)
+        self.assert_refused([movs, blne, branch(2), RET, RET], PREVIOUS)
+        self.assert_refused([tst, blne, branch(12), RET, RET], MODEL)
+        self.assert_removed([tst, blne, branch(12), RET, RET], PREVIOUS)
+        self.assert_removed([movs, blne, branch(0), RET, RET], MODEL)  # BEQ reads only the Z that MOVS defined
+
+    def test_carry_reads_the_decoder_does_not_list_are_accepted_only_by_v21(self):
+        # The decoder lists no CPSR read for an RRX operand or offset, and TST/TEQ as writing all of CPSR.
+        for label, tail in {'rrx r5, r0': [0xe1a05060, RET], 'ldr r5, [r4, r6, rrx]': [0xe7945066, RET],
+                            'str r5, [r4, r6, rrx]': [0xe7845066, RET], 'cmp r0, r4, rrx; beq': [0xe1500064, branch(0), RET, RET],
+                            'tst r0, #1; adc r4, r4, #0': [0xe3100001, 0xe2a44000, RET]}.items():
+            with self.subTest(label):
+                self.assert_removed(tail, PREVIOUS)
+                self.assert_refused(tail, MODEL)
+
     def test_a_test_defines_what_it_tests_and_v22_stops_at_what_it_does_not(self):
         tst_bne = [0xe3100001, branch(1), RET, RET]
         tst_bgt = [0xe3100001, branch(12), RET, RET]
@@ -384,7 +424,7 @@ FOO_AT, RTTI_AT = base.BASE + 96, base.TABLE_AT + 0x20
 ABI = '_ZTVN10__cxxabiv1'
 OPTIONS = dict(swap=False, kept=WRITER, ap=8, image_ap=None, literal=True, dead=(B_RELOC,), dead_size=None, d2=False,
                layout=('D1', 'D0'), foo='null', rtti='null', d0=True, roots=None, bind=None, patches=(),
-               text=(128, 128), calls=(), fde=None, tweak=None)
+               text=(128, 128), calls=(), pmf=(), fde=None, tweak=None)
 
 
 def vcall_record(entries):
@@ -401,9 +441,17 @@ def vcall_record(entries):
     return word(*record), at_types
 
 
-def callers(*functions, header=True):
+def global_record(entries):
+    """The observed `.arm_vfe_global_vcallinfo` body: the slots an object's virtual member-function-pointer constants
+    (`&C::f`) name. The entries of `vcall_record` after a zero 12-byte header whose last word counts them; no owner."""
+    data, at_types = vcall_record(entries)
+    return data[4:], [(at - 4, typ) for at, typ in at_types]
+
+
+def callers(*functions, header=True, pmf=()):
     """A direct object with no vtable: one function per argument, whose call record lists (type name, slot bitmap)
-    pairs; an empty argument has no record. Its annotations are what a unit that only calls virtuals carries."""
+    pairs; an empty argument has no record. `pmf` lists the entries of the object's member-function-pointer record.
+    Its annotations are what a unit that only calls virtuals, or only takes pointers to them, carries."""
     sections, symbols, headers = {}, [], {}
 
     def section(name, data, executable=False):
@@ -429,6 +477,13 @@ def callers(*functions, header=True):
             for at, typ in at_types:
                 types.setdefault(typ, symbol(typ, 0, 'STT_OBJECT', 'SHN_UNDEF'))
                 record.relocs.append(inplace.Reloc(at, inplace.R_ARM_ABS32, types[typ]))
+    if pmf:
+        data, at_types = global_record(pmf)
+        record = section('.arm_vfe_global_vcallinfo', data)
+        headers[record.index] = {'flags': 0}
+        for at, typ in at_types:
+            types.setdefault(typ, symbol(typ, 0, 'STT_OBJECT', 'SHN_UNDEF'))
+            record.relocs.append(inplace.Reloc(at, inplace.R_ARM_ABS32, types[typ]))
     payload = serialize_object(SimpleNamespace(sections=sections, symbols=symbols), headers=headers)
     return inplace.ObjectFile(Path('caller.o'), data=payload, input_kind='object', vfe_annotations=True)
 
@@ -518,6 +573,13 @@ def twig(**options):
         rec = section('.arm_vfe_vcallinfo' + sec.name, data)
         headers[rec.index] = {'flags': 0}
         edge(rec, 0, symbol(sec.name, 0, 'STT_SECTION', sec.index, 'STB_LOCAL'))
+        for at, typ in at_types:
+            types.setdefault(typ, symbol(typ, 0, 'STT_OBJECT', 'SHN_UNDEF'))
+            edge(rec, at, types[typ])
+    if o.pmf:
+        data, at_types = global_record(o.pmf)
+        rec = section('.arm_vfe_global_vcallinfo', data)
+        headers[rec.index] = {'flags': 0}
         for at, typ in at_types:
             types.setdefault(typ, symbol(typ, 0, 'STT_OBJECT', 'SHN_UNDEF'))
             edge(rec, at, types[typ])
@@ -840,6 +902,10 @@ class PortableT3Test(unittest.TestCase):
             ('conditional store', writer, dict(kept=(ldr, 0x15801000, RET))),
             ('pre-indexed writeback store', writer, dict(kept=(ldr, str_r1_pre, RET))),
             ('register-offset store', writer, dict(kept=(ldr, str_r1_reg, RET))),
+            ('stored through another register', writer, dict(kept=(ldr, 0xe5821000, RET))),  # str r1, [r2]
+            ('stored on the stack', writer, dict(kept=(ldr, 0xe58d1000, RET))),  # str r1, [sp]
+            ('post-indexed store through another register', writer, dict(kept=(ldr, 0xe4821004, RET))),  # str r1, [r2], #4
+            ('stored through a copy of the receiver', writer, dict(kept=(0xe1a04000, 0xe59f1000, 0xe5841000))),  # mov r4, r0; ..; str r1, [r4]
             ('load of a non-literal word', writer, dict(kept=(0xe59f1008, str_r1, RET))),
             ('an instruction the proof does not model first', writer, dict(kept=(0xe2822001, 0xe59f1000, str_r1))),
             ('literal without a relocation', writer, dict(literal=False)),
@@ -876,7 +942,10 @@ class PortableT3Test(unittest.TestCase):
         placed = lambda at, last=0xe8bd8010: dict(dead=FLOW, patches=((at, body(at, last)),))
         padding = dict(placed(base.BASE + 100), text=(96, 128))
         for label, options in {'at 4 mod 8': placed(base.BASE + 4), 'at 0 mod 8': placed(base.BASE + 8),
-                               'far from any function': placed(base.BASE + 64), 'in the page padding': padding}.items():
+                               'far from any function': placed(base.BASE + 64), 'in the page padding': padding,
+                               'at the first word of the mapping': placed(base.BASE),
+                               'ending at the end of the text': placed(base.BASE + 108),
+                               'ending at the end of the page padding': dict(placed(base.BASE + 108), text=(96, 128))}.items():
             with self.subTest(label):
                 self.refuses('possible retained placement', **options)
         # One different fixed word, or a halfword offset, is not a copy of this body.
@@ -888,7 +957,9 @@ class PortableT3Test(unittest.TestCase):
 
     def test_a_tail_branch_is_compared_by_its_destination_only(self):
         branch_to_kept = lambda at: word(0xea000000 | (((FN - (at + 8)) // 4) & 0xffffff))
-        self.refuses('possible retained placement', patches=((base.BASE + 64, branch_to_kept(base.BASE + 64)),))
+        for at, text in ((base.BASE + 64, (128, 128)), (base.BASE, (128, 128)), (base.BASE + 124, (96, 128)), (base.BASE + 124, (128, 128))):
+            with self.subTest(at=at - base.BASE, text=text):  # anywhere, including the first and the last word of the mapping
+                self.refuses('possible retained placement', text=text, patches=((at, branch_to_kept(at)),))
         self.accepts(patches=((base.BASE + 64, word(0xea000000)),))  # a branch elsewhere
         self.accepts(patches=((base.BASE + 64, word(0xe1a00000)),))  # a NOP that is not a branch to the next word
         self.refuses('possible retained placement', patches=((FN - 4, word(0xe1a00000)),))  # the linker's branch-to-next NOP
@@ -1382,6 +1453,46 @@ class PortableT3Test(unittest.TestCase):
             ('section flagged allocated', refusal, dict(calls=calls, tweak=record(lambda r, p: p.headers.__setitem__(r.index, {'flags': 2})))),
         ])
 
+    def test_a_member_function_pointer_record_is_read_like_a_call_record(self):
+        # The object's `.arm_vfe_global_vcallinfo` record lists the slots its `&C::f` constants name. No function owns
+        # it, so it always stays, and it is decoded and matched against the erased slot like a function's record.
+        fx = self.build(rtti='live', pmf=(('_ZTI4Twig', 0x4), ('_ZTI5Other', 1 << 33 | 1)))
+        _, _, decoded = vfe.annotations(ELFFile(io.BytesIO(fx.payload)))
+        self.assertEqual(list(decoded.values()), [(None, (('_ZTI4Twig', 0x4), ('_ZTI5Other', 1 << 33 | 1)))])
+        self.assertEqual(len(staged(fx)[1]), 1)  # slot 2 of Twig and slots of an unrelated class leave D0 alone
+        self.assertEqual(len(staged(self.build(rtti='external', pmf=(('_ZTI5Other', 0x1),)))[1]), 1)
+        for label, options in {
+            'the eliminated slot of the class': dict(rtti='live', pmf=(('_ZTI4Twig', 0x2),)),
+            'the eliminated slot of its base': dict(rtti='live', pmf=(('_ZTI4Leaf', 0x6),)),
+            'any type while the ancestry is unknown': dict(rtti='external', pmf=(('_ZTI5Other', 0x2),)),
+        }.items():
+            with self.subTest(label), self.assertRaisesRegex(inplace.LinkError, 'a retained virtual-call record may use the eliminated slot'):
+                staged(self.build(**options))
+        # Unlike a function's record, it gives an erased descriptor no structural role.
+        self.refuses('nonallocated relocation is not a structural', pmf=(('_ZTI4Twig', 0x4),))
+
+        def record(edit):
+            return lambda p: edit(next(s for s in p.sections.values() if s.name == '.arm_vfe_global_vcallinfo'), p)
+
+        def data(rec, words):
+            rec.data = word(*words)
+            rec.size = len(rec.data)
+        well_formed = [0, 0, 1, 0, 1, 4, 0, 0]
+        self.assert_refusals([(label, 'unsupported virtual-call annotation record', dict(pmf=(('_ZTI5Other', 0x4),), tweak=record(edit)))
+                              for label, edit in [
+            ('first header word set', lambda r, p: data(r, [1, *well_formed[1:]])),
+            ('second header word set', lambda r, p: data(r, [0, 1, *well_formed[2:]])),
+            ('the header of a function record', lambda r, p: data(r, [0, *well_formed])),
+            ('count too large', lambda r, p: data(r, [0, 0, 2, *well_formed[3:]])),
+            ('entry without bitmap words', lambda r, p: data(r, [0, 0, 1, 0, 0, 0, 0])),
+            ('trailing word set', lambda r, p: data(r, [*well_formed[:7], 5])),
+            ('bytes after the last entry', lambda r, p: data(r, [*well_formed, 0])),
+            ('an owner relocation', lambda r, p: p.edge(r, 0, p.symbol(p.kept.name, 0, 'STT_SECTION', p.kept.index, 'STB_LOCAL'))),
+            ('named for a function', lambda r, p: setattr(r, 'name', '.arm_vfe_global_vcallinfo' + p.kept.name)),
+            ('relocation missing', lambda r, p: r.relocs.pop()),
+            ('section flagged allocated', lambda r, p: p.headers.__setitem__(r.index, {'flags': 2})),
+        ]])
+
     # -- composition: another original input can only veto -----------------------------------------------
 
     def plan(self, **options):
@@ -1442,6 +1553,7 @@ class PortableT3Test(unittest.TestCase):
         self.assertEqual(foreign.vfe_tables, {})
         self.assertEqual([entries for _, entries in foreign.vfe_calls.values()], [(('_ZTI4Twig', 2),)])
         self.assertEqual(callers((), header=False).vfe_calls, {})
+        self.assertEqual(list(callers(pmf=(('_ZTI4Twig', 0x4),)).vfe_calls.values()), [(None, (('_ZTI4Twig', 0x4),))])
         # The header is live: the descriptors stay, so only the record decides. D0 is slot 1 of Twig and of Leaf.
         fx, plan = self.staged_plan(rtti='live')
         self.assertEqual(plan['t3_removed'], {fx.parts.dead.index})
@@ -1453,6 +1565,8 @@ class PortableT3Test(unittest.TestCase):
             'a later function of the unit': [callers((), (('_ZTI4Twig', 0x2),))],
             'beyond the first bitmap word': [callers((('_ZTI4Twig', 1 << 33 | 2),))],
             'one of several units': [callers(), callers((('_ZTI4Leaf', 0x6),))],
+            'a member-function pointer of the class': [callers(pmf=(('_ZTI4Twig', 0x2),))],
+            'a member-function pointer of its base': [callers(pmf=(('_ZTI4Leaf', 0x6),))],
         }.items():
             with self.subTest(label), self.assertRaisesRegex(build.BuildError, veto):
                 check(*objects)
@@ -1462,13 +1576,15 @@ class PortableT3Test(unittest.TestCase):
             'a slot far beyond the table': [callers((('_ZTI4Twig', 1 << 33),))],
             'a function without a record': [callers(())],
             'no function': [callers()],
+            'a member-function pointer to another virtual': [callers(pmf=(('_ZTI4Twig', 0x4), ('_ZTI5Other', 0x2)))],
         }.items():
             with self.subTest(label):
                 check(*objects)
         # Records of an unrecognized producer, or of an unrecognized shape, are not evidence of absence.
         unreadable = callers((('_ZTI5Other', 1),))
         unreadable.vfe_calls = dict.fromkeys(unreadable.vfe_calls)
-        for label, foreign in {'no header': callers((('_ZTI5Other', 1),), header=False), 'an unreadable record': unreadable}.items():
+        for label, foreign in {'no header': callers((('_ZTI5Other', 1),), header=False), 'an unreadable record': unreadable,
+                               'a member-function pointer record without the header': callers(pmf=(('_ZTI5Other', 1),), header=False)}.items():
             with self.subTest(label), self.assertRaisesRegex(build.BuildError, 'not understood'):
                 check(foreign)
         # With the descriptors erased a record naming them is already a foreign reference to an erased name.
@@ -1483,9 +1599,12 @@ class PortableT3Test(unittest.TestCase):
         check = lambda foreign: build.check_t3_composition([fx.obj, foreign], [plan, none])
         check(callers((('_ZTI5Other', 0x1),)))
         check(callers((('_ZTI4Twig', 0x1),)))
+        check(callers(pmf=(('_ZTI5Other', 0x1),)))
         for typ in ('_ZTI5Other', '_ZTI4Twig'):
             with self.subTest(typ), self.assertRaisesRegex(build.BuildError, 'may use the eliminated slot'):
                 check(callers(((typ, 0x2),)))
+            with self.subTest(typ, record='member-function pointer'), self.assertRaisesRegex(build.BuildError, 'may use the eliminated slot'):
+                check(callers(pmf=((typ, 0x2),)))
 
     def test_both_witnesses_are_read_back_from_the_same_owner_after_aggregation(self):
         fx, objects, plans = self.plan()
@@ -1941,6 +2060,9 @@ class RenderContextTest(unittest.TestCase):
             'deleter': OPEN_DELETE + SOURCE + 'void erase(nw::gfx::RenderContext* p) { delete p; }\n',
             'destroyer': SOURCE + 'void destroy(nw::gfx::RenderContext* p) { p->~RenderContext(); }\n',
             'caller': OPEN_DELETE + '#include <preinclude.h>\n#include "test_render.h"\nvoid erase(nw::gfx::RenderContext* p) { delete p; }\n',
+            # A unit that only takes pointers to virtual members: the compiler's object-wide member-pointer record.
+            'pmf': 'struct Bough { virtual ~Bough(); virtual void sway(); virtual void creak(); };\n'
+                   'typedef void (Bough::*Motion)();\nMotion motions[] = { &Bough::sway, &Bough::creak };\n',
         }.items():
             path = cls.root/(name + '.cpp'); path.write_text(src)
             cls.objects[name] = cls.root/(name + '.o')
@@ -2029,6 +2151,12 @@ class RenderContextTest(unittest.TestCase):
         self.assertEqual(self.obj('caller').vfe_tables, {})
         with self.assertRaisesRegex(build.BuildError, 'foreign reference or definition|may use the eliminated slot'):
             self.composition(['owner', 'caller'])
+
+    def test_the_compilers_member_function_pointer_record_is_decoded_and_spares_an_unrelated_class(self):
+        # `&Bough::sway` and `&Bough::creak` are slots 2 and 3 after the two destructors; no function owns the record.
+        self.assertEqual(list(self.obj('pmf').vfe_calls.values()), [(None, (('_ZTI5Bough', 0xc),))])
+        _, plans = self.composition(['owner', 'pmf'])
+        self.assertEqual([a['symbols'] for a in plans[0]['t3_actions']], [[D0]])
 
     def test_foreign_reference_and_duplicate_group_cannot_authorize(self):
         for names, error in ((['owner', 'foreign'], 'foreign reference'), (['owner','owner'], 'foreign COMDAT')):

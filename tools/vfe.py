@@ -10,6 +10,11 @@ from inplace import LinkError, R_ARM_ABS32, R_ARM_CALL, R_ARM_JUMP24, deleting_d
 from inplace import _arm_switch_effects
 
 
+# The compiler's virtual-call records: one per function that makes a virtual call, and one per object for the
+# virtual member-function-pointer constants it takes (`&C::f`), which no function owns.
+CALL_RECORDS = ('.arm_vfe_vcallinfo', '.arm_vfe_global_vcallinfo')
+
+
 def require(test, reason):
     if not test:
         raise LinkError('T3: ' + reason)
@@ -25,7 +30,7 @@ def annotations(elf):
     headers = [s for s in secs if s.name == '.arm_vfe_header']
     if (len(headers) != 1 or headers[0]['sh_type'] != 'SHT_PROGBITS'
             or headers[0]['sh_flags'] or headers[0].data() != bytes(4)):
-        return {}, set(), {i: None for i, s in enumerate(secs) if s.name.startswith('.arm_vfe_vcallinfo')}
+        return {}, set(), {i: None for i, s in enumerate(secs) if s.name.startswith(CALL_RECORDS)}
     symtab = elf.get_section_index('.symtab')
     rels = {}
     for r in secs:
@@ -56,7 +61,7 @@ def annotations(elf):
                         and secs[symtab].get_symbol(e['r_info_sym'])['st_value'] == 0 for e in edges)):
             tables.setdefault(name, []).append((i, 4 * words[1], targets[28]))
     calls = {i: call_record(s, rels.get(i, []), secs, symtab) for i, s in enumerate(secs)
-             if s.name.startswith('.arm_vfe_vcallinfo')}
+             if s.name.startswith(CALL_RECORDS)}
     if not tables:
         return {}, set(), calls
     nonalloc = set()
@@ -106,19 +111,24 @@ def annotations(elf):
 
 
 def call_record(src, incoming, secs, symtab):
-    """(owner section index, ((type-info name, slot bitmap), ...)) of one `.arm_vfe_vcallinfo` record, else None.
+    """(owner section index, ((type-info name, slot bitmap), ...)) of one virtual-call record, else None.
 
-    The observed form (armcc 5.04): a zero 16-byte header whose last word counts the entries, then per
-    virtually called type (zero type-info pointer, n, n bitmap words, 0, 0). Bit k is virtual slot k
-    counted from the address point (`delete p` sets slot 1, `p->~B()` slot 0). The one relocation section
-    carries an ABS32 against the owning function's section symbol at 0 and one against the type at each entry.
+    The observed form (armcc 5.04) of a function's `.arm_vfe_vcallinfo` record: a zero 16-byte header whose
+    last word counts the entries, then per virtually called type (zero type-info pointer, n, n bitmap words,
+    0, 0). Bit k is virtual slot k counted from the address point (`delete p` sets slot 1, `p->~B()` slot 0).
+    The one relocation section carries an ABS32 against the owning function's section symbol at 0 and one
+    against the type at each entry. The object's `.arm_vfe_global_vcallinfo` record (the slots its virtual
+    member-function-pointer constants name) has the same entries after a zero 12-byte header whose last word
+    counts them, no owner relocation, and owner None: no function owns it, so it always stays.
     """
     data = src.data()
-    if (src['sh_type'] != 'SHT_PROGBITS' or src['sh_flags'] not in (0, 0x200) or len(data) < 16 or any(data[:12])
-            or len(incoming) != 1 or incoming[0].is_RELA() or incoming[0]['sh_link'] != symtab):
+    owned = src.name != CALL_RECORDS[1]
+    header = 16 if owned else 12
+    if (src['sh_type'] != 'SHT_PROGBITS' or src['sh_flags'] not in (0, 0x200) or len(data) < header
+            or any(data[:header - 4]) or len(incoming) != 1 or incoming[0].is_RELA() or incoming[0]['sh_link'] != symtab):
         return None
-    entries, starts, pos = [], [0], 16
-    for _ in range(u32(data, 12)):
+    entries, starts, pos = [], [0] if owned else [], header
+    for _ in range(u32(data, header - 4)):
         n = u32(data, pos + 4) if pos + 16 <= len(data) else 0
         end = pos + 16 + 4 * n
         if not n or end > len(data) or u32(data, pos) or u32(data, end - 8) or u32(data, end - 4):
@@ -132,11 +142,14 @@ def call_record(src, incoming, secs, symtab):
             or any(e['r_info_type'] != R_ARM_ABS32 for e in relocs)):
         return None
     table = secs[symtab]
+    types = tuple((table.get_symbol(edges[at]['r_info_sym']).name, bits) for at, bits in entries)
+    if not owned:
+        return None, types
     owner = table.get_symbol(edges[0]['r_info_sym'])
     if (owner['st_info']['type'] != 'STT_SECTION' or src.name != '.arm_vfe_vcallinfo' + owner.name
             or not isinstance(owner['st_shndx'], int)):
         return None
-    return owner['st_shndx'], tuple((table.get_symbol(edges[at]['r_info_sym']).name, bits) for at, bits in entries)
+    return owner['st_shndx'], types
 
 
 def ancestry(obj, name):

@@ -31,8 +31,9 @@ checked non-allocated `GRP_COMDAT` member sections, carried by per-symbol object
 without altering frozen models). Defaults remain `v2`/`none`, and aggregation never authorizes U1.
 Frozen gates **v1.23** adopted `armlink5-inline-branchnop-v21` (T1/T2; adoption `38bd57cf4`).
 **Proposed, not adopted:** `armlink5-inline-branchnop-v22` adds exactly T3 and the separate per-flag R1-F1
-correction below to v21, and nothing else. Its first implementation commit `b1d3d8cd7` failed both
-sealed reviews (tests and text); the replacement needs its own two seals.
+correction below to v21, and nothing else. Revision r1 (`b1d3d8cd7`) failed both sealed reviews
+(tests and text) and r2 (`1b5fa57dc`) one of its two (a conditional call's not-taken path); r3 needs
+its own two seals.
 The v1.24 sequencing in `docs/GATES.md` is binding: no checkpoint may select v22 before
 recorded adoption. Selection defaults and historical builds are unchanged.
 Original model: ArmlinkInline, 2026-10-16; removed-callee extension: LinkerRemovedCallee, 2026-10-17.
@@ -96,7 +97,7 @@ The older v3 review fixes below preceded its adoption. V4 never changes v3's fro
 | `armlink5-inline-branchnop-v19` (`1cecd2e13`) | **retired**, never adopted | nested `ObjectFile.combine()` collided `UNALLOCATED_` keys and reused declined 2026-10-25 Thumb `v19` label; sealed FAIL in `scratch/review/linker-v19/{claude,codex}/SEAL.json` |
 | `armlink5-inline-branchnop-v20` | frozen opt-in, adopted gates v1.22 (`51a18362a`) | v18 plus fail-closed deduplication of identical unreferenced zero-size `STT_OBJECT` symbols defined in non-allocated members of checked `GRP_COMDAT` groups (`sh_size % 4 == 0`, `sh_flags == 0`, `sh_addr == 0`, zero or power-of-two `sh_addralign`, `sh_entsize == 4`, `sh_link == .symtab`, non-empty signature, group header preceding all members, member `sh_addr == 0` and zero or power-of-two `sh_addralign`, no outside `sh_link`/`SHF_INFO_LINK`/flagged-`SHT_REL`/`SHT_RELA` `sh_info`, unflagged `SHT_REL` `sh_info` tolerated, same `(group_signature, section_name, sh_type, sh_flags)`, e.g. ARMCC 4.1/5.04 `__ARM_grp_.debug_frame$__ARM_common_memcpy4_5` inside COMDAT group `__ARM_common_memcpy4_5`), tracked by per-symbol object identity; allocated relocations targeting any non-allocated group member refuse |
 | `armlink5-inline-branchnop-v21` | frozen opt-in, adopted gates v1.23 (2026-12-07; sealed `2fc99f3cb`, replayed as `f41e3bfb7`) | v20 verbatim plus T1 (an unconditional `BX r0`–`BX r12` whose every incoming path restores SP, r4–r11, s16–s31 and the entry return address in lr or the target register, and whose target is not PC-derived on any path, is a tail exit, not a successor edge) and T2 (`SXTB`/`SXTH`/`UXTB`/`UXTH` modeled effects; an unrotated same-register extension of a switch index only within its identity range); see "Frame-proven indirect exits and extended switch indexes (v21)" |
-| `armlink5-inline-branchnop-v22` | proposal only, gates v1.24 pending; first commit `b1d3d8cd7` failed both sealed reviews | v21 verbatim plus exactly two additions: T3 (absent primary destructor with full ownership, retained virtual-call veto, foreign vetoes and aggregate readback) and R1-F1 (per-flag N/Z/C/V tracking in the removed-call successor walk). Every other rule, including the branch-to-next NOP (B1) shared by all `armlink5-inline-branchnop` models, is inherited unchanged |
+| `armlink5-inline-branchnop-v22` | proposal only, gates v1.24 pending; r1 `b1d3d8cd7` and r2 `1b5fa57dc` failed review, r3 needs two new seals | v21 verbatim plus exactly two additions: T3 (absent primary destructor with full ownership, retained virtual-call veto, foreign vetoes and aggregate readback) and R1-F1 (per-flag N/Z/C/V tracking in the removed-call successor walk). Every other rule, including the branch-to-next NOP (B1) shared by all `armlink5-inline-branchnop` models, is inherited unchanged |
 
 ## Function-entry alias identity (introduced in v6, inherited by v8–v20)
 
@@ -2228,15 +2229,24 @@ lists, per virtually called type, the slots it may call. Observed (armcc 5.04, p
 `delete p`, `p->~B()` and `p->g()`): a zero 16-byte header whose last word counts the entries,
 then per type a zero type pointer, a word count n, n bitmap words and two zero words; bit k is
 virtual slot k from the address point (`p->~B()` sets 0x1, `delete p` 0x2, a call of slot 3 0x8;
-slots from 32 use further words). T3 refuses when such a record names the table's class, or an
-ancestor on its single-base `_ZTI` chain, with the erased slot's bit set, or names any type while
-the object does not describe the whole chain; a record of an unrecognized shape refuses T3, and
-a record of the removed function goes with it. All 152 records of the 3,122 compiled c041 units
-have the observed one-word form. Composition applies the same rule to every other original input
-(a veto only): a unit that merely calls virtuals has no table, yet its records are read, and one
-that names the class or an ancestor with the eliminated slot's bit set, one of an unrecognized
-shape, or one without the recognized annotation header refuses the build's T3. A foreign record
-that names an erased `_ZTI` was already refused as a foreign reference to an erased name.
+slots from 32 use further words). A second kind, the object's `.arm_vfe_global_vcallinfo`
+record, lists the slots its virtual member-function-pointer constants name (`&B::f`; a call
+through such a pointer leaves no record of its own): a zero 12-byte header whose last word counts
+the same entries, and no owning function, so it always stays. T3 decodes both and refuses when
+a record names the table's class, or an ancestor on its single-base `_ZTI` chain, with the erased
+slot's bit set, or names any type with that bit set while the object does not describe the whole
+chain; a record of an unrecognized shape refuses T3, and a function's record of the removed
+function goes with it. A member-pointer record that names an erased `_ZTI` is not a structural
+reference and refuses. All 152 function records and all 13 member-pointer records of the 3,122
+compiled c041 units decode (every member-pointer record names one slot, 4 or 5, of one type);
+so do the 169 function and 13 member-pointer records of the 3,134 c042-snd-native-family-r3 units.
+C++ forms no pointer to a destructor, so a member-pointer record should never name a destructor
+slot of the chain; T3 still reads it rather than relying on that. Composition applies the same
+rule to every other original input (a veto only): a unit that merely calls virtuals or takes
+pointers to them has no table, yet its records are read, and one that may call the eliminated
+slot, one of an unrecognized shape, or one without the recognized annotation header refuses the
+build's T3. A foreign record that names an erased `_ZTI` was already refused as a foreign
+reference to an erased name.
 
 The owning input carries `T3_vfe` with its local indices; only that input may propose it.
 `tools/build.py` checks all original inputs before aggregate coalescing and fresh-reads the
@@ -2250,65 +2260,87 @@ manifest hashes are bound separately in each receipt.
 `Twig : Leaf`) and memory image from authored words, with no compiler, game bytes or `orig/`, and
 drives every refusal of the proof: the compiler annotations it decodes (and the forms it declines),
 owner identity and aliases, bound names in the erased closure, the destructor pair and every other
-slot, the vptr store, the absence search (placements at every alignment, in page padding, wildcards),
-RTTI and its closure, non-allocated and allocated users, retained virtual-call records, foreign
-vetoes, both readbacks, forged or non-matching receipts, and the two-build checks of `prepare` and
-checkpoint verification; a frozen model's receipt of the same harness carries no T3 field.
-`RenderContextTest` compiles the
+slot, the vptr store (including a store through another base, the stack or a copy of `this`), the
+absence search (placements at every alignment, at the first and the last word of the mapping, in
+page padding, wildcards), RTTI and its closure, non-allocated and allocated users, retained
+function and member-pointer call records, foreign vetoes, both readbacks, forged or non-matching
+receipts, and the two-build checks of `prepare` and checkpoint verification; a frozen model's
+receipt of the same harness carries no T3 field. `RenderContextTest` compiles the
 public RenderContext destructor and binds its `D1`, `D2` and `_ZTV` names to `0x1c6440` and
 `0x223e70` in a **test-local names overlay** written to a temporary directory; nothing is added to
 `config/names.json`, the catalogue or the ledger, and the retail bytes are only read for
-comparison. No original binary payload or new game binding is part of the rule or the tests.
+comparison, so the tests ship no original binary payload. It also reads the real call records of
+compiled units that delete or destroy a RenderContext or take virtual member-function pointers.
 
 ## R1-F1: per-flag NZCV after a removed call (v22; proposed gates v1.24)
 
 The rule is [normative in GATES.md](GATES.md#r1-f1--per-flag-nzcv-data-flow-after-a-removed-call-v22-only).
-Capstone 5.0.7 lists CPSR among the writes of only `ADCS/SBCS/RSCS`, `CMP`, `CMN`, `TST`, `TEQ`
-and `VMRS APSR_nzcv`; `SUBS`, `ADDS`, `RSBS`, the flag-setting logical, move and shift
-instructions and the multiplies set `update_flags` with no CPSR entry. Through v21 the successor
-walk after a removed call treated the flags as one register defined only where the decoder says
-so, so a signed branch after `subs`, or `beq` after `movs`/`lsrs`/`ands`, was refused even though
-every path had just computed its condition, and `tst`/`teq` were credited with a V they never write.
+Capstone 5.0.7 lists CPSR among the writes of only `ADC/SBC/RSC` (with or without S), `CMP`,
+`CMN`, `TST`, `TEQ` and `VMRS APSR_nzcv`, and among the reads of only `ADC/SBC/RSC`; `SUBS`,
+`ADDS`, `RSBS`, the flag-setting logical, move and shift instructions and the multiplies set
+`update_flags` with no CPSR entry, and an RRX operand or offset reads the carry with none.
+Through v21 the successor walk after a removed call treated the flags as one register defined
+only where the decoder says so, so a signed branch after `subs`, or `beq` after
+`movs`/`lsrs`/`ands`, was refused even though every path had just computed its condition, and
+`tst`/`teq` were credited with a V they never write.
 
 v22 sets `LinkerModel.arithmetic_nzcv` (the field name is historical; it selects the per-flag
 walk). `_arm_flag_effects` in `tools/inplace.py` derives from the A32 encoding the flags an
 instruction needs and the flags it defines, `arm_call_abi_context` carries the defined set along
 each path, and every older model runs the old branch of the same function (the set is empty or
-all four), so `strict-v1`..`v21` are unchanged. Nothing else moves: arguments, replacement
-instruction, helper identity, CFG and byte comparison are the v21 ones, and the rule never
-touches T3. Exact delta against v21:
+all four), so `strict-v1`..`v21` are unchanged. A conditional call reached before all four flags
+are defined does not end the flags: not taken, it changes none, so the walk continues past it
+with the set this path defined (registers end at every call, as before). This cannot change an
+older model: there the set is empty or all four, and a conditional call already needs all four.
+Nothing else moves: arguments, replacement instruction, helper identity, CFG and byte comparison
+are the v21 ones, and the rule never touches T3. `VMRS APSR_nzcv` keeps v21's credit for all four
+flags whatever FPSCR holds; GATES states this as an assumption. Exact delta against v21:
 
 1. Accepts more: `SUBS/ADDS/RSBS` and the flag-setting logical, move, shift and multiply
-   instructions define the flags they write, and a conditional instruction needs only the flags
-   its condition tests.
-2. Accepts less: `TST`/`TEQ` define N and Z (and C with a shifter carry-out) but not V. A path
-   whose only definition is such a compare, followed by `GE/LT/GT/LE/VS/VC` or an undefined
-   `HS/LO/HI/LS`, was accepted by v21 and is refused by v22. No catalogued context is of this
-   kind (below), so a v21 to v22 selection drops no R1 owner that the catalogue contains.
-3. `CMP`, `CMN`, `ADCS/SBCS/RSCS` (which also need C) and FMSTAT still define all four.
+   instructions define the flags they write; a conditional instruction needs only the flags
+   its condition tests, and `ADC/SBC/RSC` only C.
+2. Accepts less, each time a flag v21 passed although the removed call left it: `TST`/`TEQ`
+   define N and Z (and C with a shifter carry-out) but not V, so a path whose only definition is
+   such a compare, followed (also past a not-taken conditional call) by `GE/LT/GT/LE/VS/VC` or a
+   read of the undefined C (`HS/LO/HI/LS`, `ADC/SBC/RSC`, RRX), is refused; and an RRX operand
+   of any data-processing instruction or an RRX register offset of `LDR/STR/LDRB/STRB`, for which
+   the decoder lists no CPSR read, now needs C. No catalogued context is of either kind (below),
+   so a v21 to v22 selection drops no R1 owner that the catalogue contains.
+3. `CMP`, `CMN`, `ADCS/SBCS/RSCS` and FMSTAT still define all four; `ADC/SBC/RSC` without S
+   define none, where v21's decoder-listed write followed a read of all four and changed nothing.
 
 Tests (`tests/test_linker_v22.py`): `FlagEffectsTest` pins the encoding table (about sixty
 instruction forms, all 14 conditions, unmodeled classes); `PerFlagWalkTest` walks every condition
 against every definer, accumulation of partial definitions, diamonds, predicated definers, carry
-consumers (ADC/SBC/RSC and RRX, data-processing and load/store), extensions and conditional
-returns, with the frozen column identical for every older model; `RemovedCallLinkTest` links real
-objects per model: `subs; ble` and `movs; bne` link only under v22 (every older model refuses as
-before), `tst; bne` links under v21 and v22 alike, `tst; bgt` links under v21 and is refused by
-v22, and a predicated `subs`, no definition, an RRX carry read and a Thumb caller stay refused.
+consumers (ADC/SBC/RSC and RRX, data-processing and load/store), extensions, conditional
+returns and conditional calls that are not taken, with the frozen column identical for every
+older model; `RemovedCallLinkTest` links real objects per model: `subs; ble` and `movs; bne` link
+only under v22 (every older model refuses as before), `tst; bne` links under v21 and v22 alike;
+`tst; bgt`, `tst; blne; bgt`, `tst; adc`, `rrx`, `cmp r0, r4, rrx; beq` and an RRX load or store
+link under v21 and are refused by v22; `movs; blne; bcs` is refused by both and `movs; blne; beq`
+links under v22; and a predicated `subs`, no definition, an RRX read before a definition and a
+Thumb caller stay refused.
 
 **Catalogue census.** Every `BL`/`BLX` site of every catalogued ARM function (4,536 functions),
 with four argument sets (none, r0, r0-r1, r0-r3), built exactly as `_removed_call_rewrites`
-builds a caller CFG with the v21 policies: 83,036 contexts. v21 and the r1 commit's v21 mode
-agree on all of them. Against v21 the per-flag walk leaves 52,534 `consistent`, 19,065
-`arguments_not_materialised`, 7,684 `unresolved_control_flow` and 1,676 `reads_arguments`
-contexts as they were and changes 2,077 `reads_flags` ones: 2,009 to `consistent`, 67 to
-`reads_arguments` (the flags stop blocking, an argument read remains) and 1 stays `reads_flags`.
-**No** `consistent` context becomes a refusal. The last flag definer on the 2,009 accepted paths
-is `movs` 816, `lsrs` 677, `ands` 171, `subs` 167, `bics` 107, `orrs` 39, `adds` 9, `eors` 3 and
+builds a caller CFG with the v21 policies: 83,036 contexts. Under the v3, v4–v20 and v21
+policies the tools of the base `4e100438b`, of r2 and of r3 agree on every context (102,388 per
+policy, all 4,663 ARM catalogue entries with their entries as extra sites), and r3's v22 equals
+r2's on all of them: the not-taken fall-through changes no catalogued context. Against v21 the
+per-flag walk leaves 52,534 `consistent`, 19,065 `arguments_not_materialised`, 7,684
+`unresolved_control_flow` and 1,676 `reads_arguments` contexts as they were and changes 2,077
+`reads_flags` ones: 2,009 to `consistent`, 67 to `reads_arguments` (the flags stop blocking, an
+argument read remains) and 1 stays `reads_flags` (over all 4,663 ARM entries, 83,744 contexts:
+2,017, 71 and 1). **No** `consistent` context becomes a refusal. `VMRS APSR_nzcv` supplies a
+flag in 109 accepted contexts (they refuse if it is credited with nothing), each time after an
+unconditional `VCMP`/`VCMPE` that follows the site, so crediting it only there changes none. The
+last flag definer on the 2,009 accepted paths is `movs` 816, `lsrs` 677, `ands` 171, `subs` 167,
+`bics` 107, `orrs` 39, `adds` 9, `eors` 3 and
 other 20; typical sites are `lsrs r2, r0, #0x1f; beq` and `movs ip, r0; ...; beq`. An independent
 reference walk agrees on all 2,483 contexts it compared, and `_arm_flag_effects` has no mismatch
 against an executable ARM ARM oracle over 11,414 synthetic encodings, 30 condition checks and
-16,437 distinct catalogue data-processing and multiply words.
+16,437 distinct catalogue data-processing and multiply words (r2's measurements; r3 changes
+neither `_arm_flag_effects` nor any accepted context).
 
 The `func_001b5214` regression is the typed character-panel answer checker with two signed-byte
 getters; its count-getter site is at +0x78. A private v22 replay matched its entire 352-byte

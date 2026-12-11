@@ -866,7 +866,9 @@ def arm_call_abi_context(instructions: dict, site: int, arguments: set[int], con
     read is still checked. `words` also supplies the literals the PC-derived check reads.
     Only v22's `arithmetic_nzcv` tracks N, Z, C and V separately (`_arm_flag_effects`): an instruction
     defines exactly the flags it writes, a conditional instruction needs only the flags its condition
-    tests, and a definition counts only on the path that executed it unconditionally. Otherwise the
+    tests, and a definition counts only on the path that executed it unconditionally. A conditional
+    call reached before all four flags are defined also continues to its not-taken successor with the
+    flags that path defined (registers still end there, as in every older model). Otherwise the
     flags are one unit, defined by an unconditional instruction the decoder says writes CPSR.
     """
     if site not in instructions:
@@ -962,6 +964,9 @@ def arm_call_abi_context(instructions: dict, site: int, arguments: set[int], con
             return "unresolved_control_flow"
         if (flow in ("call", "tail_call") or flow == "return" and not conditional
                 or not live and flags_defined == _FLAGS_ALL):
+            if arithmetic_nzcv and flow == "call" and conditional and flags_defined != _FLAGS_ALL:
+                # Not taken, a conditional call leaves the flags the removed call may have left.
+                pending.extend((following, frozenset(), flags_defined) for following in successors[address])
             continue
         pending.extend((following, live, flags_defined) for following in successors[address])
     return "consistent"
