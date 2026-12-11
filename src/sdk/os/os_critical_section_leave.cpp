@@ -5,7 +5,7 @@
  * OUTPUT-SHAPING: the free load/store wrappers in a `for (;;)` loop with a
  * named local; under this profile (-O2) an ExclusiveWord object stays in
  * memory (22 rows) and a do/while over the raw __strex status leaves 2 rows. */
-static inline int negate_counter(unsigned *word)
+static inline int negate_and_read_counter(unsigned *word)
 {
     for (;;) {
         int value = -load_exclusive(word);
@@ -19,7 +19,7 @@ static inline int negate_counter(unsigned *word)
 extern "C" void func_00182280(struct StreamCriticalSection *lock)
 {
     unsigned *word = &lock->state;
-    int after = negate_counter(word);
+    int after = negate_and_read_counter(word);
     if (after > 1)
         arbitrate(word, 0, 1, 0);
 }

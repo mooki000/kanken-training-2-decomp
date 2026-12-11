@@ -2,7 +2,7 @@
 #include "game/property_descriptor.h"
 
 
-static inline void set_active(struct WidgetSlot *slot, int active)
+static inline void set_active(struct SelectionCell *slot, int active)
 {
     struct ResourceEvent *object = slot->object;
     if (object == 0)
@@ -16,7 +16,7 @@ static inline void set_active(struct WidgetSlot *slot, int active)
 
 static inline void set_entry_active(struct TopBgPanel *screen, int value, int index)
 {
-    struct WidgetSlot *slot = screen->slots[index];
+    struct SelectionCell *slot = screen->slots[index];
     if (slot != 0) {
         set_active(slot, value);
         if (slot->object != 0) {

@@ -47,11 +47,41 @@ struct W6Category {
 struct SelectorReference {
     struct ResourceEvent *object;
     unsigned reserved04;
+#ifdef __cplusplus
+    /* [INFERENCE] The selector constructor clears only the event pointer. */
+    SelectorReference() : object(0) {}
+#endif
 };
 struct W6Selector {
-    unsigned char reserved00[0x1c];
-    struct SelectorReference *handle;
-    const struct NameTable *const *resources;
+    /* [INFERENCE] Mask prefix written by the constructor inlined into
+     * func_001af370: 32 bits per word and five mask words, all cleared. */
+    int bits_per_word;                              /* +0x00 */
+    int word_count;                                 /* +0x04 */
+    unsigned masks[5];                              /* +0x08 */
+    struct SelectorReference *handle;               /* +0x1c */
+    const struct NameTable *const *resources;       /* +0x20 */
+#ifdef __cplusplus
+    /* OUTPUT-SHAPING (fable-lane3 probes, game profile): the word count is
+     * written as mask bits over the stored width; a plain constant 5 or a
+     * parameter-only expression puts the loop zero in another register
+     * (2-5 rows). */
+    void reset_masks(int width)
+    {
+        bits_per_word = width;
+        word_count = sizeof(masks) * 8 / bits_per_word;
+        for (int i = 0; i < word_count; ++i)
+            masks[i] = 0;
+    }
+    W6Selector()
+    {
+        reset_masks(32);
+        if (!handle)
+            handle = new (data_002232d5) SelectorReference;
+        resources = 0;
+    }
+    /* 0x001af554: registered for the function-local static of func_001af370. */
+    ~W6Selector();
+#endif
 };
 struct W6HandlePanel10;
 

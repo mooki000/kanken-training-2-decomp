@@ -3,6 +3,17 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: retain public layouts and inline definitions; normalize types/assertion include paths for standalone release compilation.
+ * Modified 2026-12-10: RoundUp(ValueT*, unsigned int), RoundDown(ValueT*, unsigned int) and
+ *   AddOffsetToPtr(void*, T) are plain function templates without the `inline` keyword, so ARMCC
+ *   expands them with its automatic inliner. Bodies unchanged. OUTPUT-SHAPING, measured with the
+ *   unchanged upstream bodies of nw::ut::FrameHeap::Alloc (0x001383e8) and
+ *   FrameHeap::RecordState (0x0013f110) under the frozen middleware profile: with the `inline`
+ *   keyword on all three (upstream text) they load m_TailAllocator before the rounding arithmetic
+ *   (Alloc's head path loads it with m_HeadAllocator in one ldm), while the retail image loads it
+ *   after (Alloc 12 differing rows, RecordState 6); every proper subset of the three without the
+ *   keyword still leaves Alloc 4-15 rows (RecordState matches once RoundUp(ValueT*) loses it); all
+ *   three without it: both MATCH. No other overload is changed: no accepted unit expands these
+ *   three, and the others have no evidence either way.
  * This file is free software under GNU GPL version 3; see LICENSE.txt.
  */
 #pragma once
@@ -153,8 +164,9 @@ inline T Max(T a, T b)
 
 template <typename ValueT> ValueT RoundUp(ValueT x, unsigned int base);
 
+/* No `inline` keyword (output-shaping; see the 2026-12-10 notice above). */
 template <typename ValueT>
-inline void*RoundUp(ValueT* x, unsigned int base)
+void*RoundUp(ValueT* x, unsigned int base)
 {
     IntPtr value = reinterpret_cast<IntPtr>(x);
     IntPtr rounded = (value + (base - 1)) & ~(base - 1);
@@ -179,8 +191,9 @@ inline ValueT RoundUp(ValueT x, unsigned int base)
 
 template <typename ValueT> ValueT RoundDown(ValueT x, unsigned int base);
 
+/* No `inline` keyword (output-shaping; see the 2026-12-10 notice above). */
 template <typename ValueT>
-inline void* RoundDown(ValueT* x, unsigned int base)
+void* RoundDown(ValueT* x, unsigned int base)
 {
     IntPtr value = reinterpret_cast<IntPtr>(x);
     IntPtr rounded = value  & ~(base - 1);
@@ -278,8 +291,9 @@ inline PtrDiff GetOffsetFromPtr(const void* start, const void* end)
     return static_cast<PtrDiff>(GetIntPtr(end) - GetIntPtr(start));
 }
 
+/* No `inline` keyword (output-shaping; see the 2026-12-10 notice above). */
 template <typename T>
-inline void* AddOffsetToPtr(void* ptr, T offset)
+void* AddOffsetToPtr(void* ptr, T offset)
 {
     return reinterpret_cast<void*>(GetIntPtr(ptr) + offset);
 }

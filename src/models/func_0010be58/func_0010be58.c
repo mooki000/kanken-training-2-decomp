@@ -1,8 +1,10 @@
 #include "game/result.h"
 #include "ctr/svc.h"
+#include "game/exclusive_access.h"
 /* [INFERENCE] A failure-bit accessor may have been armlink-inlined and removed;
- * matching this caller does not recover its historical helper identity. */
-extern CtrHandle data_00243128;
+ * matching this caller does not recover its historical helper identity.
+ * data_00243128 (the address arbiter this function creates) is declared once,
+ * in game/exclusive_access.h. */
 extern CtrResult func_001109b4(CtrHandle *handle);
 void func_0010be58(void)
 {

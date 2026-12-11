@@ -9,6 +9,9 @@
 #include <nw/lyt/lyt_TextBox.h>
 #include <nw/lyt/lyt_Material.h>
 #endif
+/* SelectionCell (TopBgPanel slots), placement new and the allocation tag used
+ * by the inline panel constructors below. */
+#include "game/selection_collections.h"
 struct PairStorage;
 struct W10DrawingInput;
 struct Material;
@@ -440,9 +443,39 @@ struct WidgetController {
 
 struct CharacterPanel;
 
+/* [INFERENCE] The constructor inlined into the singleton getter func_0015eae0
+ * allocates 24 four-byte cells holding only the event pointer (SelectionCell,
+ * game/selection_collections.h), not 0x34-byte WidgetSlots; every accepted
+ * reader uses only that pointer. */
 struct TopBgPanel {
     struct WidgetController controller;
-    struct WidgetSlot *slots[24];           /* 0x00c; indices 0..23 */
+    struct SelectionCell *slots[24];        /* 0x00c; indices 0..23 */
+#ifdef __cplusplus
+    /* [INFERENCE] Inlined into the singleton getter func_0015eae0.
+     * OUTPUT-SHAPING (as SelectionSet2 in game/selection_collections.h): two
+     * sibling inline steps (one flat body: 7 rows) and the word count reduced
+     * from the width by `/ 32` (a literal count merges stores into one stm). */
+    void reset_masks(int width)
+    {
+        controller.bits_per_word = width;
+        controller.word_count = (width + 31) / 32;
+        for (int i = 0; i < controller.word_count; ++i)
+            controller.masks[i] = 0;
+    }
+    void allocate_slots()
+    {
+        for (int i = 0; i < 24; ++i)
+            if (!slots[i])
+                slots[i] = new (data_002232d5) SelectionCell;
+    }
+    TopBgPanel()
+    {
+        reset_masks(32);
+        allocate_slots();
+    }
+    /* 0x0015eba4: registered for the function-local static of func_0015eae0. */
+    ~TopBgPanel();
+#endif
 };
 
 struct Screen {
@@ -465,10 +498,40 @@ struct ProgressSlot {
     unsigned short flag;
     unsigned short reserved0a;
     int timer;
+#ifdef __cplusplus
+    /* [INFERENCE] The panel constructor clears only the event pointer of a new slot. */
+    ProgressSlot() : object(0) {}
+#endif
 };
 struct ProgressPanel {
     struct WidgetController controller;     /* +0x00..+0x0b */
     struct ProgressSlot *slots[4];          /* +0x0c..+0x1b */
+#ifdef __cplusplus
+    /* [INFERENCE] Inlined into the singleton getter func_001aea80.
+     * OUTPUT-SHAPING (as SelectionSet2 in game/selection_collections.h): two
+     * sibling inline steps (one flat body: 7 rows) and the word count reduced
+     * from the width by `/ 32` (a literal count merges stores into one stm). */
+    void reset_masks(int width)
+    {
+        controller.bits_per_word = width;
+        controller.word_count = (width + 31) / 32;
+        for (int i = 0; i < controller.word_count; ++i)
+            controller.masks[i] = 0;
+    }
+    void allocate_slots()
+    {
+        for (int i = 0; i < 4; ++i)
+            if (!slots[i])
+                slots[i] = new (data_002232d5) ProgressSlot;
+    }
+    ProgressPanel()
+    {
+        reset_masks(32);
+        allocate_slots();
+    }
+    /* 0x001af304: registered for the function-local static of func_001aea80. */
+    ~ProgressPanel();
+#endif
 };
 
 extern struct ResourceRegistrationState bss_0049cbd0;

@@ -1,13 +1,9 @@
 #include "game/functions.h"
+#include "game/command_capture.h"
 extern void func_00195f7c(void);
 
 
 
-struct CommandCapture {
-    unsigned reserved00;
-    unsigned count;
-    unsigned reserved08[6];
-};
 struct CommandCaptureSystem {
     unsigned reserved00;
     struct CommandCapture *captures;

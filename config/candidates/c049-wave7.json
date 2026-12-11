@@ -1,0 +1,119 @@
+{
+ "schema_version": 1,
+ "checkpoint": "c049-wave7",
+ "description": "Fable wave 7 packaged on c048-snd-native-views (c176703ef, staged) over finalized seq 40: +12 frozen-profile functions / +1,768 B and 5 moves (392 B). fable-lane2: nw::ut::FrameHeap::Alloc (new binding) and RecordState, upstream bodies with the private AllocFromHead/AllocFromTail `inline` (link-shaping) and RoundUp/RoundDown/AddOffsetToPtr(void*) non-inline in nw/ut/ut_Inlines.h (output-shaping, measured), second R1 caller of the FreeByState release hooks, three ORIGINAL BUG labels (size/alignment wrap). fable-lane1: func_0011481c text display buffer initializer on one 0x20-byte ResetStateData model (sized_buffer.h retyped off SizedBuffer; func_0010c4f4 revised) and func_001c218c CommandCapture element constructor (new game/command_capture.h; command_capture_record.c revised). fable-lane3: eight ScreenResourceManager component singleton getters (W19SelectionPanel, CharacterPanel, SelectionSet2, W6HandlePanel10, ProgressPanel, ChoiceCollection, W6Selector, TopBgPanel) with inline constructors in their shared headers and native destructors: six accepted destructor providers re-homed (five moves plus func_001b7cf8 in place), TopBgPanel cells retyped to SelectionCell (two readers revised), +15/-4 names. Carried post-review fixes from seq 39/40: func_00185108 replaces the CTR_SVC_ArbitrateAddress declaration, negate_counter rename, func_0011359c path comment, func_0010be58 duplicate extern dropped, func_00175ab8 shaping comments, func_0013e2b8/func_001f5944 extension inventory.",
+ "units": [
+  {
+   "source": "src/nw4c/ut/ut_FrameHeap_Alloc_RecordState.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001383e8",
+    "func_0013f110"
+   ],
+   "author": "fable-lane2",
+   "reason": "NEW: nw::ut::FrameHeap::Alloc(u32, int) (binding _ZN2nw2ut9FrameHeap5AllocEji) and the bound FrameHeap::RecordState(u32), pinned upstream ut_FrameHeap.cpp:45/:140 bodies unchanged with AllocFromHead/AllocFromTail (:70/:87) expanded; the two private members carry the `inline` keyword (link-shaping qualification) and RoundUp/RoundDown/AddOffsetToPtr(void*) lose theirs in nw/ut/ut_Inlines.h (output-shaping, measured); second R1 caller of the FreeByState release hooks (src/models/func_0013f06c/frame_heap_unbound_hooks.c, 2 inline_nop per function)"
+  },
+  {
+   "source": "src/sdk/font/nnfont_disp_string_buffer_init.c",
+   "profile": "middleware",
+   "functions": [
+    "func_0011481c"
+   ],
+   "author": "fable-lane1",
+   "reason": "NEW: [INFERENCE] text display buffer initializer (CTR-SDK font library's twin of nw::font::DispStringBuffer(u32)); one 0x20-byte ResetStateData model in game/input_device.h (layout of the twin's header) and the 44-byte DisplayGlyphRecord; sized_buffer.h retypes func_0011481c/func_0010c4f4 off the unrelated SizedBuffer; address name kept"
+  },
+  {
+   "source": "src/engine/graphics/command_capture_construct.c",
+   "profile": "game",
+   "functions": [
+    "func_001c218c"
+   ],
+   "author": "fable-lane1",
+   "reason": "NEW: [INFERENCE] element constructor of the 32-byte CommandCapture records; the struct moves from the accepted command_capture_record.c into the new game/command_capture.h, its two 8-byte members as 64-bit integers (one stm of four zero registers)"
+  },
+  {
+   "source": "src/game/common/statistics_panel_instance.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001ada1c"
+   ],
+   "author": "fable-lane3",
+   "reason": "NEW: [INFERENCE] ScreenResourceManager W19SelectionPanel singleton getter: native function-local static (guard release and atexit registration are the two inline_nop rewrites); W19SelectionPanel gains a declared destructor, bound _ZN17W19SelectionPanelD1Ev -> 0x001ae9e4 (uncredited body)"
+  },
+  {
+   "source": "src/game/common/character_panel_instance.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001b50bc",
+    "func_001b63ec"
+   ],
+   "author": "fable-lane3",
+   "reason": "NEW func_001b50bc: [INFERENCE] CharacterPanel singleton getter (native function-local static). MOVED func_001b63ec: the accepted C view of the panel destructor (question_answer_frame_dtor.c, retired) becomes CharacterPanel::~CharacterPanel() (_ZN14CharacterPanelD1Ev/D2Ev), same body"
+  },
+  {
+   "source": "src/game/common/selection_set2_instance.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001acc88",
+    "func_001aced0"
+   ],
+   "author": "fable-lane3",
+   "reason": "NEW func_001acc88: [INFERENCE] SelectionSet2 singleton getter with the inline constructor in game/selection_collections.h (two inline steps and the width-reduced word count are output-shaping). MOVED func_001aced0: the accepted free function (selection_set2_dtor.cpp, retired) becomes SelectionSet2::~SelectionSet2(), same body; label SelectionSet2_Dtor replaced by _ZN13SelectionSet2D1Ev/D2Ev"
+  },
+  {
+   "source": "src/game/common/handle_panel10_instance.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001acf28",
+    "func_001ad288"
+   ],
+   "author": "fable-lane3",
+   "reason": "NEW func_001acf28: [INFERENCE] W6HandlePanel10 singleton getter with the inline constructor in game/selection_collections.h (constant two-word count and the slot loop in the constructor body are output-shaping). MOVED func_001ad288: the accepted C view (layout_resource_runtime_001ad288.c, retired) becomes W6HandlePanel10::~W6HandlePanel10(), same body; label W6HandlePanel10_Dtor replaced by _ZN15W6HandlePanel10D1Ev/D2Ev"
+  },
+  {
+   "source": "src/game/common/progress_panel_instance.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001aea80",
+    "func_001af304"
+   ],
+   "author": "fable-lane3",
+   "reason": "NEW func_001aea80: [INFERENCE] ProgressPanel singleton getter with the inline constructor in game/screen.h (two inline steps, width-reduced word count; output-shaping). MOVED func_001af304: the accepted C unit quad_slot_owner_destroy.c (private QuadSlotOwner/QuadSlotItem views, retired) becomes ProgressPanel::~ProgressPanel() over the shared ProgressPanel/ProgressSlot; its unreachable ORIGINAL BUG (null owner) is withdrawn for a destructor receiver"
+  },
+  {
+   "source": "src/game/common/choice_collection_instance.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001b7360"
+   ],
+   "author": "fable-lane3",
+   "reason": "NEW: [INFERENCE] ChoiceCollection singleton getter over the existing HandleCollection<ChoiceDisplayHandle, 55> constructor; its destructor func_001b7cf8 becomes ChoiceCollection::~ChoiceCollection() in place in the accepted selection_collections_destroy.cpp (label ChoiceCollection_Dtor replaced by _ZN16ChoiceCollectionD1Ev/D2Ev)"
+  },
+  {
+   "source": "src/game/common/selector_instance.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001af370"
+   ],
+   "author": "fable-lane3",
+   "reason": "NEW: [INFERENCE] W6Selector singleton getter: game/selection.h names W6Selector's opaque 0x1c-byte prefix (bits_per_word, word_count, masks[5]) and adds the inline constructor (word count over the stored width is output-shaping) and SelectorReference's; destructor bound _ZN10W6SelectorD1Ev -> 0x001af554 (uncredited body)"
+  },
+  {
+   "source": "src/game/common/top_bg_panel_instance.cpp",
+   "profile": "game",
+   "functions": [
+    "func_0015eae0",
+    "func_0015eba4"
+   ],
+   "author": "fable-lane3",
+   "reason": "NEW func_0015eae0: [INFERENCE] TopBgPanel singleton getter with the inline constructor in game/screen.h (two inline steps, width-reduced word count; output-shaping); TopBgPanel::slots retyped from WidgetSlot * (0x34 B) to the 4-byte SelectionCell * the constructor allocates (the accepted readers func_0017a9b4/func_0017a71c retyped in place, same bytes). MOVED func_0015eba4: the accepted C view top_bg_panel_dtor.c (retired) becomes TopBgPanel::~TopBgPanel(), same body; label TopBgPanel_Dtor replaced by _ZN10TopBgPanelD1Ev/D2Ev"
+  }
+ ],
+ "moves": [
+  {"function": "func_0015eba4", "from": "src/game/common/top_bg_panel_dtor.c", "to": "src/game/common/top_bg_panel_instance.cpp"},
+  {"function": "func_001aced0", "from": "src/game/common/selection_set2_dtor.cpp", "to": "src/game/common/selection_set2_instance.cpp"},
+  {"function": "func_001ad288", "from": "src/engine/layout/layout_resource_runtime_001ad288.c", "to": "src/game/common/handle_panel10_instance.cpp"},
+  {"function": "func_001af304", "from": "src/engine/layout/quad_slot_owner_destroy.c", "to": "src/game/common/progress_panel_instance.cpp"},
+  {"function": "func_001b63ec", "from": "src/game/question/question_answer_frame_dtor.c", "to": "src/game/common/character_panel_instance.cpp"}
+ ]
+}

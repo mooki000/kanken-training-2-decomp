@@ -17,12 +17,39 @@ struct ThreadStartContext;
 
 #include "game/runtime.h"
 
-/* [INFERENCE] Descriptive names; widths and offsets follow matching clients. */
+/* [INFERENCE] Descriptive names; widths and offsets follow matching clients.
+ * The 0x20-byte header of the text display buffer that func_0011481c
+ * initializes in caller-provided storage: capacity 44-byte glyph records
+ * follow it, then a one-bit-per-glyph draw bitmap rounded up to words, then
+ * the command words. func_0010c480 clears value and enabled before printing.
+ * The layout equals that of the NintendoWare twin nw::font::DispStringBuffer
+ * (pinned NintendoWare4Ctr include/nw/font/font_DispStringBuffer.h:22:
+ * charCountMax, charCount, drawCharCount, generatedCommand, drawFlags,
+ * commandBuffer, commandBufferSize, commandBufferCapacity,
+ * textColorCommandOffset); this copy is the CTR-SDK font library's and keeps
+ * the project's C names (no library identity is claimed). */
 struct ResetStateData {
-    unsigned reserved00;
+    unsigned capacity;
     unsigned short value;
-    unsigned char reserved06[2];
+    unsigned short draw_count;
     unsigned char enabled;
+    unsigned char reserved09[3];
+    unsigned char *draw_flags;
+    unsigned *commands;
+    unsigned command_size;
+    unsigned command_capacity;
+    unsigned text_color_offset;
+};
+
+/* [INFERENCE] One 44-byte per-glyph record of that buffer; the member layout
+ * follows the twin nw::font::internal::CharAttribute (font_DispStringBuffer.h:12:
+ * VEC4 pos, Color8 color[2], VEC4 tex, const TextureObject *pTexObj). Only its
+ * size is used by credited units. */
+struct DisplayGlyphRecord {
+    float position[4];
+    unsigned char colors[2][4];
+    float texture_coordinates[4];
+    const void *texture;
 };
 
 struct ResetStateOwner {

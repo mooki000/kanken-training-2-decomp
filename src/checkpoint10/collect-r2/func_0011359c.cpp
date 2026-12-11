@@ -1,6 +1,9 @@
 /* Recursive-mutex try-lock word update through the shared ExclusiveWord of
  * include/game/exclusive_access.h. The signed state and scalar success
- * contract follow the recursive-mutex client in src/sdk/func_0010be14.c. */
+ * contract follow the recursive-mutex client in src/sdk/os/os_mutex_try_lock.c.
+ * The `(unsigned *)` view of the `int *` parameter (game/synchronization.h
+ * prototype) is this accepted unit's own spelling; the header's helpers
+ * themselves convert values, not pointers. */
 #include "game/exclusive_access.h"
 #include "game/synchronization.h"
 

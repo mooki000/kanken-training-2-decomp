@@ -1,3 +1,4 @@
+#include "game/resource_runtime.h"
 #include "game/selection_collections.h"
 
 /* The constructor/registration evidence identifies two four-byte cells, not
@@ -28,8 +29,16 @@ static void clear_owned_cells(SelectionSet2 *state)
     }
 }
 
-SelectionSet2 *func_001aced0(SelectionSet2 *state)
+SelectionSet2::~SelectionSet2()
 {
-    clear_owned_cells(state);
-    return state;
+    clear_owned_cells(this);
+}
+
+/* [INFERENCE] Guard release and static-destructor registration were erased by
+ * armlink; the native local static keeps the C++ lifetime semantics (same
+ * shape as the accepted func_001b6400 and func_001b44fc). */
+extern "C" SelectionSet2 *func_001acc88()
+{
+    static SelectionSet2 bss_002466e4;
+    return &bss_002466e4;
 }

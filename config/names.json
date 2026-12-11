@@ -2780,10 +2780,15 @@
       "kind": "function",
       "evidence": "[INFERENCE] Computes NUL-terminated UTF-16 string length (6+ callers)."
     },
-    "TopBgPanel_Dtor": {
+    "_ZN10TopBgPanelD1Ev": {
       "address": 1436580,
       "kind": "function",
-      "evidence": "[INFERENCE] Destructor body: for each non-null slot among the TopBgPanel's 24 WidgetSlot slots, releases the slot's object through ResourceEvent_Release when set, clears it, frees the slot through Engine_DeleteWrapper and nulls slots[index]; returns the panel; renamed from WidgetController_Destroy in c040-names-rehome-r4 (one prefix per receiver type, _Dtor style)."
+      "evidence": "[INFERENCE] Registered with __aeabi_atexit for the function-local static TopBgPanel of func_0015eae0 (literal at 0x0015eb8c), so it is that object's complete-object destructor (was the label TopBgPanel_Dtor): for each non-null cell among the 24 releases its object when set, clears it, frees the cell and nulls slots[index]; defined as TopBgPanel::~TopBgPanel() in src/game/common/top_bg_panel_instance.cpp (c049-wave7)."
+    },
+    "_ZN10TopBgPanelD2Ev": {
+      "address": 1436580,
+      "kind": "function",
+      "evidence": "[INFERENCE] Same-entry base-object destructor alias of _ZN10TopBgPanelD1Ev (0x0015eba4): the class has no virtual bases, so D1 and D2 share one body."
     },
     "CharacterPanel_SetSlotActive": {
       "address": 1501152,
@@ -3962,6 +3967,41 @@
     "_ZN2nw2ut9FrameHeap11RecordStateEj": {
       "address": 1306896,
       "evidence": "Original relocation destination at 0x00125a68 in relocation-masked located _ZN2nw3snd8internal9FrameHeap9SaveStateEv; complete source confirmation is recorded in match/snd_FrameHeap/snd_FrameHeap.result.json."
+    },
+    "_ZN2nw2ut9FrameHeap5AllocEji": {
+      "address": 1278952,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/ut/ut_FrameHeap.cpp:45 FrameHeap::Alloc(u32, int) (declared include/nw/ut/ut_FrameHeap.h:34): the upstream body, with the private AllocFromHead (:70) and AllocFromTail (:87) expanded, compiles to all 0xb8 bytes at 0x001383e8 (c049-wave7, src/nw4c/ut/ut_FrameHeap_Alloc_RecordState.cpp, middleware); the bound FrameHeap::RecordState (0x0013f110, same unit) expands the same AllocFromHead."
+    },
+    "_ZN17W19SelectionPanelD1Ev": {
+      "address": 1763812,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Registered with __aeabi_atexit for the function-local static W19SelectionPanel of func_001ada1c (literal at 0x001ada70), so it is that object's complete-object destructor; declared ~W19SelectionPanel() in game/selection_components.h; body uncredited (c049-wave7)."
+    },
+    "_ZN14CharacterPanelD1Ev": {
+      "address": 1795052,
+      "kind": "function",
+      "evidence": "[INFERENCE] Registered with __aeabi_atexit for the function-local static CharacterPanel of func_001b50bc (literal at 0x001b5110), so it is that object's complete-object destructor; the body calls the panel teardown func_001b5114 and returns this; defined as CharacterPanel::~CharacterPanel() in src/game/common/character_panel_instance.cpp (c049-wave7; was the C view func_001b63ec)."
+    },
+    "_ZN14CharacterPanelD2Ev": {
+      "address": 1795052,
+      "kind": "function",
+      "evidence": "[INFERENCE] Same-entry base-object destructor alias of _ZN14CharacterPanelD1Ev (0x001b63ec): the class has no virtual bases, so D1 and D2 share one body."
+    },
+    "_ZN13ProgressPanelD1Ev": {
+      "address": 1766148,
+      "kind": "function",
+      "evidence": "[INFERENCE] Registered with __aeabi_atexit for the function-local static ProgressPanel of func_001aea80 (literal at 0x001aeb2c), so it is that object's complete-object destructor; defined as ProgressPanel::~ProgressPanel() in src/game/common/progress_panel_instance.cpp (c049-wave7; was the C view func_001af304)."
+    },
+    "_ZN13ProgressPanelD2Ev": {
+      "address": 1766148,
+      "kind": "function",
+      "evidence": "[INFERENCE] Same-entry base-object destructor alias of _ZN13ProgressPanelD1Ev (0x001af304): the class has no virtual bases, so D1 and D2 share one body."
+    },
+    "_ZN10W6SelectorD1Ev": {
+      "address": 1766740,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] Registered with __aeabi_atexit for the function-local static W6Selector of func_001af370 (literal at 0x001af420), so it is that object's complete-object destructor; declared ~W6Selector() in game/selection.h; body uncredited (c049-wave7)."
     },
     "_ZN2nw3gfx11AnimBindingD1Ev": {
       "address": 1859032,
@@ -9662,10 +9702,15 @@
       "kind": "function",
       "evidence": "[INFERENCE] For each choice index below screen->count, deactivates its four entries (ids index+1, +0x0D, +0x19, +0x25) via func_0016e1d0(screen, id, 0); 1 call site (func_001ddfb4); src/game/question/question_screen_hide_all.c."
     },
-    "ChoiceCollection_Dtor": {
+    "_ZN16ChoiceCollectionD1Ev": {
       "address": 1801464,
       "kind": "function",
-      "evidence": "[INFERENCE] Destructor body whose address is stored by the component getter func_001b7360: for each of the 55 non-null entries releases its object via ResourceEvent_Release, clears it, frees the entry via Engine_DeleteWrapper and nulls it; returns controller; address stored by func_001b7360; src/game/common/selection_collections_destroy.cpp."
+      "evidence": "[INFERENCE] Registered with __aeabi_atexit for the function-local static ChoiceCollection of func_001b7360 (literal at 0x001b7420), so it is that object's complete-object destructor (was the label ChoiceCollection_Dtor): for each of the 55 non-null entries releases its object, clears it, frees the entry and nulls it; defined as ChoiceCollection::~ChoiceCollection() in src/game/common/selection_collections_destroy.cpp (c049-wave7)."
+    },
+    "_ZN16ChoiceCollectionD2Ev": {
+      "address": 1801464,
+      "kind": "function",
+      "evidence": "[INFERENCE] Same-entry base-object destructor alias of _ZN16ChoiceCollectionD1Ev (0x001b7cf8): the class has no virtual bases, so D1 and D2 share one body."
     },
     "ChoiceCollection_SetSelected": {
       "address": 1799204,
@@ -10482,10 +10527,15 @@
       "kind": "function",
       "evidence": "[INFERENCE] Iterates the two cell pointers in a SelectionSet2 and sets the object field of each non-null cell to 0; 6 call sites (_ZN9ExamScene6onInitEv, _ZN13TrainingScene6onInitEv, +4); src/game/common/widget_group_clear_slots.c."
     },
-    "SelectionSet2_Dtor": {
+    "_ZN13SelectionSet2D1Ev": {
       "address": 1756880,
       "kind": "function",
-      "evidence": "[INFERENCE] Destructor body whose address is stored by the component getter func_001acc88: for cells 0-1 releases a non-null object via ResourceEvent_Release, clears it, frees the cell via Engine_DeleteWrapper and nulls it; returns state; address stored by func_001acc88; src/game/common/selection_set2_dtor.cpp."
+      "evidence": "[INFERENCE] Registered with __aeabi_atexit for the function-local static SelectionSet2 of func_001acc88 (literal at 0x001acd34), so it is that object's complete-object destructor (was the label SelectionSet2_Dtor): for cells 0-1 releases a non-null object, clears it, frees the cell and nulls it; defined as SelectionSet2::~SelectionSet2() in src/game/common/selection_set2_instance.cpp (c049-wave7)."
+    },
+    "_ZN13SelectionSet2D2Ev": {
+      "address": 1756880,
+      "kind": "function",
+      "evidence": "[INFERENCE] Same-entry base-object destructor alias of _ZN13SelectionSet2D1Ev (0x001aced0): the class has no virtual bases, so D1 and D2 share one body."
     },
     "StartupCommandPool_ConditionalInit": {
       "address": 1302136,
@@ -10802,10 +10852,15 @@
       "kind": "function",
       "evidence": "[INFERENCE] Sets active (normalised to 0/1) on the 63 calendar objects of objects[0] by type: 3 Display_UpdateSlotFlag, 6 Display_SetPaneVisible, 5 Display_SetLinkActive; returns early when objects[0] is null; 1 call site (MainMenuScene_Update); src/engine/layout/display_collection_set_active.c."
     },
-    "W6HandlePanel10_Dtor": {
+    "_ZN15W6HandlePanel10D1Ev": {
       "address": 1757832,
       "kind": "function",
-      "evidence": "[INFERENCE] Destructor body whose address is stored by the component getter func_001acf28: for slots 0-9 releases a non-null object via ResourceEvent_Release, clears it, frees the slot via Engine_DeleteWrapper and nulls it; returns controller; address stored by func_001acf28; src/engine/layout/layout_resource_runtime_001ad288.c."
+      "evidence": "[INFERENCE] Registered with __aeabi_atexit for the function-local static W6HandlePanel10 of func_001acf28 (literal at 0x001acfec), so it is that object's complete-object destructor (was the label W6HandlePanel10_Dtor): for slots 0-9 releases a non-null object, clears it, frees the slot and nulls it; defined as W6HandlePanel10::~W6HandlePanel10() in src/game/common/handle_panel10_instance.cpp (c049-wave7)."
+    },
+    "_ZN15W6HandlePanel10D2Ev": {
+      "address": 1757832,
+      "kind": "function",
+      "evidence": "[INFERENCE] Same-entry base-object destructor alias of _ZN15W6HandlePanel10D1Ev (0x001ad288): the class has no virtual bases, so D1 and D2 share one body."
     },
     "W6ListController_ApplyItemFrame": {
       "address": 1514816,

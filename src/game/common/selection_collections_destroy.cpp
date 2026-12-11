@@ -41,8 +41,7 @@ ScalarCollection::~ScalarCollection()
     clear_collection<ScalarHandle, 20>(this);
 }
 
-extern "C" ChoiceCollection *func_001b7cf8(ChoiceCollection *controller)
+ChoiceCollection::~ChoiceCollection()
 {
-    clear_collection<ChoiceDisplayHandle, 55>(controller);
-    return controller;
+    clear_collection<ChoiceDisplayHandle, 55>(this);
 }

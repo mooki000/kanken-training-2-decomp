@@ -2,7 +2,7 @@
 #include "game/property_descriptor.h"
 
 
-static bool set_slot_active(WidgetSlot *slot, int enabled)
+static bool set_slot_active(SelectionCell *slot, int enabled)
 {
     ResourceEvent *object = slot->object;
     if (object == 0)
@@ -23,7 +23,7 @@ static bool set_slot_active(WidgetSlot *slot, int enabled)
 
 extern "C" void func_0017a71c(TopBgPanel *screen, int index, int enabled)
 {
-    WidgetSlot *slot = screen->slots[index];
+    SelectionCell *slot = screen->slots[index];
     if (slot == 0)
         return;
     if (!set_slot_active(slot, enabled))

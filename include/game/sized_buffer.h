@@ -1,16 +1,19 @@
 #ifndef GAME_SIZED_BUFFER_H
 #define GAME_SIZED_BUFFER_H
 
-struct SizedBuffer;
+struct ResetStateData;
 
 #include "game/runtime.h"
 
-/* [INFERENCE] Descriptive names; widths and offsets follow matching clients. */
+/* [INFERENCE] Descriptive names; widths and offsets follow matching clients.
+ * Both functions take the text display buffer whose header is ResetStateData
+ * (game/input_device.h) and a glyph count; the previous SizedBuffer spelling
+ * named an unrelated 12-byte object of game/object_pool.h. */
 #ifdef __cplusplus
 extern "C" {
 #endif
-struct SizedBuffer *func_0011481c(struct SizedBuffer *buffer, unsigned size);
-extern struct SizedBuffer *func_0010c4f4(struct SizedBuffer *buffer, unsigned size);
+struct ResetStateData *func_0011481c(struct ResetStateData *buffer, unsigned count);
+extern struct ResetStateData *func_0010c4f4(struct ResetStateData *buffer, unsigned count);
 #ifdef __cplusplus
 }
 #endif

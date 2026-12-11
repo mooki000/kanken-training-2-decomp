@@ -23,7 +23,13 @@ static void apply_color(struct ResourceEvent *object, unsigned char red,
 }
 
 /* Keep the slot lookup separate from the handle operation. Store the four
- * bytes even when there is no bound object, then dispatch the cached color. */
+ * bytes even when there is no bound object, then dispatch the cached color.
+ * OUTPUT-SHAPING (two spellings, c046 review a-F01/b-F01, re-probed):
+ *  - the dispatch passes the stored handle->color[0..3] bytes, not the
+ *    incoming arguments (the argument spelling compiles to 0xd0 bytes
+ *    against the original 0xd4);
+ *  - this helper stays a separate static function; writing its body directly
+ *    in func_00175ab8 mismatches from +0x15. */
 static void set_handle_color(struct W8DisplayHandle *handle, unsigned char red,
                              unsigned char green, unsigned char blue, unsigned char alpha)
 {

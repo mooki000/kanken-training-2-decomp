@@ -19,6 +19,8 @@ struct CharacterPanel {
     int answer_id;                          /* 0x98 */
 #ifdef __cplusplus
     CharacterPanel();
+    /* [INFERENCE] 0x001b63ec: registered for the function-local static of func_001b50bc. */
+    ~CharacterPanel();
 #endif
 };
 
@@ -35,7 +37,6 @@ extern void func_001794e8(struct CharacterPanel *panel, int index);
 extern void func_0017939c(struct CharacterPanel *panel, int enabled);
 extern void func_00168f40(struct CharacterPanel *panel, const unsigned short *text);
 extern void func_001b5114(struct CharacterPanel *panel);
-extern struct CharacterPanel *func_001b63ec(struct CharacterPanel *panel);
 /* [INFERENCE] Candidate-only 8-byte CharacterPanel setter inlined and removed by armlink. */
 extern void tier4_panel_set_answer_id(struct CharacterPanel *panel, int id);
 extern void func_00179e5c(struct CharacterPanel *panel, int mode, int flag);

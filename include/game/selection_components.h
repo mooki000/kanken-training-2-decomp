@@ -27,6 +27,8 @@ struct W19SelectionPanel {
     int active;
 #ifdef __cplusplus
     W19SelectionPanel();
+    /* [INFERENCE] 0x001ae9e4: registered for the function-local static of func_001ada1c. */
+    ~W19SelectionPanel();
 #endif
 };
 struct DeferredResourceEntry16 {

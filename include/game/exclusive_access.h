@@ -14,17 +14,18 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-/* [INFERENCE] The process address arbiter, created by
- * CTR_OS_InitializeAddressArbiter (src/models/func_0010be58/func_0010be58.c). */
+/* [INFERENCE] The process address arbiter, created by func_0010be58
+ * (src/models/func_0010be58/func_0010be58.c). */
 extern CtrHandle data_00243128;
-/* The 24-byte svc 0x22 assembly wrapper (classified, not C): r0 arbiter,
- * r1 address, r2 type, r3 value, the 64-bit timeout on the stack.
+/* The 24-byte svc 0x22 assembly wrapper at 0x00185108 (classified, not C),
+ * declared under its address name like the other CTR-SDK internals here:
+ * r0 arbiter, r1 address, r2 type, r3 value, the 64-bit timeout on the stack.
  * [INFERENCE] Parameter names; type 0 signals `value` waiters (-1: all),
  * type 1 waits while the word is below `value`
  * (https://www.3dbrew.org/wiki/SVC, ArbitrateAddress). include/ctr/svc.h keeps
  * no __svc declaration for 0x22 (ARMCC rejects its raw ABI). */
-extern CtrResult CTR_SVC_ArbitrateAddress(CtrHandle arbiter, unsigned *address, int type,
-                                          int value, long long timeout);
+extern CtrResult func_00185108(CtrHandle arbiter, unsigned *address, int type, int value,
+                               long long timeout);
 #ifdef __cplusplus
 }
 #endif
@@ -111,7 +112,7 @@ static inline CtrHandle const &arbiter()
  *    one level or the handle read in the inner level give 2-15 rows. */
 static inline CtrResult arbitrate(unsigned *word, int type, int value, long long timeout)
 {
-    return CTR_SVC_ArbitrateAddress(arbiter(), word, type, value, timeout);
+    return func_00185108(arbiter(), word, type, value, timeout);
 }
 
 /* [INFERENCE] A 64-bit nanosecond timeout passed by value. */
@@ -125,7 +126,7 @@ public:
 static inline CtrResult arbitrate_on(CtrHandle handle, unsigned *word, int type, int value,
                                      ArbitrationTimeout timeout)
 {
-    return CTR_SVC_ArbitrateAddress(handle, word, type, value, timeout.get());
+    return func_00185108(handle, word, type, value, timeout.get());
 }
 
 static inline CtrResult arbitrate(unsigned *word, int type, int value, ArbitrationTimeout timeout)

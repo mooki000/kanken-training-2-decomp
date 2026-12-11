@@ -19,11 +19,64 @@ struct SelectionSet2 {
     int bits_per_word, word_count;
     unsigned masks[1];
     struct SelectionCell *cells[2];
+#ifdef __cplusplus
+    /* [INFERENCE] Inlined into the singleton getter func_001acc88.
+     * OUTPUT-SHAPING (fable-lane3 probes, game profile): two sibling inline
+     * steps, as the MaskDimensions / HandleCollection constructor pair below
+     * (one flat body, a helper calling a helper, or one base class: 7 rows);
+     * and the word count reduced from the width by `/ 32` (a literal 1, a
+     * constant expression or sizeof merges three stores into one stm, other
+     * size). */
+    void reset_masks(int width)
+    {
+        bits_per_word = width;
+        word_count = (width + 31) / 32;
+        for (int i = 0; i < word_count; ++i)
+            masks[i] = 0;
+    }
+    void allocate_cells()
+    {
+        for (int i = 0; i < 2; ++i)
+            if (!cells[i])
+                cells[i] = new (data_002232d5) SelectionCell;
+    }
+    SelectionSet2()
+    {
+        reset_masks(32);
+        allocate_cells();
+    }
+    /* 0x001aced0: registered for the function-local static of func_001acc88. */
+    ~SelectionSet2();
+#endif
 };
 struct W6HandlePanel10 {
     int bits_per_word, word_count;
     unsigned masks[2];
     struct SelectionCell *slots[10];
+#ifdef __cplusplus
+    /* [INFERENCE] Inlined into the singleton getter func_001acf28; the image
+     * stores 32 bits per word and two words.
+     * OUTPUT-SHAPING (fable-lane3 probes, game profile): a constant word count
+     * with the slot loop in the constructor body; a count derived from the
+     * width (10-11 rows) or the slot loop in a second helper (other size)
+     * does not reproduce the stores. */
+    void reset_masks(int width)
+    {
+        bits_per_word = width;
+        word_count = 2;
+        for (int i = 0; i < word_count; ++i)
+            masks[i] = 0;
+    }
+    W6HandlePanel10()
+    {
+        reset_masks(32);
+        for (int i = 0; i < 10; ++i)
+            if (!slots[i])
+                slots[i] = new (data_002232d5) SelectionCell;
+    }
+    /* 0x001ad288: registered for the function-local static of func_001acf28. */
+    ~W6HandlePanel10();
+#endif
 };
 struct ChoiceDisplayHandle {
     struct ResourceEvent *object;
@@ -118,6 +171,10 @@ struct ChoiceCollection {
     int mode;                               /* 0x0f0 */
     unsigned char reservedf4[0xf0];
     const struct NameTable *const *labels;  /* 0x1e4 */
+#ifdef __cplusplus
+    /* 0x001b7cf8: registered for the function-local static of func_001b7360. */
+    ~ChoiceCollection();
+#endif
 };
 #ifdef __cplusplus
 typedef char assert_pair_collection_size[sizeof(struct PairCollection) == 0x44 ? 1 : -1];
@@ -130,12 +187,9 @@ extern int func_001c0e7c(const struct ExamResultIconSlots *icons, int index);
 extern void func_00173dac(struct ExamResultIconSlots *icons, int index, int active);
 extern void func_001c1068(struct ExamResultIconSlots *icons);
 extern void func_00183208(struct ResourceEvent *event);
-extern struct SelectionSet2 *func_001aced0(struct SelectionSet2 *state);
-extern struct W6HandlePanel10 *func_001ad288(struct W6HandlePanel10 *controller);
 extern struct PairCollection *func_001b6400(void);
 extern struct ScalarCollection *func_001b695c(void);
 extern void func_0016de90(struct ScalarCollection *collection, int index);
-extern struct ChoiceCollection *func_001b7cf8(struct ChoiceCollection *collection);
 extern void func_0016e1d0(struct ChoiceCollection *screen, int index, int enabled);
 extern void func_001b7c9c(struct ChoiceCollection *screen, int index, int value,
                           const struct NameTable *const *labels);
