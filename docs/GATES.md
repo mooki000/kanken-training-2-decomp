@@ -1,7 +1,19 @@
-# Gate design — frozen v1.24 (2026-12-10)
+# Gate design — frozen v1.25 (2026-12-11)
 
 Revisions:
-- **v1.25 proposal — not adopted:** opt-in `armlink5-inline-branchnop-v23` = adopted v22 plus
+- **v1.25** (2026-12-11, adopted on top of frozen v1.24 between seq 43 and the next finalized
+  checkpoint; implementation `386cecb49`, replayed on `main` as `3864ec0a1`..`9a6f7e838` with
+  identical tool, test, GATES and LINKER content (the v1.24 doc-replay commit `8f6700b8a` was
+  empty on `main`); sealed independent approvals of `386cecb49`:
+  `scratch/review/linker-v23/claude-v23-a/SEAL.json` **PASS_WITH_QUALIFICATIONS** and
+  `scratch/review/linker-v23/claude-v23-b/SEAL.json` **PASS_WITH_QUALIFICATIONS** (both
+  Anthropic-family, single-family under `docs/rulings/2026-12-07-claude-opus-subagents.md`; open
+  qualifications carried to the next model: no test pins the check that keeps U2 out of v22, nor
+  U2's orphan-`.ARM.extab` guard; three foreign-unit checks of T3-D/T3-E are untested; wording —
+  an R1 candidate-only callee can be removed by U2, the R1-C refusal is limited to definitions that
+  may write a flag the call's condition tests, the T3-A annotation entry order follows the entries'
+  mangled names rather than where the base is defined, and LINKER's R1-C condition breakdown sums
+  to 214): opt-in `armlink5-inline-branchnop-v23` = adopted v22 plus
   seven rules, each behind its own `LinkerModel` flag that no earlier model sets, and nothing else:
   **R1-C** (an R1 argument may be defined under the removed call's own condition), **U2** (an
   unreferenced, unbound function section that the whole executable text provably lacks is
@@ -17,7 +29,7 @@ Revisions:
   examined and are **not** proposed (both destructor cells null; null cells beside out-of-line
   inline virtuals; inlined `svc` wrappers): see "Items examined for v23 and not adopted" below.
   Implementation on branch `vfe-gate-v23` (`c597ecbdf`, `242400564`, `f2f1717b3`, on top of
-  `72d28430b`); it needs two new sealed reviews. No default, selection or credit changes.
+  `72d28430b`, proposal text `386cecb49`), carrying the two seals above. No default, selection or credit changes.
 - **v1.24** (2026-12-10, adopted on top of frozen v1.23 between seq 41 and the next finalized
   checkpoint; implementation `72d28430b`, replayed on `main` as `b6220adf9`..`07ff78b75` with
   identical tool, test and doc content; sealed independent approvals of `72d28430b`:
