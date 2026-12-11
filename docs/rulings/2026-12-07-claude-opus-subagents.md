@@ -37,3 +37,7 @@ are cross-family under `2026-10-17-reviewer-model-family.md`.
 **Amendment (user, 2026-12-10):** work returns to the Claude Opus integrator. All subagents (authors,
 packagers, scouts, tooling workers and blind reviewers) run `anthropic/claude-opus-5-5` at `xhigh`, with
 **at most 6 concurrent subagents**. Authoring resumes. Review records state `"family": "anthropic"`.
+Later the same day the owner split roles: **author (search) lanes run `anthropic/claude-fable-5-2` at
+`xhigh`** (two lanes, agent `decomp-author`); blind reviewers, packagers, tooling workers and the integrator
+stay Opus 5.5 `xhigh`, still at most 6 concurrent subagents. Fable-authored units reviewed by Opus are
+single-family; records keep `"family": "anthropic"`.
