@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "Accepted ledger as of checkpoint c049-wave7.",
+ "note": "Accepted ledger as of checkpoint c051-exam-controller-r2.",
  "units": [
   {
    "source": "src/pilot/pilot_b.c",
@@ -10653,22 +10653,6 @@
     "func_001c1080"
    ],
    "author": "c009-wave17"
-  },
-  {
-   "source": "src/game/exam/exam_selection_clear_bit.c",
-   "profile": "game",
-   "functions": [
-    "func_001adac8"
-   ],
-   "author": "w13e"
-  },
-  {
-   "source": "src/game/exam/exam_selection_get_id.c",
-   "profile": "game",
-   "functions": [
-    "func_001ada74"
-   ],
-   "author": "w13e"
   },
   {
    "source": "src/game/extra/credits_panel_is_finished.c",
@@ -26164,6 +26148,33 @@
    ],
    "author": "fable-lane3",
    "reason": "NEW func_0015eae0: [INFERENCE] TopBgPanel singleton getter with the inline constructor in game/screen.h (two inline steps, width-reduced word count; output-shaping); TopBgPanel::slots retyped from WidgetSlot * (0x34 B) to the 4-byte SelectionCell * the constructor allocates (the accepted readers func_0017a9b4/func_0017a71c retyped in place, same bytes). MOVED func_0015eba4: the accepted C view top_bg_panel_dtor.c (retired) becomes TopBgPanel::~TopBgPanel(), same body; label TopBgPanel_Dtor replaced by _ZN10TopBgPanelD1Ev/D2Ev"
+  },
+  {
+   "source": "src/game/exam/exam_scene_apply_stage_change.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00178154"
+   ],
+   "author": "fable-lane1",
+   "reason": "NEW: [INFERENCE] ExamScene_ApplyStageChange (func_00178154, 3,396 B; twin of TrainingScene_ApplyPhaseChange): hides the panels of previous_stages[0] and sets up those of stages[0]; extern \"C\" definition of the accepted game/scene_classes.h declaration. Output-shaping spellings commented in the unit (one scratch local: zero argument of two calls and case 2's second show flag; case-15 locals; the five-number and result-icon helpers; goto out of case 3 of the first switch). Four ORIGINAL BUG labels (c048 rule). 1 branchnop rewrite (v20)."
+  },
+  {
+   "source": "src/game/record/w19_selection_panel_get_selected_value.c",
+   "profile": "game",
+   "functions": [
+    "func_001ada74"
+   ],
+   "author": "w13e",
+   "reason": "MOVED from src/game/exam/exam_selection_get_id.c and renamed W19SelectionPanel_GetSelectedValue (was Exam_GetSelectedId; c040 b-F01): the receiver is W19SelectionPanel (selected +0xa0, value +0xac), replacing the retired SelectionOwner view (selection, identifier); same bytes"
+  },
+  {
+   "source": "src/game/record/w19_selection_panel_clear_active_bit.c",
+   "profile": "game",
+   "functions": [
+    "func_001adac8"
+   ],
+   "author": "w13e",
+   "reason": "MOVED from src/game/exam/exam_selection_clear_bit.c and renamed W19SelectionPanel_ClearActiveBit (was Exam_ClearSelectionFlag; c040 b-F01): the receiver is W19SelectionPanel (active +0xbc), replacing the retired SelectionOwner view (flags); r2 adds an ORIGINAL BUG label on the unchecked shift (c048 rule); same bytes"
   }
  ]
 }

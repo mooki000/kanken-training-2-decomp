@@ -397,3 +397,11 @@ functions), all re-MATCHed above.
   other's includers.
 - fable-lane1's MANIFEST verified the match at `07ff78b75` with a `game-ov` profile (`-I out/big_exam/include`
   first); every gate here uses the frozen `game` profile on the applied tree.
+
+## Post-review corrections (seq 43 finalize)
+
+Both blind reviews (`claude-c051r2-a`, `claude-c051r2-b`) returned `PASS_WITH_QUALIFICATIONS` with no blocker, major or (for reviewer a) minor finding. Open items, none with a byte effect:
+
+- **b-F01:** the statement that `W19SelectionPanel` is now the only model of the statistics panel is false: `func_001ada88` (`src/game/exam/exam_pending_selection_set.c`), between the two moved accessors, still uses a private `PendingSelection` view (`state` +0xa0 is the panel's `selected`, `pending` +0xa8 is `previous_hovered`); its only caller passes ExamScene +0x88. It is retired like `SelectionOwner` in a following checkpoint.
+- **a-F01:** `any_saved_selection_pairs` is itself output-shaping (three inline spellings of its loop in case 1 mismatch: 0xd4c, 0xd40, 0xd4c bytes); item 3 above lists only two helpers.
+- **a-F02 / b-F02:** r1 a-F08 stays open: the unchanged R1 caller `func_001de2c0` passes `data_0023ecf4` to `func_0017a4e8` without its `ORIGINAL BUG:` label.

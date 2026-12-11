@@ -2,6 +2,14 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-11 — exam stage controller `c051-exam-controller-r2` accepted (seq 43 — 3,266 functions / 450.8 KB live)
+
+**Accepted:** **3,266 / 4,545 functions (`71.86%`) / 450,772 / 1,120,082 B (`40.24%`)** through seq 43 (`c051-exam-controller-r2`, `+1` brand-new function / `+3,396 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`). Matched bytes pass 40%.
+- **What landed:** `ExamScene_ApplyStageChange`, the 3,396-byte state machine that switches the exam scene between its stages (category list, statistics, grades, saved selections), found by a Claude Fable search lane; the `SelectionOwner` shadow of the statistics panel retired, its two accessors moved and renamed onto `W19SelectionPanel`; nine headers gain the declarations it needs.
+- **Reviews & known issues:** r1 failed one review on missing `ORIGINAL BUG:` labels and unneeded local reuse; `claude-c051r2-a` and `claude-c051r2-b` both `PASS_WITH_QUALIFICATIONS`, 0 blockers, 0 majors. Open, no byte effect: the inherited `PendingSelection` view (`func_001ada88`) is still a second model of the statistics panel; `func_001de2c0` still lacks its `data_0023ecf4` label; `any_saved_selection_pairs` is also an output-shaping helper (`docs/known-issues-c051-exam-controller-r2.md`, post-review corrections).
+- **Readability:** rehomed `2,421 / 3,174` units (`76.28%`), descriptive filenames `78.51%`, semantic names `1,979 / 4,545` (`43.54%`).
+- **Next:** linker model v23 adoption (gates v1.25), `c050-snd-sequence-model`, `c052-fable-wave2`, `c053-salvage`.
+
 ## 2026-12-11 — `c049-wave7` accepted (seq 42 — 3,265 functions / 447.4 KB live); gates v1.24 adopted
 
 **Accepted:** **3,265 / 4,545 functions (`71.84%`) / 447,376 / 1,120,082 B (`39.94%`)** through seq 42 (`c049-wave7`, `+12` brand-new functions / `+1,768 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`). Gates **v1.24** adopted `armlink5-inline-branchnop-v22` between seq 41 and seq 42 (T3 witnessed elimination of an unused virtual destructor; per-flag NZCV tracking for removed calls; r3 sealed by two reviewers).
