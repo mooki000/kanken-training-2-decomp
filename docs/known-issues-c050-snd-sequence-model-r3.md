@@ -834,6 +834,9 @@ a new native vtable alias. Inherited output-shaping qualifications of these rows
   `func_001e52a8`, `func_001b8424`) and `func_00214d18` (`__schedule_barrier()`) are QUALIFIED as before.
 - The unchanged outside-review consumers also retain their extension qualifications. Direct-use
   inventory by source: `__forceinline` 103, `__inline` 45, `__schedule_barrier` 13, `__declspec` four.
+  Three also use `__nop` (`archive_queue_wait_idle.c`, `archive_queue_thread_main.c`,
+  `apt_close_session_and_unlock.c`), and `hwr_collect_candidates.c` uses `__attribute__((used))`.
+  These are counts by form, not disjoint sets.
 - The unchanged R1 sources and their companions retain **29** `ORIGINAL BUG:` annotations; triggers remain
   at the source sites. Counts below group annotations by source, not distinct failure paths. The two revised R1 units are covered in the main defect inventory above.
 
@@ -858,3 +861,12 @@ a new native vtable alias. Inherited output-shaping qualifications of these rows
 | `func_001e0afc` | 1 |
 | `func_00169018` | 1 |
 | `func_001383e8`, `func_0013f110` | 3 |
+
+## Post-review corrections (seq 44)
+
+Both isolated reviewers used GPT-6.3 Astra Max (OpenAI): independent reviews, not distinct model
+families. Both returned `PASS_WITH_QUALIFICATIONS` after 173 independent comparisons apiece.
+Reviewer A reported no findings. Reviewer B’s F01 (minor) is corrected above: all four omitted
+extension users are unchanged consumers of `game/functions.h`, outside the mandatory review set.
+No source, declaration, placement, selection or credit changed for this correction. The C++ and
+removed-helper limitations still apply. The six new functions, not the moves, contribute 1,912 B.

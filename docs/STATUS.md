@@ -2,6 +2,14 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-12 — sequence player, track and channel `c050-snd-sequence-model-r3` accepted (seq 44 — 3,272 functions / 452.7 KB live)
+
+**Accepted:** **3,272 / 4,545 functions (`71.99%`) / 452,684 / 1,120,082 B (`40.42%`)** through seq 44 (`+6` functions / `+1,912 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).
+- **What landed:** channel initialization and per-frame modulation, track handling, and sequence player and allocator work. Another 86 functions moved to their native owners and 15 changed in place, with no second credit. Both fresh builds reproduced the program and compressed image.
+- **Reviews & known issues:** the two earlier attempts were rejected. `astra-c050r3-a` and `astra-c050r3-b` independently reviewed all 173 required functions and returned `PASS_WITH_QUALIFICATIONS`. Both used GPT-6.3 Astra Max (OpenAI). No blockers or major findings. B’s minor extension-inventory omission is corrected in `docs/known-issues-c050-snd-sequence-model-r3.md`. Native signature and inferred inline-helper qualifications remain.
+- **Readability:** 2,397 / 3,122 units in subsystem folders (`76.78%`), descriptive filenames `79.02%`, semantic names 2,022 / 4,545 (`44.49%`).
+- **Next:** `c052-fable-wave2`, `c053-salvage`, then the native note, tick and voice changes.
+
 ## 2026-12-11 — exam stage controller `c051-exam-controller-r2` accepted (seq 43 — 3,266 functions / 450.8 KB live)
 
 **Accepted:** **3,266 / 4,545 functions (`71.86%`) / 450,772 / 1,120,082 B (`40.24%`)** through seq 43 (`c051-exam-controller-r2`, `+1` brand-new function / `+3,396 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`). Matched bytes pass 40%.

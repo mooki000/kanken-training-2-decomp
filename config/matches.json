@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "Accepted ledger as of checkpoint c051-exam-controller-r2.",
+ "note": "Accepted ledger as of checkpoint c050-snd-sequence-model-r3.",
  "units": [
   {
    "source": "src/pilot/pilot_b.c",
@@ -499,14 +499,6 @@
    "author": "Wave4Author0"
   },
   {
-   "source": "src/wave4/func_0017e358.c",
-   "profile": "game",
-   "functions": [
-    "func_0017e358"
-   ],
-   "author": "Wave4Author0"
-  },
-  {
    "source": "src/wave4/func_001c5b84.c",
    "profile": "game",
    "functions": [
@@ -681,14 +673,6 @@
     "func_001ce634"
    ],
    "author": "Wave5Author2"
-  },
-  {
-   "source": "src/wave5/func_001d4b88.cpp",
-   "profile": "game",
-   "functions": [
-    "func_001d4b88"
-   ],
-   "author": "Wave5Author3"
   },
   {
    "source": "src/wave6/func_00137128.c",
@@ -955,14 +939,6 @@
    "author": "w8h"
   },
   {
-   "source": "src/wave8/func_0017e634.c",
-   "profile": "game",
-   "functions": [
-    "func_0017e634"
-   ],
-   "author": "w8f"
-  },
-  {
    "source": "src/wave8/func_0017e790.cpp",
    "profile": "game",
    "functions": [
@@ -1111,38 +1087,6 @@
    "profile": "game",
    "functions": [
     "func_001d3a08"
-   ],
-   "author": "w8g"
-  },
-  {
-   "source": "src/wave8/func_001d4b78.cpp",
-   "profile": "game",
-   "functions": [
-    "func_001d4b78"
-   ],
-   "author": "w8g"
-  },
-  {
-   "source": "src/wave8/func_001d4b80.cpp",
-   "profile": "game",
-   "functions": [
-    "func_001d4b80"
-   ],
-   "author": "w8g"
-  },
-  {
-   "source": "src/wave8/func_001d4cf4.cpp",
-   "profile": "game",
-   "functions": [
-    "func_001d4cf4"
-   ],
-   "author": "w8d"
-  },
-  {
-   "source": "src/wave8/func_001d4d54.cpp",
-   "profile": "game",
-   "functions": [
-    "func_001d4d54"
    ],
    "author": "w8g"
   },
@@ -1885,14 +1829,6 @@
    "author": "integrator-recheck41"
   },
   {
-   "source": "src/sdk2/func_001d89ac.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_001d89ac"
-   ],
-   "author": "integrator-recheck41"
-  },
-  {
    "source": "src/sdk2/func_001f240c.c",
    "profile": "middleware",
    "functions": [
@@ -2234,46 +2170,6 @@
    "author": "w12e"
   },
   {
-   "source": "src/wave12/func_0017deec.c",
-   "profile": "game",
-   "functions": [
-    "func_0017deec"
-   ],
-   "author": "w12e"
-  },
-  {
-   "source": "src/wave12/func_0017e2d8.c",
-   "profile": "sdk",
-   "functions": [
-    "func_0017e2d8"
-   ],
-   "author": "w12e"
-  },
-  {
-   "source": "src/wave12/func_0017e35c.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_0017e35c"
-   ],
-   "author": "w12e"
-  },
-  {
-   "source": "src/wave12/func_001d4cb8.c",
-   "profile": "game",
-   "functions": [
-    "func_001d4cb8"
-   ],
-   "author": "w12e"
-  },
-  {
-   "source": "src/wave12/func_001d4db0.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_001d4db0"
-   ],
-   "author": "w12e"
-  },
-  {
    "source": "src/wave12/func_00191144.c",
    "profile": "middleware",
    "functions": [
@@ -2546,14 +2442,6 @@
    "author": "w13f"
   },
   {
-   "source": "src/wave13/func_001d9580.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_001d9580"
-   ],
-   "author": "w13f"
-  },
-  {
    "source": "src/wave13/func_0010e2c8.cpp",
    "profile": "game",
    "functions": [
@@ -2578,42 +2466,10 @@
    "author": "w13h"
   },
   {
-   "source": "src/wave13/func_001d607c.cpp",
-   "profile": "game",
-   "functions": [
-    "func_001d607c"
-   ],
-   "author": "w13h"
-  },
-  {
-   "source": "src/wave13/func_001d9090.cpp",
-   "profile": "game",
-   "functions": [
-    "func_001d9090"
-   ],
-   "author": "w13h"
-  },
-  {
-   "source": "src/wave13/func_001d9198.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_001d9198"
-   ],
-   "author": "w13h"
-  },
-  {
    "source": "src/wave13/func_001cf1dc.cpp",
    "profile": "game",
    "functions": [
     "func_001cf1dc"
-   ],
-   "author": "w13i"
-  },
-  {
-   "source": "src/wave13/func_001d4d48.cpp",
-   "profile": "game",
-   "functions": [
-    "func_001d4d48"
    ],
    "author": "w13i"
   },
@@ -2730,14 +2586,6 @@
    "author": "w14j"
   },
   {
-   "source": "src/retries/func_001d4adc.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_001d4adc"
-   ],
-   "author": "idivmod"
-  },
-  {
    "source": "src/retries/func_0014b5d8.cpp",
    "profile": "game",
    "functions": [
@@ -2840,14 +2688,6 @@
     "func_00124aac"
    ],
    "author": "r313"
-  },
-  {
-   "source": "src/retries/func_00183550.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_00183550"
-   ],
-   "author": "r315"
   },
   {
    "source": "src/retries/func_001d995c.cpp",
@@ -3343,14 +3183,6 @@
    "profile": "game",
    "functions": [
     "func_001d482c"
-   ],
-   "author": "c009-wave15"
-  },
-  {
-   "source": "src/wave15/func_001d4d5c.cpp",
-   "profile": "game",
-   "functions": [
-    "func_001d4d5c"
    ],
    "author": "c009-wave15"
   },
@@ -3932,22 +3764,6 @@
    "author": "c009-wave18"
   },
   {
-   "source": "src/wave18/func_001d5c50.cpp",
-   "profile": "game",
-   "functions": [
-    "func_001d5c50"
-   ],
-   "author": "w18e"
-  },
-  {
-   "source": "src/wave18/func_001d94a0.c",
-   "profile": "middleware",
-   "functions": [
-    "func_001d94a0"
-   ],
-   "author": "c009-wave18"
-  },
-  {
    "source": "src/wave18/func_001db104.cpp",
    "profile": "game",
    "functions": [
@@ -4519,14 +4335,6 @@
    "author": "r41226"
   },
   {
-   "source": "src/checkpoint10/func_001500bc.cpp",
-   "profile": "sdk",
-   "functions": [
-    "func_001500bc"
-   ],
-   "author": "r41227"
-  },
-  {
    "source": "src/checkpoint10/func_0016e1d0.cpp",
    "profile": "game",
    "functions": [
@@ -4693,14 +4501,6 @@
     "func_001b0600"
    ],
    "author": "tu308"
-  },
-  {
-   "source": "src/checkpoint10/func_0014d308.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_0014d308"
-   ],
-   "author": "tu424"
   },
   {
    "source": "src/checkpoint10/archive_access.cpp",
@@ -5846,14 +5646,6 @@
    "author": "c011-integration"
   },
   {
-   "source": "src/checkpoint11/func_001d4e2c.cpp",
-   "profile": "sdk",
-   "functions": [
-    "func_001d4e2c"
-   ],
-   "author": "c011-integration"
-  },
-  {
    "source": "src/checkpoint11/func_001809f4.cpp",
    "profile": "middleware",
    "functions": [
@@ -6035,14 +5827,6 @@
    "author": "nf176"
   },
   {
-   "source": "src/checkpoint11/intake-r7/nf191/func_001835b8.cpp",
-   "profile": "game",
-   "functions": [
-    "func_001835b8"
-   ],
-   "author": "nf191"
-  },
-  {
    "source": "src/checkpoint11/intake-r7/nf207/func_001c5140.cpp",
    "profile": "middleware",
    "functions": [
@@ -6089,14 +5873,6 @@
     "func_001f29b4"
    ],
    "author": "nm12"
-  },
-  {
-   "source": "src/checkpoint14/channel_drop.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_00154674"
-   ],
-   "author": "nm08"
   },
   {
    "source": "src/checkpoint14/menu_modes.cpp",
@@ -12333,36 +12109,12 @@
    "author": "Wave4Author0"
   },
   {
-   "source": "src/nw4c/snd/snd_SequenceSoundPlayer_CallCallback.c",
-   "profile": "middleware",
-   "functions": [
-    "func_001d88f0"
-   ],
-   "author": "w13a"
-  },
-  {
-   "source": "src/nw4c/snd/snd_SequenceSoundPlayer_GetVariablePtr.c",
-   "profile": "game",
-   "functions": [
-    "func_0016504c"
-   ],
-   "author": "w13a"
-  },
-  {
    "source": "src/nw4c/snd/snd_SequenceSoundPlayer_InvalidateData.c",
    "profile": "middleware",
    "functions": [
     "func_001f4e48"
    ],
    "author": "integrator-recheck41"
-  },
-  {
-   "source": "src/nw4c/snd/snd_SequenceSoundPlayer_SetGlobalVariable.c",
-   "profile": "game",
-   "functions": [
-    "func_001513a8"
-   ],
-   "author": "w10b"
   },
   {
    "source": "src/nw4c/snd/snd_SoundSystem_Finalize.c",
@@ -12596,14 +12348,6 @@
    "author": "r41223"
   },
   {
-   "source": "src/nw4c/snd/snd_func_00149444.c",
-   "profile": "game",
-   "functions": [
-    "func_00149444"
-   ],
-   "author": "c009-wave17"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_00149474.c",
    "profile": "game",
    "functions": [
@@ -12622,60 +12366,12 @@
    "reason": "Exact generic ServiceWorker update callback, with its original ObjectManager context and real sample/count/enable fields; second FrameTimingState model retired."
   },
   {
-   "source": "src/nw4c/snd/snd_func_0014d288.c",
-   "profile": "game",
-   "functions": [
-    "func_0014d288"
-   ],
-   "author": "w12e"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_0014d784.c",
    "profile": "game",
    "functions": [
     "func_0014d784"
    ],
    "author": "Wave4Author2"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0014ee30.c",
-   "profile": "game",
-   "functions": [
-    "func_0014ee30"
-   ],
-   "author": "w12j"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0014ee44.c",
-   "profile": "game",
-   "functions": [
-    "func_0014ee44"
-   ],
-   "author": "w13g"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0014ee5c.c",
-   "profile": "game",
-   "functions": [
-    "func_0014ee5c"
-   ],
-   "author": "w13a"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00150030.c",
-   "profile": "game",
-   "functions": [
-    "func_00150030"
-   ],
-   "author": "w7e"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00150054.c",
-   "profile": "game",
-   "functions": [
-    "func_00150054"
-   ],
-   "author": "c009-wave20"
   },
   {
    "source": "src/nw4c/snd/snd_func_00150098.c",
@@ -12692,14 +12388,6 @@
     "func_001501ec"
    ],
    "author": "c009-wave19"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00150210.c",
-   "profile": "game",
-   "functions": [
-    "func_00150210"
-   ],
-   "author": "c009-wave20"
   },
   {
    "source": "src/nw4c/snd/snd_func_0015024c.c",
@@ -12798,26 +12486,10 @@
    "author": "integrator-recheck41"
   },
   {
-   "source": "src/nw4c/snd/snd_func_001512b8.c",
-   "profile": "game",
-   "functions": [
-    "func_001512b8"
-   ],
-   "author": "w10b"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_00151384.c",
    "profile": "game",
    "functions": [
     "func_00151384"
-   ],
-   "author": "w10b"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00151608.c",
-   "profile": "game",
-   "functions": [
-    "func_00151608"
    ],
    "author": "w10b"
   },
@@ -12828,14 +12500,6 @@
     "func_00151614"
    ],
    "author": "w10b"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00151928.c",
-   "profile": "middleware",
-   "functions": [
-    "func_00151928"
-   ],
-   "author": "nf177"
   },
   {
    "source": "src/nw4c/snd/snd_func_00151a1c.c",
@@ -12878,14 +12542,6 @@
    "author": "w7f"
   },
   {
-   "source": "src/nw4c/snd/snd_func_00152f10.c",
-   "profile": "game",
-   "functions": [
-    "func_00152f10"
-   ],
-   "author": "w8d"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_001533b8.c",
    "profile": "game",
    "functions": [
@@ -12910,22 +12566,6 @@
    "author": "r4003"
   },
   {
-   "source": "src/nw4c/snd/snd_func_00154624.c",
-   "profile": "game",
-   "functions": [
-    "func_00154624"
-   ],
-   "author": "w7f"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0015475c.c",
-   "profile": "game",
-   "functions": [
-    "func_0015475c"
-   ],
-   "author": "w10c"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_001547ec.c",
    "profile": "game",
    "functions": [
@@ -12942,36 +12582,12 @@
    "author": "r4009"
   },
   {
-   "source": "src/nw4c/snd/snd_func_001551fc.c",
-   "profile": "game",
-   "functions": [
-    "func_001551fc"
-   ],
-   "author": "w7e"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_00156dbc.c",
    "profile": "game",
    "functions": [
     "func_00156dbc"
    ],
    "author": "v9a00"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_00169f9c.c",
-   "profile": "game",
-   "functions": [
-    "func_00169f9c"
-   ],
-   "author": "w13a"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0016a27c.c",
-   "profile": "game",
-   "functions": [
-    "func_0016a27c"
-   ],
-   "author": "w8d"
   },
   {
    "source": "src/nw4c/snd/snd_func_0016a87c.c",
@@ -12990,36 +12606,12 @@
    "author": "w7e"
   },
   {
-   "source": "src/nw4c/snd/snd_func_0017da3c.c",
-   "profile": "game",
-   "functions": [
-    "func_0017da3c"
-   ],
-   "author": "Wave4Author2"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_0017da74.c",
    "profile": "middleware",
    "functions": [
     "func_0017da74"
    ],
    "author": "r315"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0017dae0.c",
-   "profile": "game",
-   "functions": [
-    "func_0017dae0"
-   ],
-   "author": "w12e"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0017daf8.c",
-   "profile": "game",
-   "functions": [
-    "func_0017daf8"
-   ],
-   "author": "w12e"
   },
   {
    "source": "src/nw4c/snd/snd_func_0017ded4.c",
@@ -13044,14 +12636,6 @@
     "func_0017e184"
    ],
    "author": "integrator-recheck41"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0017e2bc.c",
-   "profile": "game",
-   "functions": [
-    "func_0017e2bc"
-   ],
-   "author": "w12e"
   },
   {
    "source": "src/nw4c/snd/snd_func_0017e470.c",
@@ -13102,14 +12686,6 @@
    "author": "c009-wave19"
   },
   {
-   "source": "src/nw4c/snd/snd_func_0017e818.c",
-   "profile": "game",
-   "functions": [
-    "func_0017e818"
-   ],
-   "author": "Wave4Author2"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_00180768.c",
    "profile": "sdk",
    "functions": [
@@ -13140,14 +12716,6 @@
     "func_00181394"
    ],
    "author": "Wave4Author1"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_0018290c.c",
-   "profile": "game",
-   "functions": [
-    "func_0018290c"
-   ],
-   "author": "w8d"
   },
   {
    "source": "src/nw4c/snd/snd_func_00182aa8.c",
@@ -13326,14 +12894,6 @@
    "author": "w11d"
   },
   {
-   "source": "src/nw4c/snd/snd_func_001d3898.c",
-   "profile": "game",
-   "functions": [
-    "func_001d3898"
-   ],
-   "author": "Wave4Author2"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_001d3d30.c",
    "profile": "game",
    "functions": [
@@ -13346,14 +12906,6 @@
    "profile": "game",
    "functions": [
     "func_001d4850"
-   ],
-   "author": "w13f"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001d4864.c",
-   "profile": "game",
-   "functions": [
-    "func_001d4864"
    ],
    "author": "w13f"
   },
@@ -13382,70 +12934,6 @@
    "author": "integrator-recheck41"
   },
   {
-   "source": "src/nw4c/snd/snd_func_001d4a48.c",
-   "profile": "game",
-   "functions": [
-    "func_001d4a48"
-   ],
-   "author": "w8f"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001d4aac.c",
-   "profile": "game",
-   "functions": [
-    "func_001d4aac"
-   ],
-   "author": "w8f"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001d4ad4.c",
-   "profile": "game",
-   "functions": [
-    "func_001d4ad4"
-   ],
-   "author": "w13f"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001d4b70.c",
-   "profile": "game",
-   "functions": [
-    "func_001d4b70"
-   ],
-   "author": "w13f"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001d4cec.c",
-   "profile": "game",
-   "functions": [
-    "func_001d4cec"
-   ],
-   "author": "w13f"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001d51b8.c",
-   "profile": "game",
-   "functions": [
-    "func_001d51b8"
-   ],
-   "author": "w13f"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001d5284.c",
-   "profile": "game",
-   "functions": [
-    "func_001d5284"
-   ],
-   "author": "w13f"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001d5404.c",
-   "profile": "game",
-   "functions": [
-    "func_001d5404"
-   ],
-   "author": "w13f"
-  },
-  {
    "source": "src/nw4c/snd/snd_func_001d57b0.c",
    "profile": "game",
    "functions": [
@@ -13460,14 +12948,6 @@
     "func_001d57cc"
    ],
    "author": "w13i"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001d5bf4.c",
-   "profile": "game",
-   "functions": [
-    "func_001d5bf4"
-   ],
-   "author": "w12e"
   },
   {
    "source": "src/nw4c/snd/snd_func_001d6094.c",
@@ -13516,46 +12996,6 @@
     "func_001d9104"
    ],
    "author": "w7e"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001d911c.c",
-   "profile": "game",
-   "functions": [
-    "func_001d911c"
-   ],
-   "author": "w7e"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001d9178.c",
-   "profile": "game",
-   "functions": [
-    "func_001d9178"
-   ],
-   "author": "c009-wave15"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001d9220.c",
-   "profile": "game",
-   "functions": [
-    "func_001d9220"
-   ],
-   "author": "w7e"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001d9530.c",
-   "profile": "game",
-   "functions": [
-    "func_001d9530"
-   ],
-   "author": "c009-wave15"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001d98f4.c",
-   "profile": "middleware",
-   "functions": [
-    "func_001d98f4"
-   ],
-   "author": "c009-wave18"
   },
   {
    "source": "src/nw4c/snd/snd_func_001d9920.c",
@@ -13628,14 +13068,6 @@
     "func_001f2f0c"
    ],
    "author": "c009-wave15"
-  },
-  {
-   "source": "src/nw4c/snd/snd_func_001f2f2c.c",
-   "profile": "game",
-   "functions": [
-    "func_001f2f2c"
-   ],
-   "author": "w13f"
   },
   {
    "source": "src/nw4c/snd/snd_func_001f2f40.c",
@@ -13726,14 +13158,6 @@
    "author": "Wave4Author0"
   },
   {
-   "source": "src/nw4c/snd/snd_voice_func_0015477c.c",
-   "profile": "middleware",
-   "functions": [
-    "func_0015477c"
-   ],
-   "author": "c009-wave16"
-  },
-  {
    "source": "src/nw4c/snd/snd_voice_func_00155148.c",
    "profile": "middleware",
    "functions": [
@@ -13748,22 +13172,6 @@
     "func_0015643c"
    ],
    "author": "c009-wave15"
-  },
-  {
-   "source": "src/nw4c/snd/snd_voice_func_0017da08.c",
-   "profile": "sdk",
-   "functions": [
-    "func_0017da08"
-   ],
-   "author": "integrator-recheck41"
-  },
-  {
-   "source": "src/nw4c/snd/snd_voice_func_001d49e8.c",
-   "profile": "game",
-   "functions": [
-    "func_001d49e8"
-   ],
-   "author": "w7e"
   },
   {
    "source": "src/nw4c/snd/snd_worker_thread_dtor.c",
@@ -18362,14 +17770,6 @@
    "author": "c009-wave15"
   },
   {
-   "source": "src/sdk/snd/ndsp_voice_forward_00156398.c",
-   "profile": "game",
-   "functions": [
-    "func_00156398"
-   ],
-   "author": "w7g"
-  },
-  {
    "source": "src/sdk/snd/ndsp_voice_func_0014fbcc.c",
    "profile": "middleware",
    "functions": [
@@ -18880,15 +18280,6 @@
    "reason": "Discharged c010 downcast hold in pure C with derived struct BufferReleaseEvent; placed under src/nw4c/snd/ as NW4C sound command callback (zero header edits)."
   },
   {
-   "source": "src/nw4c/snd/snd_voice_stop.c",
-   "profile": "game",
-   "functions": [
-    "func_00183758"
-   ],
-   "author": "c019-harvest:wave-dei-held",
-   "reason": "Discharged held-contract residue reconciled to AudioVoice in game/audio_voice.h and game/scene_lifecycle.h; upgraded to game profile (zero header edits)."
-  },
-  {
    "source": "src/sdk/apt/apt_ipc_00060040_get_applet_info.c",
    "profile": "middleware",
    "functions": [
@@ -19113,15 +18504,6 @@
    ],
    "author": "unlock-excluded-40kb:nw4c-big-never-matched",
    "reason": "NW4C FxReverb::FxReverb() via orthogonal retail Param fields in include/nw/snd/snd_FxReverb.h (0 _ZTV/_ZTI/_ZTS emitted)."
-  },
-  {
-   "source": "src/nw4c/snd/snd_voice_state_init.c",
-   "profile": "middleware",
-   "functions": [
-    "func_001d57e4"
-   ],
-   "author": "unlock-excluded-40kb:nm-sdk-sys",
-   "reason": "Audio voice state initializer; unified struct BaseState + func_0016a068 in orthogonal include/game/sound_base_state.h with zero casts."
   },
   {
    "source": "src/sdk/apt/apt_get_applet_man_info.c",
@@ -19634,13 +19016,6 @@
    ]
   },
   {
-   "source": "src/nw4c/snd/snd_stream_sound_player_start.c",
-   "profile": "middleware",
-   "functions": [
-    "func_001d7f5c"
-   ]
-  },
-  {
    "source": "src/hwr/hwr_get_char_class_mask.c",
    "profile": "middleware",
    "functions": [
@@ -19666,13 +19041,6 @@
    "profile": "middleware",
    "functions": [
     "func_0011dab4"
-   ]
-  },
-  {
-   "source": "src/nw4c/snd/snd_strm_player_finish.c",
-   "profile": "middleware",
-   "functions": [
-    "func_001d81ec"
    ]
   },
   {
@@ -19743,13 +19111,6 @@
    "profile": "game",
    "functions": [
     "func_00106fbc"
-   ]
-  },
-  {
-   "source": "src/nw4c/snd/snd_SequenceTrack_InitParam.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_001d528c"
    ]
   },
   {
@@ -19844,13 +19205,6 @@
    ]
   },
   {
-   "source": "src/nw4c/snd/snd_wave_prepare_command.c",
-   "profile": "middleware",
-   "functions": [
-    "func_001d3a20"
-   ]
-  },
-  {
    "source": "src/nw4c/font/font_get_char_widths_nw.c",
    "profile": "middleware",
    "functions": [
@@ -19869,15 +19223,6 @@
    "profile": "game",
    "functions": [
     "func_001cf83c"
-   ]
-  },
-  {
-   "source": "src/nw4c/snd/snd_seq_player_set_track_param.cpp",
-   "profile": "middleware",
-   "functions": [
-    "func_001512fc",
-    "func_001514f4",
-    "func_0017e3d8"
    ]
   },
   {
@@ -19916,13 +19261,6 @@
    ],
    "author": "c022-r2-remediation",
    "reason": "Rebound func_001470d0 onto canonical ObjectManager frame-sampling fields (codex-c022 F01)"
-  },
-  {
-   "source": "src/nw4c/snd/snd_counted_list_count.c",
-   "profile": "game",
-   "functions": [
-    "func_001f4784"
-   ]
   },
   {
    "source": "src/sdk/snd/ndsp_channel_state_set_alignment.c",
@@ -20074,15 +19412,6 @@
    ],
    "author": "wave4-d32",
    "reason": "Font glyph texture sheet GL upload helper (D32 zero-header pure C; deduplicated func_00182db4 via game/functions.h)"
-  },
-  {
-   "source": "src/nw4c/snd/snd_SequenceSoundPlayer_InitGlobalVariables.c",
-   "profile": "middleware",
-   "functions": [
-    "func_0014744c"
-   ],
-   "author": "wave4-d33",
-   "reason": "Sequence sound global variable table initializer (D33 zero-header pure C; documented volatile-pointer qualification)"
   },
   {
    "source": "src/sdk/fs/fs_mount_read_entries.c",
@@ -26175,6 +25504,353 @@
    ],
    "author": "w13e",
    "reason": "MOVED from src/game/exam/exam_selection_clear_bit.c and renamed W19SelectionPanel_ClearActiveBit (was Exam_ClearSelectionFlag; c040 b-F01): the receiver is W19SelectionPanel (active +0xbc), replacing the retired SelectionOwner view (flags); r2 adds an ORIGINAL BUG label on the unchecked shift (c048 rule); same bytes"
+  },
+  {
+   "source": "src/nw4c/snd/snd_Channel_InitParam_Update.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014f304",
+    "func_00183758",
+    "func_001d9178",
+    "func_001d9580",
+    "func_001d96e8"
+   ],
+   "author": "fable-lane2",
+   "reason": "One native completion contract through initialization, update, stop and disposal."
+  },
+  {
+   "source": "src/nw4c/snd/snd_Channel_Release_AllocChannel.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0017dae0",
+    "func_0017daf8",
+    "func_0018290c",
+    "func_001d9198",
+    "func_001d9220",
+    "func_001d9530"
+   ],
+   "author": "fable-lane2",
+   "reason": "moved: native Channel::FreeChannel, Release, VoiceCallbackFunc, AllocChannel, SetSweepParam, NoteOff replacing the accepted C views (upstream bodies)"
+  },
+  {
+   "source": "src/nw4c/snd/snd_SequenceTrack.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00169f9c",
+    "func_0017deec",
+    "func_0017e2bc",
+    "func_0017e2d8",
+    "func_001d4adc",
+    "func_001d4b88",
+    "func_001d4cb8",
+    "func_001d4cf4",
+    "func_001d4d48",
+    "func_001d4d5c",
+    "func_001d4db0",
+    "func_001d4e2c",
+    "func_001d51c0",
+    "func_001d528c"
+   ],
+   "author": "fable-lane2",
+   "reason": "Native track operations, including the actual silence and filter selector signatures."
+  },
+  {
+   "source": "src/nw4c/snd/snd_SequenceTrack_SequenceTrack.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001d3898",
+    "func_001d540c"
+   ],
+   "author": "fable-lane2",
+   "reason": "native SequenceTrack::SequenceTrack() (new) with the out-of-line CurveLfoParam constructor (moved)"
+  },
+  {
+   "source": "src/nw4c/snd/snd_SequenceSoundPlayer_SequenceSoundPlayer.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014d288",
+    "func_0014d690",
+    "func_0014ee30",
+    "func_0014ee44"
+   ],
+   "author": "fable-lane2",
+   "reason": "native SequenceSoundPlayer::SequenceSoundPlayer() (new) with the out-of-line LoadItemInfo, BankFileReader and WaveArchiveFileReader constructors (moved)"
+  },
+  {
+   "source": "src/nw4c/snd/snd_SequenceSoundPlayer.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014744c",
+    "func_001512b8",
+    "func_001512fc",
+    "func_001513a8",
+    "func_001514f4",
+    "func_0016504c",
+    "func_0017e35c",
+    "func_0017e3d8",
+    "func_001d88f0",
+    "func_001d89ac"
+   ],
+   "author": "fable-lane2 / NativeDispatch",
+   "reason": "Native sequence controls and the two typed member selectors; retained float specialization."
+  },
+  {
+   "source": "src/nw4c/snd/snd_MmlSequenceTrackAllocator_FreeTrack.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001d90c8"
+   ],
+   "author": "fable-lane2",
+   "reason": "Release the constructed MML track through its native pool."
+  },
+  {
+   "source": "src/nw4c/snd/snd_CurveLfo.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00151928",
+    "func_0017e818",
+    "func_001d98f4"
+   ],
+   "author": "PackC050",
+   "reason": "Typed LFO reset, initialization and cache state."
+  },
+  {
+   "source": "src/nw4c/snd/snd_Voice_SetLpfFreq_SetMainSend_SetBiquadFilter.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00150030",
+    "func_00150054",
+    "func_001500bc"
+   ],
+   "author": "PackC050",
+   "reason": "moved: native Voice::SetLpfFreq, SetMainSend, SetBiquadFilter (retail bodies) replacing the accepted C views, so the native Channel::Update binds to native providers"
+  },
+  {
+   "source": "src/nw4c/snd/snd_SequenceSoundPlayer_Stop.cpp",
+   "profile": "game",
+   "functions": [
+    "func_0017e358"
+   ],
+   "author": "NativeDispatch",
+   "reason": "Separate native Stop so its tail call to FinishPlayer is not expanded."
+  },
+  {
+   "source": "src/nw4c/snd/snd_SoundThread_UnregisterPlayerCallback.cpp",
+   "profile": "game",
+   "functions": [
+    "func_0017e634"
+   ],
+   "author": "NativeDispatch",
+   "reason": "Use the native PlayerCallback node and the player list at SoundThread+0x1dc."
+  },
+  {
+   "source": "src/nw4c/snd/snd_SequenceTrackSetters.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001d4ad4",
+    "func_001d4b70",
+    "func_001d4b78",
+    "func_001d4b80",
+    "func_001d4cec",
+    "func_001d4d54",
+    "func_001d51b8",
+    "func_001d5284",
+    "func_001d5404"
+   ],
+   "author": "astra63-track",
+   "reason": "Native SequenceTrack setters referenced by the twelve-entry member table."
+  },
+  {
+   "source": "src/nw4c/snd/snd_MmlSequenceTrackAllocator.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001d9090",
+    "func_001f4784"
+   ],
+   "author": "astra63-track",
+   "reason": "Typed MML allocator entry returns the actual track pointer; count uses the same allocator."
+  },
+  {
+   "source": "src/nw4c/snd/snd_MmlSequenceTrack.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001d607c"
+   ],
+   "author": "astra63-track",
+   "reason": "Derived track construction on the retained game profile."
+  },
+  {
+   "source": "src/nw4c/snd/snd_Bank.cpp",
+   "profile": "middleware",
+   "functions": [],
+   "author": "astra63-archive",
+   "reason": "Out-of-line Bank lifetimes witnessed only by the two NoteOn R1 rewrites."
+  },
+  {
+   "source": "src/nw4c/snd/snd_SequenceSound_Setup.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001d3a20"
+   ],
+   "author": "astra63-archive",
+   "reason": "Sequence setup with the typed callback and userproc packet."
+  },
+  {
+   "source": "src/nw4c/snd/snd_SequenceSoundPlayer_SetSequenceUserprocCallback.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00151608"
+   ],
+   "author": "astra63-archive",
+   "reason": "Install the sequence user callback and context in the native player."
+  },
+  {
+   "source": "src/sdk/snd/ndsp_voice_forward_00156398.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00156398"
+   ],
+   "author": "astra63-voice",
+   "reason": "Shared WaveBuffer submission on the real SDK channel."
+  },
+  {
+   "source": "src/sdk/snd/ndsp_wave_buffer_initialize.cpp",
+   "profile": "game",
+   "functions": [
+    "func_0017da3c"
+   ],
+   "author": "astra63-voice",
+   "reason": "SDK buffer initialization using the same WaveBuffer slots as the stream."
+  },
+  {
+   "source": "src/nw4c/snd/snd_Channel_Start.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001d94a0"
+   ],
+   "author": "astra63-voice",
+   "reason": "Channel startup with the native Voice and current loop offsets."
+  },
+  {
+   "source": "src/nw4c/snd/snd_StreamChannel.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00152f10",
+    "func_0015475c"
+   ],
+   "author": "astra63-voice",
+   "reason": "Voice completion and queue submission retain the same native StreamChannel instance."
+  },
+  {
+   "source": "src/nw4c/snd/snd_StreamSoundPlayer_Voice.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001d7f5c",
+    "func_001d81ec"
+   ],
+   "author": "astra63-voice",
+   "reason": "Typed prefetch stream, link and start providers."
+  },
+  {
+   "source": "src/nw4c/snd/snd_Voice.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00149444",
+    "func_00150210",
+    "func_00154624",
+    "func_0016a27c",
+    "func_001835b8",
+    "func_001d4a48",
+    "func_001d4aac",
+    "func_001f2f2c"
+   ],
+   "author": "astra63-voice",
+   "reason": "Native software Voice operations, single hardware eviction, pause and send controls."
+  },
+  {
+   "source": "src/nw4c/snd/snd_VoiceManager_DropLowestPriorityVoice.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0015477c"
+   ],
+   "author": "astra63-voice",
+   "reason": "Priority eviction reports the original callback status and context."
+  },
+  {
+   "source": "src/nw4c/snd/snd_Voice_AppendWaveBuffer.cpp",
+   "profile": "sdk",
+   "functions": [
+    "func_0017da08"
+   ],
+   "author": "astra63-voice",
+   "reason": "Queue the actual WaveBuffer shared with its SDK reader."
+  },
+  {
+   "source": "src/nw4c/snd/snd_Voice_Drop.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014ee5c",
+    "func_00154674",
+    "func_00183550"
+   ],
+   "author": "astra63-voice",
+   "reason": "Finish and multi-channel drop dispatch the installed Voice completion contract."
+  },
+  {
+   "source": "src/nw4c/snd/snd_ChannelManager_UpdateAllChannel.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014d308"
+   ],
+   "author": "astra63-wave",
+   "reason": "Call the native Channel update on the channel manager list."
+  },
+  {
+   "source": "src/nw4c/snd/snd_Channel_WaveBuffer.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001551fc",
+    "func_001d911c"
+   ],
+   "author": "astra63-wave",
+   "reason": "Use the native filter and the signed loop mode on the same wave descriptor."
+  },
+  {
+   "source": "src/nw4c/snd/snd_Util_GetByteBySample.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001d4864"
+   ],
+   "author": "astra63-wave",
+   "reason": "Convert the unsigned sample length using the retained reader sample format."
+  },
+  {
+   "source": "src/nw4c/snd/snd_Voice_WaveBuffer.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001d49e8"
+   ],
+   "author": "astra63-wave",
+   "reason": "Notify hardware about an already queued WaveBuffer without appending it."
+  },
+  {
+   "source": "src/nw4c/snd/snd_WaveSoundPlayer_Channel.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001d5bf4",
+    "func_001d5c50"
+   ],
+   "author": "astra63-wave",
+   "reason": "One wave context for pause and the typed Channel callback."
+  },
+  {
+   "source": "src/nw4c/snd/snd_WaveSoundPlayer_Initialize.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001d57e4"
+   ],
+   "author": "astra63-wave",
+   "reason": "Initialize the same wave-player state used for completion and release."
   }
  ]
 }
