@@ -99,6 +99,7 @@ struct PairHandle {
 struct ExamResultIconSlots {
     struct PairHandle *slots[3];
 #ifdef __cplusplus
+    ExamResultIconSlots();              /* [INFERENCE] inlined into the singleton getter func_001c0ec0 */
     ~ExamResultIconSlots();
 #endif
 };

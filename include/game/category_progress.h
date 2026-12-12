@@ -15,6 +15,7 @@ struct L044TrainingFrame {
     /* Five graph controls, twelve bars, then ten history icons. */
     struct AssetSlot *slots[27];
 #ifdef __cplusplus
+    L044TrainingFrame();                /* [INFERENCE] inlined into the singleton getter func_001c10f4 */
     ~L044TrainingFrame();
 #endif
 };

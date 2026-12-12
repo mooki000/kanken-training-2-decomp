@@ -1,6 +1,11 @@
 #ifndef GAME_CLEANUP_REGISTRY_H
 #define GAME_CLEANUP_REGISTRY_H
 
+#ifdef __cplusplus
+#include <preinclude.h>
+#include <nw/ut/ut_FrameHeap.h>
+#endif
+
 struct CleanupContext;
 struct CleanupGroup;
 struct CleanupNode;
@@ -34,8 +39,15 @@ struct CleanupGroup {
     unsigned char active;
 };
 
+/* C++ uses native nw::ut::FrameHeap directly (allocations go through
+ * nw::ut::FrameHeap::Alloc, 0x001383e8); C holds only an opaque pointer, as
+ * game/region_heap.h's HeapStorage. */
 struct CleanupContext {
+#ifdef __cplusplus
+    nw::ut::FrameHeap *heap;
+#else
     struct FrameHeap *heap;
+#endif
     struct PoolList groups;
 };
 
@@ -50,7 +62,6 @@ struct AsyncHeap {
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *func_001383e8(struct FrameHeap *heap, unsigned size, int alignment);
 extern void *func_001d995c(struct CleanupContext *context, unsigned size,
                   CleanupCallback callback, void *cookie);
 extern void func_001d9ca0(void *memory, unsigned size, void *cookie);

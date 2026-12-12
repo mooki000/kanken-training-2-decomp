@@ -1,0 +1,157 @@
+{
+ "schema_version": 1,
+ "checkpoint": "c052-fable-wave2",
+ "description": "Fable wave 2 (fable-lane3 rounds 2 and 3) over finalized seq 43 plus the c050-snd-sequence-model-r2 proposal: 19 new functions / 3,148 B and one 48 B move. Frozen profiles; armlink5-inline-branchnop-v22 and anonymous-string-records-v1. Scroll and carousel components, ten slot-owner getters, message and layout construction, DMP GL shader attachment, item selection with a removed kind accessor, native TextBox string assignment and Pane animation unbinding. Revises Material::UnbindAnimation in place and carries the seq 42 FrameHeap caller and template notice corrections.",
+ "units": [
+  {
+   "source": "src/game/common/animation_state_update.c",
+   "profile": "sdk",
+   "functions": ["func_001b4310"],
+   "author": "fable-lane3",
+   "reason": "NEW: [INFERENCE] scroll component per-frame update (AnimationState): ARMCC 4.1 -O2 keeps the void empty ten-slot loop; game/w11_control.h names reserved68 as float previous_current. Output-shaping: body in the static helper update_state, slot write in set_slot_alpha. One ORIGINAL BUG label (c048 rule)."
+  },
+  {
+   "source": "src/game/common/animation_state_ctor.cpp",
+   "profile": "game",
+   "functions": ["func_001b43bc"],
+   "author": "fable-lane3",
+   "reason": "NEW: [INFERENCE] scroll component constructor under its existing C name (caller func_00167284): mask/slot initialisation in an inline helper as in touch_panel_constructors.cpp; ten 8-byte AnimationSlot allocations (game/w11_control.h) and three TouchMotion trackers whose sample is the new TouchSample (game/input.h). R1 helper: src/models/touch_panels/input_rectangle_ctor.cpp (3 inline_insn)."
+  },
+  {
+   "source": "src/nw4c/lyt/lyt_TextBox_SetStringImpl.cpp",
+   "profile": "game",
+   "functions": ["func_001cf448"],
+   "author": "fable-lane3",
+   "reason": "NEW: nw::lyt::TextBox::SetStringImpl(const wchar_t*, u16, u32) (new binding), pinned upstream lyt_TextBox.cpp:280 plus two retail checks; GetStringBufferLength an in-unit inline copy (the accepted provider of 0x001f15e0 is the C view src/wave14/func_001f15e0.cpp)."
+  },
+  {
+   "source": "src/nw4c/lyt/lyt_TextBox_SetString.cpp",
+   "profile": "game",
+   "functions": ["func_001cf418"],
+   "author": "c052 packager",
+   "reason": "MOVED func_001cf418: the accepted C view src/checkpoint10/func_001cf418.c (private WideTextBuffer prototype of 0x001cf448, retired) becomes the bound native TextBox::SetString(const wchar_t*, u16), upstream lyt_TextBox.cpp:270 body unchanged; std::wcslen resolves through the new wcslen binding (0x0019d5b0, library code, no credit). Own translation unit: with SetStringImpl in the same unit ARMCC inlines it (link-shaping qualification). 1 branchnop (fall-through into SetStringImpl). One ORIGINAL BUG label."
+  },
+  {
+   "source": "src/engine/layout/message_layout_create_entry.c",
+   "profile": "game",
+   "functions": ["func_001ad848"],
+   "author": "fable-lane3",
+   "reason": "NEW: [INFERENCE] MessageLayout entry text creation (sibling of the accepted message_layout_select_index.c). Output-shaping: body in the static helper create_entry; the 215.0f box height is a local. One ORIGINAL BUG label."
+  },
+  {
+   "source": "src/engine/graphics/gl_attach_shader.c",
+   "profile": "middleware",
+   "functions": ["func_00199d54"],
+   "author": "fable-lane3",
+   "reason": "NEW: [INFERENCE] DMP GL attach-shader entry over the new game/gl_names.h (program/shader objects and the two 512-bucket name tables behind data_002426dc). Output-shaping: local pointer to the GL state (idiom of the accepted gx_gl_destroy_context.c) and the body in the static helper attach_shader. Two ORIGINAL BUG labels."
+  },
+  {
+   "source": "src/game/common/menu_option_group_instance.cpp",
+   "profile": "game",
+   "functions": ["func_001b6bf4"],
+   "author": "fable-lane3",
+   "reason": "NEW: [INFERENCE] MenuOptionGroup singleton getter (6 AssetSlot); guard release and atexit registration are the two inline_nop rewrites. Output-shaping: local array pointer + per-slot inline helper ensure_slot."
+  },
+  {
+   "source": "src/game/common/title_bottom_logo_group_instance.cpp",
+   "profile": "game",
+   "functions": ["func_001b7e00"],
+   "author": "fable-lane3",
+   "reason": "NEW: [INFERENCE] TitleBottomLogoGroup singleton getter (4 AssetSlot); same shape and qualifications as func_001b6bf4."
+  },
+  {
+   "source": "src/game/common/exam_result_icon_slots_instance.cpp",
+   "profile": "game",
+   "functions": ["func_001c0ec0"],
+   "author": "fable-lane3",
+   "reason": "NEW: [INFERENCE] ExamResultIconSlots singleton getter (3 PairHandle); same shape and qualifications as func_001b6bf4."
+  },
+  {
+   "source": "src/game/common/training_frame_instance.cpp",
+   "profile": "game",
+   "functions": ["func_001c10f4"],
+   "author": "fable-lane3",
+   "reason": "NEW: [INFERENCE] L044TrainingFrame singleton getter (27 AssetSlot); same shape and qualifications as func_001b6bf4."
+  },
+  {
+   "source": "src/game/common/w17_small_collection_instance.cpp",
+   "profile": "game",
+   "functions": ["func_001c1a20"],
+   "author": "fable-lane3",
+   "reason": "NEW: [INFERENCE] W17SmallCollection singleton getter (9 SelectionCell); same shape and qualifications as func_001b6bf4."
+  },
+  {
+   "source": "src/game/common/w18_display_collection_instance.cpp",
+   "profile": "game",
+   "functions": ["func_001c1f84"],
+   "author": "fable-lane3",
+   "reason": "NEW: [INFERENCE] W18DisplayCollection singleton getter (10 AssetSlot); same shape and qualifications as func_001b6bf4."
+  },
+  {
+   "source": "src/game/common/user_select_top_slots_instance.cpp",
+   "profile": "game",
+   "functions": ["func_001c3124"],
+   "author": "fable-lane3",
+   "reason": "NEW: [INFERENCE] UserSelectTopSlots singleton getter (3 AssetSlot); same shape and qualifications as func_001b6bf4."
+  },
+  {
+   "source": "src/game/common/user_select_bottom_slots_instance.cpp",
+   "profile": "game",
+   "functions": ["func_001c357c"],
+   "author": "fable-lane3",
+   "reason": "NEW: [INFERENCE] UserSelectBottomSlots singleton getter (5 AssetSlot); same shape and qualifications as func_001b6bf4."
+  },
+  {
+   "source": "src/game/common/user_setup_top_slots_instance.cpp",
+   "profile": "game",
+   "functions": ["func_001c37b8"],
+   "author": "fable-lane3",
+   "reason": "NEW: [INFERENCE] UserSetupTopSlots singleton getter (19 AssetSlot); same shape and qualifications as func_001b6bf4."
+  },
+  {
+   "source": "src/game/common/user_setup_bottom_slots_instance.cpp",
+   "profile": "game",
+   "functions": ["func_001c424c"],
+   "author": "fable-lane3",
+   "reason": "NEW: [INFERENCE] UserSetupBottomSlots singleton getter (18 AssetSlot); same shape and qualifications as func_001b6bf4."
+  },
+  {
+   "source": "src/game/question/item_page_select_item.c",
+   "profile": "game",
+   "functions": ["func_0017a49c"],
+   "author": "fable-lane3",
+   "reason": "NEW: [INFERENCE] ItemPage item getter that refreshes the cached kind (44 call sites). The two kind reads call the candidate-only accessor menu_item_kind (removed by armlink: 2 inline_insn); selected v22 uses the data-flow rule introduced in v21. One ORIGINAL BUG label."
+  },
+  {
+   "source": "src/models/func_0017a49c/item_kind.c",
+   "profile": "game",
+   "functions": [],
+   "author": "fable-lane3",
+   "reason": "R1 candidate-only kind accessor menu_item_kind (item->kind, +0x11) removed by the linker model in func_0017a49c; prototype in game/text.h beside the accepted r41279 accessors; 0 credit"
+  },
+  {
+   "source": "src/game/common/layout_descriptor_ctor.cpp",
+   "profile": "sdk",
+   "functions": ["func_00164b14"],
+   "author": "fable-lane3",
+   "reason": "NEW: LayoutDescriptor::LayoutDescriptor(int x6, float x6) (declared in game/resource_descriptors.h, name already bound); ARMCC 4.1 copies the three stack integers through VFP (middleware also MATCHes; sdk as the credited sibling WindowMotion 0x00164bcc)."
+  },
+  {
+   "source": "src/nw4c/lyt_Pane__UnbindAnimationSelf.cpp",
+   "profile": "game",
+   "functions": ["func_0016b58c"],
+   "author": "fable-lane3",
+   "reason": "NEW: nw::lyt::Pane::UnbindAnimationSelf(AnimTransform*) (bound), pinned upstream lyt_Pane.cpp:268 body unchanged; its final call is internal::UnbindAnimationLink, newly bound to 0x0016b5fc (upstream lyt_Animation.h:162; three native callers), a tail call armlink turned into a NOP (1 branchnop). Supersedes the uncredited C view src/checkpoint10/func_0016b58c.cpp (deleted)."
+  },
+  {
+   "source": "src/game/question/sound_resource_cache_ctor.cpp",
+   "profile": "game",
+   "functions": ["func_001b4f58"],
+   "author": "fable-lane3",
+   "reason": "NEW: [INFERENCE] SoundResourceCache constructor under its C name (caller func_001b48c8): construction in one inline helper; ten 8-byte SoundCacheSlot and seven TouchSample allocations (game/sound_cache_registration.h). R1 helper: src/models/touch_panels/input_rectangle_ctor.cpp (1 inline_insn)."
+  }
+ ],
+ "moves": [
+  {"function": "func_001cf418", "from": "src/checkpoint10/func_001cf418.c", "to": "src/nw4c/lyt/lyt_TextBox_SetString.cpp"}
+ ]
+}

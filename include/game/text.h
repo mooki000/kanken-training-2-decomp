@@ -52,6 +52,9 @@ extern const unsigned short *func_00178f5c(const struct MenuItem *item, int inde
 /* [INFERENCE] Candidate-only item accessor identities remain unrecovered. */
 int r41279_item_identifier(const struct MenuItem *item);
 int r41279_item_category(const struct MenuItem *item);
+/* [INFERENCE] Same kind of candidate-only accessor: the signed kind byte at
+ * +0x11, called twice by func_0017a49c (src/models/func_0017a49c/item_kind.c). */
+int menu_item_kind(const struct MenuItem *item);
 /* [INFERENCE] Wide-copy identity remains address-named, not authenticated wcsncpy. */
 extern unsigned short *func_0018651c(unsigned short *destination,
                                    const unsigned short *source, unsigned count);

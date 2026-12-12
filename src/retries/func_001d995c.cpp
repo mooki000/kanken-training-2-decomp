@@ -12,7 +12,7 @@ static inline void register_callback(PoolList *list, PoolLink *node)
 void *func_001d995c(CleanupContext *context, unsigned size,
                   CleanupCallback callback, void *cookie)
 {
-    void *allocation = func_001383e8(context->heap,
+    void *allocation = context->heap->Alloc(
         ((size + 31) & ~31u) + sizeof(CleanupNode), 32);
     if (allocation == 0)
         return 0;
