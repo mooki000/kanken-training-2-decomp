@@ -152,6 +152,11 @@ int func_001900ac(void)
             publish_command(command, result);
     }
 
+    /* ORIGINAL BUG: [INFERENCE] Issue can fail without publishing a result,
+     * but polling below does not test the submitted flag. In particular, a
+     * full TOC or null job leaves operation 2 reading the old result: neither
+     * retirement nor func_001865ec clears it. After ring reuse this can poll
+     * a previous entry even in a valid storage mode; a zero selects id 0. */
     /* As in the release paths, small handles name archives, others are slots. */
     switch (command->operation) {
     case 0:

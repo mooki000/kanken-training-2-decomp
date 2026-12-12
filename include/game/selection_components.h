@@ -53,8 +53,8 @@ extern "C" {
 extern int func_001ada74(const struct W19SelectionPanel *panel);
 extern int func_001ada88(struct W19SelectionPanel *panel);
 extern void func_001adac8(struct W19SelectionPanel *panel, int selected_index);
-/* [INFERENCE] Not yet credited; the body uses all four arguments and walks
- * panel->slots. Callers: func_001ed464 (mode 0), func_00178154 (mode 1). */
+/* [INFERENCE] Walks panel->slots for the category summary.
+ * Callers: func_001ed464 (mode 0), func_00178154 (mode 1). */
 extern void func_001ae75c(struct W19SelectionPanel *panel, int category,
                           struct CategorySummaryEntry *entries, int mode);
 extern void func_001adc0c(struct W19SelectionPanel *panel, int index);
