@@ -2,6 +2,19 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-12 — `c064-text-display-commands` accepted (seq 48 — 3,305 functions / 465.4 KB live)
+
+**Accepted: 465,360 / 1,120,082 code bytes (41.55%); 3,305 / 4,545 functions (72.72%).**
+Fourteen functions add 4,916 B across handwriting grading, dictionary search, text
+layout, display updates and graphics commands. Eight transfers preserve existing credit.
+See the [checkpoint qualifications](known-issues-c064-text-display-commands.md) for
+the buffer and indexing assumptions, explicit dispatch and compiler directives.
+
+Both fresh builds reproduced the executable and compressed image. The suite ran 1,396
+tests with two skips and no failed modules. Two independent blind reviews covered 111
+functions and passed with qualifications. Semantic names cover 1,768 matched functions
+and 2,039 of all 4,545 creditable functions. Initialized data remains at 0 / 174,528 bytes.
+
 ## 2026-12-12 — `c063-archive-input-r2` accepted (seq 47 — 3,291 functions / 460.4 KB live)
 
 **Accepted: 460,444 / 1,120,082 code bytes (41.11%); 3,291 / 4,545 functions (72.41%).**

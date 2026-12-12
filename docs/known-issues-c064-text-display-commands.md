@@ -167,3 +167,39 @@ inline providers, external callees and all static storage add no further bytes.
   the actual bound object. Keep the existing nullable-event and unchecked
   slot/table qualifications. The five transfers retain their original profiles
   and physical function identities.
+
+## Qualifications carried through review
+
+- **ItemPage dispatch (`0015f890`).** Under the
+  [explicit-dispatch ruling](rulings/2026-10-25-explicit-dispatch-tables.md),
+  the installer stores one typed table at `00223508` in the object's first
+  word. The first cell is null; `00172f50` uses the second cell at `0022350c`.
+  A native deleting entry that separately calls a complete destructor does
+  not reproduce this fused 44-byte deletion path. The exception remains
+  limited to this representation. No second table or additional credit.
+- **ARMCC extensions.** Under the
+  [compiler ruling](rulings/2026-10-17-armcc-extensions.md), `00214d18` retains
+  `__schedule_barrier` to constrain instruction scheduling during signal
+  initialization. It is neither a hardware barrier nor a kernel call.
+  Separate inline directives affect code generation: `__inline` in `0016ff68`
+  and `0016dd10`, both `__inline` and `__forceinline` in `001dcfc0`, and
+  `__forceinline` in `001b8424`, `001b8908`, `001bdc7c`, `001e52a8` and
+  `001c09e8`. These and the enabled native-header inlining are inherited
+  qualifications, not permission for new intrinsics.
+- Both reviews cover 111 functions. [INFERENCE] The 72 callers that use
+  removed providers establish their local effects, not the historical
+  identity of an inlined function. Empty hooks do not prove synchronization
+  or registration. The literal mapping, deleting-entry and unwind evidence
+  concerns the selected comparisons only, not an independent all-source link.
+- Eleven argument diagnostics touch twelve outbound target/site pairs. Five
+  concern possible scratch or pre-inline inputs; seven restore an obsolete
+  single-pointer target. The current typed callers and relocation owners take
+  precedence. No wider signature follows from those reports. C++ receivers,
+  floating arguments, callbacks and forwarders still require manual checks.
+  `001da0fc` retains the partial `LayoutSurfaceVTable` view; the reviewed
+  callers neither install it nor dispatch through it.
+- Library adaptations retain the original authorship and license notices.
+  See [third-party provenance](../THIRD_PARTY.md) for NintendoWare4Ctr
+  revision `15ddb5632db5a6f0d2f46e3827fc78df468684bd` and
+  [the license](../src/nw4c/LICENSE.txt). The comparison does not identify
+  every original library version.
