@@ -34,6 +34,11 @@ or display controllers are included.
   `matrix34Identity` with the same static and guard as `0010dd88` and `00180234`.
   [INFERENCE] The `inline_nop` at +0x6c is consistent with guard release at `00215ec4`;
   the erased call alone does not establish its historical identity.
+- The renderer uses the existing unsigned-word command cursor
+  `__cb_current_command_buffer` at `00242fc8`. Ten existing units access the same
+  address as the byte cursor `data_00242fc8`. The 64-byte advance agrees, but the
+  pointer types differ. The new method does not declare the byte view or define the
+  storage. Byte equality does not establish a single portable declaration.
 
 ## User selection and setup
 
@@ -56,3 +61,10 @@ native methods retain the existing NintendoWare4Ctr attribution and earlier sour
 credits in the manifest. No cross-family review is claimed for Astra work; see the
 [reviewer-family ruling](rulings/2026-10-17-reviewer-model-family.md) and the
 [December 12 amendment](rulings/2026-12-07-claude-opus-subagents.md).
+
+Both independent OpenAI reviewers returned `PASS_WITH_QUALIFICATIONS` on all seven
+functions. They checked the C++ contracts manually. The two argument-detector notes
+at `00170298` concern the same conditional call; neither review found a scoped
+argument error. Inherited diagnostics and unresolved indirect calls remain out of
+scope. The suite's two skipped tests are not passes. Full-image comparisons retain
+original regions outside the matched spans.

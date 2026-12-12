@@ -2,6 +2,19 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-12 — `c062-record-render` accepted (seq 46 — 3,281 functions / 454.3 KB live)
+
+**Accepted: 454,252 / 1,120,082 code bytes (40.56%); 3,281 / 4,545 functions (72.19%).**
+Seven functions add 1,036 B: two study-record operations, two native rendering methods
+and three user-page factories. No header, symbol, profile, model or data-credit change.
+See the [checkpoint qualifications](known-issues-c062-record-render.md) for the command
+cursor's byte and word views and the unchecked allocations.
+
+Both fresh builds reproduced the executable and compressed image. The suite ran 1,396
+tests with two skips and no failed modules. Two independent blind reviews passed with
+qualifications. Semantic names cover 1,745 matched functions and 2,022 of all 4,545
+creditable functions. Initialized data remains at 0 / 174,528 bytes.
+
 ## 2026-12-12 — `c061-calendar-bank` accepted (seq 45 — 3,274 functions / 453.2 KB live)
 
 **Accepted: 453,216 / 1,120,082 code bytes (40.46%); 3,274 / 4,545 functions (72.04%).**

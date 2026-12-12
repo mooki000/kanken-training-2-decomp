@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "Accepted ledger as of checkpoint c061-calendar-bank.",
+ "note": "Accepted ledger as of checkpoint c062-record-render.",
  "units": [
   {
    "source": "src/pilot/pilot_b.c",
@@ -25869,6 +25869,53 @@
    ],
    "author": "BankProofRecovery (Astra)",
    "reason": "NintendoWare VelocityRegion::GetPitch. Use the canonical option rank to read the packed ResF32 slot. Output-shaped locals; one ORIGINAL BUG label for a truncated options tail."
+  },
+  {
+   "source": "src/nw4c/lyt/material_blend_mode_ptr.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_0014d1ec"
+   ],
+   "author": "nw4c-cutover",
+   "reason": "Native non-const Material::GetBlendModePtr, already bound by c029. Preserve the four offsets in pinned NW4C lyt_Material.cpp:32–50,343. The existing native caller selects the non-const overload."
+  },
+  {
+   "source": "src/nw4c/gfx/gfx_RenderContext_SetModelMatrixForModel.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001307b8"
+   ],
+   "author": "deliv-b-rebased-v20",
+   "reason": "RenderContext::SetModelMatrixForModel; existing c047 binding. Use the shared __forceinline matrix34Identity model and write the inline world upload over its float storage. [INFERENCE] Guard-release inline_nop at +0x6c."
+  },
+  {
+   "source": "src/game/record/record_count_study_results.c",
+   "profile": "game",
+   "functions": [
+    "func_00166778"
+   ],
+   "author": "astra63-scene-enter",
+   "reason": "[INFERENCE] Count bits 0 and 4 independently across 12 rows of 1,600 bytes. Preserve the ignored signed argument and the output-sensitive storage, row and mask helpers."
+  },
+  {
+   "source": "src/game/record/record_mountain_prepare.c",
+   "profile": "game",
+   "functions": [
+    "func_00170298"
+   ],
+   "author": "astra63-scene-enter",
+   "reason": "[INFERENCE] Clear four nullable progress slots before setup of slots 1 and 3. Preserve the output-sensitive helper split and branch to adjacent func_001702fc at +0x60."
+  },
+  {
+   "source": "src/game/scenes/user_page_create_assets.c",
+   "profile": "game",
+   "functions": [
+    "func_001c3218",
+    "func_001c38ac",
+    "func_001c4340"
+   ],
+   "reason": "[INFERENCE] UserSelectScene::onInit passes slots3->handles at +0xac. Allocate missing top assets only, matching the three-entry owner and release at 001c31c0. [INFERENCE] UserSetupScene::onInit passes slots19->handles at +0xa0. Match the upper 19-slot owner and release at 001c3854. [INFERENCE] UserSetupScene::onInit passes slots18->handles at +0xa8. Match the lower 18-slot owner and release at 001c42e8.",
+   "author": "astra63-user-setup; GradeSetupBase (Astra)"
   }
  ]
 }
