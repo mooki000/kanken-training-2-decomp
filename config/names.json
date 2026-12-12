@@ -9269,8 +9269,8 @@
     },
     "UserSave_FindCalendarDay": {
       "address": 1481144,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] Returns today's study-calendar slot (180 8-byte entries at payload +0x6298): 0 when the working profile is not in use, else the entry whose day key (func_001910d4 date, func_00183070 key) matches, else the first empty entry (key 0), else the entry with the smallest key, storing today's key in a reused entry; callers UserSave_SelectActiveSlot and the five calendar markers."
+      "kind": "function",
+      "evidence": "[INFERENCE] Study-calendar slot in src/game/user/user_save_find_calendar_day.c (180 entries at payload +0x6298). Returns 0 if history_enabled <= 0. Otherwise searches for today's day key, then a zero key, then the first strict minimum below 999999999 (fallback slot 0). A new key does not clear flags. UserSave_SelectActiveSlot caches the index; the five calendar markers set bits."
     },
     "UserSave_GetCourseProgress": {
       "address": 1948080,
@@ -11567,8 +11567,8 @@
     },
     "_ZNK2nw3snd8internal8BankFile14VelocityRegion8GetPitchEv": {
       "address": 2049588,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] BankFile::VelocityRegion::GetPitch (declared upstream): float result stored to VelocityRegionInfo::pitch by BankFileReader::ReadVelocityRegionInfo (0x001f1b64). Identity nw::snd::internal::BankFile::VelocityRegion::GetPitch() const: declared in upstream include/nw/snd/snd_BankFile.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd. Not credited (callee name used by credited c042 units only). References in the original: bl at 0x001f1ca4 (func_001f1b64) (sole call site)."
+      "kind": "function",
+      "evidence": "nw::snd::internal::BankFile::VelocityRegion::GetPitch() const, declared in upstream include/nw/snd/snd_BankFile.h at 15ddb5632db5a6f0d2f46e3827fc78df468684bd. BankFileReader::ReadVelocityRegionInfo (0x001f1b64) stores the float result in VelocityRegionInfo::pitch at the sole call (0x001f1ca4). Native definition in src/nw4c/snd_BankFile__VelocityRegion_GetPitch.cpp. [INFERENCE] Option 3 in the packed representation; fallback 1.0f."
     },
     "_ZN2nw3snd8internal18SoundArchiveLoader32detail_LoadWaveArchiveByBankFileEPKvPNS0_22SoundMemoryAllocatableE": {
       "address": 1917308,

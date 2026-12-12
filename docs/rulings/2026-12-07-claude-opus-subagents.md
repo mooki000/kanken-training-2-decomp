@@ -47,3 +47,9 @@ blind reviewers, now use `openai-codex/gpt-6.3-astra` at `max` effort. The limit
 subagents**. Each checkpoint still needs two independent blind reviews and `--min-reviews 2`.
 New Astra reviews record `"family": "openai"`; existing sealed reviews retain their original family.
 Reviews of Astra-authored work are single-family under `2026-10-17-reviewer-model-family.md`.
+
+**Amendment (user, 2026-12-12, later the same day):** the latest limit is **12 concurrent
+subagents** across all roles. Use Gemini 4 Neon at high effort for parallel author searches
+when available and GPT-6.3 Astra at max effort for harder cases, integration and review.
+The two independent blind reviews and `--min-reviews 2` still apply. Record the actual
+author and reviewer families; switching roles does not make a same-family review cross-family.
