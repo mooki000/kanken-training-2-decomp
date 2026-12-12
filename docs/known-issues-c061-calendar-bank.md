@@ -53,3 +53,15 @@ the function. These locals participate in the lookup. No new model of the flag r
 file. The getter performs no bounds check. The reader and its compiler helper earn no new
 credit. This proof does not cover the independent range/index layout of `001f4408` or
 `001f46d0`; neither held function is part of this checkpoint.
+
+## Review and test coverage
+
+The calendar came from Gemini 4 Neon with GPT-6.3 Astra work on its lifetime contract.
+The pitch implementation came from Astra. Two independent blind Astra reviewers
+(OpenAI) passed both with qualifications. Their reviews are single-family for the Astra
+work under the [reviewer-family ruling](rulings/2026-10-17-reviewer-model-family.md)
+and [December 12 amendment](rulings/2026-12-07-claude-opus-subagents.md).
+
+The protected suite reports 1,396 tests, two skips and no failed modules. Its summary
+does not identify the skipped tests or their reasons. The calendar evidence does not
+establish persistence across a reload or the historical boundary of the date helper.

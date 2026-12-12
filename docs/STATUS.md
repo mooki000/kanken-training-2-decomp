@@ -2,6 +2,20 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-12 — `c061-calendar-bank` accepted (seq 45 — 3,274 functions / 453.2 KB live)
+
+**Accepted: 453,216 / 1,120,082 code bytes (40.46%); 3,274 / 4,545 functions (72.04%).**
+The calendar lookup (416 B) and bank pitch accessor (116 B) added 532 B without changing
+an existing provider, header, profile or linker model. The calendar retains old flags when
+a date is replaced; the pitch accessor assumes a complete option record. See
+[checkpoint qualifications](known-issues-c061-calendar-bank.md).
+
+Both fresh builds reproduced the original executable and compressed image. The suite ran
+1,396 tests with two skips and no failed modules. Two independent blind reviews passed
+with qualifications. Semantic names cover 1,743 matched functions; 2,399 of 3,124 units
+are in subsystem folders. No initialized data was credited. The separate source-data
+accounting proposal remains under review.
+
 ## 2026-12-12 — sequence player, track and channel `c050-snd-sequence-model-r3` accepted (seq 44 — 3,272 functions / 452.7 KB live)
 
 **Accepted:** **3,272 / 4,545 functions (`71.99%`) / 452,684 / 1,120,082 B (`40.42%`)** through seq 44 (`+6` functions / `+1,912 B`, `armlink5-inline-branchnop-v20` + `anonymous-string-records-v1`).

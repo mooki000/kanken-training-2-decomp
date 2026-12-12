@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "Accepted ledger as of checkpoint c050-snd-sequence-model-r3.",
+ "note": "Accepted ledger as of checkpoint c061-calendar-bank.",
  "units": [
   {
    "source": "src/pilot/pilot_b.c",
@@ -25851,6 +25851,24 @@
    ],
    "author": "astra63-wave",
    "reason": "Initialize the same wave-player state used for completion and release."
+  },
+  {
+   "source": "src/game/user/user_save_find_calendar_day.c",
+   "profile": "game",
+   "functions": [
+    "func_001699b8"
+   ],
+   "author": "neon-calendar (Neon), CalendarLifetimeEvidence (Astra)",
+   "reason": "[INFERENCE] Find or claim a working study-calendar day. Preserve the key-only replacement and the disabled slot-zero result. One ORIGINAL BUG label."
+  },
+  {
+   "source": "src/nw4c/snd_BankFile__VelocityRegion_GetPitch.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_001f4634"
+   ],
+   "author": "BankProofRecovery (Astra)",
+   "reason": "NintendoWare VelocityRegion::GetPitch. Use the canonical option rank to read the packed ResF32 slot. Output-shaped locals; one ORIGINAL BUG label for a truncated options tail."
   }
  ]
 }
