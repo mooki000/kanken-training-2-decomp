@@ -1,0 +1,4 @@
+{
+ "linker_model": "armlink5-inline-branchnop-v20",
+ "literal_model": "anonymous-string-records-v1"
+}
