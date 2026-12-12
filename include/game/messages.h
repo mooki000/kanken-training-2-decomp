@@ -72,7 +72,6 @@ extern void func_001757dc(struct MessageLayout *state);
 extern void func_001ad3c8(struct MessageLayout *layout, int index,
                           const wchar_t *left, const wchar_t *right);
 extern void func_001ad5a8(struct MessageLayout *layout, int index);
-extern void func_001ad848(struct MessageLayout *layout, int index);
 /* These helpers receive the same layout object, not an unrelated handle-array
  * owner. The original forwards its first address, without a receiver cast. */
 extern void func_00170dc0(struct MessageLayout *layout, int index, int enabled);

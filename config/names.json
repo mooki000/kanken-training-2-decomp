@@ -3515,6 +3515,14 @@
       "address": 1763592,
       "evidence": "[INFERENCE] c046: ARMCC base-object constructor alias at the same entry as W19SelectionPanel C1 (renamed from W22ResourceGroup C2)."
     },
+    "_ZN16W22WeightedGroupC1Ev": {
+      "address": 1786812,
+      "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/w22g/match/func_001b43bc/05-game/func_001b43bc.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
+    },
+    "_ZN16W22WeightedGroupC2Ev": {
+      "address": 1786812,
+      "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/w22g/match/func_001b43bc/05-game/func_001b43bc.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
+    },
     "_ZN17AbilityIntroScene11onSubUpdateEv": {
       "address": 1750620,
       "evidence": "[INFERENCE] AbilityIntroScene::onSubUpdate slot[6] of _ZTV17AbilityIntroScene (0x002235c8)."
@@ -4484,8 +4492,8 @@
     },
     "_ZN2nw3lyt4Pane19UnbindAnimationSelfEPNS0_13AnimTransformE": {
       "address": 1488268,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_Pane.cpp:268: slot 18 of nw::lyt::Pane vtable 0x224170 = slot 18 of compiled upstream _ZTVN2nw3lyt4PaneE; slot 18 of nw::lyt::Picture vtable 0x2242f0 = slot 18 of compiled upstream _ZTVN2nw3lyt7PictureE. Native body in src/nw4c/lyt_Pane__UnbindAnimationSelf.cpp."
+      "kind": "unmatched_function",
+      "evidence": "NW4C 15ddb56 lyt/lyt_Pane.cpp:268: slot 18 of nw::lyt::Pane vtable 0x224170 = slot 18 of compiled upstream _ZTVN2nw3lyt4PaneE; slot 18 of nw::lyt::Picture vtable 0x2242f0 = slot 18 of compiled upstream _ZTVN2nw3lyt7PictureE."
     },
     "_ZN2nw3lyt4Pane21FindAnimationLinkSelfEPNS0_13AnimTransformE": {
       "address": 1900368,
@@ -4713,11 +4721,6 @@
       "address": 1898392,
       "evidence": "Unique high-confidence catalogue-size relocation-masked fingerprint in scratch/authors/nw4c2/discovery-game/sources/libraries/lyt/lyt_TextBox.json; full-unit match receipt is beside this overlay."
     },
-    "_ZN2nw3lyt7TextBox13SetStringImplEPKwtj": {
-      "address": 1897544,
-      "kind": "function",
-      "evidence": "NW4C 15ddb56 lyt/lyt_TextBox.cpp:280 TextBox::SetStringImpl(const wchar_t*, u16, u32): the bound _ZN2nw3lyt7TextBox9SetStringEPKwt (0x001cf418, upstream lyt_TextBox.cpp:270) falls through at 0x001cf444, forwarding the text, destination index and wcslen result. The body is upstream's plus two retail checks (src/nw4c/lyt/lyt_TextBox_SetStringImpl.cpp)."
-    },
     "_ZN2nw3lyt7TextBox9SetStringEPKwt": {
       "address": 1897496,
       "kind": "function",
@@ -4820,11 +4823,6 @@
     "_ZN2nw3lyt8internal17FindAnimationLinkEPNS_2ut8LinkListINS0_13AnimationLinkELl0EEEPNS0_13AnimTransformE": {
       "address": 1900376,
       "evidence": "c010: hash-bound emitted same-address self-definition in scratch/authors/r4024/match/func_001cff58/recovery-final/game/func_001cff58.result.json; object/source identity facts in scratch/integrator/c010/names-admitted-r1.json. [INFERENCE] Native spelling, class and role; canonical contracts and independent checkpoint review remain required."
-    },
-    "_ZN2nw3lyt8internal19UnbindAnimationLinkEPNS_2ut8LinkListINS0_13AnimationLinkELl0EEEPNS0_13AnimTransformE": {
-      "address": 1488380,
-      "kind": "unmatched_function",
-      "evidence": "NW4C 15ddb56 include/nw/lyt/lyt_Animation.h:162 declares internal::UnbindAnimationLink(AnimationList*, AnimTransform*) (no definition in the pinned upstream); its three upstream callers end with it or inline it, and each retail native body calls 0x0016b5fc there with (&m_AnimList, pAnimTrans): Pane::UnbindAnimationSelf (lyt_Pane.cpp:280; bound 0x0016b58c, last statement, branch NOP'd by armlink into the directly following 0x0016b5fc), Material::UnbindAnimation (lyt_Material.cpp:920; bound 0x001cfd94, tail call at 0x001cfd98) and Pane::~Pane's UnbindAnimationSelf(NULL) (lyt_Pane.cpp:91; bound 0x0016a998, call at 0x0016aa64). The body walks an AnimationList and erases the links of one AnimTransform (all links for NULL)."
     },
     "_ZN2nw3lyt8internal18EqualsMaterialNameEPKcS3_": {
       "address": 1488476,
@@ -8591,10 +8589,6 @@
     "strlen": {
       "address": 1649528,
       "evidence": "scratch/integrator/runtime-helpers/REPORT.md: func_00142684 natural strlen MATCH; unresolved without binding"
-    },
-    "wcslen": {
-      "address": 1693104,
-      "evidence": "Call destination of the bound _ZN2nw3lyt7TextBox9SetStringEPKwt (0x001cf418, NW4C 15ddb56 lyt/lyt_TextBox.cpp:270). It measures the source string and supplies SetStringImpl's length argument. The catalogue classifies 0x0019d5b0 as library code with identity wcslen (research/catalogue_v14_non_c_proof.json); binding only, no credit (Thumb library body)."
     },
     "strncmp": {
       "address": 1636448,

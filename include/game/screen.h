@@ -191,31 +191,16 @@ struct ResourceRegistrationState {
 /* [INFERENCE] Each icon slot is a separate four-byte allocation containing one
  * ResourceEvent pointer. Title singleton getters allocate six top slots and
  * four bottom slots; they are different-sized owners, not padded variants. */
-struct AssetSlot {
-    struct ResourceEvent *asset;
-#ifdef __cplusplus
-    /* [INFERENCE] The slot-owner getters (func_001b6bf4, func_001b7e00,
-     * func_001c10f4, func_001c1f84, func_001c3124, func_001c357c,
-     * func_001c37b8, func_001c424c) clear the pointer of each four-byte slot
-     * they allocate, under the allocation's null test: a constructor, as
-     * SelectionCell's. */
-    AssetSlot() : asset(0) {}
-#endif
-};
+struct AssetSlot { struct ResourceEvent *asset; };
 struct MenuOptionGroup {
     struct AssetSlot *handles[6];
 #ifdef __cplusplus
-    /* [INFERENCE] Inlined into the singleton getter func_001b6bf4, which
-     * allocates a four-byte slot wherever the array has none. The same holds
-     * for the five owners below and their getters. */
-    MenuOptionGroup();
     ~MenuOptionGroup();
 #endif
 };
 struct TitleBottomLogoGroup {
     struct AssetSlot *handles[4];
 #ifdef __cplusplus
-    TitleBottomLogoGroup();             /* inlined into func_001b7e00 */
     ~TitleBottomLogoGroup();
 #endif
 };
@@ -227,28 +212,24 @@ struct TitleBottomLogoGroup {
 struct UserSelectTopSlots {
     struct AssetSlot *handles[3];
 #ifdef __cplusplus
-    UserSelectTopSlots();               /* inlined into func_001c3124 */
     ~UserSelectTopSlots();
 #endif
 };
 struct UserSelectBottomSlots {
     struct AssetSlot *handles[5];
 #ifdef __cplusplus
-    UserSelectBottomSlots();            /* inlined into func_001c357c */
     ~UserSelectBottomSlots();
 #endif
 };
 struct UserSetupTopSlots {
     struct AssetSlot *handles[19];
 #ifdef __cplusplus
-    UserSetupTopSlots();                /* inlined into func_001c37b8 */
     ~UserSetupTopSlots();
 #endif
 };
 struct UserSetupBottomSlots {
     struct AssetSlot *handles[18];
 #ifdef __cplusplus
-    UserSetupBottomSlots();             /* inlined into func_001c424c */
     ~UserSetupBottomSlots();
 #endif
 };
@@ -641,8 +622,6 @@ extern void func_00180388(struct DisplayObject *object, unsigned char alignment)
 extern void func_001803d0(struct DisplayObject *object, unsigned char alignment);
 extern void func_0015e684(struct BoundDisplayObject *object, int index, float x, float y, float z);
 extern void func_0018271c(struct BoundDisplayObject *object, unsigned char alpha);
-/* Forwards to func_0018271c (src/engine/layout/display_set_pane_alpha_wrapper.c). */
-extern void func_00182718(struct BoundDisplayObject *object, unsigned char alpha);
 extern void func_00181700(struct BoundDisplayObject *object, float x, float y, float z);
 extern void func_00181734(struct BoundDisplayObject *object, float width, float height);
 extern void func_001826fc(struct DisplayObject *object, int active);

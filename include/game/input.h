@@ -148,24 +148,10 @@ struct TouchDeviceState {
     struct InputPoint position;
 };
 
-/* [INFERENCE] Pointer, hit rectangle and state word of a drag tracker. The
- * layout is InputSnapshot's, but the scroll component's constructor
- * (0x001b43bc) builds it with the four-float rectangle constructor only: it
- * neither clears the state word nor calls the retained rectangle setter, so
- * the tracker does not use InputSnapshot's constructor. */
-struct TouchSample {
-    struct PointerState pointer;
-    struct InputRectangle rectangle;
-    unsigned int state;
-#ifdef __cplusplus
-    TouchSample() : rectangle(0, 0, 0, 0) {}
-#endif
-};
-
-/* [INFERENCE] Tracking extends the coordinate/state sample.
+/* [INFERENCE] Tracking extends the canonical coordinate/state snapshot.
  * Only the held/reference/history tail is newly witnessed here. */
 struct TouchMotion {
-    struct TouchSample sample;
+    struct InputSnapshot sample;
     int held;
     float reference;
     float previous;
