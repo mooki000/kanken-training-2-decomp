@@ -83,6 +83,19 @@ C++ argument compatibility, erased calls and historical signatures require manua
 review beyond the automated C interface comparison. Exact spans cannot establish
 runtime reachability, historical source boundaries, or standalone relinkability.
 
+## Review qualifications
+
+Both independent reviews covered 92 functions, including 69 callers with removed
+operations. The 133 substitutions account for local effects, not historical helper
+names or boundaries. The nine diagnostics from these callers concern four existing
+targets: floating-point argument placement or erased and adjacent registration
+setup. They do not establish additional parameters. In particular, `00181588`
+forwards a fourth word whose initialization the three setup windows do not establish.
+Keep the inherited typed ItemPage dispatch and compiler scheduling barrier qualifications.
+Empty calls and unchanged receiver addresses do not prove locking, registration at
+exit, or a particular destructor sequence. `001c3c50` is a reset, not the uncredited
+complete destructor. `001ae9e4` releases the snapshot owner, not an interior rectangle.
+
 ## Authorship
 
 The candidate manifest records the original proposal and its integration where known.

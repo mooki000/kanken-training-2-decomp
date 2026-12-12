@@ -2,6 +2,19 @@
 
 Current entry on top; older entries are kept as history.
 
+## 2026-12-12 — `c063-archive-input-r2` accepted (seq 47 — 3,291 functions / 460.4 KB live)
+
+**Accepted: 460,444 / 1,120,082 code bytes (41.11%); 3,291 / 4,545 functions (72.41%).**
+Ten functions add 6,192 B across archive handling, handwriting input, display and
+statistics panels, and grade storage. Four archive functions changed owners without
+adding credit. The [checkpoint qualifications](known-issues-c063-archive-input-r2.md)
+include the preserved stale-result path after a failed archive request reuses a slot.
+
+Both fresh builds reproduced the executable and compressed image. The suite ran 1,396
+tests with two skips and no failed modules. Two independent blind reviews covered 92
+functions and passed with qualifications. Semantic names cover 1,754 matched functions
+and 2,028 of all 4,545 creditable functions. Initialized data remains at 0 / 174,528 bytes.
+
 ## 2026-12-12 — `c062-record-render` accepted (seq 46 — 3,281 functions / 454.3 KB live)
 
 **Accepted: 454,252 / 1,120,082 code bytes (40.56%); 3,281 / 4,545 functions (72.19%).**

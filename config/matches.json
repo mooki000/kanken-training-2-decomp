@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "note": "Accepted ledger as of checkpoint c062-record-render.",
+ "note": "Accepted ledger as of checkpoint c063-archive-input-r2.",
  "units": [
   {
    "source": "src/pilot/pilot_b.c",
@@ -1371,9 +1371,14 @@
    "profile": "game",
    "functions": [
     "func_001432cc",
+    "func_0016b76c",
+    "func_0016b80c",
+    "func_0016b860",
+    "func_0016ba0c",
     "func_001cbbc4"
    ],
-   "author": "nw4c"
+   "author": "big-nm1 / astra63-lib",
+   "reason": "Use the native ARC contract for the path resolver, the three moved directory methods and the two retained file and handle methods. Use the retail ARCDirEntry layout."
   },
   {
    "source": "src/nw4c/lyt_ArcResourceAccessor.cpp",
@@ -4203,14 +4208,6 @@
    "profile": "sdk",
    "functions": [
     "func_0019312c"
-   ],
-   "author": "r4023"
-  },
-  {
-   "source": "src/checkpoint10/func_001ccff8.c",
-   "profile": "sdk",
-   "functions": [
-    "func_001ccff8"
    ],
    "author": "r4023"
   },
@@ -11923,30 +11920,6 @@
     "func_0016a980"
    ],
    "author": "r4023"
-  },
-  {
-   "source": "src/nw4c/lyt/lyt_func_0016b76c.c",
-   "profile": "game",
-   "functions": [
-    "func_0016b76c"
-   ],
-   "author": "w12g"
-  },
-  {
-   "source": "src/nw4c/lyt/lyt_func_0016b80c.c",
-   "profile": "game",
-   "functions": [
-    "func_0016b80c"
-   ],
-   "author": "w12g"
-  },
-  {
-   "source": "src/nw4c/lyt/lyt_func_0016b860.c",
-   "profile": "game",
-   "functions": [
-    "func_0016b860"
-   ],
-   "author": "w12g"
   },
   {
    "source": "src/nw4c/lyt/lyt_func_001813a0.c",
@@ -25916,6 +25889,103 @@
    ],
    "reason": "[INFERENCE] UserSelectScene::onInit passes slots3->handles at +0xac. Allocate missing top assets only, matching the three-entry owner and release at 001c31c0. [INFERENCE] UserSetupScene::onInit passes slots19->handles at +0xa0. Match the upper 19-slot owner and release at 001c3854. [INFERENCE] UserSetupScene::onInit passes slots18->handles at +0xa8. Match the lower 18-slot owner and release at 001c42e8.",
    "author": "astra63-user-setup; GradeSetupBase (Astra)"
+  },
+  {
+   "source": "src/nw4c/lyt/lyt_ArcGetStartAddrInMem.cpp",
+   "profile": "sdk",
+   "functions": [
+    "func_001ccff8"
+   ],
+   "author": "r4023 / PackageLibrary",
+   "reason": "Move the address getter to the native ARCFileInfo and ARCHandle contract. Both callers pass the output of ARCFastOpen. Keep sdk and the offset-first loads of the retired C unit."
+  },
+  {
+   "source": "src/game/scenes/scene_11_input_step.cpp",
+   "functions": [
+    "func_001dfe88"
+   ],
+   "profile": "game",
+   "author": "astra63-scene",
+   "reason": "[INFERENCE] Layer 2 states 9..17; qualified panel accessors and ordered transitions."
+  },
+  {
+   "source": "src/models/func_001dfe88/panel_flag94.c",
+   "functions": [],
+   "profile": "game",
+   "author": "astra63-scene",
+   "reason": "[INFERENCE] Removed alternate input flag setter. No separate address or credit."
+  },
+  {
+   "source": "src/engine/archive/archive_process_queue.c",
+   "profile": "game",
+   "functions": [
+    "func_001900ac"
+   ],
+   "author": "Neon lead; Astra continuation and queue ownership integration",
+   "reason": "[INFERENCE] Consume the same WorkQueue and signal used by the thread, producer and waiters. Preserve both invalid-mode fall-through paths and the compiler-sensitive helper separation."
+  },
+  {
+   "source": "src/game/record/record_statistics_panel_select.c",
+   "profile": "game",
+   "functions": [
+    "func_001ae75c"
+   ],
+   "reason": "Existing void C entry receives W19SelectionPanel, signed category, three-word CategorySummaryEntry rows and mode. Record and exam consumers supply 12 rows and modes 0 and 1. The singleton statistics pointer is at manager +0x88. Hide 25 cells before the -1 early return, retain mode/hover/value on that path, reveal the category then common slot 24 otherwise.",
+   "author": "neon; DisplayInputsBase (Astra)"
+  },
+  {
+   "source": "src/game/record/record_statistics_panel_destroy.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001ae9e4"
+   ],
+   "reason": "Native W19SelectionPanel complete-object destructor, existing _ZN17W19SelectionPanelD1Ev. Processes 25 four-byte SelectionCell allocations and 12 InputSnapshot pointers. Clear the reloaded cell after release but free the saved cell. Getter, constructor pair, rectangle constructor R1 helper and the heap/event/pointer-preserving providers were checked together.",
+   "author": "neon; DisplayInputsBase (Astra)"
+  },
+  {
+   "source": "src/hwr/bridge/drawing_input_ctor.cpp",
+   "profile": "game",
+   "functions": [
+    "func_0014992c"
+   ],
+   "reason": "Use the existing W10DrawingInput receiver and C linkage, return that receiver to the guarded singleton getter. Pad +0x8a0 spans six floats; last and initial points +0x8c8/+0x8d0 leave four bytes reserved. Sample buffer +0x8dc, status +0x10e0. The preset exposes three floats starting +0x40 without moving masks +0x4c. The constructor copies the third preset by representation and performs the existing offscreen initialization sequence.",
+   "author": "astra continuation; DisplayInputsBase (Astra)"
+  },
+  {
+   "source": "src/engine/archive/archive_load_resident_darc.c",
+   "profile": "game",
+   "functions": [
+    "func_001050d8"
+   ],
+   "reason": "Resident three-phase free C procedure. Keeps two independent entry lookups; source is borrowed, size is the decoded or raw extent, allocation is owned until the event is released. Manual advance precedes phase handling when needed. The wrap test precedes teardown, pool count decrement and buffer release. Uses the existing K C animation model, ResourceEvent and offset-copy provider. Only the declaration of the latter was moved out of the owner source; its comment on unchecked lookup was clarified.",
+   "author": "astra continuation; DisplayInputsBase (Astra)"
+  },
+  {
+   "source": "src/game/common/user_grade_slots_instance.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001c3a0c"
+   ],
+   "reason": "[INFERENCE] Give the C++ static and its tagged, nullable heap allocations their real extents. Return the first element of the pointer array to the existing scene interface. D1 binding is a proposal, not a definition.",
+   "author": "astra63-user-setup; GradeSetupBase (Astra)"
+  },
+  {
+   "source": "src/game/user/user_grade_slots_release.c",
+   "profile": "game",
+   "functions": [
+    "func_001c3c50"
+   ],
+   "reason": "[INFERENCE] Guarded scene exit and destructor borrow the five entries. Release each original target’s three events, reload the slot, reset only position and events, then release the two-cell table.",
+   "author": "astra63-user-setup; GradeSetupBase (Astra)"
+  },
+  {
+   "source": "src/game/user/user_settings_target_grade_mask.c",
+   "profile": "game",
+   "functions": [
+    "func_0017418c"
+   ],
+   "author": "wave-dei-held",
+   "reason": "NEW: [INFERENCE] twelve-bit grade mask of the working save's target grade (the short read by the accepted func_00174470, same access spelling); output-shaping: two static helpers with the bit value 1 passed down (a flat body is 0xb8 bytes, measured). Declared in game/selection.h (comment updated)."
   }
  ]
 }
