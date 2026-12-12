@@ -329,7 +329,8 @@ struct QuestionHandwritingScene {
     int practice_selected;             /* +0x118 */
     unsigned char reserved11c[0xa0];
     unsigned char suppress_results;    /* +0x1bc */
-    unsigned char flag1bd;             /* +0x1bd cleared with suppress_results in func_001dfe88 */
+    signed char flag1bd;               /* +0x1bd [INFERENCE] failure, including suppressed answers;
+                                        * cleared by func_001dfe88. Signed access in func_001df9d0. */
     unsigned char alternate;           /* +0x1be */
     unsigned char flag1bf;             /* +0x1bf */
     unsigned char showing_link;        /* +0x1c0 */
@@ -485,9 +486,12 @@ struct KanjiDictionaryScene {
     int item_index;                    /* +0xc8 */
     unsigned short entries[450];       /* +0xcc..+0x44f (search results; capacity 450) */
     int drawing_state;                 /* +0x450 */
-    unsigned short character;          /* +0x454 */
-    unsigned char reserved456[0x1e];
-    struct W11ControlScreen *rows;            /* +0x474 */
+    /* [INFERENCE] The static scene supplies the initial zero in query[7].
+     * The panel fills at most seven units. Recognition uses query[0];
+     * grid display reuses query[0..1] only after lookup or on reset. */
+    unsigned short query[8];           /* +0x454 */
+    unsigned char reserved464[0x10];
+    struct DictionaryChoiceCollection *rows;  /* +0x474 */
 };
 
 /* Scene 16: bss_0028f850 (0x4d4 B), vtable 0x002236f4 (_ZTV 0x002236ec) */
@@ -519,7 +523,7 @@ struct IdiomDictionaryScene {
      * handwriting character (func_001bd68c). */
     unsigned short query[8];
     unsigned char reserved4c0[0x10];
-    struct W11ControlScreen *rows;            /* +0x4d0 */
+    struct DictionaryChoiceCollection *rows;  /* +0x4d0 */
 #ifdef __cplusplus
     void set_state(int state)
     {

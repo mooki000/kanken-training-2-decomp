@@ -14,7 +14,7 @@ void func_001af154(struct ProgressPanel *screen, int current, int total)
         /* ORIGINAL BUG: bss_0024716c[10] comes from the non-throwing tagged allocator
          * and is forwarded unchecked to func_0017a968 (which dereferences table->base.kind). */
         func_0017a968(&bound->base, bss_0024716c[10], 0, 0);
-        func_0015eac8(&bound->base, 0, (float)percentage);
+        func_0015eac8(bound, 0, (float)percentage);
         func_0015ea60(bound, 0, 0);
         bound->base.position[0] = 1.0f;
         bound->base.position[1] = 21.0f;

@@ -17,8 +17,8 @@ struct ChoiceEntry {
     InputRectangle *regions[3];
 };
 
-/* [INFERENCE] Data-state name, not the polymorphic ChoiceController used by
- * ChoiceBinding. The original 001b3434 context uses word zero as a column
+/* [INFERENCE] Data-state name, separate from the layout on each display
+ * binding. The original 001b3434 context uses word zero as a column
  * divisor; 001b376c consumes its entry array beginning at +0x18. */
 struct ChoiceGridState {
     int columns;

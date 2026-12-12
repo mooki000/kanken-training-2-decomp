@@ -3,6 +3,8 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: select the located block iterator and retain its endian-test helper inline; algorithm unchanged.
+ * Modified 2026-12-12: restore IsValidBinaryFile from the project's C implementation
+ * using the native header, byte-order test, revision check and u16 minimum count.
  * This file is free software under GNU GPL version 3; see LICENSE.txt.
  */
 #define NW_RELEASE
@@ -15,6 +17,17 @@ inline bool IsReverseEndianBinaryFile(const BinaryFileHeader* pFileHeader)
 {
     NW_POINTER_ASSERT(pFileHeader);
     return (pFileHeader->byteOrder != BYTE_ORDER_MARK);
+}
+
+bool IsValidBinaryFile(const BinaryFileHeader* pHeader, u32 signature, u32 version, u16 minBlocks)
+{
+    if (pHeader->signature != signature || IsReverseEndianBinaryFile(pHeader))
+        return false;
+    if (!internal::CheckRevision(pHeader->version, version))
+        return false;
+
+    return sizeof(BinaryFileHeader) + minBlocks * sizeof(BinaryBlockHeader) <= pHeader->fileSize
+        && minBlocks <= pHeader->dataBlocks;
 }
 
 BinaryBlockHeader*  GetNextBinaryBlockHeader(BinaryFileHeader* pFileHeader,BinaryBlockHeader* pBlockHeader)

@@ -1,6 +1,6 @@
 #include "game/w11_control.h"
 
-extern void func_001b0058(struct W11ControlScreen *screen);
+extern void func_001b0058(struct DictionaryChoiceCollection *screen);
 
 /* [INFERENCE] The local settling helper's historical identity is unrecovered.
  * The grouped layout-switch form matched middleware but not game or sdk.
@@ -13,7 +13,7 @@ static void short_delay(int limit)
         ++count;
 }
 
-void func_001b0600(struct W11ControlScreen *screen)
+void func_001b0600(struct DictionaryChoiceCollection *screen)
 {
     if (screen->active != 0) {
         screen->selection = -1;

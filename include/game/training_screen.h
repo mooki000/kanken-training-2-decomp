@@ -25,7 +25,12 @@ void func_001b8908(struct KanjiDictionaryScene *screen);
 void func_001b8424(struct KanjiDictionaryScene *screen);
 void func_001b8238(struct KanjiDictionaryScene *screen);
 void func_001b9f18(struct KanjiDictionaryScene *screen);
-void func_0016d6dc(struct KanjiDictionaryScene *screen, int enabled);
+void func_0016d6dc(struct KanjiDictionaryScene *screen, int mode);
+void func_001b7ff4(struct KanjiDictionaryScene *screen);
+/* [INFERENCE] Uncredited page refresh shared by initial search and paging. */
+void func_0016df0c(struct KanjiDictionaryScene *screen);
+/* [INFERENCE] Empty-cell text, external to both search and grid code. */
+extern const unsigned short data_001b8234[];
 void func_0016d600(struct KanjiDictionaryScene *screen, int mode, int enabled);
 int func_00172994(int channel);
 int func_0017abf8(int channel, int sound);
@@ -55,8 +60,11 @@ extern void func_001690a8(struct QuestionHandwritingScene *screen, int enabled);
 extern void func_001692f8(struct QuestionHandwritingScene *screen, int enabled);
 /* [INFERENCE] List refresh shared by func_001690a8 and func_001dfe88. */
 extern void func_001696b8(struct QuestionHandwritingScene *scene);
+extern int func_001b5214(const struct CharacterPanel *panel, const struct MenuItem *item);
+extern int func_001b5c88(const struct CharacterPanel *panel);
 extern void func_001dd6c8(struct QuestionHandwritingScene *screen);
 extern void func_001dd884(struct QuestionHandwritingScene *screen);
+extern void func_001ddde4(struct QuestionHandwritingScene *screen, int result);
 extern void func_001ddfb4(struct QuestionHandwritingScene *scene, int show_answer);
 extern void func_001de2c0(struct QuestionHandwritingScene *screen);
 extern void func_001de4f8(struct QuestionHandwritingScene *screen);

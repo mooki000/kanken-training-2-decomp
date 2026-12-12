@@ -10,6 +10,11 @@
  * Modified 2026-12-07: AllocStringBuffer takes the retail second argument
  * (u8 flags; upstream has only minLen). [INFERENCE] parameter name; retail
  * difference evidenced by the slot-0x70 body 0x0019198c and caller 0x00170c20.
+ * Modified 2026-12-12: declare the retail renderer overload. Text layout
+ * updates its dirty cache from the const uniform-command virtual.
+ * Modified 2026-12-12: replace the upstream one-argument Init declaration.
+ * [INFERENCE] The retail initializer passes the allocation flags through to
+ * AllocStringBuffer(u16, u8); the virtual declaration and order are unchanged.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #pragma once
@@ -166,7 +171,7 @@ protected:
     void SetFontInfo(font::WideTextWriter* pWriter) const;
     void SetTextPos(font::WideTextWriter* pWriter) const;
     math::VEC2 AdjustTextPos(const Size& size, bool isCeil) const;
-    void Init(u16 allocStrLen);
+    void Init(u16 allocStrLen, u8 flags);
     void InitMaterial();
     u16  SetStringImpl(const wchar_t* str, u16 dstIdx, u32 strLen);
 
@@ -182,7 +187,15 @@ protected:
             SetupDrawCharData(pDrawer);
     }
 
+    void UpdateDrawCharDataImpl(::LayoutRenderContext* renderer,
+        font::DispStringBuffer* buffer) const
+    {
+        if (m_IsPTDirty || (!buffer->IsGeneratedCommand() && renderer))
+            SetupDrawCharData(renderer);
+    }
+
     void SetupDrawCharData(Drawer* pDrawer);
+    void SetupDrawCharData(::LayoutRenderContext* renderer) const;
     void SetupTextWriter(font::WideTextWriter* pWriter);
 
 private:
@@ -201,7 +214,7 @@ private:
      * sits at +0xfe as a byte flag (m_pMaterial remains 4-byte aligned at +0x100;
      * verified by func_0015e4a8, func_0015e634, func_0015e830). */
     u8                      m_TextAlignment;
-    u8                      m_IsPTDirty;
+    mutable u8              m_IsPTDirty;
     Material* m_pMaterial;
     font::DispStringBuffer* m_pDispStringBuf;
 };

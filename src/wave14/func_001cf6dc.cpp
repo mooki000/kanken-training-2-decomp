@@ -1,31 +1,38 @@
+/* SPDX-License-Identifier: GPL-3.0-only
+ * Adapted from NintendoWare4Ctr sources/libraries/lyt/lyt_TextBox.cpp at
+ * pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd.
+ * Modified 2026-12-12: use the native text owner, retail writer and
+ * double-buffer selection before generating commands.
+ * See src/nw4c/LICENSE.txt and THIRD_PARTY.md.
+ */
 #include "game/layout_draw.h"
-#include "game/matrix.h"
-#include "game/screen.h"
-
-
-
 #include "game/functions.h"
-extern "C" void func_001cf6dc(LayoutDrawPane *pane, LayoutRenderContext *context)
+
+namespace nw { namespace lyt {
+
+void TextBox::SetupDrawCharData(LayoutRenderContext* renderer) const
 {
-    LayoutDrawState state;
-    state.base.geometry = pane->geometry;
-    func_001cf504(pane, &state);
-    if (pane->pending) {
-        func_001da0e0(&state);
-        func_00216670(&state, pane->source, pane->source_id);
-        /* [INFERENCE] callee identity: inlined by armlink */
-        func_00125b54(&state);
-        pane->pending = 0;
+    LayoutDrawState writer;
+    writer.base.geometry = m_pDispStringBuf;
+    func_001cf504(this, &writer);
+    if (m_IsPTDirty) {
+        func_001da0e0(&writer);
+        func_00216670(&writer, m_pTextBuf, m_TextLen);
+        /* [INFERENCE] Callee identity: inlined by armlink. */
+        func_00125b54(&writer);
+        m_IsPTDirty = false;
     }
-    LayoutGeometryData *geometry = pane->geometry;
-    if (!geometry->active && context) {
-        if ((geometry->flags & 8) && geometry->external) {
-            if (geometry->current == geometry->alternate)
-                geometry->current = geometry->external;
+    font::DispStringBuffer* buffer = m_pDispStringBuf;
+    if (!buffer->IsGeneratedCommand() && renderer) {
+        if ((buffer->flags & 8) && buffer->alternateCommandBuffer) {
+            if (buffer->commandBuffer == buffer->primaryCommandBuffer)
+                buffer->commandBuffer = buffer->alternateCommandBuffer;
             else
-                geometry->current = geometry->alternate;
+                buffer->commandBuffer = buffer->primaryCommandBuffer;
         }
-        func_001da51c(context, &state);
+        func_001da51c(renderer, &writer);
     }
-    func_00125b50(&state);
+    func_00125b50(&writer);
 }
+
+} }

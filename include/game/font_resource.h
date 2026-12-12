@@ -1,8 +1,6 @@
 #ifndef GAME_FONT_RESOURCE_H
 #define GAME_FONT_RESOURCE_H
 
-struct BinaryBlockHeader;
-struct BinaryFileHeader;
 struct FontGlyphInfo;
 struct FontInformation;
 struct FontResource;
@@ -38,27 +36,9 @@ struct VramAllocator {
     struct VramNode nodes[2][65];
 };
 
-struct BinaryFileHeader {
-    unsigned signature;
-    unsigned short byte_order;
-    unsigned short header_size;
-    unsigned version;
-    unsigned file_size;
-    unsigned short block_count;
-    unsigned short reserved12;
-#ifndef __cplusplus
-    unsigned char blocks[];
-#endif
-};
-
 struct SoundUpdateFlag {
     unsigned char reserved00[0x0d];
     unsigned char pending;
-};
-
-struct BinaryBlockHeader {
-    unsigned signature;
-    unsigned size;
 };
 
 struct WordProperty {
@@ -124,8 +104,6 @@ extern "C" {
 #endif
 extern int func_0018d280(struct VramAllocator *allocator, unsigned size,
                          unsigned alignment, unsigned bank, int *slot, int commit);
-extern int func_001813a0(const struct BinaryFileHeader *file, unsigned signature,
-                  unsigned version, unsigned minimum_blocks);
 extern const struct FontVTable data_00223d98;
 void *func_001c5b84(void *object);
 extern void func_001c5b8c(struct FontResource *font);
@@ -137,7 +115,6 @@ extern void func_001d5c8c(struct SoundUpdateFlag *object);
 extern void func_001d89a0(struct SoundUpdateFlag *object);
 extern void func_001dae98(struct FontResource *reader, struct FontFile *file,
                    struct FontInformation *information);
-extern unsigned func_001db354(const struct BinaryFileHeader *file);
 extern int func_001179c4(struct S1179b4 *object);
 extern int func_001179d4(struct S1179b4 *object);
 extern void func_0011e97c(const struct WordProperty *property, unsigned *output);

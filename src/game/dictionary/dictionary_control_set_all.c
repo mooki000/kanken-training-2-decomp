@@ -1,12 +1,12 @@
 #include "game/w11_control.h"
-static __inline void set_all_controls(struct W11ControlScreen *screen, int enabled)
+static __inline void set_all_controls(struct DictionaryChoiceCollection *screen, int enabled)
 {
     int index;
     for (index = 0; index < 10; ++index)
         func_0016ff68(screen, index, enabled);
 }
 
-void func_0016dd10(struct W11ControlScreen *screen, int enabled)
+void func_0016dd10(struct DictionaryChoiceCollection *screen, int enabled)
 {
     if (enabled == 0) {
         set_all_controls(screen, 0);

@@ -2,9 +2,9 @@
 
 #include "game/animation.h"
 
-void func_0015eaa8(struct AnimationDisplayObject *object, int index)
+void func_0015eaa8(struct BoundDisplayObject *object, int index)
 {
-    struct AnimationResetSlot *slot = object->slots[index];
-    slot->state = 0;
-    slot->progress = 0.0f;
+    struct DisplayBinding *slot = object->bindings[index];
+    slot->mode = 0;
+    slot->duration = 0.0f;
 }

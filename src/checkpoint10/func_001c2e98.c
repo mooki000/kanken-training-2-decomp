@@ -4,7 +4,7 @@
 
 struct TimedAnimation {
     float remaining;
-    struct AnimationDisplayObject *object;
+    struct BoundDisplayObject *object;
 };
 
 struct TimedAnimationList {

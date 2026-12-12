@@ -1,5 +1,6 @@
 #include "game/scene_animation.h"
 #include "game/startup.h"
+#include <nw/lyt/lyt_Animation.h>
 
 struct FrameAdvance { float count; float speed; float step; };
 
@@ -17,8 +18,10 @@ void func_00135908(struct ResourceEvent *object, int index)
     if (!(track->flags & 1))
         return;
 
-    frame = track->target->value;
-    length = (float)func_001409c0(track->target);
+    frame = track->target->GetFrame();
+    /* Use the frame count directly: the equivalent GetFrameMax wrapper
+     * changes the scheduling of this conversion and the frame advance. */
+    length = (float)track->target->GetFrameSize();
     advance.count = (float)data_0023fdc8.current;
     advance.speed = track->speed;
     advance.step = advance.speed * bss_00495b30.nominalFrames;
@@ -47,5 +50,5 @@ void func_00135908(struct ResourceEvent *object, int index)
         break;
     }
     track->value = frame;
-    track->target->value = frame;
+    track->target->SetFrame(frame);
 }

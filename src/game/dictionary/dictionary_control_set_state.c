@@ -1,5 +1,5 @@
 #include "game/w11_control.h"
-void func_0016d554(struct W11ControlScreen *screen, int state)
+void func_0016d554(struct DictionaryChoiceCollection *screen, int state)
 {
     switch (state) {
     case 0:

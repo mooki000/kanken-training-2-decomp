@@ -11,13 +11,13 @@ static __inline void set_object_active(struct ResourceEvent *event, int enabled)
     }
 }
 
-void func_0016ff68(struct W11ControlScreen *screen, int index, int enabled)
+void func_0016ff68(struct DictionaryChoiceCollection *screen, int index, int enabled)
 {
-    struct WidgetSlot *slot = screen->slots[index];
+    struct ChoiceDisplayHandle *slot = screen->entries[index];
     if (slot != 0) {
-        slot->state.label.enabled = enabled;
+        slot->active = enabled;
         if (enabled == 0)
-            slot->state.label.label_index = -1;
+            slot->selected = -1;
         set_object_active(slot->object, enabled);
     }
 }

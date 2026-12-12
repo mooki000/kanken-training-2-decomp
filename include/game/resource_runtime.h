@@ -33,10 +33,25 @@ struct ResourceControlState {
 
 struct TransformTarget;
 
+/* [INFERENCE] onFinish indexes the first deferred vector with a 0x4c
+ * stride. The flush consumes only fields selected by the dirty mask. */
 struct DisplayResource4c {
     struct ResourceEvent *object;
-    unsigned char reserved04[0x48];
+    struct Vector3 position;                     /* +0x04 */
+    struct Vector3 rotation;                     /* +0x10 */
+    struct UpdateVec2 scale;                     /* +0x1c */
+    unsigned char reserved24[4];
+    int screen;                                  /* +0x28 */
+    unsigned dirty;                              /* +0x2c */
+    unsigned char reserved30[4];
+    unsigned char color[4];                      /* +0x34 */
+    float frame;                                 /* +0x38 */
+    int animation;                               /* +0x3c */
+    unsigned char reserved40[0x0c];
 };
+#ifdef __cplusplus
+typedef char assert_display_resource4c_size[sizeof(struct DisplayResource4c) == 0x4c ? 1 : -1];
+#endif
 struct DisplayResource50 {
     struct ResourceEvent *object;
     unsigned char reserved04[0x2c];

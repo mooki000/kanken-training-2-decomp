@@ -1,12 +1,30 @@
 #ifndef GAME_W11_CONTROL_H
 #define GAME_W11_CONTROL_H
 #include "game/animation.h"
+#include "game/selection_collections.h"
 
-struct W11ControlScreen {
-    unsigned char reserved00[0x0c];
-    struct WidgetSlot *slots[10];
-    int layout, active, selection;
+/* [INFERENCE] The two dictionary scenes share the ten handles constructed
+ * by func_001aff94. The layout and selection words follow the collection;
+ * the handles are neither CharacterPanel slots nor the result text cells. */
+#ifdef __cplusplus
+struct DictionaryChoiceCollection : HandleCollection<ChoiceDisplayHandle, 10> {
+#else
+struct DictionaryChoiceCollection {
+    int bits_per_word, word_count;
+    unsigned mask[1];
+    struct ChoiceDisplayHandle *entries[10];
+#endif
+    int layout;     /* +0x34 */
+    int active;     /* +0x38 */
+    int selection;  /* +0x3c */
+#ifdef __cplusplus
+    ~DictionaryChoiceCollection();
+#endif
 };
+#ifdef __cplusplus
+typedef char assert_dictionary_choice_collection_size[
+    sizeof(DictionaryChoiceCollection) == 0x40 ? 1 : -1];
+#endif
 /* [INFERENCE] Numeric format roles follow the actual renderer dispatcher.
  * This is the physical prefix before the shared node vector, not proof of a
  * complete native owner or validation of arbitrary indices. */
@@ -89,14 +107,15 @@ extern struct AnimationState *func_001b44e8(struct AnimationState *state);
 /* [INFERENCE] The original initializer/teardown share the +0xc slot and
  * +0x38/+0x3c/+0x40 owned allocations inside this partial animation owner. */
 extern void func_001b3c64(struct AnimationState *state);
-extern void func_001b0600(struct W11ControlScreen *screen);
-extern void func_001b02a4(struct W11ControlScreen *rows);
-extern void func_0016dd10(struct W11ControlScreen *rows, int enabled);
-extern void func_0016d394(struct W11ControlScreen *rows);
-/* [INFERENCE] Candidate-only 8-byte W11ControlScreen getter inlined and removed by armlink. */
-extern int tier4_menu_row_selected(const struct W11ControlScreen *rows);
-extern void func_001b0188(struct W11ControlScreen *screen);
-extern void func_0016d554(struct W11ControlScreen *screen, int state);
+extern struct DictionaryChoiceCollection *func_001aff94(void);
+extern void func_001b0600(struct DictionaryChoiceCollection *screen);
+extern void func_001b02a4(struct DictionaryChoiceCollection *rows);
+extern void func_0016dd10(struct DictionaryChoiceCollection *rows, int enabled);
+extern void func_0016d394(struct DictionaryChoiceCollection *rows);
+/* [INFERENCE] Candidate-only 8-byte selection getter inlined and removed by armlink. */
+extern int tier4_menu_row_selected(const struct DictionaryChoiceCollection *rows);
+extern void func_001b0188(struct DictionaryChoiceCollection *screen);
+extern void func_0016d554(struct DictionaryChoiceCollection *screen, int state);
 extern void func_001741f8(struct W11jVisualOwner *owner, int index, float x, float y);
 extern void func_0016f9a8(struct W11jVisualOwner *owner, int index, float x, float y);
 extern void func_00175d90(struct W11jVisualOwner *owner);
@@ -118,8 +137,8 @@ extern void func_001ea1cc(struct W11jVisualOwner *owner, int index,
                           const struct W11jNumberFormat *format, int value);
 extern void func_001ea0cc(struct W11jVisualOwner *owner, int index,
                           const struct W11jNumberFormat *format, int value);
-extern void func_0016ff68(struct W11ControlScreen *screen, int index, int enabled);
-extern void func_0016ff08(struct W11ControlScreen *screen, int index, float x, float y);
+extern void func_0016ff68(struct DictionaryChoiceCollection *screen, int index, int enabled);
+extern void func_0016ff08(struct DictionaryChoiceCollection *screen, int index, float x, float y);
 extern void func_0016de28(struct AnimationState *state, int enabled);
 extern void func_0016f208(struct AnimationState *state, int index, int enabled);
 extern void func_001729bc(struct SelectionSet2 *group);

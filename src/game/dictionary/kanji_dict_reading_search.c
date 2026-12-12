@@ -1,20 +1,7 @@
+#include "game/packed_records.h"
 #include "game/runtime.h"
 #include "game/text.h"
 #include <string.h>
-
-struct L041ReadingEntry {
-    int present;
-    unsigned katakana_offset;
-    unsigned hiragana_offset;
-    unsigned reserved0c;
-    unsigned short identifier;
-    unsigned short reserved12;
-};
-
-struct L041ReadingDictionary {
-    unsigned reserved00[3];
-    const struct L041ReadingEntry *entries;
-};
 
 extern void func_0019e08c(void *allocation);
 
@@ -71,16 +58,16 @@ static __inline void normalize_readings(const unsigned short *text, unsigned sho
     } while (--remaining != 0);
 }
 
-int func_001dcfc0(const struct L041ReadingDictionary *dictionary,
+int func_001dcfc0(const struct PackedRecordSet *dictionary,
                   const unsigned short *text, unsigned short *results, int capacity)
 {
     int count;
     int length;
     unsigned short *hiragana, *katakana;
-    const struct L041ReadingEntry *entry;
+    const struct PackedRecord *entry;
     if (results != 0)
         memset(results, 0, capacity * sizeof(*results));
-    if (dictionary->entries == 0)
+    if (dictionary->records == 0)
         return 0;
     length = func_0017adc4(text);
     if (length == 0)
@@ -92,10 +79,10 @@ int func_001dcfc0(const struct L041ReadingDictionary *dictionary,
     memset(hiragana, 0, length * sizeof(*hiragana));
     memset(katakana, 0, length * sizeof(*katakana));
     normalize_readings(text, hiragana, katakana, length);
-    for (entry = dictionary->entries; entry->present != 0; ++entry) {
+    for (entry = dictionary->records; entry->text_offset != 0; ++entry) {
         const unsigned short *reading;
         if (entry->hiragana_offset != 0) {
-            reading = (const unsigned short *)((const char *)dictionary->entries + entry->hiragana_offset);
+            reading = (const unsigned short *)((const char *)dictionary->records + entry->hiragana_offset);
             while (reading != 0 && *reading != 0) {
                 if (func_0016e5cc(reading, hiragana, length) == 0) {
                     if (results == 0)
@@ -110,7 +97,7 @@ int func_001dcfc0(const struct L041ReadingDictionary *dictionary,
             }
         }
         if (entry->katakana_offset != 0) {
-            reading = (const unsigned short *)((const char *)dictionary->entries + entry->katakana_offset);
+            reading = (const unsigned short *)((const char *)dictionary->records + entry->katakana_offset);
             while (reading != 0 && *reading != 0) {
                 if (func_0016e5cc(reading, katakana, length) == 0) {
                     if (results == 0)

@@ -21,8 +21,9 @@ struct ThreadStartContext;
  * initializes in caller-provided storage: capacity 44-byte glyph records
  * follow it, then a one-bit-per-glyph draw bitmap rounded up to words, then
  * the command words. func_0010c480 clears value and enabled before printing.
- * The layout equals that of the NintendoWare twin nw::font::DispStringBuffer
- * (pinned NintendoWare4Ctr include/nw/font/font_DispStringBuffer.h:22:
+ * The layout agrees with the pinned upstream nw::font::DispStringBuffer,
+ * not the 0x28-byte retail NW4C header with two extra command pointers
+ * (compare NintendoWare4Ctr 15ddb56 include/nw/font/font_DispStringBuffer.h:22:
  * charCountMax, charCount, drawCharCount, generatedCommand, drawFlags,
  * commandBuffer, commandBufferSize, commandBufferCapacity,
  * textColorCommandOffset); this copy is the CTR-SDK font library's and keeps

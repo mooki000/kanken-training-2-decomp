@@ -1,12 +1,9 @@
 #include "game/layout_draw.h"
-#include "game/matrix.h"
-#include "game/screen.h"
-
 
 extern "C" void func_001da0e0(LayoutDrawState *state)
 {
-    state->base.geometry->count = 0;
-    LayoutGeometryData *geometry = state->base.geometry;
-    geometry->active = 0;
-    geometry->word_count = 0;
+    state->base.geometry->charCount = 0;
+    nw::font::DispStringBuffer *buffer = state->base.geometry;
+    buffer->ClearCommand();
+    buffer->commandBufferSize = 0;
 }

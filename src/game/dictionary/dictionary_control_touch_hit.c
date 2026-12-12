@@ -1,6 +1,6 @@
 #include "game/w11_control.h"
 #include "game/input.h"
-void func_001b0188(struct W11ControlScreen *screen)
+void func_001b0188(struct DictionaryChoiceCollection *screen)
 {
     int x;
     int column;

@@ -2,7 +2,6 @@
 #define GAME_MATERIAL_H
 
 struct BoundDisplayObject;
-struct DisplayPaneHolder;
 struct DisplayPane;
 struct Material;
 struct PaneColor;
@@ -14,11 +13,6 @@ struct ResourceDimensions;
 
 /* [INFERENCE] Descriptive names; widths and offsets follow matching clients.
  * struct Material is opaque to C; C++ units use native nw::lyt::Material directly. */
-
-struct DisplayPaneHolder {
-    unsigned char reserved00[0x10];
-    struct DisplayPane *pane;
-};
 
 struct ResourceArray {
     void *buffer;
@@ -58,10 +52,12 @@ extern "C" {
 extern void func_0017fda4(struct DisplayPane *pane, nw::lyt::Material *material);
 extern void func_0014c5c4(struct DisplayPane *pane, nw::lyt::Material **material,
                           int resource, int replace);
+/* [INFERENCE] Recursive coloring starts at the actual layout root. */
+extern void func_0017aa90(nw::lyt::Pane *pane, unsigned char red,
+                          unsigned char green, unsigned char blue, unsigned char alpha);
 #endif
-extern void func_0017aa90(struct DisplayPane *pane, unsigned char red,
-                        unsigned char green, unsigned char blue,
-                        unsigned char alpha);
+extern void func_0015ea0c(struct BoundDisplayObject *object, int index,
+                          int red, int green, int blue);
 extern struct ResourceArray bss_002d5ea0;
 extern unsigned char *data_00242fc8;
 extern struct RenderModeCommands data_002432b8;

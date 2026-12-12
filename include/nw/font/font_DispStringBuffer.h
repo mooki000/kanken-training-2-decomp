@@ -3,6 +3,9 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: public header unchanged except standalone relative include paths
+ * Modified 2026-12-12: use the 0x28-byte retail header. The initializer
+ * (0x001db07c) sets +9 and the primary buffer; the text layout path
+ * (0x001cf6dc) selects between +0x14 and +0x18 before building commands.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #pragma once
@@ -32,9 +35,12 @@ struct DispStringBuffer
     u16 charCount;
     u16 drawCharCount;
     u8 generatedCommand;
-    u8 padding[3];
+    u8 flags;
+    u8 padding[2];
     u8* drawFlags;
     u32* commandBuffer;
+    u32* primaryCommandBuffer;
+    u32* alternateCommandBuffer;
     u32 commandBufferSize;
     u32 commandBufferCapacity;
     u32 textColorCommandOffset;

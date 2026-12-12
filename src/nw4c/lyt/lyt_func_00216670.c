@@ -2,7 +2,7 @@
 #include "game/functions.h"
 
 float func_00216670(struct LayoutDrawState *writer,
-                    const unsigned short *text, int length)
+                    const wchar_t *text, int length)
 {
     struct LayoutDrawState copy;
     float width;

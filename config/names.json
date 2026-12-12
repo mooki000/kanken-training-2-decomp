@@ -1820,7 +1820,7 @@
     },
     "KanjiDictionary_MainController": {
       "address": 1496796,
-      "kind": "unmatched_function",
+      "kind": "function",
       "evidence": "[INFERENCE] Scene 15 (Kanji Dictionary) primary UI controller (1,036 B; called only by Scene 15 0x1b8238/0x1b8424/0x1b8908)."
     },
     "KanjiDictionary_SearchReadings": {
@@ -3653,7 +3653,8 @@
     },
     "_ZN18W11PositionCommandC1Ettfffj": {
       "address": 1527196,
-      "evidence": "[INFERENCE] Wave B+: W11PositionCommand(unsigned short, unsigned short, float, float, float, unsigned) (same AAPCS registers r0-r3, s0-s2 as 0x00174d9c)"
+      "evidence": "[INFERENCE] Wave B+: W11PositionCommand(unsigned short, unsigned short, float, float, float, unsigned) (same AAPCS registers r0-r3, s0-s2 as 0x00174d9c)",
+      "kind": "function"
     },
     "_ZN18W11PositionCommandC1Ev": {
       "address": 1817576,
@@ -6469,7 +6470,7 @@
     },
     "_ZNK2nw3lyt7TextBox19MakeUniformDataSelfEPhP14LayoutDrawInfoP19LayoutRenderContext": {
       "address": 2037052,
-      "kind": "unmatched_function",
+      "kind": "function",
       "evidence": "NW4C 15ddb56 include/nw/lyt/lyt_TextBox.h:141: slot 26 of TextBox vtable 0x224370 = slot 26 of upstream lyt_TextBox.cpp built with repo headers; upstream declares (DrawInfo*, Drawer*) const, the key uses the repo byte-cursor signature (include/nw/lyt/lyt_TextBox.h:153) as Pane 0x1f01b0."
     },
     "_ZNK2nw3lyt8Material14GetTevStageAryEv": {
@@ -9154,7 +9155,7 @@
     },
     "QuestionHandwritingScene_JudgeStep": {
       "address": 1964496,
-      "kind": "unmatched_function",
+      "kind": "function",
       "evidence": "[INFERENCE] Handwriting-question result step: calls the judge func_001b5214 (0x001DFA3C), plays sound 0x0100001A or 0x0100001B (both pool literals) and records the result through func_001ddde4; only caller QuestionHandwritingScene_SubDispatch."
     },
     "QuestionHandwriting_ConfigureInput": {
@@ -9775,12 +9776,12 @@
     "Display_ResetAnimationSlot": {
       "address": 1436328,
       "kind": "function",
-      "evidence": "[INFERENCE] Resets object->slots[index] by setting its state to 0 and its progress to 0.0f; 2 call sites (func_001c2e98, func_001ebb14); src/engine/layout/display_reset_animation_slot.c."
+      "evidence": "[INFERENCE] Clears mode and duration on the indexed DisplayBinding in func_001c2e98 and func_001ebb14; src/engine/layout/display_reset_animation_slot.c."
     },
     "Display_SetBindingAlpha": {
       "address": 1436124,
       "kind": "function",
-      "evidence": "[INFERENCE] Stores alpha in object->bindings[index]->alpha, then calls func_0017aa90(holder->pane, red, green, blue, alpha) for that binding; 1 call site (func_001ebb14); src/engine/layout/display_set_pane_color_slot.c."
+      "evidence": "[INFERENCE] Stores binding alpha and applies the binding's RGB and new alpha to the layout root pane via func_0017aa90; src/engine/layout/display_set_pane_color_slot.cpp."
     },
     "Display_SetBindingDuration": {
       "address": 1504564,
@@ -9805,7 +9806,7 @@
     "Display_SetBindingValue": {
       "address": 1436360,
       "kind": "function",
-      "evidence": "[INFERENCE] Looks up bindings[index] on the bound display object and writes the float value to both the binding's value field and its target's value field; 2 call sites (func_001af154, func_001ebb14); src/engine/layout/display_set_animation_frame.c."
+      "evidence": "[INFERENCE] Stores the frame on the selected binding and calls its native AnimTransform::SetFrame in func_001af154 and func_001ebb14; src/engine/layout/display_set_animation_frame.cpp."
     },
     "Display_SetPaneLinkVisible": {
       "address": 1435988,
@@ -12193,6 +12194,66 @@
       "address": 1851808,
       "kind": "unmatched_function",
       "evidence": "[INFERENCE] The guarded five-target static in func_001c3a0c supplies this complete destructor for registration (reference +0xac); the pointer entry at 0x001c41a0 calls event release and heap deletion. Its other guarded path is unresolved. No body, base-destructor alias or credit is proposed."
+    },
+    "_ZN2nw3gfx8internal27SetupDrawIndexStreamCommandERNS1_17CommandBufferInfoENS0_3res14ResIndexStreamEb": {
+      "kind": "unmatched_function",
+      "address": 1311384,
+      "evidence": "[INFERENCE] NintendoWare4Ctr 15ddb56 include/nw/gfx/gfx_ActivateCommand.h:33 declares s32 SetupDrawIndexStreamCommand(CommandBufferInfo&, res::ResIndexStream, bool). The native ResPrimitive::SetupDrawCommand(bool) call at 0x00138864 targets 0x00140298, whose three argument registers feed the buffer, index stream and shader selection; its direct calls resolve to nngxGetVramStartAddr and nngxGetPhysicalAddr. The caller ignores the result; signed return type from the declaration."
+    },
+    "_ZN2nw2ut17IsValidBinaryFileEPKNS0_16BinaryFileHeaderEjjt": {
+      "kind": "function",
+      "address": 1577888,
+      "evidence": "[INFERENCE] NintendoWare4Ctr 15ddb56 include/nw/ut/ut_BinaryFileFormat.h:67 declares bool IsValidBinaryFile(const BinaryFileHeader*, u32, u32, u16). Direct calls from TexResource::Set at 0x00143244 and ResFont::GetDrawBufferSize at 0x001db37c target 0x001813a0 using minimum counts 1 and 2. Move the C implementation to the native validator and retire the C declarations, not an ABI alias for int/unsigned."
+    },
+    "_ZNK2nw3lyt7TextBox17SetupDrawCharDataEP19LayoutRenderContext": {
+      "address": 1898204,
+      "kind": "function",
+      "evidence": "[INFERENCE] NW4C 15ddb56 sources/libraries/lyt/lyt_TextBox.cpp:447 SetupDrawCharData; retail 0x001cf6dc is called from the TextBox slot at 0x001f153c, clears the dirty cache, toggles display command buffers, and receives the forwarded layout renderer."
+    },
+    "_ZN2nw3lyt7TextBox4InitEth": {
+      "address": 1898416,
+      "kind": "function",
+      "evidence": "[INFERENCE] Target-version nw::lyt::TextBox::Init(u16, u8). Accepted 001cf7b0 resets the TextBox fields through +0x104, then forwards length and flags through slot 28 (+0x70); cf. retail AllocStringBuffer at 0019198c and docs/known-issues-c041-drift-wave.md:126-155. Constructor-site calls at 001cf9d0 and 001cfb6c. Protected Init replaces the pinned one-argument declaration; argument width inferred from the virtual contract, not proved by the callers."
+    },
+    "_ZN2nw3gfx12MeshRenderer10RenderMeshENS0_3res7ResMeshEPNS0_5ModelE": {
+      "address": 1138524,
+      "kind": "function",
+      "evidence": "[INFERENCE] NintendoWare4Ctr 15ddb5632: MeshRenderer::RenderMesh(ResMesh, Model*) in gfx/gfx_MeshRenderer.cpp:66; K gfx_MeshRenderer.h:44. Two catalogue references from 001074f0. Native dispatch to 001305c0, 001240c8, 00123e70 and the particle pair."
+    },
+    "_ZN2nw3gfx13RenderContext23ActivateVertexAttributeENS0_3res7ResMeshE": {
+      "address": 1196232,
+      "kind": "function",
+      "evidence": "[INFERENCE] NintendoWare4Ctr 15ddb5632: RenderContext::ActivateVertexAttribute(ResMesh) in gfx/gfx_RenderContext.cpp:318; K gfx_RenderContext.h:268. Native RenderMesh call at 0011601c, clear via the existing C func_00130f04."
+    },
+    "_ZN2nw3gfx13RenderContext23ActivateParticleContextEv": {
+      "address": 1196072,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] NintendoWare4Ctr 15ddb5632: RenderContext::ActivateParticleContext() in gfx/gfx_RenderContext.cpp:285; K gfx_RenderContext.h. Particle branch of RenderMesh at 00115fd8. Reference only; no body or credit."
+    },
+    "_ZN2nw3gfx12MeshRenderer19RenderParticleShapeEPNS0_5ModelENS0_3res16ResParticleShapeEi": {
+      "address": 1194832,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] NintendoWare4Ctr 15ddb5632: MeshRenderer::RenderParticleShape(Model*, ResParticleShape, int) in gfx/gfx_MeshRenderer.cpp:177; K gfx_MeshRenderer.h. RenderMesh tail site 00115ff0. Reference only; no body or credit."
+    },
+    "_ZN2nw3gfx8internal18NWCopyMtx34ReverseEPfPKf": {
+      "address": 1630540,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] NintendoWare4Ctr 15ddb5632: internal::NWCopyMtx34Reverse(f32*, const f32*) in K gfx_CommandUtil.h:224,541. Continuous (not Begin) matrix path from SetMatrixPalette at 001304d0 and four sites in 00123b50. Begin uses the existing 0018e184 binding. Reference only; no body or credit."
+    },
+    "_ZN2nw3gfx3res8ResShape7CleanupEv": {
+      "address": 1311228,
+      "kind": "function",
+      "evidence": "[INFERENCE] NintendoWare4Ctr 15ddb5632: res::ResShape::Cleanup() in gfx/res/gfx_ResShape.cpp:229-245. K gfx_ResShape.h; ResModel::Cleanup call site 00138a50. External dispatch cells in supplied public order, both providers take ResShape by value. No table or second provider credit."
+    },
+    "_ZN18W11PositionCommandC2Ettfffj": {
+      "address": 1527196,
+      "kind": "function",
+      "evidence": "[INFERENCE] W11PositionCommand(unsigned short, unsigned short, float, float, float, unsigned). ARMCC emits the base-object entry at section offset 0, size 0, alongside the nonempty complete-object entry at offset 0 in i._ZN18W11PositionCommandC1Ettfffj of position_command_init.o. The latter is already named at 0x00174d9c in R. One physical body for the two compiler-emitted entry labels, as for the default constructor C1Ev/C2Ev at 0x001bbbe8. No additional provider."
+    },
+    "_ZNK2nw3lyt13AnimTransform12GetFrameSizeEv": {
+      "address": 1313216,
+      "kind": "function",
+      "evidence": "[INFERENCE] NintendoWare4Ctr 15ddb5632 sources/libraries/lyt/lyt_Animation.cpp:251-254, include/nw/lyt/lyt_Animation.h:45. The GetFrameSize native body uses the same animation resource and frame offsets as the target of the frame advance in func_00135908."
     }
   }
 }

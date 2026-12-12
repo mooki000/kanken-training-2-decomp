@@ -60,9 +60,9 @@ start_drawing:
         break;
     case 2:
         if (func_0016d2fc(screen->controller)) {
-            screen->character = func_0016d2dc(screen->controller);
-            if (screen->character != 0) {
-                func_0016e61c(screen->characters, screen->selected, screen->character);
+            screen->query[0] = func_0016d2dc(screen->controller);
+            if (screen->query[0] != 0) {
+                func_0016e61c(screen->characters, screen->selected, screen->query[0]);
                 ++screen->selected;
                 if (screen->selected >= screen->character_limit)
                     --screen->selected;

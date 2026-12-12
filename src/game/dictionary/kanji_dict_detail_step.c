@@ -9,10 +9,6 @@
 #include "game/training_screen.h"
 #include "game/w11_control.h"
 
-/* [INFERENCE] Not yet matched: re-pages the kanji result grid and clamps
- * item_index to the visible page. */
-extern void func_0016df0c(struct KanjiDictionaryScene *screen);
-
 static __forceinline void set_state(struct KanjiDictionaryScene *screen, int state)
 {
     screen->states[screen->layer] = state;
@@ -138,7 +134,7 @@ void func_001b8424(struct KanjiDictionaryScene *screen)
                 break;
             }
             /* [INFERENCE] callee identity: tier4_menu_row_selected is the
-             * armlink-inlined and removed W11ControlScreen selection getter
+             * armlink-inlined and removed DictionaryChoiceCollection selection getter
              * (src/game/common/menu_row_accessors.c). */
             if (tier4_menu_row_selected(screen->rows) != -1) {
                 screen->item_index = tier4_menu_row_selected(screen->rows) + screen->page * 15;

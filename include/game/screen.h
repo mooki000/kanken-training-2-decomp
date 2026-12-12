@@ -17,8 +17,12 @@ struct W10DrawingInput;
 struct Material;
 struct W19SelectionPanel;
 struct ScreenResourceManager;
-struct AnimationHeader;
-struct DisplayPaneHolder;
+#ifdef __cplusplus
+namespace nw { namespace lyt { class Layout; class AnimTransform; } }
+#else
+struct Layout;
+struct AnimTransform;
+#endif
 struct RadarChart;
 struct ProgressPanel;
 
@@ -107,16 +111,10 @@ struct DisplayPaneLink {
 };
 #endif
 
-struct DisplayBindingTarget {
-    unsigned char reserved00[0x0c];
-    const struct AnimationHeader *header;
-    float value;
-};
-/* [INFERENCE] Unified per-slot binding record (shared across layout, animation,
- * color/texture, text surface, and custom radar draw objects; unifies former
- * ColoredDisplayBinding, TextureDisplayBinding, and DisplayAnimationSlot views).
- * Payload member selected by DisplayObject::types[0]: 4=chart, 5/6=link,
- * texture-mode bindings use texture_mode/texture_resource/material. */
+/* [INFERENCE] A layout selects a transform from the indexed array and
+ * retains the previous selection at +0x28. Other binding kinds use that
+ * word for a chart, text link or texture mode. The resource index at
+ * +0x2c selects a transform or a texture according to the binding kind. */
 struct DisplayBinding {
     unsigned active;                        /* +0x00 cleared by the type-3 pool allocator */
     unsigned flags;
@@ -125,16 +123,23 @@ struct DisplayBinding {
     unsigned char alpha, red, green, blue;  /* +0x10..+0x13 */
     int mode;                               /* +0x14 */
     float duration;                         /* +0x18 */
-    struct DisplayPaneHolder *holder;       /* +0x1c */
-    struct DisplayBindingTarget *target;    /* +0x20 */
-    unsigned reserved24;                    /* +0x24 */
+#ifdef __cplusplus
+    nw::lyt::Layout *layout;                /* +0x1c */
+    nw::lyt::AnimTransform *target;          /* +0x20 */
+    nw::lyt::AnimTransform **animations;    /* +0x24 */
+#else
+    struct Layout *layout;
+    struct AnimTransform *target;
+    struct AnimTransform **animations;
+#endif
     union {
         struct DisplayPaneLink *link;
         struct RadarChart *chart;
         int texture_mode;
+        int previous_animation;
     } payload;                              /* +0x28 */
-    int texture_resource;                   /* +0x2c */
-    unsigned reserved30;                    /* +0x30 */
+    int resource_index;                     /* +0x2c */
+    int animation_count;                    /* +0x30 */
     struct DisplayPane *pane;               /* +0x34 */
 #ifdef __cplusplus
     nw::lyt::Material **material;           /* +0x38 */
@@ -157,6 +162,10 @@ struct LayoutDisplayBinding {
     unsigned visibility_mask;               /* +0x44 */
     unsigned char reserved48[0x10];
 };
+#ifdef __cplusplus
+typedef char assert_display_binding_size[sizeof(DisplayBinding) == 0x3c ? 1 : -1];
+typedef char assert_layout_display_binding_size[sizeof(LayoutDisplayBinding) == 0x58 ? 1 : -1];
+#endif
 
 /* Evidenced by func_00135268 (0xcc pool stride), func_0018663c (init), and
  * func_0019d3b4 (calls DisplayQueue_Dequeue/Unlink directly on pool entries):
@@ -575,7 +584,8 @@ extern void func_0017697c(struct Screen *selection);
  * The last two arguments are forwarded as 1, 0 by func_00181588. */
 extern struct ResourceEvent *func_0013566c(struct ResourceEvent *event, int index,
     int archive_capacity, int animation_count, int heap, struct LayoutDisplayBinding *binding);
-extern void func_0015eac8(struct DisplayObject *object, int index, float value);
+extern void func_0015e8c4(struct BoundDisplayObject *object, int index, int selected);
+extern void func_0015eac8(struct BoundDisplayObject *object, int index, float value);
 extern void func_001701b4(struct ProgressPanel *controller, int index, int enabled);
 extern void func_00175b8c(struct W8DisplaySet *screen);
 extern void func_00179160(struct W8DisplaySet *set, int index, float x, float y);
@@ -600,6 +610,10 @@ extern void func_00196144(int screen, int index);
 extern void func_00176d98(void);
 extern void func_00177084(void);
 extern void func_00176df4(void);
+/* [INFERENCE] R1: object-wide screen selection with a zero binding index.
+ * Neither the original helper identity nor the meaning of the unused
+ * index survives. The following enqueue takes only the bound object. */
+extern void bound_display_set_screen(struct BoundDisplayObject *object, int index, int screen);
 extern void func_00181448(struct BoundDisplayObject *object);
 extern void func_0019637c(struct BoundDisplayObject *object,
                           struct BoundDisplayObject **head, int primary);

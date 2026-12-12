@@ -1,0 +1,239 @@
+{
+ "schema_version": 1,
+ "checkpoint": "c064-text-display-commands",
+ "description": "Text and graphics owners, dictionary, grading, commands and display bindings. Fourteen additional functions, eight owner moves, one uncredited helper. Keep code credit and static storage separate.",
+ "units": [
+  {
+   "source": "src/nw4c/gfx/gfx_ResPrimitive_SetupDrawCommand.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001387f4"
+   ],
+   "author": "neon32-res-cleanup",
+   "reason": "NEW: Native ResPrimitive::SetupDrawCommand(bool); the current RenderContext caller is native. No direct cursor relocation."
+  },
+  {
+   "source": "src/nw4c/lyt/lyt_TexResource_Set.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001431f0"
+   ],
+   "author": "neon32-layout-texture",
+   "reason": "NEW: Native TexResource::Set(void*, u32); shared offset helpers. Output shaping: switch dispatch. Conditional malformed-input hazards retained. Requires both validator moves."
+  },
+  {
+   "source": "src/nw4c/ut_BinaryFileFormat.cpp",
+   "profile": "middleware",
+   "functions": [
+    "func_00146678",
+    "func_001813a0"
+   ],
+   "author": "nw4c / w12b / GraphicsLookupProof",
+   "reason": "MOVED: native IsValidBinaryFile; keep GetNextBinaryBlockHeader in this destination under the original profile."
+  },
+  {
+   "source": "src/nw4c/font/font_ResFont_GetDrawBufferSize.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001db354"
+   ],
+   "author": "w12b / GraphicsLookupProof",
+   "reason": "MOVED: native static ResFont::GetDrawBufferSize(const void*) calls the same native validator; field and stride from FontTextureGlyph and internal::TextureObject."
+  },
+  {
+   "source": "src/nw4c/lyt/lyt_TextBox_MakeUniformDataSelf.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001f153c"
+   ],
+   "author": "Neon lead; Astra uniform and text-owner integration",
+   "reason": "[INFERENCE] Native TextBox uniform virtual. Reuse the renderer at the root, preserve the suspended regeneration test and forward a word-aligned command cursor. Reconcile the owner of setup and initialization."
+  },
+  {
+   "source": "src/game/dictionary/kanji_dict_search_and_refresh.c",
+   "functions": [
+    "func_0016d6dc",
+    "func_001b7ff4"
+   ],
+   "profile": "game",
+   "author": "astra63-kanji-enter",
+   "reason": "[INFERENCE] Typed KanjiDictionaryScene layout and search; existing panel_accessors.c supplies the qualified options-mode setter."
+  },
+  {
+   "source": "src/game/question/question_handwriting_judge_step.c",
+   "profile": "game",
+   "functions": [
+    "func_001df9d0"
+   ],
+   "author": "astra63-grade / astra63-study-joint; GradeOnInputs K adaptation",
+   "reason": "[INFERENCE] Scene 11 layer 3 result, wait and separate modal arm. Preserve ordered transitions and unchecked selection on K signed verdict / unsigned suppression contract."
+  },
+  {
+   "source": "src/engine/layout/position_command_init.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00174d9c"
+   ],
+   "author": "Astra record and idiom entry study",
+   "reason": "[INFERENCE] Native positioned command constructor. Complete and base-object names share one physical body; no double credit."
+  },
+  {
+   "source": "src/sdk/gx/gx_gl_release_framebuffers.c",
+   "profile": "game",
+   "functions": [
+    "func_00117f2c"
+   ],
+   "author": "Astra framebuffer owner study",
+   "reason": "[INFERENCE] Clear and release through the allocator-owned two-slot framebuffer. Match the renderbuffer by identity only."
+  },
+  {
+   "source": "src/nw4c/gfx/gfx_MeshRenderer_RenderMesh.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00115f5c"
+   ],
+   "author": "deliv-b-rebased-v20",
+   "reason": "Native RenderMesh(ResMesh, Model*). Keep the supplied material helper and separate particle and separate-data paths. The particle callees are name-only."
+  },
+  {
+   "source": "src/nw4c/gfx/gfx_RenderContext_ActivateVertexAttribute.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001240c8"
+   ],
+   "author": "deliv-b-rebased-v20",
+   "reason": "Native ActivateVertexAttribute(ResMesh); dirty clear calls the existing middleware C symbol func_00130f04. Keep K command and material declarations."
+  },
+  {
+   "source": "src/nw4c/gfx/gfx_MeshRenderer_SetMatrixPalette.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001303a8"
+   ],
+   "author": "deliv-b-rebased-v20",
+   "reason": "Native SetMatrixPalette(SkeletalModel*, ResPrimitiveSet, s32), already named by the accepted consumer. Use the supplied bones dictionary lookup and signed count. New reference only for the continuous matrix copy."
+  },
+  {
+   "source": "src/nw4c/gfx/gfx_ResShape_Cleanup.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001401fc",
+    "func_001c7f1c"
+   ],
+   "author": "opus-lane1 / astra63-lib",
+   "reason": "Native ResShape::Cleanup; both dispatch slots use ResShape by value. Replace the old C particle callback with its typed C-linkage definition in this owner. That move earns no further credit."
+  },
+  {
+   "source": "src/game/record/radar_chart_create.c",
+   "profile": "game",
+   "functions": [
+    "func_001e5738"
+   ],
+   "author": "Astra display-contract recovery",
+   "reason": "[INFERENCE] Radar composition through the common display-binding owner and real enqueue path."
+  },
+  {
+   "source": "src/engine/scene/scene_flush_display_resource_4c.c",
+   "profile": "game",
+   "functions": [
+    "func_001ebb14"
+   ],
+   "author": "Astra display-contract recovery",
+   "reason": "[INFERENCE] Flush through the animation and binding contracts; retain the separate depth-only call."
+  },
+  {
+   "source": "src/engine/layout/animation_object_advance.cpp",
+   "profile": "game",
+   "functions": [
+    "func_00135908"
+   ],
+   "author": "C012IntakeCodex canonical contract migration",
+   "reason": "[INFERENCE] Native animation and pane binding definition. Preserve existing physical identity and profile."
+  },
+  {
+   "source": "src/nw4c/lyt/lyt_AnimTransform_GetFrameSize.cpp",
+   "profile": "game",
+   "functions": [
+    "func_001409c0"
+   ],
+   "author": "C012IntakeCodex canonical contract migration",
+   "reason": "[INFERENCE] Native animation and pane binding definition. Preserve existing physical identity and profile."
+  },
+  {
+   "source": "src/engine/layout/display_set_pane_color_slot.cpp",
+   "profile": "game",
+   "functions": [
+    "func_0015e9dc"
+   ],
+   "author": "w13c",
+   "reason": "[INFERENCE] Native animation and pane binding definition. Preserve existing physical identity and profile."
+  },
+  {
+   "source": "src/engine/layout/display_set_binding_color.cpp",
+   "profile": "sdk",
+   "functions": [
+    "func_0015ea0c"
+   ],
+   "author": "drift-port",
+   "reason": "[INFERENCE] Native animation and pane binding definition. Preserve existing physical identity and profile."
+  },
+  {
+   "source": "src/engine/layout/display_set_animation_frame.cpp",
+   "profile": "game",
+   "functions": [
+    "func_0015eac8"
+   ],
+   "author": "w11h",
+   "reason": "[INFERENCE] Native animation and pane binding definition. Preserve existing physical identity and profile."
+  },
+  {
+   "source": "src/models/display_screen_setter/bound_display_set_screen.c",
+   "profile": "game",
+   "functions": [],
+   "author": "Astra display-contract recovery",
+   "reason": "[INFERENCE] Shared screen setter used before enqueue. No independent helper credit."
+  }
+ ],
+ "moves": [
+  {
+   "function": "func_001813a0",
+   "from": "src/nw4c/lyt/lyt_func_001813a0.c",
+   "to": "src/nw4c/ut_BinaryFileFormat.cpp"
+  },
+  {
+   "function": "func_001db354",
+   "from": "src/wave12/func_001db354.c",
+   "to": "src/nw4c/font/font_ResFont_GetDrawBufferSize.cpp"
+  },
+  {
+   "function": "func_001c7f1c",
+   "from": "src/wave3/func_001c7f1c.c",
+   "to": "src/nw4c/gfx/gfx_ResShape_Cleanup.cpp"
+  },
+  {
+   "function": "func_00135908",
+   "from": "src/engine/layout/animation_object_advance.c",
+   "to": "src/engine/layout/animation_object_advance.cpp"
+  },
+  {
+   "function": "func_001409c0",
+   "from": "src/engine/layout/animation_resource_get_count.c",
+   "to": "src/nw4c/lyt/lyt_AnimTransform_GetFrameSize.cpp"
+  },
+  {
+   "function": "func_0015e9dc",
+   "from": "src/engine/layout/display_set_pane_color_slot.c",
+   "to": "src/engine/layout/display_set_pane_color_slot.cpp"
+  },
+  {
+   "function": "func_0015ea0c",
+   "from": "src/engine/layout/display_set_binding_color.c",
+   "to": "src/engine/layout/display_set_binding_color.cpp"
+  },
+  {
+   "function": "func_0015eac8",
+   "from": "src/engine/layout/display_set_animation_frame.c",
+   "to": "src/engine/layout/display_set_animation_frame.cpp"
+  }
+ ]
+}
