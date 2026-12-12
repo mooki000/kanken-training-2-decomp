@@ -19,8 +19,7 @@
 #include "game/selection_collections.h"
 #include "game/training_screen.h"
 
-/* [INFERENCE] Scene-11 follow-up refreshes; not yet decompiled. */
-extern void func_001696b8(struct QuestionHandwritingScene *scene);
+/* [INFERENCE] Scene-11 follow-up refresh; not yet decompiled. */
 extern void func_001ddc98(struct QuestionHandwritingScene *scene);
 /* [INFERENCE] Four-key slide-in template for the answer-row panel. */
 extern const struct MotionKey data_00218788[4];

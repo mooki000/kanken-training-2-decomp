@@ -35,7 +35,12 @@ struct DisplayObject {
     float position[3];
     float rotation[3];
     float scale[3];
-    unsigned char reserved24[0x6e];
+    unsigned char reserved24[0x10];
+    float count_param;                      /* +0x34 [INFERENCE] from ResourceOptions.count */
+    int option_param;                       /* +0x38 [INFERENCE] from ResourceOptions.option_a */
+    unsigned char reserved3c[0x0c];
+    unsigned mode_param;                    /* +0x48 [INFERENCE] initialized to 0x5d for layouts */
+    unsigned char reserved4c[0x46];
     unsigned char types[2];                 /* 0x92 */
 };
 
@@ -113,7 +118,7 @@ struct DisplayBindingTarget {
  * Payload member selected by DisplayObject::types[0]: 4=chart, 5/6=link,
  * texture-mode bindings use texture_mode/texture_resource/material. */
 struct DisplayBinding {
-    unsigned reserved00;
+    unsigned active;                        /* +0x00 cleared by the type-3 pool allocator */
     unsigned flags;
     float value;
     float speed;
@@ -136,6 +141,21 @@ struct DisplayBinding {
 #else
     struct Material **material;             /* +0x38 */
 #endif
+};
+
+/* [INFERENCE] Type 3: func_0013566c obtains a layout binding from the
+ * 0x58-stride pool allocated by func_00135c10. Only its first member
+ * is shared with other bindings. Do not use pane/material at +0x34/+0x38
+ * for this kind: the layout uses those words for an accessor and capacity.
+ * func_00196784 tests +0x40 bits 0/1 for position/scale and intersects
+ * +0x44 with the drawing visibility mask. */
+struct NamedArchive;
+struct LayoutDisplayBinding {
+    struct DisplayBinding base;
+    struct NamedArchive **archives;          /* +0x3c */
+    unsigned transform_flags;               /* +0x40 */
+    unsigned visibility_mask;               /* +0x44 */
+    unsigned char reserved48[0x10];
 };
 
 /* Evidenced by func_00135268 (0xcc pool stride), func_0018663c (init), and
@@ -550,6 +570,11 @@ extern void func_001b6c90(struct MenuOptionGroup *options);
 extern void func_001b7e9c(struct TitleBottomLogoGroup *options);
 extern void func_00176b24(struct TopBgPanel *selection);
 extern void func_0017697c(struct Screen *selection);
+/* [INFERENCE] Type-3 layout slot factory. With no supplied binding it
+ * obtains one from the layout pool, allocating an event when event is null.
+ * The last two arguments are forwarded as 1, 0 by func_00181588. */
+extern struct ResourceEvent *func_0013566c(struct ResourceEvent *event, int index,
+    int archive_capacity, int animation_count, int heap, struct LayoutDisplayBinding *binding);
 extern void func_0015eac8(struct DisplayObject *object, int index, float value);
 extern void func_001701b4(struct ProgressPanel *controller, int index, int enabled);
 extern void func_00175b8c(struct W8DisplaySet *screen);
@@ -676,6 +701,14 @@ extern int func_00170c20(struct ResourceEvent *widget, int mode,
 #endif
 
 
+/* [INFERENCE] Input area and its cached far edges. The encoder normalizes
+ * against the first four fields; capture tests against x/y and right/bottom. */
+struct DrawingPadBounds {
+    float x, y;
+    float width, height;
+    float right, bottom;
+};
+
 struct W10DrawingInput {
     unsigned char reserved00[4];
     int identifiers[2];
@@ -685,14 +718,16 @@ struct W10DrawingInput {
     short field89a;
     short count;
     unsigned short effect_mask;
-    unsigned char reserved8a0[0x18];
+    struct DrawingPadBounds pad;
     unsigned char active;
     unsigned char finished;
     unsigned char reserved8ba[2];
     float scale;
     float progress;
     int state;
-    unsigned char reserved8c8[0x14];
+    struct UpdateVec2 last_point;    /* +0x8c8, also passed on pen release */
+    struct UpdateVec2 initial_point; /* +0x8d0, [INFERENCE] guarded origin */
+    unsigned char reserved8d8[4];
     unsigned char buffer[0x800];
     unsigned int reserved10dc;
     int status;
@@ -706,6 +741,7 @@ extern void func_0015e698(struct DisplayPaneLink *link, float x, float y, float 
 extern void func_0019cecc(void *destination, unsigned int size);
 extern void func_00180344(void);
 extern void func_0014a9d8(unsigned flags);
+extern struct W10DrawingInput *func_0014992c(struct W10DrawingInput *controller);
 extern void func_00166d5c(struct W10DrawingInput *input, int active, float x, float y);
 extern struct NameTable *bss_00245344[8];
 extern void func_00202ca8(void);

@@ -22,6 +22,7 @@ struct MountedDevice;
 
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdint.h>
 #include "ctr/svc.h"
 #include "game/pool_list.h"
 #include "game/service_callbacks.h"
@@ -248,20 +249,23 @@ struct X07NarrowCommand {
 };
 
 struct WorkCommand {
-    unsigned operation, flags, reserved08;
+    unsigned operation, flags;
+    uintptr_t result;                       /* [INFERENCE] completed handle (<100 id or entry/job ptr) */
     int first, second;
-    unsigned reserved14[3];
+    int third, fourth, fifth;               /* [INFERENCE] 0x14..0x1c per-operation parameters */
 };
 struct WorkQueue {
     int enabled;
     int current;
     int active;
     int stop;                               /* [INFERENCE] nonzero ends ArchiveQueue_ThreadMain */
-    unsigned char reserved10[0x1014];
+    unsigned char reserved10[0x1008];
+    struct SignalState signal;              /* +0x1018: ArchiveQueue_Commit wakes the worker */
+    int paused;                             /* +0x1020: [INFERENCE] stop draining after completion */
     int writeIndex;                         /* signed modulo-256 producer arithmetic */
-    unsigned readIndex;
+    int readIndex;                          /* signed modulo-256 consumer arithmetic */
 #ifndef __cplusplus
-    struct WorkCommand commands[];
+    struct WorkCommand commands[];          /* +0x102c: [INFERENCE] 256 slots, 0x20 bytes each */
 #endif
 };
 

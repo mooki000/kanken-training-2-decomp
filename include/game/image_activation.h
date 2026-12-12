@@ -9,7 +9,8 @@ struct EffectPresetMasks {
     unsigned short fallback;
 };
 struct W19EffectPresetBlock {
-    unsigned char reserved00[0x4c];
+    unsigned char reserved00[0x40];
+    float speed_scales[3]; /* +0x40, [INFERENCE] same presets as func_001eb1cc */
     struct EffectPresetMasks masks;
 };
 

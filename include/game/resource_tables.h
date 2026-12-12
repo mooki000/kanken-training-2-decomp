@@ -70,6 +70,7 @@ extern struct ResourceTable bss_002d3d60;
 extern struct EntryList data_0024225c;
 extern struct DetailList data_00242264;
 extern unsigned *data_0023fd80;
+extern unsigned func_0018269c(int id, int index);
 extern unsigned char *func_001971a0(uintptr_t resource, int index);
 extern void func_00103978(void);
 #ifdef __cplusplus

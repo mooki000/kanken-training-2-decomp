@@ -51,12 +51,16 @@ extern "C" {
  * game/sound_track.h (selection = selected +0xa0, identifier = value +0xac,
  * flags = active +0xbc), retired in c051. */
 extern int func_001ada74(const struct W19SelectionPanel *panel);
+extern int func_001ada88(struct W19SelectionPanel *panel);
 extern void func_001adac8(struct W19SelectionPanel *panel, int selected_index);
 /* [INFERENCE] Not yet credited; the body uses all four arguments and walks
  * panel->slots. Callers: func_001ed464 (mode 0), func_00178154 (mode 1). */
 extern void func_001ae75c(struct W19SelectionPanel *panel, int category,
                           struct CategorySummaryEntry *entries, int mode);
 extern void func_001adc0c(struct W19SelectionPanel *panel, int index);
+/* [INFERENCE] The category summary activates its selected cell and the common
+ * cell at index 24. Both calls use the panel itself, not a menu Screen. */
+extern void func_001ae888(struct W19SelectionPanel *panel, int index, int active);
 extern void func_0016bde0(struct TransformTarget *const *objects, int index,
     int mode, float x, float y);
 extern void func_001c3d14(struct TransformTarget *const *objects, int index,

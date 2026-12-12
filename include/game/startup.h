@@ -21,10 +21,11 @@ struct ApplicationControl {
 struct ResourceEvent;
 struct ResourceOptions {
     unsigned active;
-    unsigned pending;
-    unsigned reserved08[2];
-    void *allocation;
-    struct ResourceEvent *event;
+    unsigned pending;                       /* +0x04 0=start, 1=wait, 2=finish */
+    const unsigned char *source;            /* +0x08 borrowed archive entry */
+    unsigned size;                          /* +0x0c decoded length or raw span */
+    void *allocation;                       /* +0x10 owned until event release */
+    struct ResourceEvent *event;            /* +0x14 from the event pool */
     int enabled;
     int group;
     int count;

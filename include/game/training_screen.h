@@ -53,7 +53,10 @@ extern void func_00168dd0(struct QuestionHandwritingScene *screen, int enabled);
 extern void func_00169018(struct QuestionHandwritingScene *screen, int enabled);
 extern void func_001690a8(struct QuestionHandwritingScene *screen, int enabled);
 extern void func_001692f8(struct QuestionHandwritingScene *screen, int enabled);
+/* [INFERENCE] List refresh shared by func_001690a8 and func_001dfe88. */
+extern void func_001696b8(struct QuestionHandwritingScene *scene);
 extern void func_001dd6c8(struct QuestionHandwritingScene *screen);
+extern void func_001dd884(struct QuestionHandwritingScene *screen);
 extern void func_001ddfb4(struct QuestionHandwritingScene *scene, int show_answer);
 extern void func_001de2c0(struct QuestionHandwritingScene *screen);
 extern void func_001de4f8(struct QuestionHandwritingScene *screen);
@@ -63,6 +66,7 @@ extern void func_001df028(struct QuestionHandwritingScene *state);
 extern void func_001df9d0(struct QuestionHandwritingScene *screen);
 extern void func_001dfcb0(struct QuestionHandwritingScene *screen);
 extern void func_001dfe88(struct QuestionHandwritingScene *screen);
+extern void func_001e30a0(struct QuestionHandwritingScene *screen);
 extern void func_0016f174(struct AnimationState *state, int enabled);
 extern float func_001775a4(struct AnimationState *state);
 extern void func_001793e4(struct CharacterPanel *panel, int enabled);
@@ -72,6 +76,8 @@ void TU924_reset_prompts(struct L041PromptTable *table);
 void TU924_reset_optional(struct R41169OptionalPanel *panel);
 void L034_set_input_enabled(struct CharacterPanel *panel, int enabled);
 int L034_get_selected(struct CharacterPanel *panel);
+/* [INFERENCE] Armlink-inlined byte setter; historical identity unknown. */
+void QHS_set_flag94(struct CharacterPanel *panel, int enabled);
 int scene_drawing_state(const struct W10DrawingInput *drawing);
 #ifdef __cplusplus
 }

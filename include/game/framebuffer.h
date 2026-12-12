@@ -114,6 +114,12 @@ void func_0010d644(ViewportState *state, ViewportRenderTarget *target);
 extern "C" {
 #endif
 extern struct OffscreenState bss_00495c04;
+/* [INFERENCE] 0014ab50 copies all four color components and the four
+ * scalar arguments into OffscreenState. The sole caller ignores the result. */
+extern void func_0014ab50(unsigned width, unsigned height,
+                          const struct OffscreenColor *border_color,
+                          unsigned color_format, unsigned depth_format);
+extern void func_0014acd0(unsigned char enabled);
 extern void func_00137b84(struct DisplayFramebufferPair *output);
 extern void func_00142b8c(struct DisplayFramebufferPair *output);
 extern struct DisplayMemoryLayout bss_0049ee8c;

@@ -323,11 +323,13 @@ struct QuestionHandwritingScene {
     int lesson_view;                   /* +0x108 */
     int kind;                          /* +0x10c */
     unsigned char changed;             /* +0x110 */
-    unsigned char reserved111[0x07];
+    unsigned char reserved111[3];
+    int practice_requested;            /* +0x114 [INFERENCE] row copied to practice_selected
+                                        * by func_001dfe88 when the selection changes */
     int practice_selected;             /* +0x118 */
     unsigned char reserved11c[0xa0];
     unsigned char suppress_results;    /* +0x1bc */
-    unsigned char reserved1bd;         /* +0x1bd */
+    unsigned char flag1bd;             /* +0x1bd cleared with suppress_results in func_001dfe88 */
     unsigned char alternate;           /* +0x1be */
     unsigned char flag1bf;             /* +0x1bf */
     unsigned char showing_link;        /* +0x1c0 */
@@ -335,7 +337,9 @@ struct QuestionHandwritingScene {
     unsigned short text[128];          /* +0x1c2..+0x2c1 (text[0] also receives the
                                         * recognized handwriting character, func_001e30a0) */
     unsigned short character;          /* +0x2c2 */
-    unsigned char reserved2c4[0x104];
+    unsigned char reserved2c4[0x100];
+    unsigned char alpha;               /* +0x3c4 [INFERENCE] row fade in func_001dfe88 */
+    unsigned char reserved3c5[3];
     float progress;                    /* +0x3c8 */
     int score;                         /* +0x3cc */
     int drawing_state;                 /* +0x3d0 (0 idle, 1 drawing, 2 recognized) */

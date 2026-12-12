@@ -1,18 +1,8 @@
 #include <string.h>
 #include "game/property_descriptor.h"
-#include "game/screen.h"
 #include "game/selection_components.h"
+#include "game/user_grade_slots.h"
 #include "game/wave2_pure_c_decls.h"
-
-struct TransformTarget {
-    unsigned char reserved00[8];
-    unsigned value;
-    unsigned char reserved0c[0xf0];
-    unsigned short text[24];
-    unsigned short output[0x62];
-    struct DisplayObject *badge;
-    struct ResourceEvent *label;
-};
 
 void func_001c3ac0(struct TransformTarget *const *screen, int index,
                    unsigned value, const unsigned short *text)
@@ -24,7 +14,7 @@ void func_001c3ac0(struct TransformTarget *const *screen, int index,
     }
 
     {
-        struct ResourceEvent *label = target->label;
+        struct ResourceEvent *label = target->events[2];
         if (label != 0) {
             int i;
 
@@ -44,11 +34,11 @@ void func_001c3ac0(struct TransformTarget *const *screen, int index,
         }
     }
 
-    if (target->badge != 0) {
+    if (target->events[1] != 0) {
         /* ORIGINAL BUG: data_0023f014[0] is dereferenced without a null check. */
         struct NameTable *table = data_0023f014[0];
         if (table->count > 0) {
-            func_0017a968(target->badge, table, (int)(value + 2), 0);
+            func_0017a968(&target->events[1]->bound.base, table, (int)(value + 2), 0);
         }
     }
 

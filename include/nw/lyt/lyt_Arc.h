@@ -3,6 +3,8 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: retain public class layouts; normalize standalone release include paths.
+ * Modified 2026-12-12: retail ARCReadDir writes name at +8 and isDir at +12,
+ * reversing the final two fields of the public ARCDirEntry.
  * This file is free software under GNU GPL version 3; see LICENSE.txt.
  */
 #pragma once
@@ -56,8 +58,8 @@ typedef struct
 typedef struct{
     ARCHandle* handle;
     u32        entryNum;
-    bool       isDir;
     wchar_t*   name;
+    bool       isDir;
 } ARCDirEntry;
 
 bool ARCInitHandle(void* arcStart, ARCHandle* handle);

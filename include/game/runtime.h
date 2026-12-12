@@ -180,6 +180,8 @@ extern CtrResult func_0019dd50(struct WaitableHandle *thread, const struct Threa
  * any read and are not preserved across its internal clear call. Returns the
  * decoded byte count. */
 extern int func_00192c20(const unsigned char *source, unsigned char *destination);
+extern void func_001110f0(unsigned char *destination, unsigned offset,
+                          const void *source, unsigned size);
 /* [INFERENCE] Synchronous ECD-aware copy; use_temp_buffer selects a temporary
  * heap decode buffer instead of bss_002d4270.buffer. */
 extern void func_00111114(void *destination, const void *source,

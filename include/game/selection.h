@@ -182,7 +182,7 @@ extern void func_00173e48(struct SelectionSet2 *panel, int active);
 extern void func_00173ef4(struct R41169OptionalPanel *panel);
 extern int func_00174444(void);
 extern int func_00174470(void);
-/* [INFERENCE] Not yet credited: a twelve-bit category mask from the working
+/* [INFERENCE] Twelve-bit target grade mask from the working
  * save (g_active_user_save): the bits below its short at +0x38, all twelve
  * when that short is -1. Takes no argument. */
 extern unsigned func_0017418c(void);

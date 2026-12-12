@@ -15,7 +15,8 @@ struct CharacterPanel {
     unsigned char input_enabled;            /* 0x8c: byte stores by the input-enable setters */
     unsigned char reserved8d[3];
     int selected;                           /* 0x90 */
-    unsigned reserved94;
+    unsigned char flag94;                   /* 0x94: byte stores in func_001dfe88 */
+    unsigned char reserved95[3];
     int answer_id;                          /* 0x98 */
 #ifdef __cplusplus
     CharacterPanel();

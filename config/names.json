@@ -550,7 +550,7 @@
     },
     "Archive_LoadResidentDarc": {
       "address": 1069272,
-      "kind": "unmatched_function",
+      "kind": "function",
       "evidence": "[INFERENCE] Reads entries from resident embedded darc via g_embedded_darc_ptr (0x23fd80) and Archive_GetEntryData (0x1971a0)."
     },
     "Archive_LoadTextureEntry": {
@@ -1192,7 +1192,7 @@
     },
     "DrawingInput_Ctor": {
       "address": 1349932,
-      "kind": "unmatched_function",
+      "kind": "function",
       "evidence": "[INFERENCE] Constructor for global W10DrawingInput singleton g_drawing_input (bss_0028c860); sole caller DrawingInput_GetInstance (0x1819f4)."
     },
     "DrawingInput_Dtor": {
@@ -3955,8 +3955,8 @@
     },
     "_ZN17W19SelectionPanelD1Ev": {
       "address": 1763812,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] Registered with __aeabi_atexit for the function-local static W19SelectionPanel of func_001ada1c (literal at 0x001ada70), so it is that object's complete-object destructor; declared ~W19SelectionPanel() in game/selection_components.h; body uncredited (c049-wave7)."
+      "kind": "function",
+      "evidence": "[INFERENCE] Registered with __aeabi_atexit for the function-local static W19SelectionPanel of func_001ada1c (literal at 0x001ada70), so it is that object's complete-object destructor; declared ~W19SelectionPanel() in game/selection_components.h."
     },
     "_ZN14CharacterPanelD1Ev": {
       "address": 1795052,
@@ -12149,6 +12149,50 @@
       "address": 1397244,
       "kind": "function",
       "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_Channel.cpp:374 Channel::SetBiquadFilter(int, f32). Stores the type byte and value consumed by Channel::Update; WaveSoundPlayer::UpdateChannel (001d59c0) supplies both."
+    },
+    "tolower": {
+      "address": 1703248,
+      "evidence": "Catalogue classification at 0x0019fd50: Thumb runtime tolower (tolower.o); NintendoWare4Ctr 15ddb5632 sources/libraries/lyt/lyt_Arc.cpp:24 compares both path cursors with this function. External library, not C credit."
+    },
+    "_ZN2nw3lyt24ARCConvertPathToEntrynumEPNS0_9ARCHandleEPKw": {
+      "address": 1489420,
+      "kind": "function",
+      "evidence": "[INFERENCE] NintendoWare4Ctr 15ddb5632 include/nw/lyt/lyt_Arc.h:65, sources/libraries/lyt/lyt_Arc.cpp:182. Wide path splitting, parent/current components, FST directory descent and comparison. Retail uses the parent bound and only the upper tag byte for directory jumps."
+    },
+    "_ZN2nw3lyt10ARCOpenDirEPNS0_9ARCHandleEPKwPNS0_6ARCDirE": {
+      "address": 1488908,
+      "kind": "function",
+      "evidence": "[INFERENCE] NintendoWare4Ctr 15ddb5632 include/nw/lyt/lyt_Arc.h:85. The path overload resolves a name, checks directory kind, fills handle, entry, cursor and end. Replaces func_0016b80c."
+    },
+    "_ZN2nw3lyt12ARCChangeDirEPNS0_9ARCHandleEPKw": {
+      "address": 1488992,
+      "kind": "function",
+      "evidence": "[INFERENCE] NintendoWare4Ctr 15ddb5632 include/nw/lyt/lyt_Arc.h:71. The path overload resolves a name, checks directory kind and writes currDir. Replaces func_0016b860."
+    },
+    "_ZN2nw3lyt10ARCReadDirEPNS0_6ARCDirEPNS0_11ARCDirEntryE": {
+      "address": 1488748,
+      "kind": "function",
+      "evidence": "[INFERENCE] NintendoWare4Ctr 15ddb5632 include/nw/lyt/lyt_Arc.h:93, sources/libraries/lyt/lyt_Arc.cpp:122. Iterator skips '.', exports FST name and kind, advances over a child directory. Retail name and isDir at +8 and +12. Replaces func_0016b76c."
+    },
+    "_ZN2nw3lyt20ARCGetStartAddrInMemEPNS0_11ARCFileInfoE": {
+      "address": 1888248,
+      "kind": "function",
+      "evidence": "[INFERENCE] NintendoWare4Ctr 15ddb5632 include/nw/lyt/lyt_Arc.h:67; no upstream body in lyt_Arc.cpp at the pin. In 0x001cd070 and 0x001cdb10, the ARCFileInfo output of ARCFastOpen is passed to this helper. Its result is the archive base plus the stored offset. Replaces the C view of func_001ccff8."
+    },
+    "_ZGVZ17drawing_zero_vec2vE4zero": {
+      "address": 2373856,
+      "kind": "data",
+      "evidence": "[INFERENCE] The guard acquired at 0014992c protects the two-float value immediately following it. ARMCC emits this four-byte guard at the start of the same data section."
+    },
+    "_ZZ17drawing_zero_vec2vE4zero": {
+      "address": 2373860,
+      "kind": "data",
+      "evidence": "[INFERENCE] Guarded two-float zero initialized and copied at 0014992c. ARMCC emits an eight-byte DrawingOrigin four bytes after the guard."
+    },
+    "_ZN14UserGradeSlotsD1Ev": {
+      "address": 1851808,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] The guarded five-target static in func_001c3a0c supplies this complete destructor for registration (reference +0xac); the pointer entry at 0x001c41a0 calls event release and heap deletion. Its other guarded path is unresolved. No body, base-destructor alias or credit is proposed."
     }
   }
 }

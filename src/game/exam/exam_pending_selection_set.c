@@ -1,18 +1,13 @@
-struct PendingSelection {
-    unsigned char reserved00[0xa0];
-    int state;
-    unsigned reserveda4;
-    int pending;
-};
+#include "game/selection_components.h"
 
-int func_001ada88(struct PendingSelection *selection)
+int func_001ada88(struct W19SelectionPanel *panel)
 {
     int pending = -1;
-    if (selection->state == -1)
+    if (panel->selected == -1)
         return -1;
-    if (selection->pending != -1) {
-        pending = selection->pending;
-        selection->pending = -1;
+    if (panel->previous_hovered != -1) {
+        pending = panel->previous_hovered;
+        panel->previous_hovered = -1;
     }
     return pending;
 }

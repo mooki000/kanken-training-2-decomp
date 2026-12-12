@@ -46,6 +46,7 @@ static void set_handle_color(struct W8DisplayHandle *handle, unsigned char red,
 void func_00175ab8(struct W8DisplaySet *screen, int index, unsigned char red,
                    unsigned char green, unsigned char blue, unsigned char alpha)
 {
-    /* No range check; the credited callers pass slot indices 0..14 of the 32-slot array. */
+    /* No range check. The caller must supply a slot in handles[32];
+     * the handwriting controller also colors slots 8..27 in states 14 and 15. */
     set_handle_color(screen->handles[index], red, green, blue, alpha);
 }

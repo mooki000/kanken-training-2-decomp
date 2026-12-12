@@ -4,8 +4,6 @@
 
 extern volatile unsigned int data_0023ee98;
 extern struct W10DrawingInput bss_0028c860;
-extern struct W10DrawingInput *func_0014992c(struct W10DrawingInput *controller);
-
 
 struct W10DrawingInput *func_001819f4(void)
 {

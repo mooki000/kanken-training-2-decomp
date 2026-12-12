@@ -16,46 +16,10 @@ struct StreamCapabilityBackend;
 struct StreamCapabilityForwarder;
 struct StreamSizeBackend;
 struct StreamSizeForwarder;
-struct U8Archive;
-struct U8Directory;
-struct U8DirectoryEntry;
-struct U8Node;
 
 #include <stdbool.h>
 #include "game/pool_list.h"
 #include "game/runtime.h"
-
-/* [INFERENCE] Descriptive names; widths and offsets follow matching clients. */
-struct U8Node {
-    unsigned type_and_name;
-    unsigned parent_or_offset;
-    unsigned end_or_size;
-};
-
-struct U8Archive {
-    const unsigned char *image;
-    const struct U8Node *nodes;
-    unsigned reserved08;
-    int node_count;
-    const wchar_t *names;
-    unsigned reserved14;
-    unsigned current_directory;
-};
-
-struct U8Directory {
-    struct U8Archive *archive;
-    unsigned begin;
-    unsigned next;
-    unsigned end;
-};
-
-struct U8DirectoryEntry {
-    struct U8Archive *archive;
-    unsigned index;
-    const wchar_t *name;
-    bool is_directory;
-};
-
 
 #ifdef __cplusplus
 #include <preinclude.h>
@@ -181,11 +145,6 @@ extern "C" {
 extern const wchar_t data_001cd2ec[];
 extern const wchar_t data_001cd2e4[];
 extern int func_0016b678(const wchar_t *first, const wchar_t *second);
-extern bool func_0016b80c(struct U8Archive *archive, const wchar_t *path,
-                    struct U8Directory *directory);
-extern bool func_0016b76c(struct U8Directory *directory, struct U8DirectoryEntry *entry);
-extern bool func_0016b860(struct U8Archive *archive, const wchar_t *path);
-extern int func_0016ba0c(const struct U8Archive *archive, const wchar_t *path);
 extern unsigned func_001c456c(struct StreamSizeForwarder *self,
                                   unsigned long long *size);
 extern unsigned func_001c4588(struct StreamCapabilityForwarder *self, unsigned *value);

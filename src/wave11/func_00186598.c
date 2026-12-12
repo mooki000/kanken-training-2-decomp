@@ -1,32 +1,14 @@
 #include "game/command_state.h"
-#include <stddef.h>
-
-struct W11QueueTail {
-    unsigned char reserved00[0x20];
-    unsigned update;
-    int write_index;
-    int read_index;
-};
-
-struct W11Queue {
-    unsigned active;
-    unsigned reserved04;
-    unsigned pending;
-    unsigned char reserved0c[0xff4];
-    struct W11QueueTail tail;
-};
-
+#include "game/service_state.h"
 #include "game/synchronization.h"
-extern struct W11QueueTail bss_0049a0d0;
-extern struct SignalState bss_0049a0e8;
 
 void func_00186598(void)
 {
-    struct W11QueueTail *tail = &bss_0049a0d0;
-    struct W11Queue *queue = (struct W11Queue *)((unsigned char *)tail - offsetof(struct W11Queue, tail));
-    queue->tail.update = 0;
-    if (queue->active && tail->write_index != tail->read_index && !queue->pending) {
-        queue->pending = 1;
-        func_0019ea6c(&bss_0049a0e8);
+    /* Access the queue directly: a local pointer changes ARMCC's base selection. */
+    bss_004990d0.paused = 0;
+    if (bss_004990d0.enabled && bss_004990d0.writeIndex != bss_004990d0.readIndex &&
+        !bss_004990d0.active) {
+        bss_004990d0.active = 1;
+        func_0019ea6c(&bss_004990d0.signal);
     }
 }
