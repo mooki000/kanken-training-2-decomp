@@ -25,7 +25,6 @@ struct W6DisplayCollection {
 struct W18DisplayCollection {
     struct AssetSlot *handles[10];
 #ifdef __cplusplus
-    inline W18DisplayCollection();      /* [INFERENCE] inlined into the singleton getter func_001c1f84 */
     ~W18DisplayCollection();
 #endif
 };
@@ -33,7 +32,6 @@ struct W18DisplayCollection {
 struct W17SmallCollection {
     struct SelectionCell *handles[9];
 #ifdef __cplusplus
-    inline W17SmallCollection();        /* [INFERENCE] inlined into the singleton getter func_001c1a20 */
     ~W17SmallCollection();
 #endif
 };

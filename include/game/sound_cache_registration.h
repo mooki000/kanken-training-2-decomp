@@ -4,25 +4,10 @@
 #include "game/input.h"
 #include "game/screen.h"
 
-/* [INFERENCE] One slot of the component: an eight-byte allocation (the
- * constructor 0x001b4f58 requests 8 bytes and clears the event pointer under
- * the allocation's null test, a constructor as WidgetSlot's). The accepted
- * readers use only the event pointer; the second word is not witnessed. */
-struct SoundCacheSlot {
-    struct ResourceEvent *object;
-    unsigned reserved04;
-#ifdef __cplusplus
-    SoundCacheSlot() : object(0) {}
-#endif
-};
-
 struct SoundResourceCache {
     struct WidgetController controller;
-    struct SoundCacheSlot *slots[10];
-    /* [INFERENCE] Built by the constructor with TouchSample's construction
-     * (pointer state and zero rectangle only; game/input.h), not with
-     * InputSnapshot's. */
-    struct TouchSample *inputs[7];
+    struct WidgetSlot *slots[10];
+    struct InputSnapshot *inputs[7];
     unsigned enabled;
     int current;
     int count;

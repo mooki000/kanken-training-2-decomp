@@ -4,7 +4,7 @@
 #include "game/sound_cache_registration.h"
 
 /* ARMCC extension (docs/rulings/2026-10-17-armcc-extensions.md): __forceinline. */
-static __forceinline int poll_touch_button(struct TouchSample *input)
+static __forceinline int poll_touch_button(struct InputSnapshot *input)
 {
     int result = 0;
     if (input->state & 4)
@@ -48,8 +48,8 @@ static void position_display(struct BoundDisplayObject *object, float x, float y
 /* [INFERENCE] Empty per-slot helper preserved for code-generation qualification:
  * replacing this loop with `return 10;` or removing the slot load changes the
  * emitted extent from 0x170 to 0x164 and mismatches; historical helper identity
- * and outlining remain unproved. */
-static void tick_slot(struct SoundCacheSlot *slot)
+ * and outlining remain unproved (see docs/known-issues-c029-deliv-b-v20-r3.md). */
+static void tick_slot(struct WidgetSlot *slot)
 {
     (void)slot;
 }
@@ -61,13 +61,12 @@ int func_001b4d58(struct SoundResourceCache *component)
     int i;
     if (component->enabled != 0) {
         for (i = 0; i < 7; ++i) {
-            /* ORIGINAL BUG: an enabled component dereferences each input
-             * even if its allocation by func_001b4f58 failed. */
-            struct TouchSample *input = component->inputs[i];
+            /* ORIGINAL BUG: component->inputs[i] is dereferenced without a null check. */
+            struct InputSnapshot *input = component->inputs[i];
             func_00170418(&input->pointer);
             if (poll_touch_button(input) != 0) {
                 if (i < component->count) {
-                    struct SoundCacheSlot *slot;
+                    struct WidgetSlot *slot;
                     component->current = i;
                     slot = component->slots[0];
                     if (slot != 0 && slot->object != 0)

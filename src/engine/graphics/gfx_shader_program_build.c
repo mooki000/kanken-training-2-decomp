@@ -3,6 +3,7 @@ extern unsigned func_0019b13c(void);
 extern unsigned func_0019b01c(unsigned kind);
 extern void func_00199e10(int count, const unsigned *shaders, unsigned format,
                           const void *binary, unsigned size);
+extern void func_00199d54(unsigned program_id, unsigned shader_id);
 extern void func_0019b254(unsigned shader_id);
 extern void func_00199c08(unsigned program_id, unsigned location, const char *name);
 extern void func_00198170(unsigned program_id);

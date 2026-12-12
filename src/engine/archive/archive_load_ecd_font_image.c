@@ -6,6 +6,7 @@
 #include "game/training_screen.h"
 
 extern void func_0015d704(void *destination, const void *source, unsigned int count);
+extern void func_001ad848(struct MessageLayout *layout, int index);
 
 void func_00176c6c(struct MessageLayout *layout)
 {
