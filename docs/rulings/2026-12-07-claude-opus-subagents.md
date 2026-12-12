@@ -41,3 +41,9 @@ Later the same day the owner split roles: **author (search) lanes run `anthropic
 `xhigh`** (two lanes, agent `decomp-author`); blind reviewers, packagers, tooling workers and the integrator
 stay Opus 5.5 `xhigh`, still at most 6 concurrent subagents. Fable-authored units reviewed by Opus are
 single-family; records keep `"family": "anthropic"`.
+
+**Amendment (user, 2026-12-12):** the integrator and all subagents, including search lanes and
+blind reviewers, now use `openai-codex/gpt-6.3-astra` at `max` effort. The limit remains **6 concurrent
+subagents**. Each checkpoint still needs two independent blind reviews and `--min-reviews 2`.
+New Astra reviews record `"family": "openai"`; existing sealed reviews retain their original family.
+Reviews of Astra-authored work are single-family under `2026-10-17-reviewer-model-family.md`.
