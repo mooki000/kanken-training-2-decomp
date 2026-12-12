@@ -3,6 +3,13 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: public header unchanged except standalone relative include paths
+ * Modified 2026-12-11: retail (3.7.5) AuxBus has no negative enumerator: retail zero-extends an
+ *   AuxBus argument (Channel::Update 0x0014f304 for Voice::SetFxSend; also SequenceTrack::
+ *   UpdateChannelParam 0x0017db3c for BasicSoundPlayer::GetFxSend); with AUX_BUS_NULL (-1) the enum is a
+ *   signed byte and the same calls sign-extend (Channel::Update: MISMATCH, see
+ *   docs/known-issues-c050-snd-sequence-model-r2.md). AUX_BUS_NULL had no user in the tree. [INFERENCE] that
+ *   the enumerator is absent rather than given another value.
+ * Modified 2026-12-12: restore the retail WaveInfo word before the channel array.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_GLOBAL_H_
@@ -24,9 +31,9 @@ enum OutputMode
     OUTPUT_MODE_NUM
 };
 
+// Retail: unsigned byte at the call boundary; no negative sentinel (see evidence above).
 enum AuxBus
 {
-    AUX_BUS_NULL = nn::snd::CTR::AUX_BUS_NULL,
     AUX_BUS_A = nn::snd::CTR::AUX_BUS_A,
     AUX_BUS_B = nn::snd::CTR::AUX_BUS_B,
     AUX_BUS_NUM = nn::snd::CTR::AUX_BUS_NUM
@@ -223,6 +230,8 @@ struct WaveInfo
     int sampleRate;
     u32 loopStartFrame;
     u32 loopEndFrame;
+    // [INFERENCE] 001d9238 copies +0x14 and reads the first channel at +0x18.
+    u32 originalLoopStartFrame;
 
     struct ChannelParam
     {

@@ -3,6 +3,8 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: standalone UTF-8 and relative include normalization.
+ * Modified 2026-12-12: retail archive-player layout; expose the nested callback
+ *   type for its ABI entry. IsAvailable follows sources/libraries/snd/snd_SoundArchivePlayer.cpp:44.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_SOUND_ARCHIVE_PLAYER_H_
@@ -13,9 +15,8 @@
 #include "snd_SoundArchive.h"
 #include "snd_BasicSound.h"
 #include "snd_SequenceSoundPlayer.h"
-#include "snd_SequenceSound.h"
-#include "snd_WaveSound.h"
-#include "snd_StreamSound.h"
+#include "snd_StreamBufferPool.h"
+#include "snd_SoundLoaderManager.h"
 #include "snd_Util.h"
 #include "snd_SoundInstanceManager.h"
 #include "snd_MmlSequenceTrackAllocator.h"
@@ -31,6 +32,18 @@ namespace internal {
 
 class PlayerHeap;
 class SoundArchiveFilesHook;
+class SequenceSound;
+class WaveSound;
+class StreamSound;
+
+namespace driver {
+class WaveSoundPlayer;
+class StreamSoundPlayer;
+}
+
+typedef SoundInstanceManager<SequenceSound, driver::SequenceSoundPlayer> SequenceSoundInstanceManager;
+typedef SoundInstanceManager<WaveSound, driver::WaveSoundPlayer> WaveSoundInstanceManager;
+typedef SoundInstanceManager<StreamSound, driver::StreamSoundPlayer> StreamSoundInstanceManager;
 
 } // namespace internal
 
@@ -39,6 +52,7 @@ class SoundArchivePlayer : public SoundStartable
 private:
     static const int DEFAULT_STREAM_BLOCK_COUNT = 5;
     
+public:
     class SequenceNoteOnCallback : public internal::driver::NoteOnCallback
     {
         NW_DISALLOW_COPY_AND_ASSIGN(SequenceNoteOnCallback);
@@ -49,29 +63,15 @@ private:
         {
         }
 
-        virtual internal::driver::Channel* NoteOn(internal::driver::SequenceSoundPlayer* seqPlayer, u8 bankIndex, const internal::driver::NoteOnInfo& noteOnInfo);
+        virtual internal::driver::Channel* NoteOn(internal::driver::SequenceSoundPlayer* seqPlayer,
+            u8 bankIndex, const internal::driver::NoteOnInfo& noteOnInfo);
+
+        const SoundArchivePlayer& GetSoundArchivePlayer() const { return m_pSoundArchivePlayer; }
+
     private:
         const SoundArchivePlayer& m_pSoundArchivePlayer;
     };
 
-    class WaveSoundCallback : public internal::driver::WaveSoundPlayer::WaveSoundCallback
-    {
-    public:
-        WaveSoundCallback(const SoundArchivePlayer& player): 
-            m_pSoundArchivePlayer(player) 
-        { 
-        }
-
-        virtual bool GetWaveSoundData(internal::WaveSoundInfo* info,
-            internal::WaveSoundNoteInfo* noteInfo, internal::WaveInfo* waveData,
-            const internal::driver::WaveSoundPlayer::WaveSoundCallbackArg& arg) const;
-    private:
-        const SoundArchivePlayer& m_pSoundArchivePlayer;
-    };
-
-    friend class SoundArchivePlayer::SequenceNoteOnCallback;
-
-public:
     SoundArchivePlayer();
 
     virtual ~SoundArchivePlayer();
@@ -90,7 +90,7 @@ public:
     size_t GetRequiredStreamCacheSize(const SoundArchive* arc, size_t cacheSizePerSound) const;
 
     void Finalize();
-    bool IsAvailable() const;
+    bool IsAvailable() const { return m_pSoundArchive && m_pSoundArchive->IsAvailable(); }
     void Update();
 
     const SoundArchive& GetSoundArchive() const;
@@ -136,27 +136,47 @@ private:
     void SetCommonSoundParam(internal::BasicSound* sound, const SoundArchive::SoundInfo* commonInfo);
 private:
 
-    const SoundArchive* m_pSoundArchive;
-    SequenceNoteOnCallback m_SequenceCallback;
-    WaveSoundCallback m_WaveSoundCallback;
-    SequenceUserprocCallback m_SequenceUserprocCallback;
+    // 0x0013e020 allocates 0x118 bytes. The constructor at 0x00143964 installs
+    // 0x00224544 at +0 and 0x00224530 at +8, and gives the callback *this at +0xc.
+    // The retail userproc pair follows immediately; no separate wave callback.
+    const SoundArchive* m_pSoundArchive;                    // +0x04
+    SequenceNoteOnCallback m_SequenceCallback;              // +0x08
+    SequenceUserprocCallback m_SequenceUserprocCallback;    // +0x10
     void* m_pSequenceUserprocCallbackArg;
     u32 m_SoundPlayerCount;
     SoundPlayer* m_pSoundPlayers;
-    internal::SequenceSoundInstanceManager m_SequenceSoundInstanceManager;
-    internal::WaveSoundInstanceManager m_WaveSoundInstanceManager;
-    internal::StreamSoundInstanceManager m_StreamSoundInstanceManager;
-    internal::driver::SequenceTrackAllocator* m_pSequenceTrackAllocator;
-    internal::driver::MmlSequenceTrackAllocator m_MmlSequenceTrackAllocator;
-    internal::driver::StreamBufferPool m_StreamBufferPool;
-    internal::driver::MmlParser m_MmlParser;
+    internal::SequenceSoundInstanceManager m_SequenceSoundInstanceManager;        // +0x20
+    internal::driver::SequenceSoundLoaderManager m_SequenceSoundLoaderManager;   // +0x40
+    internal::WaveSoundInstanceManager m_WaveSoundInstanceManager;                // +0x6c
+    internal::driver::WaveSoundLoaderManager m_WaveSoundLoaderManager;           // +0x8c
+    internal::StreamSoundInstanceManager m_StreamSoundInstanceManager;            // +0xb8
+    internal::driver::StreamBufferPool m_StreamBufferPool;                        // +0xd8
+    internal::driver::SequenceTrackAllocator* m_pSequenceTrackAllocator;         // +0xf0
+    internal::driver::MmlSequenceTrackAllocator m_MmlSequenceTrackAllocator;     // +0xf4
+    internal::driver::MmlParser m_MmlParser;                                    // +0x100
     void* m_pSetupBufferAddress;
     u32 m_SetupBufferSize;
     size_t m_SoundUserParamSize;
     const SoundDataManager* m_pSoundDataManager;
-    internal::SoundArchiveFilesHook* m_pSoundArchiveFilesHook;
-    bool m_IsEnableWarningPrint;
+    internal::SoundArchiveFilesHook* m_pSoundArchiveFilesHook; // +0x114
 };
+
+// Tool-driven ABI entry. SequenceSoundPlayer calls the virtual override at +8.
+// The address point 0x00224530 has two null destructor cells; placing the
+// override out of line here would also emit live D1 and D0 entries. Define the
+// override in this header and use its concrete, unadjusted receiver at the
+// entry instead. No independent callback table or second dispatch.
+extern "C" internal::driver::Channel* func_001d1c10(
+    SoundArchivePlayer::SequenceNoteOnCallback* callback,
+    internal::driver::SequenceSoundPlayer* seqPlayer,
+    u8 bankIndex, const internal::driver::NoteOnInfo& noteOnInfo);
+
+inline internal::driver::Channel* SoundArchivePlayer::SequenceNoteOnCallback::NoteOn(
+    internal::driver::SequenceSoundPlayer* seqPlayer, u8 bankIndex,
+    const internal::driver::NoteOnInfo& noteOnInfo)
+{
+    return func_001d1c10(this, seqPlayer, bankIndex, noteOnInfo);
+}
 
 
 } // namespace snd

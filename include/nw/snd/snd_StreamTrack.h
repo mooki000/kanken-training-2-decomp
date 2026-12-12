@@ -3,6 +3,7 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: standalone UTF-8 and relative include normalization.
+ * Modified 2026-12-12: retail stream channel stride and per-buffer ADPCM contexts.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_STREAM_TRACK_H_
@@ -21,25 +22,17 @@ namespace driver {
 
 struct StreamChannel
 {
-    static const int WAVE_BUFFER_MULTIPLYING_FACTOR = 4;
-    static const int WAVE_BUFFER_MAX = 5 * WAVE_BUFFER_MULTIPLYING_FACTOR;
+    // [INFERENCE] 0014bd20 constructs eight channels of stride 0x3c8;
+    // 0014d2e4 constructs 32 buffers at +8. DSP parameters are per player.
+    static const int WAVE_BUFFER_MAX = 32;
 
-    enum AdpcmContextType
-    {
-        ADPCM_CONTEXT_HEAD,
-        ADPCM_CONTEXT_LOOP,
-        ADPCM_CONTEXT_NUM
-    };
-
+    StreamChannel();
     void AppendWaveBuffer(nn::snd::CTR::WaveBuffer* pBuffer, bool lastFlag);
 
     void* m_pBufferAddress;
-    DspAdpcmParam m_AdpcmParam;
-    DspAdpcmLoopParam m_AdpcmLoopParam;
-
     Voice* m_pVoice;
     nn::snd::CTR::WaveBuffer m_WaveBuffer[WAVE_BUFFER_MAX];
-    nn::snd::CTR::AdpcmContext m_AdpcmContext[ADPCM_CONTEXT_NUM];
+    nn::snd::CTR::AdpcmContext m_AdpcmContext[WAVE_BUFFER_MAX];
 };
 
 

@@ -3037,14 +3037,6 @@
       "address": 1461044,
       "evidence": "c011: same-entry base-constructor alias of the canonical PaneIndexList self-definition, exact MATCH in scratch/integrator/c011/canonical-index-r1/func_00164b34.result.json. The native caller already binds C1; no alternative class identity is adopted."
     },
-    "_ZN13RuntimeMemberC1Ev": {
-      "address": 1367692,
-      "evidence": "[INFERENCE] Native member identity; compiler-produced callback reference in matching 0014d2e4 supplies an element this pointer. The owning c009-r3 source defines RuntimeMember::RuntimeMember at the same entry."
-    },
-    "_ZN13RuntimeMemberC2Ev": {
-      "address": 1367692,
-      "evidence": "[INFERENCE] Native member identity; complete/base constructor aliases emitted by the same c009-r3 source definition at src/wave2/func_0014de8c.cpp."
-    },
     "_ZN13ServiceResultC1E6Result": {
       "address": 1657396,
       "evidence": "c008: src/wave14/func_0010b92c.cpp whole-function MATCH emits an external _ZN13ServiceResultC1E6Result reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
@@ -3575,10 +3567,6 @@
       "address": 1106300,
       "evidence": "scratch/integrator/c008/match-pre-merge/func_0010e17c/func_0010e17c.result.json: native definition MATCH at the bound address; class name [INFERENCE]. C1/C2 aliases denote the compiler-emitted complete/base definition at this same entry."
     },
-    "_ZN17SoundVoiceElementC1Ev": {
-      "address": 1364708,
-      "evidence": "c008: src/retries/func_0014bd20.cpp whole-function MATCH emits an external _ZN17SoundVoiceElementC1Ev reference; isolated removal is unresolved (exit2). Natural caller witness is retained in scratch/integrator/c008/names and names-caller-versus-definition.json; descriptive class identity [INFERENCE]."
-    },
     "_ZN18AbilityDetourScene11onSubUpdateEv": {
       "address": 1825264,
       "evidence": "[INFERENCE] AbilityDetourScene::onSubUpdate slot[6] of _ZTV18AbilityDetourScene (0x00223720)."
@@ -3634,14 +3622,6 @@
     "_ZN18ResourceDescriptorC2Ev": {
       "address": 1461116,
       "evidence": "[INFERENCE] Base-object constructor alias emitted with _ZN18ResourceDescriptorC1Ev at 0x00164b7c (src/engine/layout/resource_descriptor_default_ctor.cpp)."
-    },
-    "_ZN18RuntimeMemberOwnerC1Ev": {
-      "address": 1364708,
-      "evidence": "[INFERENCE] Native member-array owner identity; its own c009 definition is rederived at func_0014d2e4, constructing 32 24-byte members after an eight-byte prefix."
-    },
-    "_ZN18RuntimeMemberOwnerC2Ev": {
-      "address": 1364708,
-      "evidence": "ARMCC complete/base aliases emitted by the same c009 native owner-constructor definition."
     },
     "_ZN18SoundInterpolationC1Ev": {
       "address": 1360588,
@@ -5679,8 +5659,8 @@
     },
     "_ZN2nw3snd8internal6driver13SequenceTrack7SetMuteENS0_7SeqMuteE": {
       "address": 1921472,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceTrack.cpp:421: MUTE entry (first) of the member-pointer table 0x21df3c (next entry is the named SetSilence 0x1d4adc); switch over the mute mode stopping/releasing track channels."
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_SequenceTrack.cpp:421 SequenceTrack::SetMute(SeqMute); upstream body (StopAllChannel expanded), compiles to all 0xc4 bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_SequenceTrack.cpp, middleware)."
     },
     "_ZN2nw3snd8internal6driver13SequenceTrack8SetPitchEf": {
       "address": 1921668,
@@ -5890,7 +5870,7 @@
     "_ZN2nw3snd8internal6driver19SequenceSoundPlayer12FinishPlayerEv": {
       "address": 1565532,
       "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceSoundPlayer.cpp:440: If started: SoundThread::GetInstance().UnregisterPlayerCallback(this) and clear the flag; then for all 16 tracks Close() + allocator FreeTrack (virtual) + clear slot."
+      "evidence": "[INFERENCE] NW4C 15ddb56 sources/libraries/snd/snd_SequenceSoundPlayer.cpp:440. Retail unregisters the +0x50 PlayerCallback base when +0x166 is set, clears that flag and independently clears started (+0x0d), then closes, frees and clears each occupied track. Native middleware MATCH, 124 B."
     },
     "_ZN2nw3snd8internal6driver19SequenceSoundPlayer15ChannelCallbackEPNS2_7ChannelE": {
       "address": 1935596,
@@ -5939,8 +5919,8 @@
     },
     "_ZN2nw3snd8internal6driver19SequenceSoundPlayerC1Ev": {
       "address": 1365648,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_SequenceSoundPlayer.cpp:27: Base BasicSoundPlayer ctor, stores the SequenceSoundPlayer vptr 0x224a00 and constructs member arrays; called from the SequenceSound ctor 0x14b824."
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_SequenceSoundPlayer.cpp:27 SequenceSoundPlayer::SequenceSoundPlayer(), with the retail member initializers: base BasicSoundPlayer constructor, the SequenceSoundPlayer vptrs (0x00224a00), the reader and load-info arrays; compiles to all 0xf4 bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_SequenceSoundPlayer_SequenceSoundPlayer.cpp, middleware). Called from the SequenceSound constructor 0x0014b824."
     },
     "_ZN2nw3snd8internal6driver19SequenceSoundPlayerD1Ev": {
       "address": 1937488,
@@ -6064,8 +6044,8 @@
     },
     "_ZN2nw3snd8internal6driver7Channel6UpdateEb": {
       "address": 1372932,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Channel.cpp:112: Per-channel call of ChannelManager::UpdateAllChannel (0x14d308); uses Util::CalcPitchRatio/CalcVolumeRatio (0x14feac/0x14ffd8) - Channel::Update(bool)."
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_Channel.cpp:112 Channel::Update(bool), with the retail four LFOs and velocity/instrument volume; compiles to all 0x3ac bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_Channel_InitParam_Update.cpp, middleware). Per-channel call of ChannelManager::UpdateAllChannel (0x0014d308)."
     },
     "_ZN2nw3snd8internal6driver7Channel7NoteOffEv": {
       "address": 1938736,
@@ -6080,12 +6060,12 @@
     "_ZN2nw3snd8internal6driver7Channel8Disposer14InvalidateDataEPKvS6_": {
       "address": 1938816,
       "kind": "function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Channel.cpp:473: For each voice channel and both wave buffers, tests whether the buffer range (GetByteBySample) overlaps [start,end]; on overlap fires the channel callback with status 3 (dropped) and stops the channel - upstream Channel::Disposer::InvalidateData."
+      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Channel.cpp:473. Channel::Disposer::InvalidateData scans the two buffers of each active channel for overlap. Status 3 is CANCEL; the address-named provider at 001d9580 calls the channel handler before stopping."
     },
     "_ZN2nw3snd8internal6driver7Channel9InitParamEPFvPS3_NS3_21ChannelCallbackStatusEjEj": {
       "address": 1939176,
-      "kind": "unmatched_function",
-      "evidence": "[INFERENCE] NW4C 15ddb56 snd/snd_Channel.cpp:55: Last call of Channel::AllocChannel (0x1d9198) with the caller callback and data - Channel::InitParam."
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_Channel.cpp:55 Channel::InitParam, with the retail members; compiles to all 0x138 bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_Channel_InitParam_Update.cpp, middleware); called by Channel::AllocChannel 0x001d9198."
     },
     "_ZN2nw3snd8internal6driver7ChannelD1Ev": {
       "address": 1365892,
@@ -8429,11 +8409,6 @@
       "address": 1128924,
       "kind": "function",
       "evidence": "[INFERENCE] CTR-SDK nn::hid::CTR::PadReader::SetStickClamp forwarding to AnalogStickClamper::SetStickClamp (0x1139e4)."
-    },
-    "nn_snd_Voice_AppendWaveBuffer": {
-      "address": 1857940,
-      "kind": "function",
-      "evidence": "[INFERENCE] CTR-SDK nn::snd::Voice::AppendWaveBuffer forwarder to VoiceImpl (0x1c599c)."
     },
     "nn_snd_Voice_GetPlayPosition": {
       "address": 2030800,
@@ -11880,20 +11855,300 @@
       "kind": "function",
       "evidence": "NW4C 15ddb56 gfx/gfx_RenderContext.cpp:409 RenderContext::ActivateFog(): the unchanged upstream body compiles to all 0x1a8 bytes at 0x0013f19c (fable-lane2 match); it tail-calls nw::gfx::GraphicsDevice::ActivateLookupTable(lut, LUT_TARGET_FOG) at 0x001820d4."
     },
+    "_ZN2nw3snd8internal13CurveLfoParam10InitializeEv": {
+      "address": 1566744,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_CurveLfo.cpp:12 CurveLfoParam::Initialize, with the retail curve/phase bytes cleared; compiles to all 0x30 bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_CurveLfo.cpp, middleware). Called per LFO set by Channel::InitParam 0x001d96e8 and SequenceTrack::InitParam 0x001d528c, and by the out-of-line CurveLfoParam constructor 0x001d3898."
+    },
+    "_ZN2nw3snd8internal13CurveLfoParamC1Ev": {
+      "address": 1915032,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 include/nw/snd/snd_CurveLfo.h:18 CurveLfoParam::CurveLfoParam() { Initialize(); }: the out-of-line copy of the inline constructor, element constructor of the four LFO sets of SequenceTrack (__aeabi_vec_ctor_nocookie_nodtor in SequenceTrack() 0x001d540c); emitted by src/nw4c/snd/snd_SequenceTrack_SequenceTrack.cpp (c050-snd-sequence-model-r2)."
+    },
+    "_ZN2nw3snd8internal14BankFileReaderC1Ev": {
+      "address": 1371696,
+      "kind": "function",
+      "evidence": "[INFERENCE] Retail default constructor of BankFileReader (not in the pinned include/nw/snd/snd_BankFileReader.h:28 class; declared inline in the project header): clears the two pointers and the validity byte; the out-of-line copy is the element constructor of the four-reader array at SequenceSoundPlayer+0x134 in SequenceSoundPlayer() 0x0014d690, and is emitted by src/nw4c/snd/snd_SequenceSoundPlayer_SequenceSoundPlayer.cpp (c050-snd-sequence-model-r2)."
+    },
+    "_ZN2nw3snd8internal21WaveArchiveFileReaderC1Ev": {
+      "address": 1371716,
+      "kind": "function",
+      "evidence": "[INFERENCE] Retail default constructor of WaveArchiveFileReader (not in the pinned include/nw/snd/snd_WaveArchiveFileReader.h:11 class; declared inline in the project header): clears the three pointers and the availability byte; the out-of-line copy is the element constructor of the four-reader array at SequenceSoundPlayer+0xf4 in SequenceSoundPlayer() 0x0014d690, and is emitted by src/nw4c/snd/snd_SequenceSoundPlayer_SequenceSoundPlayer.cpp (c050-snd-sequence-model-r2)."
+    },
     "_ZN2nw3snd8internal4Util19IsLoadedWaveArchiveEPKvjRKNS0_12SoundArchiveERKNS1_18SoundArchiveLoaderE": {
       "address": 1484936,
       "kind": "function",
       "evidence": "[INFERENCE] nw::snd::internal::Util::IsLoadedWaveArchive(const void* wsdFile, u32 index, const SoundArchive&, const SoundArchiveLoader&): the member is declared in upstream include/nw/snd/snd_Util.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd with a bool result (body snd_Util.cpp:691); the retail result is the note's wave file (WaveArchiveFileReader::GetWaveFile, NULL when its wave archive is not loaded), project-declared in include/nw/snd/snd_Util.h. Body: WaveSoundFileReader on the wave-sound file, ReadNoteInfo of note 0, mgr.detail_GetFileAddressByItemId (bl 0x0016a29c), arc.ReadWaveArchiveInfo (bl 0x00183eb0) and WaveArchiveFileReader::GetWaveFile. Callers: bl at 0x001d5720 and 0x001d575c in WaveSound::DataLoadTask::Execute (0x001d5694; upstream snd_WaveSound.cpp:177 calls the member there) and bl at 0x001d0530 in 0x001d03b0; each passes r0/r1 = file/index, r2 = the archive, r3 = the SoundArchiveLoader base and tests the pointer result. Credited as func_0016a888 by src/nw4c/snd_Util__IsLoadedWaveArchive_WaveSoundFile.cpp (c048; was the C-linkage func_0016a888 in src/checkpoint10/func_0016a888.cpp)."
+    },
+    "_ZN2nw3snd8internal4Util9SingletonINS1_6driver15HardwareManagerEE10m_InstanceE": {
+      "address": 4928192,
+      "kind": "data",
+      "evidence": "[INFERENCE] name (integrator ruling 2026-12-10: Util::Singleton keeps its instance in a static data member; pinned include/nw/snd/snd_Util.h:90 has a function-local static). The HardwareManager object at 0x004b32c0, constructed by the static initializer 0x00215120 with no guard; Channel::InitParam 0x001d96e8 reads its byte at +2 directly (c050-snd-sequence-model-r2). Accepted C units address the same object as bss_004b32c0. The retail layout is 0x2b0: two ramp arrays after master, effect lists at +0x54, callback/table at +0x6c/+0x74, contexts at +0x274, ticks at +0x280 and four slots at +0x290 (0x001d5570, 0x001472a4, 0x001313f4, 0x0018362c)."
+    },
+    "_ZN2nw3snd8internal6driver13SequenceTrack13ParseNextTickEb": {
+      "address": 1919880,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_SequenceTrack.cpp:163 SequenceTrack::ParseNextTick(bool), with the retail volume2 step and 10000-command limit; compiles to all 0x130 bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_SequenceTrack.cpp, middleware)."
+    },
+    "_ZN2nw3snd8internal6driver13SequenceTrack14FreeAllChannelEv": {
+      "address": 1920184,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_SequenceTrack.cpp:353 SequenceTrack::FreeAllChannel(); upstream body, compiles to all 0x34 bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_SequenceTrack.cpp, middleware); called by Close 0x0017deec and SetMute 0x001d51c0."
+    },
+    "_ZN2nw3snd8internal6driver13SequenceTrack14GetVariablePtrEi": {
+      "address": 1482652,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_SequenceTrack.cpp:483 SequenceTrack::GetVariablePtr(int); upstream body, compiles to all 0x14 bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_SequenceTrack.cpp, middleware); called by SequenceSoundPlayer::CallSequenceUserprocCallback 0x001d88f0."
+    },
+    "_ZN2nw3snd8internal6driver13SequenceTrack4OpenEv": {
+      "address": 1565372,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_SequenceTrack.cpp:109 SequenceTrack::Open(); upstream body, compiles to all 0x1c bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_SequenceTrack.cpp, middleware)."
+    },
+    "_ZN2nw3snd8internal6driver13SequenceTrack9InitParamEv": {
+      "address": 1921676,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_SequenceTrack.cpp:35 SequenceTrack::InitParam(), with the retail four LFO sets and volume2 move value; compiles to all 0x178 bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_SequenceTrack.cpp, middleware); called by SequenceTrack() 0x001d540c."
+    },
+    "_ZN2nw3snd8internal6driver13SequenceTrackC2Ev": {
+      "address": 1922060,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_SequenceTrack.cpp:21 SequenceTrack::SequenceTrack() (base-object constructor of the abstract class): stores the vptr 0x002248a4, constructs the move values and four LFO sets, clears the player and channel list, calls InitParam; compiles to all 0xa0 bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_SequenceTrack_SequenceTrack.cpp, middleware). Called by the MmlSequenceTrack constructor 0x001d607c."
+    },
+    "_ZN2nw3snd8internal6driver16BasicSoundPlayerC2Ev": {
+      "address": 1569880,
+      "kind": "unmatched_function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_BasicSoundPlayer.cpp:36 BasicSoundPlayer::BasicSoundPlayer() (base-object constructor): stores the BasicSoundPlayer vptr 0x00224940, initializes the LightEvent at +4 and signals it; first call of SequenceSoundPlayer() 0x0014d690 (c050-snd-sequence-model-r2). Body not credited; the address also carries the inherited game name _ZN14SoundVoiceBaseC1Ev."
+    },
+    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer14GetPlayerTrackEi": {
+      "address": 1381048,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_SequenceSoundPlayer.cpp:391 SequenceSoundPlayer::GetPlayerTrack(int); upstream body, compiles to all 0x14 bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_SequenceSoundPlayer.cpp, middleware)."
+    },
+    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer14GetVariablePtrEi": {
+      "address": 1462348,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_SequenceSoundPlayer.cpp:495 SequenceSoundPlayer::GetVariablePtr(int); upstream body, compiles to all 0x2c bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_SequenceSoundPlayer.cpp, middleware)."
+    },
+    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer16m_GlobalVariableE": {
+      "address": 4950404,
+      "kind": "data",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_SequenceSoundPlayer.cpp:25,288. Static vs16[16] at 0x004b8984, initialized by 0x0014744c, written by SetGlobalVariable 0x001513a8 and indexed by GetVariablePtr 0x0016504c. All three native in snd_SequenceSoundPlayer.cpp; no retained plain-short writer."
+    },
+    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer28CallSequenceUserprocCallbackEtPNS2_13SequenceTrackE": {
+      "address": 1935600,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_SequenceSoundPlayer.cpp:245 SequenceSoundPlayer::CallSequenceUserprocCallback(u16, SequenceTrack*); upstream body, compiles to all 0x70 bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_SequenceSoundPlayer.cpp, middleware)."
+    },
+    "_ZN2nw3snd8internal6driver19SequenceSoundPlayerC2Ev": {
+      "address": 1365648,
+      "kind": "function",
+      "evidence": "Base-object constructor alias of _ZN2nw3snd8internal6driver19SequenceSoundPlayerC1Ev (no virtual bases; one body), emitted with it by src/nw4c/snd/snd_SequenceSoundPlayer_SequenceSoundPlayer.cpp (c050-snd-sequence-model-r2)."
+    },
+    "_ZN2nw3snd8internal6driver25MmlSequenceTrackAllocator9FreeTrackEPNS2_13SequenceTrackE": {
+      "address": 1937608,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_MmlSequenceTrackAllocator.cpp:23 MmlSequenceTrackAllocator::FreeTrack(SequenceTrack*): clears the track's player pointer (+0x12c) and returns the track to the pool at this+8 (PoolImpl::FreeImpl 0x0017f4f4); upstream body, compiles to all 0x3c bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_MmlSequenceTrackAllocator_FreeTrack.cpp, middleware)."
+    },
+    "_ZN2nw3snd8internal6driver5Voice10SetLpfFreqEf": {
+      "address": 1376304,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_Voice.cpp:499 Voice::SetLpfFreq(f32), retail sync flag UPDATE_LPF; compiles to all 0x24 bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_Voice_SetLpfFreq_SetMainSend_SetBiquadFilter.cpp, middleware); called by Channel::Update 0x0014f304."
+    },
+    "_ZN2nw3snd8internal6driver5Voice11SetMainSendEf": {
+      "address": 1376340,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_Voice.cpp:510 Voice::SetMainSend(f32), retail lower bound only; compiles to all 0x44 bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_Voice_SetLpfFreq_SetMainSend_SetBiquadFilter.cpp, middleware); called by Channel::Update 0x0014f304."
+    },
+    "_ZN2nw3snd8internal6driver5Voice15SetBiquadFilterEif": {
+      "address": 1376444,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 include/nw/snd/snd_Voice.h:109 Voice::SetBiquadFilter(int, f32) (declared; the pinned snd_Voice.cpp has no body): body written for this project from the original, compiles to all 0x68 bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_Voice_SetLpfFreq_SetMainSend_SetBiquadFilter.cpp, middleware); called by Channel::Update 0x0014f304."
+    },
+    "_ZN2nw3snd8internal6driver7Channel13SetSweepParamEfib": {
+      "address": 1937952,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_Channel.cpp:350 Channel::SetSweepParam(f32, int, bool); upstream body, compiles to all 0x18 bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_Channel_Release_AllocChannel.cpp, middleware)."
+    },
+    "_ZN2nw3snd8internal6driver7Channel4StopEv": {
+      "address": 1587032,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_Channel.cpp:317 Channel::Stop(); upstream body, compiles to all 0x70 bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_Channel_InitParam_Update.cpp, middleware); called by Channel::Update 0x0014f304, SequenceTrack::SetMute 0x001d51c0 and ChannelManager::Finalize 0x00131398."
+    },
+    "_ZN2nw3snd8internal8CurveLfo6UpdateEi": {
+      "address": 1382696,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_CurveLfo.cpp:26 CurveLfo::Update(int), with the retail start/next flags and positive-speed test; compiles to all 0xbc bytes (c050-snd-sequence-model-r2, src/nw4c/snd/snd_CurveLfo.cpp, middleware). Called with 5 for each of the four LFOs by Channel::Update 0x0014f304."
     },
     "_ZNK2nw3snd16SoundDataManager18GetFileAddressImplEj": {
       "address": 2037760,
       "kind": "function",
       "evidence": "[INFERENCE] nw::snd::SoundDataManager::GetFileAddressImpl(SoundArchive::FileId) const: declared in upstream include/nw/snd/snd_SoundDataManager.h at pinned commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd (body snd_SoundDataManager.cpp:142). Primary vtable slot 5 of nw::snd::SoundDataManager (vtable 0x002244ec, cell 0x00224508 = 0x001f1800); the body asks m_pFileManager (+0x21c) through its vtable (ldr r2, [r1, #8] at 0x001f181c), then SoundArchiveLoader::GetFileAddressFromSoundArchive on the loader base (add r0, r4, #0xc; bl 0x001f261c at 0x001f1834/0x001f1838), then tail-calls GetFileAddressFromTable through vtable slot 4 (ldr r2, [r0, #0x10] at 0x001f1850), as upstream. Re-keyed 2026-12-10 (c048) from the game name EventDispatcher::dispatch(RoutedEvent*) (c008, class name [INFERENCE]). Credited by src/nw4c/snd_SoundDataManager__GetFileAddressImpl.cpp."
     },
+    "_ZNK2nw3snd8internal8CurveLfo8GetValueEv": {
+      "address": 1566408,
+      "kind": "unmatched_function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_CurveLfo.cpp:46 CurveLfo::GetValue() const: called for each LFO by Channel::Update 0x0014f304 (c050-snd-sequence-model-r2); the retail body selects its waveform by CurveLfoParam +0x0d and keeps a value at +0x18. Body not credited."
+    },
+    "_ZTVN2nw3snd8internal6driver13SequenceTrackE": {
+      "address": 2246812,
+      "kind": "data",
+      "evidence": "Vtable of SequenceTrack: its address point 0x002248a4 is stored by SequenceTrack() 0x001d540c (c050-snd-sequence-model-r2) and the destructor 0x001d54b0; not emitted by any credited unit (the key function ~SequenceTrack is not credited)."
+    },
     "_ZThn12_NK2nw3snd16SoundDataManager18GetFileAddressImplEj": {
       "address": 2051544,
       "kind": "function",
       "evidence": "[INFERENCE] non-virtual thunk to nw::snd::SoundDataManager::GetFileAddressImpl(SoundArchive::FileId) const (this - 12, the SoundArchiveLoader base): secondary vtable slot 4 of nw::snd::SoundDataManager (cell 0x00224524 = 0x001f4dd8, after the offset-to-top word 0xfffffff4 at 0x0022450c); ARMCC emits it with the member definition as a full copy of the body on the adjusted object (sub r4, r0, #0xc), the same instructions as 0x001f1800. Re-keyed 2026-12-10 (c048) from the game name EventRoute::dispatch(RoutedEvent*) (c008, class name [INFERENCE]). Credited by src/nw4c/snd_SoundDataManager__GetFileAddressImpl.cpp."
+    },
+    "_ZN2nw3snd8internal6driver11SoundThread24UnregisterPlayerCallbackEPNS3_14PlayerCallbackE": {
+      "address": 1566260,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 include/nw/snd/snd_SoundThread.h:67 and sources/libraries/snd/snd_SoundThread.cpp:163 SoundThread::UnregisterPlayerCallback(PlayerCallback*): removes the callback link at +4 from the player list at +0x1dc via LinkListImpl::erase (0x0018d868). SequenceSoundPlayer::FinishPlayer (0x0017e35c) passes the player callback base at +0x50. Native definition in src/nw4c/snd/snd_SoundThread_UnregisterPlayerCallback.cpp."
+    },
+    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer15SetTrackSilenceEmbi": {
+      "address": 1381116,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_SequenceSoundPlayer.cpp:300 SetTrackSilence(unsigned long, bool, int); driver 0x0014ea78 passes the mask, flag and duration to the loop over tracks at +0x90 invoking SequenceTrack::SetSilence (0x001d4adc, PMF at 0x0021df44)."
+    },
+    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer20SetTrackBiquadFilterEjif": {
+      "address": 1381620,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_SequenceSoundPlayer.cpp:332 SetTrackBiquadFilter(u32, int, float); driver 0x0014eb28 passes the mask, type and value to the loop over tracks at +0x90 invoking SequenceTrack::SetBiquadFilter (0x001d4d48, PMF at 0x0021df74)."
+    },
+    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer13SetTrackParamIfEEvjMNS2_13SequenceTrackEFvT_ES6_": {
+      "address": 1565656,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 include/nw/snd/snd_SequenceSoundPlayer.h:201 SetTrackParam<float>; callers 0x00151204, 0x001512a0, 0x001512cc, 0x001512e4, 0x00151390 and 0x001514dc select the six float PMFs for the player's tracks (+0x90)."
+    },
+    "_ZN2nw3snd8internal6driver13SequenceTrack12SetBankIndexEi": {
+      "address": 1919864,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_SequenceTrack.cpp:463 SetBankIndex(int); player 0x001513bc uses the PMF at 0x0021df84 to update the track parser's bankIndex (+0x83)."
+    },
+    "_ZN2nw3snd8internal6driver13SequenceTrack12SetTransposeEa": {
+      "address": 1919872,
+      "kind": "function",
+      "evidence": "[INFERENCE] Retail name from NW4C 15ddb56 include/nw/snd/snd_SequenceSoundPlayer.h:120 SetTrackTranspose(u32,s8); driver 0x0014eb58 supplies the signed byte to 0x00151458 and the PMF at 0x0021df8c writes SequenceTrack::ParserTrackParam::transpose (+0xf4)."
+    },
+    "_ZN2nw3snd8internal6driver13SequenceTrack16SetVelocityRangeEh": {
+      "address": 1920340,
+      "kind": "function",
+      "evidence": "[INFERENCE] Retail name from NW4C 15ddb56 include/nw/snd/snd_SequenceSoundPlayer.h:121 SetTrackVelocityRange(u32,u8); driver 0x0014eb70 supplies the unsigned byte to 0x00151584 and the PMF at 0x0021df94 writes SequenceTrack::ParserTrackParam::velocityRange (+0xf0)."
+    },
+    "_ZN2nw3snd8internal6driver16MmlSequenceTrackC1Ev": {
+      "address": 1925244,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_MmlSequenceTrack.cpp:13 MmlSequenceTrack complete constructor; AllocTrack calls it at 0x001d90ac, it constructs SequenceTrack and installs the derived vptr 0x00224964."
+    },
+    "_ZN2nw3snd8internal6driver16MmlSequenceTrackC2Ev": {
+      "address": 1925244,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_MmlSequenceTrack.cpp:13 MmlSequenceTrack base constructor; the game-profile object defines C2 at exactly the C1 section and entry, with no virtual bases. Same constructor and credit."
+    },
+    "_ZTVN2nw3snd8internal6driver16MmlSequenceTrackE": {
+      "address": 2247004,
+      "kind": "data",
+      "evidence": "MmlSequenceTrack vtable: constructor 0x001d607c installs address point 0x00224964 following SequenceTrack construction; complete destructor 0x001d54ac and Parse 0x001f3e78 (dispatches to parser at +0x134), deleting destructor cell eliminated."
+    },
+    "_ZN2nw3snd8internal6driver19SequenceSoundPlayer27SetSequenceUserprocCallbackEPFvtPNS0_29SequenceUserprocCallbackParamEPvES6_": {
+      "address": 1381896,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_SequenceSoundPlayer.cpp:239. DriverCommand::ProcessCommandList (0014e958) passes the userproc and data from command 13 +0x24/+0x28 to this setter; 001d88f0 calls that same pair in the sequence player at +0x88/+0x8c."
+    },
+    "_ZN2nw3snd8internal13SequenceSound5SetupEPNS1_6driver22SequenceTrackAllocatorEjPNS3_14NoteOnCallbackEhbPFvtPNS0_29SequenceUserprocCallbackParamEPvESA_": {
+      "address": 1915424,
+      "kind": "function",
+      "evidence": "[INFERENCE] NW4C 15ddb56 sources/libraries/snd/snd_SequenceSound.cpp:62. Retail SequenceSound::Setup forwards owner+8 from 001d20bc into the setup record at +0x1c. DriverCommand::ProcessCommandList at 0014e928 consumes command 13, including channel priority, release flag and userproc pair."
+    },
+    "_ZNK2nw3snd8internal6driver4Bank6NoteOnERKNS1_14BankFileReaderERKNS1_21WaveArchiveFileReaderERKNS2_10NoteOnInfoE": {
+      "address": 2043744,
+      "kind": "unmatched_function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_Bank.cpp:15. [INFERENCE] Retail Bank::NoteOn takes the bank and wave-archive readers selected in 001d1c10, calling ReadVelocityRegionInfo on the first and GetWaveFile on the second. It passes the note's priority, callback and data to AllocChannel and returns a Channel pointer."
+    },
+    "_ZN2nw3snd8internal6driver5Voice20SetInterpolationTypeEh": {
+      "address": 1919560,
+      "kind": "function",
+      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_Voice.h:115. Channel::Start passes its interpolation byte; each hardware voice receives the resulting interpolation mode through 001c59fc."
+    },
+    "_ZN2nw3snd8internal6driver7Channel16AppendWaveBufferERKNS1_8WaveInfoEj": {
+      "address": 1937976,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] NW4C 15ddb56 sources/libraries/snd/snd_Channel.cpp:223. Channel::Start (001d94a0) supplies WaveInfo and, in retail, the sample offset for buffer setup. External reference only."
+    },
+    "_ZN2nw3snd8internal6driver7Channel5StartERKNS1_8WaveInfoEij": {
+      "address": 1938592,
+      "kind": "function",
+      "evidence": "[INFERENCE] NW4C 15ddb56 sources/libraries/snd/snd_Channel.cpp:204. Bank::NoteOn supplies length and offset; resets four LFOs and the envelope and initializes and starts the voice."
+    },
+    "_ZN2nw3snd8internal8CurveLfo5ResetEv": {
+      "address": 1939700,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_CurveLfo.cpp:20. Resets counters for each of the four LFOs in Channel::Start (001d94a0)."
+    },
+    "_ZN2nw3snd8internal6driver5Voice24SdkVoiceDropCallbackFuncEPN2nn3snd3CTR5VoiceEj": {
+      "address": 1394212,
+      "kind": "function",
+      "evidence": "[INFERENCE] NW4C 15ddb56 sources/libraries/snd/snd_Voice.cpp:766. Voice::Alloc (00153960) registers this callback through 00153fec with the allocating Voice as its uptr cookie. Releases one hardware channel and dispatches DROP_DSP with the saved context."
+    },
+    "_ZN2nw3snd8internal6driver12VoiceManager23DropLowestPriorityVoiceEi": {
+      "address": 1394556,
+      "kind": "function",
+      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_VoiceManager.h:41. Voice::Alloc (00153960) retries using this priority-ordered eviction; saves the callback and reports DROP_VOICE after stop and release."
+    },
+    "_ZN2nw3snd8internal6driver5Voice5StartEv": {
+      "address": 1919660,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_Voice.cpp:388. Channel::Start (001d94a0) and stream start (001d7f5c) set the start flag and first sync bit, clearing pause."
+    },
+    "_ZN2nw3snd8internal6driver5Voice10InitializeERKNS1_8WaveInfoEj": {
+      "address": 1919188,
+      "kind": "unmatched_function",
+      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_Voice.h:74. Channel::Start (001d94a0) and stream start (001d7f5c) supply WaveInfo and a sample offset to this voice initialization routine. External reference only."
+    },
+    "_ZN2nw3snd8internal6driver5VoiceC2Ev": {
+      "address": 1348676,
+      "kind": "function",
+      "evidence": "ARMCC base-object constructor alias of VoiceC1 emitted by the same native Voice definition (NW4C 15ddb56 sources/libraries/snd/snd_Voice.cpp:140)."
+    },
+    "_ZN2nn3snd3CTR10WaveBufferC1Ev": {
+      "address": 1367692,
+      "kind": "function",
+      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_Channel.h:66 and snd_StreamTrack.h:34. The Channel and StreamChannel constructors use this element constructor with stride 0x18."
+    },
+    "_ZN2nn3snd3CTR10WaveBufferC2Ev": {
+      "address": 1367692,
+      "kind": "function",
+      "evidence": "ARMCC base-object constructor alias of WaveBufferC1 emitted by the same native WaveBuffer definition."
+    },
+    "_ZN2nn3snd3CTR20InitializeWaveBufferEPNS1_10WaveBufferE": {
+      "address": 1563196,
+      "kind": "function",
+      "evidence": "[INFERENCE] NW4C 15ddb56 sources/libraries/snd/snd_Channel.cpp:267 and snd_StreamSoundPlayer.cpp:460. The SDK routine clears a 0x18-byte WaveBuffer then assigns free status before queuing."
+    },
+    "_ZN2nw3snd8internal6driver13StreamChannelC1Ev": {
+      "address": 1364708,
+      "kind": "function",
+      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_StreamTrack.h:15. Stream player constructor (0014bd20) builds eight channels at +0x228. Each constructs 32 WaveBuffer elements after the buffer and voice pointers."
+    },
+    "_ZN2nw3snd8internal6driver13StreamChannelC2Ev": {
+      "address": 1364708,
+      "kind": "function",
+      "evidence": "ARMCC base-object constructor alias of StreamChannelC1 emitted by the same native StreamChannel definition."
+    },
+    "_ZN2nw3snd8internal6driver5Voice16AppendWaveBufferEiPN2nn3snd3CTR10WaveBufferEb": {
+      "address": 1563144,
+      "kind": "function",
+      "evidence": "[INFERENCE] NW4C 15ddb56 include/nw/snd/snd_Voice.h:184. Receives the channel index, WaveBuffer and last flag, forwards to hardware and records the last buffer checked by StopFinished (0014ee5c)."
+    },
+    "_ZN2nw3snd8internal6driver13StreamChannel16AppendWaveBufferEPN2nn3snd3CTR10WaveBufferEb": {
+      "address": 1394524,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_StreamTrack.cpp:12. Checks the stream channel's voice at +4 and forwards buffer and last flag to Voice::AppendWaveBuffer with index zero."
+    },
+    "_ZN2nw3snd8internal6driver7Channel15SetBiquadFilterEif": {
+      "address": 1397244,
+      "kind": "function",
+      "evidence": "NW4C 15ddb56 sources/libraries/snd/snd_Channel.cpp:374 Channel::SetBiquadFilter(int, f32). Stores the type byte and value consumed by Channel::Update; WaveSoundPlayer::UpdateChannel (001d59c0) supplies both."
     }
   }
 }

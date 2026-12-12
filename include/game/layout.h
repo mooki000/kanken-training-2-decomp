@@ -59,7 +59,6 @@ struct LayoutAnimationStatus {
 extern "C" {
 #endif
 extern void func_001c5930(struct AudioChannelState *style, int extent);
-extern void func_001c59fc(struct AudioChannel *channel, unsigned alignment);
 extern void func_001c5a08(struct AudioChannelState *style, unsigned alignment);
 #ifdef __cplusplus
 }

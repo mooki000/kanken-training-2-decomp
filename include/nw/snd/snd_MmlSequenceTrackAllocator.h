@@ -3,6 +3,8 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: standalone UTF-8 and relative include normalization.
+ * Modified 2026-12-13: grant the address-named allocation entry access to the native
+ *   pool. Keep all virtual declarations intact; the image owns the stripped vtable.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_MML_SEQUENCE_TRACK_ALLOCATOR_H_
@@ -18,6 +20,8 @@ namespace internal {
 namespace driver {
 
 class MmlParser;
+class MmlSequenceTrackAllocator;
+extern "C" SequenceTrack* func_001d9090(MmlSequenceTrackAllocator* allocator, SequenceSoundPlayer* player);
 
 class MmlSequenceTrackAllocator : public SequenceTrackAllocator
 {
@@ -35,6 +39,7 @@ public:
     void Destroy(void* buffer, unsigned long size);
 
 private:
+    friend SequenceTrack* func_001d9090(MmlSequenceTrackAllocator*, SequenceSoundPlayer*);
     MmlParser* m_pParser;
     MmlSequenceTrackPool m_TrackPool;
 };

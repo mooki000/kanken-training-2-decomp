@@ -37,6 +37,8 @@ void func_001de2c0(struct QuestionHandwritingScene *scene)
 {
     unsigned short text[128];
     struct KanjiDigitTable digits = data_00218830;
+    /* ORIGINAL BUG: the page lookup can return null; the count accessor
+     * assumes a page exists. No failing game input is known. */
     int total = tier4_page_count(func_0017a4e8(data_0023ecf4, scene->page));
     int tens;
     int ones;
@@ -46,6 +48,7 @@ void func_001de2c0(struct QuestionHandwritingScene *scene)
     func_00178f28(text, 0x80, L"CBL\x203b\x5168");
     extract_tens_digit(total, &tens);
     if (tens >= 2) {
+        /* ORIGINAL BUG: totals of 100 or more index beyond the ten digits. */
         func_00177bf4(text, 0x80, digits.entries[tens], 1);
     }
     if (tens >= 1) {

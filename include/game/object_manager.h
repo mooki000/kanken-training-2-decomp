@@ -7,6 +7,7 @@ struct RegistryEntry;
 struct StreamMutex;
 
 
+#include <stdbool.h>
 #include "game/stream_manager.h"
 #include "game/frame_time.h"
 #ifdef __cplusplus
@@ -16,22 +17,31 @@ struct StreamMutex;
 #endif
 
 
+/* [INFERENCE] C clients of the SoundThread singleton (0x00185d1c). The constructor
+ * 0x001807c0 initializes both lists and the performance counters through +0x204.
+ * The tick sample buffer at +0x1b8 is separate from the performance data at +0x1f8
+ * (0x0014b85c appends ticks; 0x0014ba3c writes performance records). */
+struct SoundThreadPerfData;
 struct ObjectManager {
-    unsigned char reserved00[0x1b8];
-    struct FrameTime *samples;
+    struct FrameTime tick_sum;
+    int thread_count, dsp_cycles;
+    unsigned char histogram[0x1a4];
+    bool begin_calc_perf;
+    struct FrameTime *samples;               /* 0x1b8 */
     int capacity, count;
-    struct StreamMutex lock;
-    unsigned char reserved1d0[0x0c];
-    struct PoolList active;                 /* 0x1dc */
-    void (*callback)(void *context);
-    void *callback_context;
-    unsigned char reserved1f0[4];
-    unsigned char running;
-    unsigned char reserved1f5;
-    unsigned char frame_sampling_enabled;
-    unsigned char stopping;
-    unsigned reserved1f8;
-    unsigned voice_requests;
+    struct StreamMutex lock;                 /* 0x1c4 */
+    struct PoolList frame_callbacks;
+    struct PoolList active;                  /* 0x1dc */
+    void (*callback)(unsigned int context);
+    unsigned int callback_context;
+    int core_no;
+    bool running;
+    bool paused;
+    bool frame_sampling_enabled;
+    volatile bool stopping;
+    struct SoundThreadPerfData *perf_data;   /* 0x1f8 */
+    int voice_requests;
+    int perf_capacity, perf_count;
 };
 
 struct ResourceRecordList;

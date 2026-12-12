@@ -1,7 +1,6 @@
 #ifndef GAME_SCENE_LIFECYCLE_H
 #define GAME_SCENE_LIFECYCLE_H
 
-struct AudioChannel;
 struct AudioVoiceGroup;
 struct PoolLink;
 struct PoolList;
@@ -11,7 +10,6 @@ struct SceneController;
 struct SceneGroup;
 struct SoundPlaybackState;
 struct ObjectPool;
-struct SceneToggle;
 
 #include "game/notification.h"
 #include "game/scene_dispatch.h"
@@ -36,19 +34,13 @@ struct SceneEngine {
 #endif
 };
 
-struct ResourceCallbackState { unsigned state, completion; };
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 extern struct AudioVoiceGroup *func_00138cb0(struct AudioVoiceGroup *resource);
-extern void func_00152f10(struct AudioVoiceGroup *resource, int event, void *context);
-extern void func_0018290c(struct AudioVoiceGroup *resource, int event, void *context);
 extern struct ObjectPool *func_00185cc0(void);
 extern void func_00182994(struct ObjectPool *pool, void *object);
-extern void func_001829d0(struct AudioChannel *channel);
-extern void func_00183550(struct AudioVoiceGroup *group);
-extern void func_0016a27c(struct AudioVoiceGroup *resource, int enabled);
 extern void func_001d4cf4(struct SoundTrack *parent, bool enabled);
 #ifdef __cplusplus
 }
@@ -92,13 +84,6 @@ extern void func_001d8960(struct SceneGroup *group, bool enabled);
 #endif
 
 #ifdef __cplusplus
-struct SceneToggle {
-    unsigned char reserved00[14];
-    bool enabled;
-    unsigned char reserved0f[0x8d];
-    struct SoundTrack *child;
-};
-
 extern "C" {
 int func_00177124(int mode);
 void func_00177084(void);
@@ -118,7 +103,6 @@ int func_00171e30(void);
 void func_00170f6c(struct W18DisplayCollection *collection);
 int func_001c20e8(struct W18DisplayCollection *collection);
 void func_001c13f4(struct L044TrainingFrame *collection);
-void func_001d5c50(struct SceneToggle *toggle, bool enabled);
 struct W18DisplayCollection *func_001c1f84(void);
 void func_001c20d0(struct W18DisplayCollection *collection);
 void func_001c2020(struct W18DisplayCollection *collection);

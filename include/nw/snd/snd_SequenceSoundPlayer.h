@@ -3,6 +3,15 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: standalone UTF-8 and relative include normalization.
+ * Modified 2026-12-11: retail (3.7.5) ParserPlayerParam (the main volume is a move value, +0x74..+0x83
+ *   of the object) with a constructor, and the retail members after m_TickCounter (file readers, state
+ *   flags, start info, loader pointers, load info; object size 0x1b0); GetBankFile is removed with
+ *   m_pBankFiles. Evidence: SequenceSoundPlayer() (0x0014d690), compiled from the upstream text against
+ *   this layout, MATCHes; it builds the two reader arrays and the load info at the offsets given below.
+ *   The loader classes are only forward-declared.
+ * Modified 2026-12-12: add the retail reader accessors used by SequenceNoteOnCallback::NoteOn.
+ * Modified 2026-12-13: retail Setup takes the command's three-word allocation record
+ *   (0x0014e930, 0x00151658); [INFERENCE] record name and const reference spelling.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_SEQUENCE_SOUND_PLAYER_H_
@@ -12,9 +21,11 @@
 #include "snd_DisposeCallback.h"
 #include "snd_SoundThread.h"
 #include "snd_NoteOnCallback.h"
+#include "snd_MoveValue.h"
 #include "snd_SoundArchive.h"
 #include "snd_BankFileReader.h"
 #include "snd_WaveArchiveFileReader.h"
+#include "snd_SoundArchiveLoader.h"
 
 namespace nw { 
 namespace snd {
@@ -34,6 +45,8 @@ namespace driver {
 
 class SequenceTrack;
 class SequenceTrackAllocator;
+class SequenceSoundLoader;             // retail (3.7.5); [INFERENCE] name
+class SequenceSoundLoaderManager;      // retail (3.7.5); [INFERENCE] name
 
 class SequenceSoundPlayer : public BasicSoundPlayer, public DisposeCallback, public SoundThread::PlayerCallback
 {
@@ -51,12 +64,16 @@ public:
 public:
     struct ParserPlayerParam
     {
-        u8 volume;
         u8 priority;
         u8 timebase;
         u16 tempo;
+        MoveValue<u8,s16> volume;       // retail: a move value (the constructor stores 0, 0, 127, 127 here)
 
         NoteOnCallback* callback;
+
+        // retail: the volume starts at 127. The SequenceSoundPlayer constructor (0x0014d690) stores it
+        // after the base constructors and before it builds the reader arrays; [INFERENCE] this form.
+        ParserPlayerParam() { volume.InitValue(127); }
     };
 
     enum OffsetType
@@ -77,11 +94,13 @@ public:
     virtual void Initialize();
     virtual void Finalize();
     
-    void Setup(
-        SequenceTrackAllocator* trackAllocator,
-        u32 allocTracks,
-        NoteOnCallback* callback
-    );
+    struct SetupParam
+    {
+        SequenceTrackAllocator* trackAllocator;
+        u32 allocTracks;
+        NoteOnCallback* noteOnCallback;
+    };
+    void Setup(const SetupParam& param);
     void Prepare(
         const void* seqBase,
         const void* bankFiles[],
@@ -152,7 +171,10 @@ public:
 
     const SequenceTrackAllocator* GetTrackAllocator() { return m_pSequenceTrackAllocator; }
 
-    const void* GetBankFile(u8 bankIndex) const { return m_pBankFiles[bankIndex]; }
+    // [INFERENCE] Retail accessor names. The note-on callback (0x001d1c10) indexes
+    // parallel arrays at +0x134 and +0xf4 with the same bank index.
+    const BankFileReader& GetBankFileReader(u8 index) const { return m_BankFileReader[index]; }
+    const WaveArchiveFileReader& GetWaveArchiveFileReader(u8 index) const { return m_WarcFileReader[index]; }
 
     void Update();
 
@@ -201,7 +223,38 @@ private:
     vs16 m_LocalVariable[PLAYER_VARIABLE_NUM];
     vu32 m_TickCounter;
 
-    const void* m_pBankFiles[SoundArchive::SEQ_BANK_MAX];
+    // retail (3.7.5) from here to the end of the object at +0x1b0; the 3.7.4 m_pBankFiles[] is gone.
+    // Evidence: the constructor 0x0014d690 (MATCH); the roles from the uncredited Initialize 0x001d8638,
+    // Finalize 0x001d8d7c, Update 0x001d89e4 and the InvalidateData thunk 0x001f4eb4. [INFERENCE] every
+    // name below.
+    struct StartInfo                // 12 bytes; Update passes seqOffset to SequenceTrack::SetSeqData
+    {
+        s32 seqOffset;
+        OffsetType startOffsetType;
+        int startOffset;
+    };
+    struct LoadInfo                 // 0x34 bytes; Update hands its address to the loader
+    {
+        const void* soundArchive;       // three words the constructor clears; types not established
+        const void* soundDataManager;
+        const void* loadTarget;
+        LoadItemInfo seqInfo;           // default-constructed (item id -1, address NULL)
+        LoadItemInfo bankInfos[SoundArchive::SEQ_BANK_MAX];
+
+        LoadInfo() : soundArchive(NULL), soundDataManager(NULL), loadTarget(NULL) {}
+    };
+
+    WaveArchiveFileReader m_WarcFileReader[SoundArchive::SEQ_BANK_MAX];     // +0xf4
+    BankFileReader m_BankFileReader[SoundArchive::SEQ_BANK_MAX];            // +0x134
+    u8 m_ResState;                      // +0x164: Update's load/prepare state
+    bool m_IsInitialized;               // +0x165: true at the end of Initialize; Finalize signals the instance event when set
+    bool m_IsRegisterPlayerCallback;    // +0x166: FinishPlayer (0x0017e35c) unregisters the player callback from the
+                                        // sound thread when it is set and clears it; Update sets it once the player
+                                        // is registered. [INFERENCE] name
+    StartInfo m_StartInfo;              // +0x168
+    SequenceSoundLoaderManager* m_pLoaderManager;   // +0x174
+    SequenceSoundLoader* m_pLoader;                 // +0x178
+    LoadInfo m_LoadInfo;                // +0x17c
 };
 
 template <typename T>

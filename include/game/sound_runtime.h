@@ -213,15 +213,6 @@ extern "C" void func_001d31cc(SequenceCommandSound *sound, const void *data,
                              const SequenceStartOptions *options);
 #endif
 
-struct SoundParameterTarget {
-    unsigned char reserved00[0x83];
-    unsigned char flag83;
-    unsigned char reserved84[0x6c];
-    unsigned char flagf0;
-    unsigned char reservedf1[3];
-    unsigned char flagf4;
-};
-
 struct SoundPriorityCallback;
 struct SoundPriorityCallbackVTable {
     unsigned char reserved00[0x0c];

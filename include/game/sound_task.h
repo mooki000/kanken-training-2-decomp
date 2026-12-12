@@ -9,15 +9,11 @@ struct SoundByteRamp;
 struct SoundPlaybackState;
 struct SoundPlayerBase;
 struct SoundPoolStorage;
-struct SoundRegularInstance;
 struct SoundShortBufferDescriptor;
 struct SoundSmallDescriptor;
 struct SoundStreamPlayer;
-struct SoundSubPlayer;
 struct SoundTaskBase;
-struct SoundTaskRegistryEntry;
 struct SignalState;
-struct TimingState;
 
 #include "game/functions.h"
 #include "game/pool_list.h"
@@ -112,31 +108,6 @@ struct EmbeddedSoundInstance {
     struct SoundStreamPlayer player;
 };
 
-struct SoundSubPlayer {
-    struct SoundPlayerBase base;
-    const void *control_vtable;
-    unsigned control_fields[2];
-    const void *parameter_vtable;
-    unsigned parameter_fields[2];
-    unsigned char reserved5c[0x1c];
-    struct TimingState timing;
-    unsigned char reserved88[4];
-    unsigned char flags8c[5];
-    unsigned char reserved91[0xf];
-    unsigned char flagsa0[4];
-    struct SoundTaskRegistryEntry *registry;
-    unsigned fieldsa8[7];
-};
-
-struct SoundRegularInstance {
-    struct SoundPlaybackState base;
-    unsigned char reserved118[4];
-    struct SoundPoolStorage *owner;
-    unsigned char flags120[2];
-    unsigned char reserved122[2];
-    struct SoundSubPlayer player;
-};
-
 struct SoundTaskBase {
     const void *vtable;
     struct PoolLink link;
@@ -160,13 +131,10 @@ extern "C" {
 extern struct SoundPlaybackState *func_00180444(struct SoundPlaybackState *object);
 extern struct SoundStreamPlayer *func_0014d690(struct SoundStreamPlayer *player);
 extern const unsigned data_002246b8[];
-extern struct SoundSubPlayer *func_0014d544(struct SoundSubPlayer *player);
 extern const unsigned data_00224aac[];
 extern void func_0019df28(struct SignalState *semaphore, int count);
 extern struct EmbeddedSoundInstance *func_0014b824(struct EmbeddedSoundInstance *object,
                                              struct SoundPoolStorage *owner);
-extern struct SoundRegularInstance *func_0014bd78(struct SoundRegularInstance *object,
-                                              struct SoundPoolStorage *owner);
 extern struct SoundTaskBase *func_00180510(struct SoundTaskBase *task);
 extern const unsigned data_00224978[];
 extern void *func_0014d664(void *storage);

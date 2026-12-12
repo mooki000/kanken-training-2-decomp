@@ -9,7 +9,6 @@ struct SoundStreamBase;
 struct SoundStreamInstance;
 struct SoundVoiceBase;
 struct SoundVoiceBuffer;
-struct SoundVoiceElement;
 struct SoundVoiceObject;
 
 struct W23JSoundState;
@@ -48,13 +47,7 @@ public:
 #endif
 
 #ifdef __cplusplus
-struct SoundVoiceElement {
-    SoundVoiceElement();
-    unsigned char reserved00[0x3c8];
-};
-#endif
-
-#ifdef __cplusplus
+#include <nw/snd/snd_StreamTrack.h>
 class SoundVoiceObject : public SoundVoiceBase, public SoundVoiceBuffer {
 public:
     SoundVoiceObject();
@@ -66,7 +59,7 @@ public:
     unsigned char reserved110[0x110];
     unsigned field220;
     unsigned field224;
-    SoundVoiceElement elements[8];
+    nw::snd::internal::driver::StreamChannel elements[8];
 };
 #endif
 

@@ -1,47 +1,40 @@
+/* SPDX-License-Identifier: GPL-3.0-only
+ * NintendoWare4Ctr contributors; upstream sources/libraries/snd/snd_SoundArchivePlayer.cpp
+ * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
+ * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
+ * Modified 2026-12-12: SequenceNoteOnCallback::NoteOn only. The retail Bank
+ *   consumes the player's two readers. See snd_SoundArchivePlayer.h for the
+ *   virtual override and its address-bound implementation entry.
+ * GNU GPL version 3; see src/nw4c/LICENSE.txt and THIRD_PARTY.md.
+ */
 #include <preinclude.h>
-#include <nw/snd/snd_SoundArchive.h>
-#include "game/sound_runtime.h"
-#include "game/object_manager.h"
+#include <nw/snd/snd_SoundArchivePlayer.h>
+#include <nw/snd/snd_Bank.h>
 
-struct W24eSoundLayer {
-    unsigned reserved00;
-    const nw::snd::SoundArchive *archive;
-};
-struct W24eSoundChannel {
-    const void *vtable;
-    const struct W24eSoundLayer *layer;
-};
-struct W24eBankRecord { unsigned fields[4]; };
-struct W24eNoteRecord { unsigned fields[3]; };
-struct W24eInstrumentSource {
-    unsigned char reserved00[0xf4];
-    struct W24eBankRecord banks[4];
-    /* Struct hack: indexed past its declared bound. The accepted .c unit declared a C99
-       flexible array member (notes[]), which C++ lacks; the layout is unchanged. */
-    struct W24eNoteRecord notes[1];
-};
-struct W24eVoiceParameters;
-extern "C" struct SoundInstance *func_001f2f60(struct SoundHandle *handle,
-    const struct W24eNoteRecord *note, const struct W24eBankRecord *bank,
-    const struct W24eVoiceParameters *parameters);
+namespace nw {
+namespace snd {
 
-extern "C" struct SoundInstance *func_001d1c10(const struct W24eSoundChannel *channel,
-    const struct W24eInstrumentSource *source, int index,
-    const struct W24eVoiceParameters *parameters)
+extern "C" internal::driver::Channel* func_001d1c10(
+    SoundArchivePlayer::SequenceNoteOnCallback* callback,
+    internal::driver::SequenceSoundPlayer* seqPlayer, u8 bankIndex,
+    const internal::driver::NoteOnInfo& noteOnInfo)
 {
-    if (channel->layer->archive && channel->layer->archive->IsAvailable()) {
-        const struct W24eNoteRecord *note = &source->notes[index];
-        struct SoundHandle handle;
-        struct SoundInstance *sound;
-        struct ObjectManager *manager;
-        /* [INFERENCE] callee identity: inlined by armlink */
-        func_00125b54(&handle);
-        sound = func_001f2f60(&handle, note, &source->banks[index], parameters);
-        manager = func_00185d1c();
-        ++manager->voice_requests;
-        /* [INFERENCE] callee identity: inlined by armlink */
-        func_00125b54(&handle);
-        return sound;
-    }
-    return 0;
+    if (!callback->GetSoundArchivePlayer().IsAvailable())
+        return NULL;
+
+    // ORIGINAL BUG: MmlParser::CommandProc (0x001f31ac) accepts a bank-select
+    // byte without limiting it to 0..3. A subsequent note with that track's
+    // bankIndex >= 4 and an available archive indexes past both reader arrays.
+    // No such value is assumed to occur in the game's shipped sequences.
+    const internal::BankFileReader& bankReader = seqPlayer->GetBankFileReader(bankIndex);
+    internal::driver::Bank bank;
+    internal::driver::Channel* channel = bank.NoteOn(
+        bankReader, seqPlayer->GetWaveArchiveFileReader(bankIndex), noteOnInfo);
+
+    // The thread counts requests even when the bank returns no channel.
+    internal::driver::SoundThread::GetInstance().IncrNoteOnCount();
+    return channel;
 }
+
+} // namespace snd
+} // namespace nw

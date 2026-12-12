@@ -3,6 +3,8 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: standalone UTF-8 and relative include normalization.
+ * Modified 2026-12-12: 0x2d8 retail sound and combined setup command. Loading
+ *   state is now in SequenceSoundPlayer and the separately allocated loader.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_SEQUENCE_SOUND_H_
@@ -12,8 +14,6 @@
 #include "snd_BasicSoundPlayer.h"
 #include "snd_SequenceSoundPlayer.h"
 #include "snd_SoundInstanceManager.h"
-#include "snd_Task.h"
-#include "snd_PlayerHeapDataManager.h"
 
 namespace nw { 
 namespace snd {
@@ -57,33 +57,6 @@ public:
         const LoadItemInfo* banks;
     };
 
-private:
-    typedef void (*NotifyAsyncLoadFinished)(
-        bool result,
-        const LoadItemInfo* seq,
-        const LoadItemInfo banks[],
-        void* userData
-    );
-
-    class DataLoadTask : public Task
-    {
-    public:
-        DataLoadTask();
-        virtual void Execute();
-
-        PlayerHeapDataManager* m_pDataManager;
-        PlayerHeap* m_pAllocator;
-        NotifyAsyncLoadFinished m_Callback;
-        void* m_CallbackData;
-
-        const SoundDataManager* m_pSoundDataManager;
-        const SoundArchive* m_pSoundArchive;
-
-        LoadItemInfo m_LoadInfoSeq;
-        LoadItemInfo m_LoadInfoBanks[SoundArchive::SEQ_BANK_MAX];
-    };
-
-public:
     static const int BANK_INDEX_MIN = 0;
     static const int BANK_INDEX_MAX = 3;
     static const s8 TRANSPOSE_MIN = -64;
@@ -96,7 +69,9 @@ public:
     void Setup(
         driver::SequenceTrackAllocator* trackAllocator,
         u32 allocTracks,
-        driver::NoteOnCallback* callback
+        driver::NoteOnCallback* callback,
+        u8 channelPriority, bool isReleasePriorityFix,
+        SequenceUserprocCallback userprocCallback, void* userprocCallbackArg
     );
 
     struct Resource
@@ -194,18 +169,15 @@ private:
 
     void CheckLoadState();
 
-    driver::SequenceSoundPlayer m_SequenceSoundPlayerInstance;
+    // 0x0014b824 constructs the player at +0x128. The 0x00148f70 pool setup
+    // advances 0x2d8 bytes per sound, and installs the loader manager in that
+    // player. Initialize and Finalize use +0x118..+0x121, not an embedded task.
     SequenceSoundHandle* m_pTempSpecialHandle;
     SequenceSoundInstanceManager& m_Manager;
-
-    StartInfo m_StartInfo;
-
-    DataLoadTask m_DataLoadTask;
-    PlayerHeapDataManager m_DataManager;
-
-    volatile bool m_LoadingFlag;
     bool m_InitializeFlag;
     bool m_PreparedFlag;
+    u8 m_Unknown122[6]; // +0x122..+0x127: no distinction between storage and alignment established
+    driver::SequenceSoundPlayer m_SequenceSoundPlayerInstance;
 };
 
 } // namespace internal

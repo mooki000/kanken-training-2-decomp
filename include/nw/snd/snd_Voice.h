@@ -3,6 +3,7 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: standalone UTF-8 and relative include normalization.
+ * Modified 2026-12-12: document the SDK drop cookie and separate NW4C callback contract.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_VOICE_H_
@@ -43,6 +44,8 @@ public:
         CALLBACK_STATUS_DROP_DSP
     };
 
+    // Voice::Alloc (00153960) stores this pair at +0x0c/+0x10. The context
+    // is a Channel or StreamChannel, not the SDK cookie (the Voice itself).
     typedef void (*VoiceCallback)(Voice* voice, VoiceCallbackStatus status, void* callbackData);
 
     static const int CHANNEL_MAX = nw::snd::internal::WAVE_CHANNEL_MAX;

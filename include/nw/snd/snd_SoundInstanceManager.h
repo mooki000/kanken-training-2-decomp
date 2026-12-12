@@ -3,6 +3,8 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: standalone UTF-8 and relative include normalization.
+ * Modified 2026-12-12: retail instance buffer and size precede the two lists;
+ *   use the common BasicSound link without requiring complete derived types here.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_SOUND_INSTANCE_MANAGER_H_
@@ -19,11 +21,11 @@ template <typename Sound, typename Player>
 class SoundInstanceManager
 {
 public:
-    typedef ut::LinkList<Sound, offsetof(Sound, m_PriorityLink)> PriorityList;
+    typedef ut::LinkList<Sound, offsetof(BasicSound, m_PriorityLink)> PriorityList;
     typedef typename PriorityList::Iterator Iterator;
 
 public:
-    SoundInstanceManager()
+    SoundInstanceManager() : m_pBuffer(NULL), m_BufferSize(0)
     {
     }
 
@@ -48,6 +50,8 @@ public:
             m_FreeList.PushBack(sound);
             ptr += sizeof(Sound);
         }
+        m_pBuffer = buffer;
+        m_BufferSize = size;
         return numObjects;
     }
 
@@ -169,6 +173,11 @@ private:
         m_PriorityList.Erase(sound);
     }
 
+    // [INFERENCE] Setup at 0x00148f70, 0x00148bd0 and 0x00146a68 records the
+    // allocation. Finalize at 0x001d3bcc and 0x001d9c14 moves m_PriorityLink
+    // (+0xf8 in BasicSound) from manager +8 to manager +0x14.
+    void* m_pBuffer;
+    unsigned long m_BufferSize;
     PriorityList m_PriorityList;
     PriorityList m_FreeList;
 };

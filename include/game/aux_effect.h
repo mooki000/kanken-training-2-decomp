@@ -1,11 +1,8 @@
 #ifndef GAME_AUX_EFFECT_H
 #define GAME_AUX_EFFECT_H
 
-struct AudioRecord12;
 struct ChannelWorkspace;
 struct AuxEffectNode;
-struct AuxEffectSlot;
-struct AuxEffectState;
 struct AuxEffectVTable;
 struct AuxFloatRamp;
 struct AuxFrameState;
@@ -16,15 +13,12 @@ struct PoolList;
 struct ServiceOutput;
 struct SoundSubsystem;
 
+#include "nn/snd_aux.h"
 #include "game/pool_list.h"
 #include "game/audio_voice.h"
 #include "game/runtime.h"
 
 /* [INFERENCE] Descriptive names; widths and offsets follow matching clients. */
-/* func_001543b8 supplies four planar buffer pointers and a scalar sample count.
- * [INFERENCE] Sample signedness and count signedness are not fixed by that call. */
-typedef void (*AuxCallback)(int **channels, unsigned sample_count, void *context);
-
 struct AuxFloatRamp {
     float start;
     float target;
@@ -42,29 +36,19 @@ struct AuxEffectState {
     unsigned char frame;
 };
 
-struct AuxEffectSlot {
-    struct AuxEffectState *effect;
-    unsigned char state;
-    unsigned char reserved05[3];
-};
-
+/* C view of HardwareManager. The ramp prefix includes the three mode bytes.
+ * Keep callback, table, tick and slot boundaries in sync with snd_HardwareManager.h. */
 struct SoundSubsystem {
     struct AudioLinearRamp master_volume;
     struct AuxFloatRamp volume[2];
-    unsigned char reserved34[0x20];
+    struct AuxFloatRamp user_volume[2];
     struct PoolList effects[2];
     AuxCallback saved_callbacks[2];
     const void *tables[128];
     void *saved_contexts[2];
     unsigned int reserved27c;
-    unsigned long long ticks[2];
+    struct AudioCounter ticks[2];
     struct AuxEffectSlot slots[2][2];
-};
-
-struct AudioRecord12 {
-    unsigned int word00;
-    unsigned int word04;
-    unsigned char active;
 };
 
 struct AuxEffectNode {
@@ -106,7 +90,6 @@ extern void func_00148370(float volume);
 extern unsigned char func_001487f4(void);
 extern void func_0014b078(signed char channel);
 extern void func_0014b234(signed char channel);
-extern void *func_0014ee30(void *storage);
 extern int func_001504a8(struct SoundSubsystem *manager, unsigned char channel,
                   struct ChannelWorkspace *workspace);
 extern int func_0015050c(struct SoundSubsystem *manager, unsigned char channel,

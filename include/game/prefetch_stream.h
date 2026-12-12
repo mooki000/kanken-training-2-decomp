@@ -1,6 +1,11 @@
 #ifndef GAME_PREFETCH_STREAM_H
 #define GAME_PREFETCH_STREAM_H
 #include "game/audio_voice.h"
+#ifdef __cplusplus
+#include <preinclude.h>
+#include <nw/snd/snd_StreamTrack.h>
+#include "game/synchronization.h"
+#endif
 
 struct PrefetchBlockReference {
     unsigned short type, reserved02;
@@ -84,12 +89,6 @@ struct AdpcmChannelParameters {
     short history1;
     short history2;
 };
-struct StreamChannel {
-    void *allocation;
-    struct AudioVoiceGroup *channel;
-    struct RecordState blocks[32];
-    struct AdpcmLoopState loop_states[32];
-};
 struct PrefetchTrackInfo {
     unsigned char volume;
     unsigned char pan;
@@ -104,9 +103,11 @@ struct PrefetchTrackInfo {
     unsigned char channel_count;
     unsigned char channel_indices[2];
 };
+#ifdef __cplusplus
 struct StreamTrack {
-    unsigned reserved00;
-    struct StreamChannel *channels[2];
+    unsigned char active;
+    unsigned char reserved01[3];
+    nw::snd::internal::driver::StreamChannel *channels[2];
     unsigned char channel_count;
     unsigned char volume;
     unsigned char pan;
@@ -120,6 +121,7 @@ struct StreamTrack {
     unsigned char lowpass;
     unsigned char reserved17[13];
 };
+#endif
 struct StreamPlaybackInfo {
     unsigned char encoding;
     unsigned char reserved01[3];
@@ -180,24 +182,30 @@ struct StreamBufferState {
     unsigned request_id;
     unsigned context;
 };
+struct StreamPlayer;
+#ifdef __cplusplus
+/* [INFERENCE] Shared prefix used by track installation (00153cc4), start
+ * and finalization. The stream callback context is one element of channels. */
 struct StreamPlayer {
-    const void *vtable;
-    unsigned char reserved04[8];
-    unsigned char loading;
-    unsigned char reserved0d[2];
+    SynchronizationOwner sync;
+    unsigned char active_flag;
+    unsigned char started_flag;
+    unsigned char pause_flag;
     unsigned char stopped;
-    unsigned char reserved10[64];
+    unsigned char reserved10[0x34];
+    RegistryEntry manager_entry;
     unsigned char prepared;
     unsigned char ready;
-    unsigned char reserved52;
+    unsigned char stopping;
     unsigned char channels_allocated;
-    unsigned char reserved54[2];
+    signed char pause_status;
+    unsigned char load_wait_flag;
     unsigned char complete_block;
     unsigned char reserved57;
     unsigned reserved58;
     unsigned pending_buffer_count;
     unsigned reserved60;
-    struct StreamHeap *heap;
+    struct BitmapPool *buffer_pool;
     unsigned block_count;
     unsigned next_buffer;
     unsigned reserved70[3];
@@ -213,10 +221,11 @@ struct StreamPlayer {
     unsigned current_sample;
     unsigned channel_count;
     unsigned track_count;
-    struct StreamChannel channels[8];
-    struct StreamTrack tracks[4];
-    struct StreamBufferState buffer_states[32];
+    nw::snd::internal::driver::StreamChannel channels[8];
+    StreamTrack tracks[4];
+    StreamBufferState buffer_states[32];
 };
+#endif
 
 #ifdef __cplusplus
 struct AudioReadStream;
@@ -282,7 +291,6 @@ extern void func_00153cc4(struct StreamPlayer *player, const struct StreamPlayba
 extern int func_001533e0(const struct PrefetchFileReader *reader, struct PrefetchChannelInfo *output, unsigned index);
 extern const void *func_00153f90(const struct PrefetchChannelEntry *entry);
 extern unsigned func_0017e184(unsigned encoding);
-extern void func_0015475c(struct StreamChannel *stream, struct RecordState *block, int update);
 extern const struct AdpcmChannelParameters *func_001547ec(
     const struct PrefetchChannelReference *reference);
 extern const struct PrefetchChannelReference *func_00154804(

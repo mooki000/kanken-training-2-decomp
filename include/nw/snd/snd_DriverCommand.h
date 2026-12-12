@@ -3,6 +3,10 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: standalone UTF-8 and relative include normalization.
+ * Modified 2026-12-13: use the retail command indices from ProcessCommandList
+ *   (0x0014e6c8); leave gaps for commands not described here. The sequence
+ *   initialization packet carries priority-fix and userproc settings together.
+ *   The last two track commands set signed transpose and unsigned velocity range.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_DRIVER_COMMAND_H_
@@ -11,6 +15,8 @@
 #include "snd_StreamSoundFile.h"
 #include "snd_StreamSoundFileReader.h"
 #include "snd_SoundArchive.h"
+#include "snd_SequenceSoundPlayer.h"
+#include "game/stream_manager.h"
 
 namespace nw {
 
@@ -49,14 +55,13 @@ enum DriverCommandId
     DRIVER_COMMAND_PLAYER_PANMODE,
     DRIVER_COMMAND_PLAYER_PANCURVE,
     DRIVER_COMMAND_PLAYER_FRONTBYPASS,
+    DRIVER_COMMAND_PLAYER_CLEAR_FINALIZED,  // [INFERENCE] clears the player's resource-failure flag
     DRIVER_COMMAND_SEQ_INIT,
-    DRIVER_COMMAND_SEQ_SEQDATA,
-    DRIVER_COMMAND_SEQ_BANKDATA,
+    DRIVER_COMMAND_SEQ_PREPARE_ASYNC,       // [INFERENCE] start and load records
+    DRIVER_COMMAND_SEQ_PREPARE,             // [INFERENCE] resident sequence and banks
     DRIVER_COMMAND_SEQ_SKIP,
     DRIVER_COMMAND_SEQ_TEMPORATIO,
     DRIVER_COMMAND_SEQ_CHANNELPRIO,
-    DRIVER_COMMAND_SEQ_PRIOFIX,
-    DRIVER_COMMAND_SEQ_USERPROC,
     DRIVER_COMMAND_SEQ_SETVAR,
     DRIVER_COMMAND_SEQ_SETGVAR,
     DRIVER_COMMAND_SEQ_SETTVAR,
@@ -68,20 +73,19 @@ enum DriverCommandId
     DRIVER_COMMAND_SEQTRACK_SPAN,
     DRIVER_COMMAND_SEQTRACK_LPF,
     DRIVER_COMMAND_SEQTRACK_PANRANGE,
-    DRIVER_COMMAND_SEQTRACK_MODDEPTH,
-    DRIVER_COMMAND_SEQTRACK_MODSPEED,
     DRIVER_COMMAND_SEQTRACK_BIQUAD,
     DRIVER_COMMAND_SEQTRACK_BANKINDEX,
-    DRIVER_COMMAND_WAVESND_SETUP,
+    DRIVER_COMMAND_SEQTRACK_TRANSPOSE,
+    DRIVER_COMMAND_SEQTRACK_VELOCITYRANGE,
+    DRIVER_COMMAND_WAVESND_SETUP = 35,
     DRIVER_COMMAND_WAVESND_CHANNELPRIO,
     DRIVER_COMMAND_WAVESND_PRIOFIX,
-    DRIVER_COMMAND_STRM_INIT,
+    DRIVER_COMMAND_STRM_INIT = 39,
     DRIVER_COMMAND_STRM_SETUP,
-    DRIVER_COMMAND_STRM_STOP,
-    DRIVER_COMMAND_STRM_LOADHEADER,
+    DRIVER_COMMAND_STRM_LOADHEADER = 42,
     DRIVER_COMMAND_STRM_LOADDATA,
-    DRIVER_COMMAND_STRM_TRACK_VOLUME,
-    DRIVER_COMMAND_STRM_TRACK_PAN,
+    DRIVER_COMMAND_STRM_TRACK_VOLUME = 45,
+    DRIVER_COMMAND_STRM_TRACK_PAN = 47,
     DRIVER_COMMAND_STRM_TRACK_SPAN,
     DRIVER_COMMAND_INVALIDATE_DATA,
     DRIVER_COMMAND_REGIST_DISPOSE_CALLBACK,
@@ -89,9 +93,8 @@ enum DriverCommandId
     DRIVER_COMMAND_APPEND_EFFECT,
     DRIVER_COMMAND_APPEND_EFFECT_SDK_DELAY,
     DRIVER_COMMAND_APPEND_EFFECT_SDK_REVERB,
-    DRIVER_COMMAND_CLEAR_EFFECT,
-    DRIVER_COMMAND_ALLVOICES_SYNC,
-    DRIVER_COMMAND_SET_MASTER_VOLUME
+    DRIVER_COMMAND_CLEAR_EFFECT = 57,
+    DRIVER_COMMAND_ALLVOICES_SYNC
 };
 
 struct DriverCommand
@@ -147,12 +150,30 @@ struct DriverCommandPlayerParam : public DriverCommand
     float fxSend[AUX_BUS_NUM];
 };
 
-struct DriverCommandSeqInit : public DriverCommand
+// ProcessCommandList (0x0014e928) passes the three fields at +0x14 by
+// reference, then installs the priority, release flag and user callback.
+struct DriverCommandSeqInit : public ::StreamEvent
 {
-    driver::SequenceSoundPlayer* player;
-    driver::SequenceTrackAllocator* trackAllocator;
-    u32 allocTracks;
-    driver::NoteOnCallback* noteOnCallback;
+    driver::SequenceSoundPlayer::SetupParam param;
+    u8 channelPriority;
+    bool isReleasePriorityFix;
+    SequenceUserprocCallback userprocCallback;
+    void* userprocCallbackArg;
+
+    void Initialize(driver::SequenceSoundPlayer* player, driver::SequenceTrackAllocator* trackAllocator,
+        u32 allocTracks, driver::NoteOnCallback* callback, u8 priority, bool fix,
+        SequenceUserprocCallback userproc, void* arg)
+    {
+        opcode = DRIVER_COMMAND_SEQ_INIT;
+        object = player;
+        param.trackAllocator = trackAllocator;
+        param.allocTracks = allocTracks;
+        param.noteOnCallback = callback;
+        channelPriority = priority;
+        isReleasePriorityFix = fix;
+        userprocCallback = userproc;
+        userprocCallbackArg = arg;
+    }
 };
 
 struct DriverCommandSeqSetData : public DriverCommand
@@ -183,20 +204,7 @@ struct DriverCommandSeqTempoRatio : public DriverCommand
 struct DriverCommandSeqChannelPrio : public DriverCommand
 {
     driver::SequenceSoundPlayer* player;
-    int priority;
-};
-
-struct DriverCommandSeqPrioFix : public DriverCommand
-{
-    driver::SequenceSoundPlayer* player;
-    bool priorityFix;
-};
-
-struct DriverCommandSeqUserProc : public DriverCommand
-{
-    driver::SequenceSoundPlayer* player;
-    uptr callback;
-    void* arg;
+    u8 priority;
 };
 
 struct DriverCommandSeqSetVar : public DriverCommand
@@ -221,7 +229,7 @@ struct DriverCommandSeqTrackMute : public DriverCommandSeqTrack
 struct DriverCommandSeqTrackSilence : public DriverCommandSeqTrack
 {
     bool silenceFlag;
-    int fadeFrames;
+    int fadeTimes;  // milliseconds; SequenceTrack::SetSilence converts to sound frames
 };
 
 struct DriverCommandSeqTrackParam : public DriverCommandSeqTrack
@@ -238,6 +246,16 @@ struct DriverCommandSeqTrackBiquad : public DriverCommandSeqTrack
 struct DriverCommandSeqTrackBankIndex : public DriverCommandSeqTrack
 {
     int bankIndex;
+};
+
+struct DriverCommandSeqTrackTranspose : public DriverCommandSeqTrack
+{
+    s8 transpose;
+};
+
+struct DriverCommandSeqTrackVelocityRange : public DriverCommandSeqTrack
+{
+    u8 range;
 };
 
 struct DriverCommandWaveSoundSetup : public DriverCommand

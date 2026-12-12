@@ -1,5 +1,6 @@
-#include "game/reset_reference.h"
+#include <preinclude.h>
+#include <nw/snd/snd_StreamTrack.h>
 
-RuntimeMemberOwner::RuntimeMemberOwner()
+nw::snd::internal::driver::StreamChannel::StreamChannel()
 {
 }

@@ -9,7 +9,6 @@ struct FileStreamObject;
 struct ForwardedStream;
 struct ForwardedStreamVTable;
 struct ForwardingStream;
-struct FreeListNode;
 struct InitializedState;
 struct ModeTableState;
 struct ObjectPool;
@@ -17,7 +16,6 @@ struct PoolLink;
 struct ResourceFontView;
 struct ResourceMember13c;
 struct SoundTrack;
-struct SoundTrackPool;
 struct StorageArena;
 struct StreamRange;
 struct TaskPool;
@@ -106,16 +104,6 @@ struct StreamRange {
     int limit;
 };
 
-struct FreeListNode {
-    struct FreeListNode *next;
-};
-
-struct SoundTrackPool {
-    unsigned reserved00;
-    void *owner;
-    struct FreeListNode *free_list;
-};
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -125,13 +113,6 @@ extern struct StorageArena *func_001db07c(struct StorageArena *arena,
                                         unsigned int capacity);
 extern CtrResult func_00130308(void);
 extern CtrResult func_0018ef04(void);
-extern const unsigned data_00224964[];
-extern struct SoundTrack *func_001d540c(struct SoundTrack *track);
-extern struct FreeListNode *func_0017dfdc(struct FreeListNode **head);
-extern struct SoundTrack *func_001d607c(struct SoundTrack *track);
-extern struct AudioVoiceGroup *func_0017e500(struct TaskPool *pool, unsigned first, unsigned second,
-                                     void (*callback)(struct AudioVoiceGroup *, int, void *),
-                                     void *context);
 extern void func_0016b248(struct BufferedMemoryStream *stream);
 extern unsigned int func_001d3f08(struct ForwardingStream *object);
 extern bool func_001d9b9c(const struct InitializedState *state);
@@ -148,7 +129,6 @@ extern unsigned char func_001c5b54(const unsigned char **cursor);
 extern unsigned char *func_001cfd40(const struct ModeTableState *state);
 extern int func_001d3150(const struct ExtendedState *state);
 extern void func_001d3d30(struct StreamRange *range, void *buffer, unsigned size);
-extern void func_001d9090(struct SoundTrackPool *pool, void *resource);
 #ifdef __cplusplus
 }
 #endif

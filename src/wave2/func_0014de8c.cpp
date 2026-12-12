@@ -1,7 +1,8 @@
-#include "game/reset_reference.h"
+#include <preinclude.h>
+#include <nn/snd.h>
 
-/* [INFERENCE] Native member constructor identity; its emitted definition, rather
- * than an external alias over a C function, owns the return-this entry. */
-RuntimeMember::RuntimeMember()
+// [INFERENCE] Both Channel and StreamChannel construct 0x18-byte elements
+// here. Initializing the contents is a separate operation (0017da3c).
+nn::snd::CTR::WaveBuffer::WaveBuffer()
 {
 }

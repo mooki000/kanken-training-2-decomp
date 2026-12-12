@@ -4,7 +4,6 @@
 
 struct ArchiveParseArena;
 struct ArchiveParseContext;
-struct AudioChannel;
 struct AudioChannelPacket;
 struct AudioChannelState;
 struct HandleManager;

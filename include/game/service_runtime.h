@@ -10,7 +10,6 @@ struct StreamMutex;
 struct ResourceServiceEvent;
 struct ChannelWorkspace;
 struct ExtendedWorkspace;
-struct AudioChannel;
 
 #include <stdint.h>
 #include "game/result.h"
@@ -20,6 +19,7 @@ struct AudioChannel;
 
 
 
+#include "game/audio_channel.h"
 #include "game/aux_effect.h"
 #include "game/stream_manager.h"
 #include "ctr/svc.h"
@@ -203,14 +203,13 @@ struct ServiceCommandQueueW22E {
     unsigned short descriptor_buffer;
     unsigned short destination_buffer;
 };
-struct AudioChannel;
 struct HandleManager {
     unsigned pending, queued, completed;
     unsigned short identifier;
     unsigned char active, reserved0f;
     struct StreamMutex mutex;
     unsigned char reserved1c[0x18dc - 0x1c];
-    struct AudioChannel *channels[24];
+    AudioChannel *channels[24];
 };
 
 struct SharedConfiguration {
@@ -261,7 +260,7 @@ extern void func_00148220(struct ServiceWorker *backend);
 extern void func_0014b224(struct ServiceWorker *state, unsigned char value);
 /* [INFERENCE] The wrapper forwards this word; the worker body does not read it. */
 extern void func_0014fa48(struct ServiceWorker *backend, unsigned argument);
-extern void func_001521dc(struct HandleManager *manager, struct AudioChannel *handle);
+extern void func_001521dc(struct HandleManager *manager, AudioChannel *handle);
 /* These publishers store the unchanged workspace argument in the actual
  * ServiceOutput slots at +0x34/+0x38 before the matching initializer call. */
 extern int func_0015343c(struct ServiceOutput *owner, unsigned index,

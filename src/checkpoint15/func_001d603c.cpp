@@ -2,7 +2,7 @@
 
 static void set_player_type(W15iWavePlayer *player, const void *table)
 {
-    player->vtable = table;
+    player->base.sync.vtable = table;
 }
 
 static void reset_player_types(W15iWavePlayer *player, const WavePlayerType *type)
