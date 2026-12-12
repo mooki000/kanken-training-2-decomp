@@ -12,8 +12,10 @@
  *   (Alloc's head path loads it with m_HeadAllocator in one ldm), while the retail image loads it
  *   after (Alloc 12 differing rows, RecordState 6); every proper subset of the three without the
  *   keyword still leaves Alloc 4-15 rows (RecordState matches once RoundUp(ValueT*) loses it); all
- *   three without it: both MATCH. No other overload is changed: no accepted unit expands these
- *   three, and the others have no evidence either way.
+ *   three without it: both MATCH. No other overload is changed. Accepted units that expand the
+ *   changed overloads (e.g. func_00183d3c, func_0014077c, func_00146678) match with and without
+ *   the keyword; the other overloads have no evidence either way.
+ * Modified 2026-12-12: correct the description of callers of those three overloads.
  * This file is free software under GNU GPL version 3; see LICENSE.txt.
  */
 #pragma once

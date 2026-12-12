@@ -30,12 +30,8 @@ struct LayoutPane {
     nw::lyt::AnimationList animation_links;
 };
 
-/* The unbind endpoint retains its address identity: no native name is inferred
- * from its callers. It erases and resets the same native AnimationLink nodes. */
-extern "C" void func_0016b5fc(nw::lyt::AnimationList *list,
-                              nw::lyt::AnimTransform *animation);
-extern "C" void func_001cfd94(LayoutMaterial *material,
-                              nw::lyt::AnimTransform *animation);
+/* The unbind path uses native Material and AnimationList declarations;
+ * only the legacy lookup functions below use the owner prefixes above. */
 extern "C" nw::lyt::AnimationLink *func_001cfdac(
     LayoutMaterial *material, nw::lyt::AnimTransform *animation);
 extern "C" nw::lyt::AnimationLink *func_001cff50(

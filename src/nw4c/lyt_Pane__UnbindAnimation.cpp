@@ -3,6 +3,8 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: select located C++ definitions and used inline helpers; omit other definitions and assembly alternatives; normalize relative includes/encoding; algorithms/constants unchanged
+ * Modified 2026-12-12: remove the inline copy of UnbindAnimationSelf;
+ * lyt_Pane__UnbindAnimationSelf.cpp now supplies its native definition.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #include <preinclude.h>
@@ -35,21 +37,6 @@ void Pane::UnbindAnimation(AnimTransform* pAnimTrans, bool recursive)
             it->UnbindAnimation(pAnimTrans, recursive);
         }
     }
-}
-
-inline void Pane::UnbindAnimationSelf(AnimTransform* pAnimTrans) 
-{
-    u32 nbMaterial = GetMaterialNum();
-    for (u32 idx = 0; idx < nbMaterial; ++idx)
-    {
-        Material* pMaterial = GetMaterial(idx);
-        if (pMaterial)
-        {
-            pMaterial->UnbindAnimation(pAnimTrans);
-        }
-    }
-
-    internal::UnbindAnimationLink(&m_AnimList, pAnimTrans);
 }
 
 inline Material* Pane::GetMaterial() const

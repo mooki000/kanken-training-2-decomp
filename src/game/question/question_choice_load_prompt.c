@@ -2,8 +2,7 @@
 #include "game/text.h"
 #include "game/selection.h"
 #include "game/scene_classes.h"
-
-extern struct MenuItem *func_0017a49c(struct ItemPage *page, int index, int *changed);
+#include "game/item_text.h"
 
 static signed char item_kind(const struct MenuItem *item)
 {

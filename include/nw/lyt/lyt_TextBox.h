@@ -10,6 +10,8 @@
  * Modified 2026-12-07: AllocStringBuffer takes the retail second argument
  * (u8 flags; upstream has only minLen). [INFERENCE] parameter name; retail
  * difference evidenced by the slot-0x70 body 0x0019198c and caller 0x00170c20.
+ * Modified 2026-12-12: declare GetStringBufferLength inline consistently with
+ * the definition used by SetStringImpl.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #pragma once
@@ -56,7 +58,7 @@ public:
     const wchar_t* GetString() const { return m_pTextBuf; }
     const wchar_t* GetStringBuffer() const { return m_pTextBuf; }
     u16 GetStringLength() const { return m_TextLen; }
-    u16 GetStringBufferLength() const;
+    inline u16 GetStringBufferLength() const;
 
     /* Retail difference from the pinned upstream AllocStringBuffer(u16 minLen):
      * the slot-0x70 body (0x0019198c) copies r2 at entry, compares it with the

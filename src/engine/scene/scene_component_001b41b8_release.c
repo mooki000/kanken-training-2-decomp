@@ -11,7 +11,7 @@ void func_001b41b8(struct AnimationState *component)
 
     for (i = 0; i < 10; ++i) {
         if (component->slots[i] != 0) {
-            struct AssetSlot *slot;
+            struct AnimationSlot *slot;
             if (component->slots[i]->asset != 0) {
                 func_00183208(component->slots[i]->asset);
             }
