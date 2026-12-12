@@ -3,6 +3,13 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: standalone UTF-8 and relative include normalization.
+ * Modified 2026-12-11: ParserTrackParam is the retail (3.7.5) one, 0xf0 bytes, SequenceTrack 0x134 bytes;
+ *   every difference from 3.7.4 is marked "retail" below. Evidence: SequenceTrack::InitParam (0x001d528c),
+ *   SequenceTrack() (0x001d540c), SetMute (0x001d51c0), SetSilence (0x001d4adc), ParseNextTick (0x001d4b88)
+ *   and the other members of src/nw4c/snd/snd_SequenceTrack.cpp MATCH against this layout.
+ *   The constructor clears the group at +0x78; the parser command path sets frontBypassFlag at +0x79.
+ *   InitParam writes +0x78, +0x7a and +0x7b, not the intervening flag.
+ *   SetModDepth/SetModSpeed write LFO set 0 ([INFERENCE]: no retail caller examined).
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_SEQUENCE_TRACK_H_
@@ -25,7 +32,8 @@ class SequenceSoundPlayer;
 class SequenceTrack
 {
 public:
-    static const int CALL_STACK_DEPTH = 3;
+    static const int CALL_STACK_DEPTH = 10;     // retail: ten frames of eight bytes (3.7.4: 3); InitParam's offsets follow from it
+    static const int MOD_COUNT = 4;             // retail: four LFO sets (InitParam initializes four); [INFERENCE] name
 
     struct ParserTrackParam
     {
@@ -45,32 +53,32 @@ public:
         };
         CallStack callStack[ CALL_STACK_DEPTH ];
         u8 callStackDepth;
-
         bool frontBypassFlag;
+        bool muteFlag;              // retail: before wait
+        bool silenceFlag;           // retail: before wait
 
         s32 wait;
 
-        bool muteFlag;
-        bool silenceFlag;
         bool noteFinishWait;
         bool portaFlag;
         bool damperFlag;
-
         u8  bankIndex;
         int prgNo;
 
-        CurveLfoParam lfoParam;
-        u8 lfoTarget;
-        f32 sweepPitch;
+        f32 sweepPitch;             // retail: before the move values
 
         MoveValue<u8,s16> volume;
+        MoveValue<u8,s16> volume2;      // retail: a move value (InitParam: InitValue(127); ParseNextTick steps it)
         MoveValue<s8,s16> pan;
         MoveValue<s8,s16> surroundPan;
         MoveValue<s8,s16> pitchBend;
-        u8 volume2;
+
+        CurveLfoParam lfoParam[ MOD_COUNT ];    // retail: four sets (3.7.4: one)
+        u8 lfoTarget[ MOD_COUNT ];
         u8 velocityRange;
         u8 bendRange;
         s8 initPan;
+        u8 padding;                 // [INFERENCE] +0xd7: no retail store seen
         s8 transpose;
         u8 priority;
         u8 portaKey;
@@ -80,9 +88,9 @@ public:
         u8 sustain;
         u8 release;
         s16 envHold;
+        s8 biquadType;              // retail: before mainSend; signed (UpdateChannelParam 0x0017db3c reads it with ldrsb)
         u8 mainSend;
         u8 fxSend[AUX_BUS_NUM];
-        u8 biquadType;
         f32 lpfFreq;
         f32 biquadValue;
     };
@@ -142,8 +150,9 @@ public:
     void SetSurroundPan(float surroundPan) { m_ExtSurroundPan = surroundPan; }
     void SetLpfFreq(float lpfFreq) { m_ParserTrackParam.lpfFreq = lpfFreq; }
     void SetBiquadFilter(int type, float value);
-    void SetModDepth(float depth) { m_ParserTrackParam.lfoParam.depth = depth; }
-    void SetModSpeed(float speed) { m_ParserTrackParam.lfoParam.speed = speed; }
+    // [INFERENCE] retail has four LFO sets; set 0 is assumed for the 3.7.4 single-LFO setters (no retail caller examined)
+    void SetModDepth(float depth) { m_ParserTrackParam.lfoParam[0].depth = depth; }
+    void SetModSpeed(float speed) { m_ParserTrackParam.lfoParam[0].speed = speed; }
     void SetBankIndex(int bankIdex);
 
     float GetVolume() const { return m_ExtVolume; }

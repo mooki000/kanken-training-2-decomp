@@ -43,7 +43,6 @@ extern "C" {
 #endif
 extern struct AudioVoiceGroup *func_00138cb0(struct AudioVoiceGroup *resource);
 extern void func_00152f10(struct AudioVoiceGroup *resource, int event, void *context);
-extern void func_0018290c(struct AudioVoiceGroup *resource, int event, void *context);
 extern struct ObjectPool *func_00185cc0(void);
 extern void func_00182994(struct ObjectPool *pool, void *object);
 extern void func_001829d0(struct AudioChannel *channel);

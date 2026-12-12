@@ -3,12 +3,17 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: standalone UTF-8 and relative include normalization.
+ * Modified 2026-12-12: inline Read16, ReadVar and GetVariablePtr from the pinned
+ *   sources/libraries/snd/snd_MmlParser.cpp. ReadArg expands them; compiling them
+ *   out of line also emits three unused bodies with no matching retail copies.
+ *   Omit the debug assertions and use unsigned wrap for variable-length arguments.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_MML_PARSER_H_
 #define NW_SND_MML_PARSER_H_
 
 #include "snd_Global.h"
+#include "snd_SequenceSoundPlayer.h"
 #include "snd_SequenceTrack.h"
 
 namespace nw { 
@@ -54,11 +59,45 @@ private:
 
     u8 ReadByte(const u8** ptr) const { return *(*ptr)++; }
     void UnreadByte( const u8** ptr) const { --(*ptr); }
-    u16 Read16(const u8** ptr) const;
+    u16 Read16(const u8** ptr) const
+    {
+        u16 value = ReadByte(ptr);
+        value <<= 8;
+        value |= ReadByte(ptr);
+        return value;
+    }
     u32 Read24(const u8** ptr) const;
-    s32 ReadVar(const u8** ptr) const;
+    s32 ReadVar(const u8** ptr) const
+    {
+        /* ORIGINAL BUG: the release reader has no continuation-byte limit. Use unsigned
+         * arithmetic to reproduce the 32-bit wrap of an overlong argument. */
+        u32 value = 0;
+        u8 b;
+        do
+        {
+            b = ReadByte(ptr);
+            value = (value << 7) | (b & 0x7f);
+        } while (b & 0x80);
+        return static_cast<s32>(value);
+    }
     s32 ReadArg(const u8** ptr, SequenceSoundPlayer* player, SequenceTrack* track, SeqArgType argType) const;
-    vs16* GetVariablePtr(SequenceSoundPlayer* player, SequenceTrack* track, int varNo) const;
+    vs16* GetVariablePtr(SequenceSoundPlayer* player, SequenceTrack* track, int varNo) const
+    {
+        if (varNo < SequenceSoundPlayer::PLAYER_VARIABLE_NUM + SequenceSoundPlayer::GLOBAL_VARIABLE_NUM)
+        {
+            return player->GetVariablePtr(varNo);
+        }
+        else if (varNo < SequenceSoundPlayer::PLAYER_VARIABLE_NUM
+            + SequenceSoundPlayer::GLOBAL_VARIABLE_NUM + SequenceTrack::TRACK_VARIABLE_NUM)
+        {
+            return track->GetVariablePtr(varNo - SequenceSoundPlayer::PLAYER_VARIABLE_NUM
+                - SequenceSoundPlayer::GLOBAL_VARIABLE_NUM);
+        }
+        else
+        {
+            return NULL;
+        }
+    }
 };
 
 } // namespace driver

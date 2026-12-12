@@ -3,6 +3,12 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: public header unchanged except standalone relative include paths
+ * Modified 2026-12-11: GetValue interpolates with the counter and frame count themselves; the
+ *   3.7.4 conversions to ValueType are absent in the retail (3.7.5) image. Evidence: Channel::Update
+ *   (0x0014f304, MoveValue<u8, u16>) and SequenceTrack::SetSilence (0x001d4adc, the channels' silence
+ *   volume) MATCH with this body and MISMATCH with the 3.7.4 one (row counts in
+ *   docs/known-issues-c050-snd-sequence-model-r2.md); the uncredited MmlParser::CommandProc (0x001f30ec)
+ *   also never narrows the two s16 counters.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_MOVE_VALUE_H_
@@ -50,7 +56,8 @@ public:
         if (IsFinished())
             return m_Target;
 
-        return static_cast<ValueType>(m_Origin + (m_Target - m_Origin) * ValueType(m_Counter) / ValueType(m_Frame));
+        // Retail: keep the counter and frame in the promoted arithmetic until the final conversion.
+        return static_cast<ValueType>(m_Origin + (m_Target - m_Origin) * m_Counter / m_Frame);
     }
 
     void Update()
