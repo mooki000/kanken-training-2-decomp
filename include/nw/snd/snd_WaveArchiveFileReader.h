@@ -9,7 +9,6 @@
  *   IsAvailable() reads it (claude-snd overlay, reduced to what credited code uses).
  * Modified 2026-12-07: IsLoaded tests IsAvailable() before GetWaveFile, as inlined in the
  *   retail SoundArchiveLoader::LoadIndividualWave (0x183d3c) (claude-snd overlay).
- * Modified 2026-12-11: a retail default constructor (see the class).
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_WAVE_ARCHIVE_FILE_READER_H_
@@ -28,10 +27,6 @@ public:
     static const u32 SIGNATURE_FILE = NW_UT_MAKE_SIGWORD('C', 'W', 'A', 'R');
     static const u32 SIGNATURE_WARC_TABLE;
 
-    // Retail: a default constructor that clears the reader. Its out-of-line copy (0x0014ee44) is the
-    // element constructor of SequenceSoundPlayer's reader array (SequenceSoundPlayer() 0x0014d690);
-    // [INFERENCE] defined in the class, as the copy sits with the other emitted inline constructors.
-    WaveArchiveFileReader() : m_pHeader(NULL), m_pInfoBlockBody(NULL), m_pLoadTable(NULL), m_IsAvailable(false) {}
     WaveArchiveFileReader(const void* pWaveArchiveFile, bool isIndividual = false);
 
     void InitializeFileTable();

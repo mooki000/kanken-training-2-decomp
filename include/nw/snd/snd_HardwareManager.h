@@ -3,20 +3,17 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: standalone UTF-8 and relative include normalization.
- * Modified 2026-12-11: include nn/snd.h and qualify the two SDK aux-bus names so that the header
- *   compiles.
- * Modified 2026-12-12: retail manager layout and the callback contract shared with the C clients.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_HARDWARE_MANAGER_H_
 #define NW_SND_HARDWARE_MANAGER_H_
 
-#include "../../nn/snd.h"
 #include "../ut/ut_LinkList.h"
 #include "snd_FxBase.h"
 #include "snd_Global.h"
 #include "snd_MoveValue.h"
 #include "snd_Util.h"
+#include "snd_HardwareManager.h"
 #include "snd_BiquadFilterCallback.h"
 #include "snd_BiquadFilterPresets.h"
 
@@ -57,8 +54,7 @@ public:
     void SetOutputMode(OutputMode mode);
     void SetMasterVolume(float volume, int fadeTimes);
     void SetBiquadFilterCallback(int type, const BiquadFilterCallback* cb);
-    // Retail: same signature as the installed callback in func_00150570 and its caller 0x001543b8.
-    static void AuxCallbackFunc(int** channels, unsigned sampleLength, void* userData);
+    static void AuxCallbackFunc(AuxBusData *data,s32 sampleLength,uptr userData);
 
     /* Inlines for sub-classes */
     bool IsInitialized() { return m_IsInitialized != 0; }
@@ -82,20 +78,16 @@ private:
     SrcType m_SrcType;
 
     MoveValue<f32, int> m_MasterVolume;
-    // Retail: no reset ramp between master and aux. The constructor (0x001d5570)
-    // builds two pairs of ramps and two lists; 0x00150570 uses +0x14 and +0x54.
-    MoveValue<f32, int> m_AuxFadeVolume[AUX_BUS_NUM];   // +0x14
-    MoveValue<f32, int> m_AuxUserVolume[AUX_BUS_NUM];   // +0x34 [INFERENCE] purpose
-    FxList m_FxList[AUX_BUS_NUM];                        // +0x54
-    ::AuxCallback m_AuxCallback[AUX_BUS_NUM];           // +0x6c
+    MoveValue<f32, int> m_VolumeForReset;
+    MoveValue<f32, int> m_AuxFadeVolume[AUX_BUS_NUM];
+    MoveValue<f32, int> m_AuxUserVolume[AUX_BUS_NUM];
+    FxList m_FxList[AUX_BUS_NUM];
+    AuxCallback m_AuxCallback[AUX_BUS_NUM];
 
-    // Initialize (0x001472a4) clears 128 entries and saves both callback contexts.
-    const BiquadFilterCallback* m_BiquadFilterCallbackTable[BIQUAD_FILTER_TYPE_USER_MAX+1]; // +0x74
-    void* m_AuxCallbackContext[AUX_BUS_NUM];             // +0x274
-    nn::os::Tick m_EffectProcessTick[AUX_BUS_NUM];       // +0x280
-    // Retail: four effect slots instead of a pair of wait counters. 0x0018362c
-    // visits the bus's slots; see the common element layout in nn/snd_aux.h.
-    ::AuxEffectSlot m_EffectSlots[AUX_BUS_NUM][2];      // +0x290
+    const BiquadFilterCallback* m_BiquadFilterCallbackTable[BIQUAD_FILTER_TYPE_USER_MAX+1];
+    uptr m_AuxCallbackContext[AUX_BUS_NUM];
+    nn::os::Tick m_EffectProcessTick[AUX_BUS_NUM];
+    u8 m_AuxCallbackWaitCounter[AUX_BUS_NUM];
 };
 
 } // namespace driver

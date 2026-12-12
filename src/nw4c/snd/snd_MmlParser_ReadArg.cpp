@@ -1,54 +1,82 @@
 /* SPDX-License-Identifier: GPL-3.0-only
- * NintendoWare4Ctr contributors; upstream sources/libraries/snd/snd_MmlParser.cpp
+ * Adapted from NintendoWare4Ctr (commit 15ddb5632db5a6f0d2f46e3827fc78df468684bd).
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
- * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
- * Modified 2026-12-12: ReadArg on the native sequence types. Its three private helpers
- *   are inline in snd_MmlParser.h. Use unsigned wrap for random scaling and the existing
- *   CalcRandom provider (0x00180418), which returns the upper half of the generator state.
  * GNU GPL version 3; see src/nw4c/LICENSE.txt and THIRD_PARTY.md.
  */
-#include <preinclude.h>
-#include <nw/snd/snd_MmlParser.h>
 #include "game/audio_voice.h"
 
-namespace nw {
-namespace snd {
-namespace internal {
-namespace driver {
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef short s16;
+typedef volatile short vs16;
+typedef int s32;
+typedef unsigned int u32;
 
-s32 MmlParser::ReadArg(const u8** ptr, SequenceSoundPlayer* player, SequenceTrack* track, SeqArgType argType) const
+struct MmlParser {
+    u8 ReadByte(const u8 **ptr) const { return *(*ptr)++; }
+
+    u16 Read16(const u8 **ptr) const
+    {
+        u16 val = ReadByte(ptr);
+        val <<= 8;
+        val |= ReadByte(ptr);
+        return val;
+    }
+
+    s32 ReadVar(const u8 **ptr) const
+    {
+        /* ORIGINAL BUG: ReadVar shifts a 32-bit accumulator with no continuation-byte length bound;
+         * computing in u32 avoids C++ signed left-shift UB while preserving exact 32-bit wrap. */
+        u32 val = 0;
+        u8 b;
+        do {
+            b = ReadByte(ptr);
+            val = (val << 7) | (b & 0x7f);
+        } while (b & 0x80);
+        return static_cast<s32>(val);
+    }
+
+    vs16 *GetVariablePtr(struct SequencePlayer *player, struct AnimationTrack *track, int varNo) const
+    {
+        if (varNo < 0x20)
+            return func_0016504c(player, varNo);
+        if (varNo < 0x30)
+            return func_00169f9c(track, varNo - 0x20);
+        return 0;
+    }
+};
+
+extern "C" s32 func_00164efc(const MmlParser *self, const u8 **ptr,
+                             struct SequencePlayer *player,
+                             struct AnimationTrack *track,
+                             u32 argType)
 {
-    /* ORIGINAL BUG: no remaining length is supplied. A truncated operand, including
-     * an unterminated continuation sequence, can read past the sequence data. */
     s32 arg = 0;
-    switch (argType)
-    {
-    case SEQ_ARG_U8:
-        arg = ReadByte(ptr);
+    switch (argType) {
+    case 1:
+        arg = self->ReadByte(ptr);
         break;
-    case SEQ_ARG_S16:
-        arg = Read16(ptr);
+    case 2:
+        arg = self->Read16(ptr);
         break;
-    case SEQ_ARG_VMIDI:
-        arg = ReadVar(ptr);
+    case 3:
+        arg = self->ReadVar(ptr);
         break;
-    case SEQ_ARG_VARIABLE:
-    {
-        u8 varNo = ReadByte(ptr);
-        const vs16* varPtr = GetVariablePtr(player, track, varNo);
-        if (varPtr != NULL)
-        {
+    case 5: {
+        int varNo = self->ReadByte(ptr);
+        vs16 *varPtr = self->GetVariablePtr(player, track, varNo);
+        if (varPtr != 0) {
             arg = *varPtr;
         }
         break;
     }
-    case SEQ_ARG_RANDOM:
-    {
-        s32 min = static_cast<s16>(Read16(ptr));
-        s32 max = static_cast<s16>(Read16(ptr));
+    case 4: {
+        s32 min = static_cast<s16>(self->Read16(ptr));
+        s32 max = static_cast<s16>(self->Read16(ptr));
         u32 rand = func_00180418();
-        /* ORIGINAL BUG: for min = -32768, max = 32767 and rand = 32768, the product
-         * wraps to a negative value before the shift, giving a result outside [min, max]. */
+        /* ORIGINAL BUG: For min == -32768, max == 32767 and RNG output 32768, (max - min + 1) * rand
+         * equals 0x80000000 and wraps to negative before >> 16, yielding a result outside [min, max].
+         * Multiplying as u32 reproduces the original ARM 32-bit low-word arithmetic without signed UB. */
         s32 scaled = static_cast<s32>(static_cast<u32>(max - min + 1) * rand);
         arg = min + (scaled >> 16);
         break;
@@ -58,8 +86,3 @@ s32 MmlParser::ReadArg(const u8** ptr, SequenceSoundPlayer* player, SequenceTrac
     }
     return arg;
 }
-
-} // namespace driver
-} // namespace internal
-} // namespace snd
-} // namespace nw

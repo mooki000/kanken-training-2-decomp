@@ -3,6 +3,7 @@
 
 struct AudioChannelState;
 struct AudioParameterState;
+struct AudioTransitionState;
 struct InputRegistrationState;
 struct OptionalVoiceMode;
 struct PathIterator;
@@ -37,6 +38,13 @@ struct VoiceBytes4 {
 
 struct VoiceByteParameters140 {
     unsigned char reserved00[0x140];
+};
+
+struct AudioTransitionState {
+    unsigned char reserved00[0xfe];
+    unsigned char mode;
+    unsigned char reservedff[9];
+    float value;
 };
 
 struct PendingTask68 {
@@ -97,6 +105,8 @@ extern void func_001c540c(struct PathIterator *iterator);
 extern void func_001c5958(struct AudioChannelState *state, unsigned int mode);
 extern void func_001cf1dc(struct VoiceByteParameters140 *voice,
                               unsigned int index, unsigned char value);
+extern void func_001d4d48(struct AudioTransitionState *state, float value,
+                              unsigned char mode);
 extern int func_001d57b0(struct PendingTask68 *task);
 extern void func_001d57cc(struct PendingTask68 *task);
 extern int func_001d85d8(struct PendingTask128 *task);

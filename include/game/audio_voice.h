@@ -2,9 +2,11 @@
 #define GAME_AUDIO_VOICE_H
 
 struct ObjectPool;
+struct AnimationTrack;
 struct AudioBiquadCoefficients;
 struct HandleManager;
 struct AudioCounter;
+struct AudioFadeController;
 struct AudioLinearRamp;
 struct AudioSlotBufferDescriptor001d9580;
 struct AudioVoiceOwner001d9580;
@@ -19,6 +21,7 @@ struct PoolLink;
 struct ResetState001d4850;
 struct ResourceState001d0164;
 struct SequenceEnabledState;
+struct SequencePlayer;
 struct ServiceCoordinator;
 struct StreamCriticalSection;
 struct StreamEvent;
@@ -176,7 +179,7 @@ struct AudioVoice {
     unsigned char flag13b;
     unsigned char flag13c;
     unsigned char reserved13d;
-    unsigned char mode13e;
+    signed char mode13e;
     unsigned char reserved13f;
     float value140;
     float value144;
@@ -227,6 +230,24 @@ struct AudioControlBase {
     float value60;
 };
 
+struct AudioTrackControl;
+struct AudioVoiceStartArgs;
+struct AudioVoiceAllocator;
+struct AudioVoiceAllocatorVTable {
+    unsigned char reserved00[8];
+    struct AudioVoice *(*allocate)(struct AudioVoiceAllocator *, struct AudioTrackControl *,
+                                   unsigned char, const struct AudioVoiceStartArgs *);
+};
+struct AudioVoiceAllocator { const struct AudioVoiceAllocatorVTable *vtable; };
+struct AudioTrackControl {
+    struct AudioControlBase base;
+    unsigned char reserved64[0x10];
+    unsigned char transpose74;
+    unsigned char reserved75[3];
+    struct AudioByteRamp ramp78;
+    unsigned char reserved7e[2];
+    struct AudioVoiceAllocator *allocator;
+};
 struct RecordState;
 struct TaskPool;
 #ifdef __cplusplus
@@ -234,10 +255,21 @@ extern "C" {
 #endif
 extern void func_00156398(struct AudioChannel *channel, struct RecordState *record);
 extern void func_00154674(struct AudioChannel *element, struct AudioVoiceGroup *group);
+extern void func_001d9178(struct AudioVoice *voice, int increment);
+extern void func_001d9530(struct AudioVoice *voice);
 
+/* [INFERENCE] Factory channel/priority words and callback/context are distinct
+ * from the lower AudioVoiceGroup allocator's callback. The context remains a
+ * pointer because the original delivered callback dereferences it. */
 extern struct AudioVoice *func_001d5528(struct ObjectPool *pool);
+extern struct AudioVoice *func_001d9198(int channels, int priority,
+    void (*callback)(struct AudioVoice *, int, void *), void *context);
+extern void func_001d96e8(struct AudioVoice *voice,
+    void (*callback)(struct AudioVoice *, int, void *), void *context);
 extern void func_0017da08(struct AudioVoiceGroup *group, int index,
                           struct RecordState *record, int remember);
+extern struct AudioVoice *func_001d89ac(struct AudioTrackControl *parent,
+    unsigned char index, const struct AudioVoiceStartArgs *arguments);
 extern void func_0014e20c(struct AudioChannelState *state);
 extern void func_0014e218(struct AudioChannelState *state);
 extern unsigned func_001efcd8(const struct AudioChannelState *state);
@@ -267,8 +299,7 @@ struct AudioCounter {
 
 struct AudioLinearRamp {
     unsigned char active, output_mode;
-    /* HardwareManager +2: Channel::InitParam uses the one-byte source mode. */
-    unsigned char src_type, reserved03;
+    unsigned char reserved02[2];
     float start;
     float end;
     int duration;
@@ -342,6 +373,13 @@ struct PackedPointer001f15fc {
     unsigned char *address;
 };
 
+struct AudioFadeController {
+    unsigned char reserved00[0x7b];
+    bool muted;
+    unsigned char reserved7c[0xb4];
+    struct AudioVoice *voices;
+};
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -365,6 +403,7 @@ extern void func_00152758(struct AudioChannelState *state, float gain);
 extern void func_0015510c(struct AudioChannelState *state);
 extern void func_00155b24(struct AudioChannelState *state);
 extern unsigned int data_00243748;
+extern short *func_00169f9c(struct AnimationTrack *track, int index);
 extern int func_001524ec(struct ServiceCoordinator *context, unsigned int channel);
 extern int func_00152560(struct ServiceCoordinator *context, unsigned int channel);
 extern void func_00145da8(struct StreamCriticalSection *critical);
@@ -399,7 +438,9 @@ extern void func_0014eec8(struct AudioVoiceGroup *group);
 extern void func_0014f114(struct AudioVoiceGroup *group);
 extern void func_00154224(struct HandleManager *array);
 extern void func_0014603c(struct HandleManager *owner);
+extern short *func_0016504c(struct SequencePlayer *player, int index);
 extern void func_00168cd8(struct SequenceEnabledState *state, int enabled);
+extern void func_001d88f0(struct SequencePlayer *player, int event, struct AnimationTrack *track);
 extern void func_00148800(struct ServiceCoordinator *context, unsigned int value);
 extern int func_00148854(struct ServiceCoordinator *context, unsigned int value);
 extern int func_001488bc(struct ServiceCoordinator *context, unsigned int value);
@@ -412,6 +453,7 @@ extern void func_001526b4(struct AudioChannel *channel, int mode);
 extern void func_00155dec(struct AudioChannel *channel, int priority);
 extern void func_00156484(struct HandleManager *manager,
                         struct AudioChannel *channel, int priority);
+extern void func_001500bc(struct AudioVoiceGroup *group, int type, float factor);
 extern void func_001c599c(struct AudioChannelState *state, const struct AudioSlot *notification);
 /* [INFERENCE] The update consumes the same factory/callback AudioVoice receiver;
  * pinned Channel::Update(bool) corroborates, but does not recover its native name. */
@@ -428,6 +470,8 @@ extern void func_001d9580(struct AudioVoiceOwner001d9580 *owner,
                              const unsigned char *first, const unsigned char *last);
 extern void *func_001f15fc(const struct PackedPointer001f15fc *state);
 extern unsigned func_001f2ef8(const struct AudioVoiceGroup *group);
+extern void func_001d4adc(struct AudioFadeController *controller, bool muted,
+                   unsigned int milliseconds);
 #ifdef __cplusplus
 }
 #endif

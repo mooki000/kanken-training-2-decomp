@@ -6,7 +6,6 @@
  * Modified 2026-12-07: retail layout (12-byte reader with validity flag; GetWaveIdTable
  *   returns NULL for an unread file), evidenced by 0x00185a6c and LoadBank's stack frame;
  *   Initialize (0x0015276c).
- * Modified 2026-12-11: a retail default constructor (see the class).
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_BANK_FILE_READER_H_
@@ -41,10 +40,6 @@ class BankFileReader
 public:
     static const u32 SIGNATURE_FILE = NW_UT_MAKE_SIGWORD('C', 'B', 'N', 'K');
 
-    // Retail: a default constructor that clears the reader. Its out-of-line copy (0x0014ee30) is the
-    // element constructor of SequenceSoundPlayer's reader array (SequenceSoundPlayer() 0x0014d690);
-    // [INFERENCE] defined in the class, as the copy sits with the other emitted inline constructors.
-    BankFileReader() : m_pHeader(NULL), m_pInfoBlockBody(NULL), m_IsInitialized(false) {}
     BankFileReader(const void* bankFile);
     // Retail out-of-line initialisation (0x0015276c). [INFERENCE] name
     void Initialize(const void* bankFile);

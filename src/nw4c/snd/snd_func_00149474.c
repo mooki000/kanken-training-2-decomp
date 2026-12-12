@@ -1,10 +1,10 @@
 #include "game/object_manager.h"
 
-/* The outer ServiceWorker.service receives a void pointer. The inner
- * SoundFrameUserCallback takes an uptr (unsigned int on this target). */
+/* Registered by func_00147124 as ServiceWorker.service, whose canonical
+ * contract is void (*)(void *). The user callback's context role is [INFERENCE]. */
 struct ManagerCallbackBinding {
-    void (*callback)(unsigned int context);
-    unsigned int context;
+    void (*callback)(void *context);
+    void *context;
 };
 
 /* [INFERENCE] The source-level binding accessor is reconstructed from the

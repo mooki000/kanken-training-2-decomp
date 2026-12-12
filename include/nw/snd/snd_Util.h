@@ -12,12 +12,6 @@
  *   0x0016a888 (a wave-file pointer), which keeps its address name (src/checkpoint10/func_0016a888.cpp).
  * Modified 2026-12-10 (c048): that overload is now defined natively at 0x0016a888
  *   (src/nw4c/snd_Util__IsLoadedWaveArchive_WaveSoundFile.cpp); its comment below is updated.
- * Modified 2026-12-11 (integrator ruling 2026-12-10): Util::Singleton keeps its instance in a static
- *   data member instead of a function-local static. Evidence: the one user of the template,
- *   HardwareManager, is constructed at 0x004b32c0 by the static initializer of its own unit
- *   (0x00215120, after the five BIQUAD_FILTER_* statics, no guard), and every user addresses
- *   0x004b32c0 directly (Channel::InitParam 0x001d96e8 reads the byte at +2 with no guard test).
- *   [INFERENCE] The member form and its name; a plain static object would give the same code.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_UTIL_H_
@@ -120,10 +114,9 @@ public:
     public:
         static Child& GetInstance()
         {
-            return m_Instance;
+            static Child instance;
+            return instance;
         }
-    private:
-        static Child m_Instance;        // Retail: see the file comment; [INFERENCE] name
     };
 
     class AutoStopWatch

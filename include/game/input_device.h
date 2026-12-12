@@ -3,6 +3,7 @@
 
 struct DisplayPaneLink;
 struct DirtyValueObject;
+struct DisplayBufferState;
 struct InputBufferState;
 struct InputCoordinates;
 struct InputDeviceState;
@@ -92,6 +93,14 @@ struct InputDeviceState {
 };
 #endif
 
+struct DisplayBufferState {
+    void *storage;
+    unsigned count;
+    unsigned capacity;
+    unsigned char enabled;
+    unsigned char reserved0d[3];
+};
+
 struct PackedPosition {
     short x;
     short y;
@@ -126,6 +135,7 @@ extern struct InputBufferState *func_00123b38(struct InputBufferState *buffer);
 extern void func_0012d104(void *storage);
 extern void *func_001342f4(void *storage);
 extern void *func_00144970(void *storage);
+extern void *func_0014ee44(void *storage);
 extern void func_00152624(struct DirtyValueObject *object, const struct PackedPosition *value);
 extern void func_0015e78c(struct DisplayPaneLink *alignment, unsigned value);
 extern void func_0015e830(struct DisplayPaneLink *alignment, unsigned value);

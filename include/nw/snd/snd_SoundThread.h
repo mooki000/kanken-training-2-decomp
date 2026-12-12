@@ -3,7 +3,6 @@
  * https://github.com/ctrdecomp/NintendoWare4Ctr/tree/15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Pinned commit: 15ddb5632db5a6f0d2f46e3827fc78df468684bd
  * Modified 2026-10-17: standalone UTF-8 and relative include normalization.
- * Modified 2026-12-12: retail frame sampling fields before the critical section.
  * GNU GPL version 3; see LICENSE.txt.
  */
 #ifndef NW_SND_SOUND_THREAD_H_
@@ -89,12 +88,6 @@ private:
     int m_DspCycles;
     Util::PerfHistogram m_PerfHistogram;
     bool m_IsBeginCalcPerf;
-
-    // Retail: 0x001470d0 installs the sample array and capacity, 0x0014b85c appends
-    // one tick per frame, and 0x001312a4 clears all three. [INFERENCE] names and tick type.
-    nn::os::Tick* m_pFrameTicks;    // +0x1b8
-    int m_FrameTickCapacity;
-    int m_FrameTickCount;
 
     typedef nn::os::InterCoreCriticalSection CriticalSection; // Why typedef this hal
 
